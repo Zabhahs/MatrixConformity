@@ -389,3 +389,36 @@ takes about 40 minutes a run and was being run seven times a step. First:
 Then:
 
 > 40 minutes is insane. Open a ponytail session auditing efficiency here. Whatever tool is doing calculations should never take this long one what is essentially just mathematics. Full optimization and efficiency audit - i want it done NEARLY INSTANTLY. THAT IS THE GOAL. DO THAT WITHOUT COMPROMISING QUALITY
+
+## 2026-12-26 (thirty-first statement)
+
+While the efficiency audit was being launched in this session:
+
+> ORCHESTRATE THAT AUDIT IN A NEW SESSION IF YOU MUST - PARALLELIZE THE WORK
+
+Later, after the audit's reports were in and the first speed step had been building for about two
+hours:
+
+> whats the hold up?
+
+After being told the step was built and its verification was running:
+
+> Just write the improvements to pr & merge to main
+
+## 2026-12-26 (thirty-second statement)
+
+While the speed step was being merged with `main`:
+
+> Update the PRD & Workflow graphic
+>
+> initiate & oversee fable sessions to address incomplete features; they are authorized to orchestrate using ponytail
+
+## 2026-12-26 (thirty-third statement)
+
+While pull request #14 was being prepared. First:
+
+> ensure all findings from the audits are committed & implemented to main. what was in pr 14?
+
+Then:
+
+> nevermind just merge pr14

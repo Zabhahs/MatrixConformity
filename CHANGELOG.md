@@ -218,6 +218,17 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
 
 ## Not yet on main
 
+### 2026-12-26 · the audit record, the split test runner, the PRD and the workflow chart
+
+- `docs/audit/efficiency/review.md`: every finding of the efficiency audit (VISION 30th) with what
+  became of it.
+- `tools/run_checks.py`: runs the server and module suites side by side on every processor. On the
+  tree that became pull request #14 it ran 1,397 tests in 234 seconds on four processors. The
+  ordinary one-process commands still work.
+- `docs/PRD.md` and `docs/prd-workflow.svg`: brought up to pull request #14, the four build tracks
+  for phases 4 to 18 (VISION 32nd) and the speed figures.
+- `docs/VISION.md`: statements 31 to 33.
+
 Pull request #8 (draft). Fourteen commits, 5ccca03 to 9aea7ce, all on 2026-12-12. Only three changed a versioned thing.
 
 ### 2026-12-26 · efficiency, step 1: one profile read for each answer, settings files read once, one query for the polar table

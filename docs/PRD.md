@@ -1,6 +1,6 @@
 # MatrixConformity: product requirements
 
-Date: 2026-12-26 (status brought up to `main` after pull requests #8, #10 and #11 were merged that day; see [section 8](#8-phasing-and-current-status))
+Date: 2026-12-26 (status brought up to pull request #14: pull requests #8 and #10 to #14 are on `main`; see [section 8](#8-phasing-and-current-status))
 
 MatrixConformity is a multi-instrument personal-dimensionality app: psychometric, astrological and
 depth-psychological readings are written to one Universal Profile, each kept on its own axis, and
@@ -306,6 +306,7 @@ The fourth statement's streak meter supersedes the loop council's earlier "no st
 | PLT-03 | Vercel serves the UI; the Python server and ephemeris run in a container elsewhere | open-points B1, [DEPLOY.md](DEPLOY.md) | Built, not deployed: `vercel.json` forwards `/api/` to the container (`MC_API_ORIGIN`), `server/Dockerfile` builds the image, both stores run on PostgreSQL. The container host and database account are the owner's to create (B1) |
 | PLT-04 | Backend (Supabase?), decided later | VISION 2nd | Later. [DEPLOY.md](DEPLOY.md) uses Supabase for the database only |
 | PLT-05 | iOS and Android ports, after the POC; the UI refactor for mobile platforms "is to come" | VISION 1st, 3rd | Later |
+| PLT-06 | Speed: calculations come back "NEARLY INSTANTLY ... WITHOUT COMPROMISING QUALITY" | VISION 30th | Ruled. Step 1 built (figures in [section 8](#speed-vision-30th)); step 2 to build |
 
 ### 6.12 Tiers and payments
 
@@ -331,8 +332,9 @@ Detail: [ARCHITECTURE.md](ARCHITECTURE.md) and [system-map.html](system-map.html
 ## 8. Phasing and current status
 
 The third plan in [implementation_plan.md](../implementation_plan.md) was approved on 2026-12-12
-with decisions P1-P11; phases 3-19 were then revised to the later statements and await approval.
-Phases 1 and 2 were merged to `main` (pull request #7), so the "being built" and "not merged" notes
+with decisions P1-P11; phases 3-19 were then revised to the later statements. With VISION 32nd the
+owner ordered the incomplete features built, so phases 4 to 19 and 13b are approved to build (phase
+19 stays the owner's call, below). Phases 1 and 2 were merged to `main` (pull request #7), so the "being built" and "not merged" notes
 in the plan and open-points §1-§2 are behind the repository.
 
 | Phase | Scope | Status |
@@ -340,34 +342,98 @@ in the plan and open-points §1-§2 are behind the repository.
 | 1 | Changeable answers, saving, resume (server) | Built |
 | 2a-2c | Back / Next, phone conformance, renderer on phones | Built |
 | 3 | POC hosting: UI on Vercel, API in a container | Built, not deployed ([DEPLOY.md](DEPLOY.md)). The owner is setting up the Vercel project to test live builds and decide the launch from them (2026-12-26) |
-| 4 | Today screen, local date, daily sky facts | Awaiting approval |
-| 5 | Verified birth time: source and history | Awaiting approval |
-| 6 | Thematic groups and what each yields | Awaiting approval |
-| 7 | Course and dealer of hands | Awaiting approval |
-| 8 | Card hand (client) | Awaiting approval |
-| 9 | Rescoring after a hand; what the soul shows | Awaiting approval |
-| 10 | Daily horoscope with cross-references | Awaiting approval |
-| 11a, 11b | Tree of Life data; soul rise, circle, spheres, anima / animus | Awaiting approval |
-| 12 | Garden, cultivation meters, maxim | Awaiting approval |
-| 13 | In-app journal and import | Awaiting approval |
-| 13b | Reflection module | Awaiting approval |
-| 14 | Prompts to explain conflicting answers | Awaiting approval |
-| 15 | Homunculus as guide, no model calls | Awaiting approval |
-| 16 | Homunculus conversation | Awaiting approval |
-| 17 | Install and reminders | Awaiting approval |
-| 18 | Docs and housekeeping (closes the POC) | Awaiting approval |
-| 19 | Wish, comet, wishing-well, shrine (joins the POC only if the owner wants it there) | Awaiting approval |
+| 4 | Today screen, local date, daily sky facts | Approved to build (VISION 32nd); track 1 |
+| 5 | Verified birth time: source and history | Approved to build (VISION 32nd); track 1 |
+| 6 | Thematic groups and what each yields | Approved to build (VISION 32nd); track 1 |
+| 7 | Course and dealer of hands | Approved to build (VISION 32nd); track 1 |
+| 8 | Card hand (client) | Approved to build (VISION 32nd); track 2 |
+| 9 | Rescoring after a hand; what the soul shows | Approved to build (VISION 32nd); track 1 (server part), track 2 (client and renderer part) |
+| 10 | Daily horoscope with cross-references | Approved to build (VISION 32nd); track 1 |
+| 11a, 11b | Tree of Life data; soul rise, circle, spheres, anima / animus | Approved to build (VISION 32nd); track 2 |
+| 12 | Garden, cultivation meters, maxim | Approved to build (VISION 32nd); track 2 |
+| 13 | In-app journal and import | Approved to build (VISION 32nd); track 3 |
+| 13b | Reflection module | Approved to build (VISION 32nd); track 3 |
+| 14 | Prompts to explain conflicting answers | Approved to build (VISION 32nd); track 1 (server part), track 3 (client part) |
+| 15 | Homunculus as guide, no model calls | Approved to build (VISION 32nd); track 3 |
+| 16 | Homunculus conversation | Approved to build (VISION 32nd); track 3 |
+| 17 | Install and reminders | Approved to build (VISION 32nd); track 3 |
+| 18 | Docs and housekeeping (closes the POC) | Approved to build (VISION 32nd); track 4 |
+| 19 | Wish, comet, wishing-well, shrine (joins the POC only if the owner wants it there) | Not started; the owner's call |
 | Later | Entitlements, tiers, payments; store wrapper | Later |
 
-### State of `main` on 2026-12-26
+### How the remaining phases are being built
 
-Three pull requests were merged that day:
+Each track is a separate working session that orchestrates its own agents, on its own branch. Each
+branch is merged first into the development branch `claude/inspiring-babbage-4cqxng` and brought to
+`main` at milestones.
+
+| Track | Phases | Scope |
+|---|---|---|
+| 1 Daily loop, server | 4, 5, 6, 7, 9 (server part), 10, 14 (server part) | Today and the daily sky, verified birth time, thematic groups, the course and dealer of hands, rescoring after a hand, the daily horoscope, conflict prompts |
+| 2 Cards, soul, tree, garden | 8, 9 (client and renderer part), 11a, 11b, 12 | The card hand, what the soul shows after a hand, the Tree of Life data and spheres, the soul's rise, the garden and cultivation meters |
+| 3 Journal, reflection, Homunculus, install | 13, 13b, 14 (client part), 15, 16, 17 | The in-app journal and import, reflection, the Homunculus as guide and in conversation, install and reminders |
+| 4 Engineering | speed step 2, the CI repair, phase 18 | The split test runner, shared test people, the cache review, the failing CI step, docs and housekeeping at the close |
+
+Phase 19 (wish, comet, wishing-well, shrine) stays as the plan has it: it joins the POC only if the
+owner wants it there. It is not started; it is the owner's call.
+
+Where a phase depends on an open decision ([section 10](#10-open-decisions-awaiting-the-owner)), the
+plan's rule holds: it "is built with the recommended answer, switchable by data or settings". Each
+such decision is recorded as decided by delegation (VISION 21st: "Ask the questions and auto resolve
+open points in line with my sensibilities") with a word that undoes it, and listed for the owner.
+Things only the owner can supply ([section 11](#11-things-only-the-owner-can-supply): the maxims, the
+scripted words, level names, concept-art approval) ship as empty data with a schema, as the plan
+says. No model calls are made and no money is spent without the owner: the Homunculus conversation
+is built and tested against a fake provider.
+
+### Speed (VISION 30th)
+
+The owner asked for a full efficiency audit: calculations must be "NEARLY INSTANTLY ... WITHOUT
+COMPROMISING QUALITY" (VISION 30th). The audit, in four parts, found that the time went on the same
+work done again, not on the mathematics.
+
+**Step 1, built (pull request #14).** The runner reads a person's profile once for each answer (it
+was four times) and parses a session's frozen question list once. Settings files (the registry, the
+profile schema, the PAS key files, the insights rules and lexicon, the write-up templates) are read
+once per change of the file. The polar table reads everyone's About-you keys in one query. Opened
+views are copied with a plain copy. Nothing a person sees or stores changes: the comparison with the
+old build ends with 0 differences across 734 outputs. Detail: [CHANGELOG.md](../CHANGELOG.md) and
+[modules/profile.md](modules/profile.md) section 3.11.
+
+Measured by the builder on one processor of the build machine:
+
+| What | Before | After |
+|---|---|---|
+| The server test suite | 41 minutes | 8 to 11 minutes |
+| One full battery of 381 answers | 51 to 66 seconds | 8 to 13 seconds (about 21 to 26 ms an answer) |
+| Finishing a battery | 1.3 to 1.7 seconds | 0.6 to 0.8 seconds |
+| Reading the polar table for 313 people | 22 minutes | 9.7 seconds |
+| The comparison with the old build | 445 to 717 seconds | 287 to 319 seconds |
+
+The audit's measurements say the test suite can run in about 2 minutes when split across four
+processors (measured at 7 minutes split before the fixes; about 105 seconds estimated after). Under
+a minute needs pre-built shared test people, which are not built.
+
+**Step 2, to build (track 4).** A runner that splits the suites across processors; pre-built shared
+test people; the remaining cost of one store opening per answer; an independent read of every new
+cache for stale values (to follow the merge).
+
+**The explorer.** The explorer (the internal tool under `tools/explorer`) now reads a real person's
+21 polar positions from that person's gather at Yesod, with Da'at's gates, instead of scoring them a
+second time in the page. Generated people keep the in-page scorer.
+
+### State of `main` on 2026-12-26, with pull request #14
+
+Pull requests #8 and #10 to #14 are merged:
 
 | Pull request | What it brought |
 |---|---|
 | #8 | The essence changes (groups 5 to 8: what each module stores and what is worked out when a vessel is opened), the polar lines, the hosting work (Vercel layout, container image, PostgreSQL stores, [DEPLOY.md](DEPLOY.md)), VISION statements up to the thirtieth, [CHANGELOG.md](../CHANGELOG.md) |
 | #10 | This document and the workflow chart |
 | #11 | The single-source audit ([audit/ssot-dry/review.md](audit/ssot-dry/review.md)), dead code removal and the faster answer path ([audit/dead-code-perf/review.md](audit/dead-code-perf/review.md)) |
+| #12 | The merge of the essence-change branch with the audit work; this document and the workflow chart brought up to date |
+| #13 | This document: VISION statements up to the thirtieth |
+| #14 | Speed, step 1 (VISION 30th) and the explorer reading a real person's polar positions from the gather, both described above |
 
 Where #8 and #11 changed the same code, #8's behaviour was kept and #11's single sources, removals
 and speed-up were applied on top of it.
@@ -377,8 +443,14 @@ PostgreSQL database (B1 in [section 10](#10-open-decisions-awaiting-the-owner)),
 `MC_API_ORIGIN` setting in the Vercel project. Without the container, the Vercel build serves the
 pages and every `/api/` request fails.
 
-CI on `main` fails at one step, and did before these merges: three tests that run the locally built
-Astrolog (`visualizer/astrofait/tests/test_chart_sphere.py`, class `RealAstrolog`).
+CI has failed at the same step on every commit since 2026-12-10, on `main` and on every branch. The
+Astrolog program builds on the CI machine but returns no chart, so three tests of class
+`RealAstrolog` in `visualizer/astrofait/tests/test_chart_sphere.py` fail, and every later CI step is
+skipped. The server test suite has therefore never run in CI. The repair is in track 4.
+
+A fresh machine lacks two packages the requirements files pin: `timezonefinder` in
+`server/requirements.txt` and `psycopg` in `server/requirements-pg.txt`. Without them 5 server tests
+fail, 1 errors, and no PostgreSQL run works.
 
 Proposed build order (plan §2): 4, 6, 7, 8, 9, 11a, 11b as the spine. Still to build outside the
 plan: the Hod analyser (TODO §6).
@@ -388,6 +460,10 @@ plan: the Hod analyser (TODO §6).
 **Not yet set by the owner.** No metric, target or deadline has been stated. The one acceptance
 condition on record is the owner's review of the POC: "i want to see a POC webapp hosted on vercel
 exactly as i like it before we ship to iOS and android." (VISION 3rd)
+
+The owner has set no numeric target for speed. VISION 30th sets a direction ("NEARLY INSTANTLY ...
+WITHOUT COMPROMISING QUALITY") with no number; the measured figures are in
+[section 8](#speed-vision-30th).
 
 Measurements the councils proposed (all **Proposed**):
 
@@ -402,13 +478,14 @@ Measurements the councils proposed (all **Proposed**):
 Condensed from [open-points.md](design/open-points.md) §2-§5, which holds the reasoning and
 recommendations. All are **Open** unless marked.
 
-The PRF-07 row comes from [task.md](../task.md), not from open-points.
+The PRF-07 row comes from [task.md](../task.md), not from open-points. The E rows (E for efficiency
+and engineering) were raised by the speed work on 2026-12-26.
 
 | ID | Question |
 |---|---|
 | A1 | Keep the full-battery sitting, for the owner only? |
 | A2 | Do the thematic groups wait for the owner's own full sitting? |
-| - | Approve phases 3-19 and 13b? |
+| - | Approve phases 3-19 and 13b? **Decided 2026-12-26: approved to build (VISION 32nd)** |
 | B1 | Where do the Python server and database run for the Vercel POC? |
 | L1 | Which ideas are grouped inside each subscale? |
 | L2 | How does a card take an answer? |
@@ -443,6 +520,9 @@ The PRF-07 row comes from [task.md](../task.md), not from open-points.
 | B2-B4 | Backend after the POC, phone packaging, streaming (Later) |
 | T1-T2 and the rest | Tiers and prices (Later) |
 | PRF-07 | The importance weight of the AACS in total clarity (0 for now) |
+| E1 | Two sessions of one person that finish in the same second: which counts as later? The clock keeps whole seconds and the tie is broken at random. Recommendation: by the order the sessions were stored. It shows only in tests and scripts |
+| E2 | Keep one store connection for the length of a web request? About 20% faster on one processor. It changes the documented one-connection-per-use behaviour. A first version had a locking fault no test caught. Not built |
+| E3 | Install the two missing packages (`timezonefinder` and `psycopg`) in the cloud build environment's setup step? The owner approves an environment change |
 | TODO §3 | Older items: Tree of Life decisions 4-9, architecture items, council rulings to ratify, insight thresholds, scorer and store questions |
 
 The owner also said thoughts on the subscales and scales will be clearer after taking the entire
