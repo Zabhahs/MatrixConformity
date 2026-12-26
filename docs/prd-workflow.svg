@@ -1,0 +1,431 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1900" width="2560" height="1900" role="img" aria-label="MatrixConformity product and system workflow">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#191c33}
+.title{font-size:32px;font-weight:700}.date{font-size:17px;fill:#4a4f6e}.leg{font-size:16px}
+.bh{font-size:21px;font-weight:700}.h{font-size:17px;font-weight:700}.sub{font-size:13px;fill:#4a4f6e;font-style:italic}
+.bt{font-size:15px;font-weight:700}.t{font-size:14px}.sm{font-size:13.5px}.lbl{font-size:14px;font-style:italic;fill:#4a4f6e}
+.frame{fill:none;stroke:#8a90ae;stroke-width:1.5}.band{fill:#f5f6fa;stroke:#c9cde0}.card,.group{fill:#fff;stroke:#8a90ae;stroke-width:1.5}
+.s{stroke-width:2}.ci{fill:#d6ece4;stroke:#1f7a63}.nc{fill:#d6ece4;stroke:#1f7a63;stroke-dasharray:8 4}
+.ds{fill:#fff;stroke:#5d6282;stroke-dasharray:7 4}.tb{fill:#fffaf5;stroke:#b4530f;stroke-dasharray:2 4;stroke-width:2.5;stroke-linecap:round}
+.lt{fill:#ebe9f7;stroke:#7a72b0;stroke-dasharray:12 4 2 4}.io{fill:#e8e6f7;stroke:#8a86bd}
+.ar{fill:none;stroke:#3f4462;stroke-width:1.8}.dash{stroke-dasharray:5 4}.big{fill:#b4530f}
+.bdg{fill:#191c33}.bdgt{fill:#fff;font-size:13px;font-weight:700}
+</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3f4462"/></marker><marker id="c1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="c7e22ce" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7e22ce"/></marker><marker id="cbe185d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#be185d"/></marker><marker id="c475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="c854d0e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#854d0e"/></marker><marker id="c0369a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0369a1"/></marker></defs>
+<rect width="2560" height="1900" fill="#ffffff"/>
+<text x="40" y="52" class="title">MatrixConformity — product and system workflow</text>
+<text x="40" y="80" class="date">2026-12-26</text>
+<rect x="1420" y="32" width="42" height="24" rx="5" class="s ci"/>
+<text x="1472" y="50" class="leg">Built and tested in CI</text>
+<rect x="1695" y="32" width="42" height="24" rx="5" class="s nc"/>
+<text x="1747" y="50" class="leg">Built, not tested in CI</text>
+<rect x="1975" y="32" width="42" height="24" rx="5" class="s ds"/>
+<text x="2027" y="50" class="leg">Data or spec</text>
+<rect x="2178" y="32" width="42" height="24" rx="5" class="s tb"/>
+<text x="2230" y="50" class="leg">To build</text>
+<rect x="2342" y="32" width="42" height="24" rx="5" class="s lt"/>
+<text x="2394" y="50" class="leg">Later</text>
+<rect x="20" y="100" width="2520" height="490" rx="14" class="band"/>
+<text x="40" y="132" class="bh">1  The daily loop (what the person does)</text>
+<rect x="40" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="62" cy="309" r="12" class="bdg"/>
+<text x="62" y="314" class="bdgt" text-anchor="middle">1</text>
+<text x="82" y="315" class="h">Login</text>
+<rect x="48" y="329" width="254" height="30" rx="6" class="s ci"/>
+<text x="57" y="349" class="t">Google / Apple sign-in</text>
+<rect x="48" y="365" width="254" height="30" rx="6" class="s ci"/>
+<text x="57" y="385" class="t">Guest</text>
+<path d="M313 407.5 L350 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="354" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="376" cy="309" r="12" class="bdg"/>
+<text x="376" y="314" class="bdgt" text-anchor="middle">2</text>
+<text x="396" y="315" class="h">About you</text>
+<text x="396" y="333" class="sub">first day only</text>
+<rect x="362" y="341" width="254" height="48" rx="6" class="s ci"/>
+<text x="371" y="361" class="t">Birth data, sex at birth, gender</text>
+<text x="371" y="379" class="t">identity</text>
+<rect x="362" y="395" width="254" height="30" rx="6" class="s ci"/>
+<text x="371" y="415" class="t">Jyotish from the birth data</text>
+<rect x="362" y="431" width="254" height="48" rx="6" class="s tb"/>
+<text x="371" y="451" class="t">Verified birth time recalculates</text>
+<text x="371" y="469" class="t">Jyotish</text>
+<path d="M627 407.5 L664 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="668" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="690" cy="309" r="12" class="bdg"/>
+<text x="690" y="314" class="bdgt" text-anchor="middle">3</text>
+<text x="710" y="315" class="h">Daily horoscope</text>
+<rect x="676" y="329" width="254" height="48" rx="6" class="s ci"/>
+<text x="685" y="349" class="t">Babylonian + Jyotish birth</text>
+<text x="685" y="367" class="t">readings</text>
+<rect x="676" y="383" width="254" height="48" rx="6" class="s tb"/>
+<text x="685" y="403" class="t">Today's sky + personality data to</text>
+<text x="685" y="421" class="t">date</text>
+<rect x="676" y="437" width="254" height="30" rx="6" class="s tb"/>
+<text x="685" y="457" class="t">Synchronicities</text>
+<rect x="676" y="473" width="254" height="30" rx="6" class="s tb"/>
+<text x="685" y="493" class="t">Maxim of the day</text>
+<path d="M941 407.5 L978 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="982" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="1004" cy="309" r="12" class="bdg"/>
+<text x="1004" y="314" class="bdgt" text-anchor="middle">4</text>
+<text x="1024" y="315" class="h">Hand of 7 tarot cards</text>
+<rect x="990" y="329" width="254" height="48" rx="6" class="s ci"/>
+<text x="999" y="349" class="t">Today: whole exams, Back / Next,</text>
+<text x="999" y="367" class="t">saved as you go</text>
+<rect x="990" y="383" width="254" height="30" rx="6" class="s tb"/>
+<text x="999" y="403" class="t">7 cards, swipe left / right</text>
+<rect x="990" y="419" width="254" height="30" rx="6" class="s tb"/>
+<text x="999" y="439" class="t">Up to 2 extra hands a day</text>
+<path d="M1255 407.5 L1292 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="1296" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="1318" cy="309" r="12" class="bdg"/>
+<text x="1318" y="314" class="bdgt" text-anchor="middle">5</text>
+<text x="1338" y="315" class="h">Soul render</text>
+<rect x="1304" y="329" width="254" height="30" rx="6" class="s nc"/>
+<text x="1313" y="349" class="t">Soul image (WebGL)</text>
+<rect x="1304" y="365" width="254" height="48" rx="6" class="s tb"/>
+<text x="1313" y="385" class="t">Garden of the mind, two</text>
+<text x="1313" y="403" class="t">cultivation meters</text>
+<rect x="1304" y="419" width="254" height="30" rx="6" class="s tb"/>
+<text x="1313" y="439" class="t">Clickable anima / animus</text>
+<path d="M1569 407.5 L1606 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="1610" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="1632" cy="309" r="12" class="bdg"/>
+<text x="1632" y="314" class="bdgt" text-anchor="middle">6</text>
+<text x="1652" y="315" class="h">Guidance</text>
+<rect x="1618" y="329" width="254" height="30" rx="6" class="s nc"/>
+<text x="1627" y="349" class="t">Insights and write-up screens</text>
+<rect x="1618" y="365" width="254" height="48" rx="6" class="s tb"/>
+<text x="1627" y="385" class="t">To insights, or to the Homunculus</text>
+<text x="1627" y="403" class="t">(dwarf in the flask)</text>
+<rect x="1618" y="419" width="254" height="30" rx="6" class="s tb"/>
+<text x="1627" y="439" class="t">Homunculus conversation</text>
+<path d="M1883 407.5 L1920 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="1924" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="1946" cy="309" r="12" class="bdg"/>
+<text x="1946" y="314" class="bdgt" text-anchor="middle">7</text>
+<text x="1966" y="315" class="h">Tap the soul</text>
+<rect x="1932" y="329" width="254" height="30" rx="6" class="s tb"/>
+<text x="1941" y="349" class="t">It rises; alchemical circle glows</text>
+<rect x="1932" y="365" width="254" height="48" rx="6" class="s tb"/>
+<text x="1941" y="385" class="t">Tree of Life spheres: what is</text>
+<text x="1941" y="403" class="t">revealed</text>
+<rect x="1932" y="419" width="254" height="30" rx="6" class="s tb"/>
+<text x="1941" y="439" class="t">Day and week insight</text>
+<rect x="1932" y="455" width="254" height="30" rx="6" class="s lt"/>
+<text x="1941" y="475" class="t">Chakra mirror</text>
+<path d="M2197 407.5 L2234 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="2238" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="2260" cy="309" r="12" class="bdg"/>
+<text x="2260" y="314" class="bdgt" text-anchor="middle">8</text>
+<text x="2280" y="315" class="h">Journal / reflection</text>
+<rect x="2246" y="329" width="254" height="48" rx="6" class="s ci"/>
+<text x="2255" y="349" class="t">Chat and journal intake (command</text>
+<text x="2255" y="367" class="t">line)</text>
+<rect x="2246" y="383" width="254" height="48" rx="6" class="s tb"/>
+<text x="2255" y="403" class="t">Write in app, or import from</text>
+<text x="2255" y="421" class="t">notes</text>
+<rect x="2246" y="437" width="254" height="30" rx="6" class="s tb"/>
+<text x="2255" y="457" class="t">Reflection screens</text>
+<path d="M1212 285 L1212 263 L1042 263 L1042 282" class="ar" marker-end="url(#m)"/>
+<text x="1127" y="257" class="lbl" text-anchor="middle">extra hand (up to 2 a day)</text>
+<path d="M2373 285 L2373 230 L175 230 L175 282" class="ar" marker-end="url(#m)"/>
+<text x="489" y="222" class="lbl" text-anchor="middle">next day</text>
+<rect x="1330" y="116" width="850" height="96" rx="10" class="group"/>
+<text x="1346" y="140" class="h">Streak bonuses</text>
+<rect x="1344" y="150" width="505" height="50" rx="6" class="s tb"/>
+<text x="1354" y="180" class="t">Wish → burning comet in another person's sky → wishing-well</text>
+<rect x="1861" y="150" width="305" height="50" rx="6" class="s tb"/>
+<text x="1871" y="180" class="t">Shrine: incense stick, message read once</text>
+<path d="M1496 285 L1496 215" class="ar dash" marker-end="url(#m)"/>
+<rect x="20" y="662" width="2520" height="678" rx="14" class="band"/>
+<text x="700" y="690" class="bh">2  The system (what turns answers into the soul)</text>
+<circle cx="1262" cy="683" r="12" class="bdg"/>
+<text x="1262" y="688" class="bdgt" text-anchor="middle">n</text>
+<text x="1280" y="688" class="lbl">= loop step served</text>
+<rect x="40" y="730" width="217" height="530" rx="8" class="s io"/>
+<text x="50" y="752" class="bt">Inputs · Keter</text>
+<text x="50" y="773" class="sm">Exam answers and test</text>
+<text x="50" y="790" class="sm">scores</text>
+<text x="50" y="810" class="sm">Birth data: date, place, time</text>
+<text x="50" y="830" class="sm">Sex at birth, gender identity</text>
+<text x="50" y="847" class="sm">(asked once)</text>
+<text x="50" y="867" class="sm">Journal entries, blog posts</text>
+<text x="50" y="887" class="sm">Chat exports</text>
+<circle cx="183" cy="1243" r="12" class="bdg"/>
+<text x="183" y="1248" class="bdgt" text-anchor="middle">2</text>
+<circle cx="211" cy="1243" r="12" class="bdg"/>
+<text x="211" y="1248" class="bdgt" text-anchor="middle">4</text>
+<circle cx="239" cy="1243" r="12" class="bdg"/>
+<text x="239" y="1248" class="bdgt" text-anchor="middle">8</text>
+<rect x="291" y="730" width="217" height="150" rx="8" class="s ci"/>
+<text x="301" y="752" class="bt">Exam runner backend</text>
+<text x="301" y="773" class="sm">Sign-in, About you, exam</text>
+<text x="301" y="790" class="sm">sessions; runs the pipeline</text>
+<circle cx="434" cy="863" r="12" class="bdg"/>
+<text x="434" y="868" class="bdgt" text-anchor="middle">1</text>
+<circle cx="462" cy="863" r="12" class="bdg"/>
+<text x="462" y="868" class="bdgt" text-anchor="middle">2</text>
+<circle cx="490" cy="863" r="12" class="bdg"/>
+<text x="490" y="868" class="bdgt" text-anchor="middle">4</text>
+<rect x="291" y="915" width="217" height="115" rx="8" class="s ci"/>
+<text x="301" y="937" class="bt">Text intake · Hod</text>
+<text x="301" y="958" class="sm">Chats and entries to</text>
+<text x="301" y="975" class="sm">journal.* keys</text>
+<circle cx="490" cy="1013" r="12" class="bdg"/>
+<text x="490" y="1018" class="bdgt" text-anchor="middle">8</text>
+<rect x="291" y="1054" width="217" height="80" rx="8" class="s tb"/>
+<text x="301" y="1076" class="bt">Hod analyser</text>
+<text x="301" y="1097" class="sm">Reads the content</text>
+<rect x="291" y="1154" width="217" height="166" rx="8" class="s ci"/>
+<text x="301" y="1176" class="bt">Chart engines ·</text>
+<text x="301" y="1195" class="bt">Chokhmah</text>
+<text x="301" y="1216" class="sm">Jyotish and Babylonian (CI on</text>
+<text x="301" y="1233" class="sm">stub drivers)</text>
+<circle cx="462" cy="1303" r="12" class="bdg"/>
+<text x="462" y="1308" class="bdgt" text-anchor="middle">2</text>
+<circle cx="490" cy="1303" r="12" class="bdg"/>
+<text x="490" y="1308" class="bdgt" text-anchor="middle">3</text>
+<rect x="542" y="730" width="217" height="130" rx="8" class="s ci"/>
+<text x="552" y="752" class="bt">Consistency check ·</text>
+<text x="552" y="771" class="bt">Da'at</text>
+<text x="552" y="792" class="sm">Divergences, prompts to</text>
+<text x="552" y="809" class="sm">explain</text>
+<circle cx="741" cy="843" r="12" class="bdg"/>
+<text x="741" y="848" class="bdgt" text-anchor="middle">4</text>
+<rect x="542" y="895" width="217" height="90" rx="8" class="s ds"/>
+<text x="552" y="917" class="bt">Item and overlap</text>
+<text x="552" y="936" class="bt">registries</text>
+<text x="793" y="745" class="h">Scorers</text>
+<rect x="785" y="726" width="233" height="358" rx="10" class="frame"/>
+<rect x="793" y="754" width="217" height="39" rx="8" class="s ci"/>
+<text x="803" y="776" class="bt">PAS · Binah</text>
+<rect x="793" y="803" width="217" height="39" rx="8" class="s ci"/>
+<text x="803" y="825" class="bt">QCAE · Chesed</text>
+<rect x="793" y="852" width="217" height="39" rx="8" class="s ci"/>
+<text x="803" y="874" class="bt">RAADS-R · Gevurah</text>
+<rect x="793" y="901" width="217" height="39" rx="8" class="s ci"/>
+<text x="803" y="923" class="bt">SOI-R · Netzach</text>
+<rect x="793" y="950" width="217" height="58" rx="8" class="s ci"/>
+<text x="803" y="972" class="bt">Anima/Animus + AACS ·</text>
+<text x="803" y="991" class="bt">Yesod</text>
+<rect x="793" y="1018" width="217" height="58" rx="8" class="s ci"/>
+<text x="803" y="1040" class="bt">Borderline composite</text>
+<text x="803" y="1059" class="bt">with PAI-BOR · Tiferet</text>
+<rect x="1044" y="730" width="217" height="590" rx="8" class="s ci"/>
+<text x="1054" y="752" class="bt">Universal Profile store</text>
+<text x="1054" y="773" class="sm">The vessels</text>
+<text x="1054" y="793" class="sm">Immutable observations</text>
+<text x="1054" y="813" class="sm">One namespace per module</text>
+<text x="1054" y="833" class="sm">subject.* at Keter</text>
+<rect x="1295" y="730" width="217" height="190" rx="8" class="s ci"/>
+<text x="1305" y="752" class="bt">Letters and Da'at</text>
+<text x="1305" y="773" class="sm">Symbol binding and fidelity</text>
+<text x="1305" y="790" class="sm">(clarity), once per gather</text>
+<rect x="1295" y="955" width="217" height="90" rx="8" class="s ds"/>
+<text x="1305" y="977" class="bt">Symbol lexicon: the</text>
+<text x="1305" y="996" class="bt">letters</text>
+<rect x="1546" y="730" width="217" height="120" rx="8" class="s ci"/>
+<text x="1556" y="752" class="bt">Tiferet relay</text>
+<text x="1556" y="773" class="sm">Upper stations descend</text>
+<rect x="1546" y="900" width="217" height="170" rx="8" class="s ci"/>
+<text x="1556" y="922" class="bt">Yesod gather</text>
+<text x="1556" y="943" class="sm">Malkhut's only inlet; applies</text>
+<text x="1556" y="960" class="sm">as-of date and gates</text>
+<text x="1797" y="724" class="h">Outputs · Malkhut</text>
+<rect x="1797" y="730" width="217" height="150" rx="8" class="s ci"/>
+<text x="1807" y="752" class="bt">Soul-image resolver</text>
+<text x="1807" y="773" class="sm">Gathered values to</text>
+<text x="1807" y="790" class="sm">scene.json</text>
+<circle cx="1996" cy="863" r="12" class="bdg"/>
+<text x="1996" y="868" class="bdgt" text-anchor="middle">5</text>
+<rect x="1797" y="925" width="217" height="125" rx="8" class="s ci"/>
+<text x="1807" y="947" class="bt">Insights engine</text>
+<text x="1807" y="968" class="sm">Ranked by Da'at's fidelity</text>
+<circle cx="1968" cy="1033" r="12" class="bdg"/>
+<text x="1968" y="1038" class="bdgt" text-anchor="middle">3</text>
+<circle cx="1996" cy="1033" r="12" class="bdg"/>
+<text x="1996" y="1038" class="bdgt" text-anchor="middle">6</text>
+<rect x="1797" y="1086" width="217" height="115" rx="8" class="s ci"/>
+<text x="1807" y="1108" class="bt">Write-up engine</text>
+<text x="1807" y="1129" class="sm">Narrative, no scores</text>
+<circle cx="1996" cy="1184" r="12" class="bdg"/>
+<text x="1996" y="1189" class="bdgt" text-anchor="middle">6</text>
+<rect x="2048" y="730" width="217" height="150" rx="8" class="s nc"/>
+<text x="2058" y="752" class="bt">WebGL renderer</text>
+<text x="2058" y="773" class="sm">PS1 / Valheim style</text>
+<circle cx="2219" cy="863" r="12" class="bdg"/>
+<text x="2219" y="868" class="bdgt" text-anchor="middle">5</text>
+<circle cx="2247" cy="863" r="12" class="bdg"/>
+<text x="2247" y="868" class="bdgt" text-anchor="middle">7</text>
+<rect x="2048" y="906" width="217" height="94" rx="8" class="s ci"/>
+<text x="2058" y="928" class="bt">AstroFAIT chart sphere</text>
+<rect x="2299" y="730" width="217" height="470" rx="8" class="s nc"/>
+<text x="2309" y="752" class="bt">UI · live web app and</text>
+<text x="2309" y="771" class="bt">prototype</text>
+<text x="2309" y="792" class="sm">Sign-in, About you, exams</text>
+<text x="2309" y="812" class="sm">Insights and write-up</text>
+<text x="2309" y="832" class="sm">Soul screen</text>
+<text x="2309" y="852" class="sm">Phone layout</text>
+<circle cx="2386" cy="1183" r="12" class="bdg"/>
+<text x="2386" y="1188" class="bdgt" text-anchor="middle">1</text>
+<circle cx="2414" cy="1183" r="12" class="bdg"/>
+<text x="2414" y="1188" class="bdgt" text-anchor="middle">2</text>
+<circle cx="2442" cy="1183" r="12" class="bdg"/>
+<text x="2442" y="1188" class="bdgt" text-anchor="middle">4</text>
+<circle cx="2470" cy="1183" r="12" class="bdg"/>
+<text x="2470" y="1188" class="bdgt" text-anchor="middle">5</text>
+<circle cx="2498" cy="1183" r="12" class="bdg"/>
+<text x="2498" y="1188" class="bdgt" text-anchor="middle">6</text>
+<path d="M257 800 L288 800" class="ar" marker-end="url(#m)"/>
+<path d="M257 970 L288 970" class="ar" marker-end="url(#m)"/>
+<path d="M257 1237 L288 1237" class="ar" marker-end="url(#m)"/>
+<path d="M399 1030 L399 1051" class="ar dash" marker-end="url(#m)"/>
+<path d="M508 775 L539 775" class="ar" marker-end="url(#m)"/>
+<path d="M508 868 L782 868" class="ar" marker-end="url(#m)"/>
+<path d="M650 895 L650 863" class="ar dash" marker-end="url(#m)"/>
+<path d="M650 730 L650 706 L1084 706 L1084 727" class="ar" marker-end="url(#m)"/>
+<path d="M1018 830 L1041 830" class="ar" marker-end="url(#m)"/>
+<path d="M508 1005 L776 1005 L776 1125 L1041 1125" class="ar" marker-end="url(#m)"/>
+<path d="M508 1270 L1041 1270" class="ar" marker-end="url(#m)"/>
+<path d="M1261 800 L1292 800" class="ar" marker-end="url(#m)"/>
+<path d="M1403 955 L1403 923" class="ar dash" marker-end="url(#m)"/>
+<path d="M1512 790 L1543 790" class="ar" marker-end="url(#m)"/>
+<path d="M1512 910 L1543 910" class="ar" marker-end="url(#m)"/>
+<path d="M1654 850 L1654 897" class="ar" marker-end="url(#m)"/>
+<path d="M1763 985 L1780 985 M1780 800 L1780 1143" class="ar"/>
+<path d="M1780 800 L1794 800" class="ar" marker-end="url(#m)"/>
+<path d="M1780 987 L1794 987" class="ar" marker-end="url(#m)"/>
+<path d="M1780 1143 L1794 1143" class="ar" marker-end="url(#m)"/>
+<text x="1753" y="1060" class="lbl" text-anchor="end">out on Tav</text>
+<path d="M2014 790 L2045 790" class="ar" marker-end="url(#m)"/>
+<path d="M1905 1050 L1905 1083" class="ar" marker-end="url(#m)"/>
+<path d="M2156 906 L2156 883" class="ar" marker-end="url(#m)"/>
+<path d="M2265 800 L2296 800" class="ar" marker-end="url(#m)"/>
+<path d="M2014 1030 L2296 1030" class="ar" marker-end="url(#m)"/>
+<path d="M2014 1143 L2296 1143" class="ar" marker-end="url(#m)"/>
+<circle cx="2373" cy="530" r="4" fill="#1d4ed8"/>
+<path d="M2373 530 L2373 578 L525 578 L525 950 L511 950" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#c1d4ed8)"/>
+<circle cx="803" cy="530" r="4" fill="#7e22ce"/>
+<path d="M803 530 L803 598 L274 598 L274 1185 L288 1185" fill="none" stroke="#7e22ce" stroke-width="2" marker-end="url(#c7e22ce)"/>
+<circle cx="1745" cy="530" r="4" fill="#be185d"/>
+<path d="M1745 530 L1745 612 L2031 612 L2031 955 L2017 955" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#cbe185d)"/>
+<circle cx="2059" cy="530" r="4" fill="#475569"/>
+<path d="M2059 530 L2059 628 L2198 628 L2198 727" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#c475569)"/>
+<circle cx="1117" cy="530" r="4" fill="#854d0e"/>
+<path d="M1117 530 L1117 644 L441 644 L441 727" fill="none" stroke="#854d0e" stroke-width="2" marker-end="url(#c854d0e)"/>
+<circle cx="1431" cy="530" r="4" fill="#0369a1"/>
+<path d="M1431 530 L1431 652 L2138 652 L2138 727" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#c0369a1)"/>
+<path d="M1258.0 1346 h44 v18 h16 L1280.0 1388 L1242.0 1364 h16 z" class="big"/>
+<rect x="20" y="1394" width="2520" height="486" rx="14" class="band"/>
+<text x="40" y="1428" class="bh">3  To build (planned phases 3–19 and 13b, awaiting the owner's approval)</text>
+<rect x="40.0" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="52.0" y="1470" class="bt">Phase 3 · POC hosting</text>
+<text x="52.0" y="1493" class="t">Web UI on Vercel, API in a container; host and</text>
+<text x="52.0" y="1511" class="t">database open</text>
+<rect x="457.3333333333333" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="469.3333333333333" y="1470" class="bt">Phase 4 · Today and the daily sky</text>
+<text x="469.3333333333333" y="1493" class="t">Local date, daily sky facts</text>
+<circle cx="832.6666666666666" cy="1518" r="12" class="bdg"/>
+<text x="832.6666666666666" y="1523" class="bdgt" text-anchor="middle">3</text>
+<rect x="874.6666666666666" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="886.6666666666666" y="1470" class="bt">Phase 5 · Verified birth time</text>
+<text x="886.6666666666666" y="1493" class="t">Time source kept; Jyotish recalculated</text>
+<circle cx="1250.0" cy="1518" r="12" class="bdg"/>
+<text x="1250.0" y="1523" class="bdgt" text-anchor="middle">2</text>
+<rect x="1292.0" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1304.0" y="1470" class="bt">Phases 6–7 · Groups and dealer</text>
+<text x="1304.0" y="1493" class="t">Thematic groups; dealer of hands, daily cap of 3</text>
+<circle cx="1667.3333333333333" cy="1518" r="12" class="bdg"/>
+<text x="1667.3333333333333" y="1523" class="bdgt" text-anchor="middle">4</text>
+<rect x="1709.3333333333333" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1721.3333333333333" y="1470" class="bt">Phase 8 · Card hand UI</text>
+<text x="1721.3333333333333" y="1493" class="t">Tarot cards, swipe, plain list</text>
+<circle cx="2084.6666666666665" cy="1518" r="12" class="bdg"/>
+<text x="2084.6666666666665" y="1523" class="bdgt" text-anchor="middle">4</text>
+<rect x="2126.6666666666665" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="2138.6666666666665" y="1470" class="bt">Phase 9 · Rescoring after a hand</text>
+<text x="2138.6666666666665" y="1493" class="t">The soul changes after each hand</text>
+<circle cx="2474.0" cy="1518" r="12" class="bdg"/>
+<text x="2474.0" y="1523" class="bdgt" text-anchor="middle">4</text>
+<circle cx="2502.0" cy="1518" r="12" class="bdg"/>
+<text x="2502.0" y="1523" class="bdgt" text-anchor="middle">5</text>
+<rect x="40.0" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="52.0" y="1572" class="bt">Phase 10 · Daily horoscope</text>
+<text x="52.0" y="1595" class="t">Synchronicity rules: today's sky + profile facts</text>
+<circle cx="415.3333333333333" cy="1620" r="12" class="bdg"/>
+<text x="415.3333333333333" y="1625" class="bdgt" text-anchor="middle">3</text>
+<rect x="457.3333333333333" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="469.3333333333333" y="1572" class="bt">Phases 11a–11b · Tree of Life view</text>
+<text x="469.3333333333333" y="1595" class="t">Soul's rise, alchemical circle, spheres, anima /</text>
+<text x="469.3333333333333" y="1613" class="t">animus</text>
+<circle cx="804.6666666666666" cy="1620" r="12" class="bdg"/>
+<text x="804.6666666666666" y="1625" class="bdgt" text-anchor="middle">5</text>
+<circle cx="832.6666666666666" cy="1620" r="12" class="bdg"/>
+<text x="832.6666666666666" y="1625" class="bdgt" text-anchor="middle">7</text>
+<rect x="874.6666666666666" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="886.6666666666666" y="1572" class="bt">Phase 12 · Garden</text>
+<text x="886.6666666666666" y="1595" class="t">Plants, two cultivation meters, maxim of the</text>
+<text x="886.6666666666666" y="1613" class="t">day</text>
+<circle cx="1222.0" cy="1620" r="12" class="bdg"/>
+<text x="1222.0" y="1625" class="bdgt" text-anchor="middle">3</text>
+<circle cx="1250.0" cy="1620" r="12" class="bdg"/>
+<text x="1250.0" y="1625" class="bdgt" text-anchor="middle">5</text>
+<rect x="1292.0" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1304.0" y="1572" class="bt">Phase 13 · Journal and import</text>
+<text x="1304.0" y="1595" class="t">In-app journal; import from notes</text>
+<circle cx="1667.3333333333333" cy="1620" r="12" class="bdg"/>
+<text x="1667.3333333333333" y="1625" class="bdgt" text-anchor="middle">8</text>
+<rect x="1709.3333333333333" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1721.3333333333333" y="1572" class="bt">Phase 13b · Reflection module</text>
+<text x="1721.3333333333333" y="1595" class="t">Journaling and reflection screens</text>
+<circle cx="2084.6666666666665" cy="1620" r="12" class="bdg"/>
+<text x="2084.6666666666665" y="1625" class="bdgt" text-anchor="middle">8</text>
+<rect x="2126.6666666666665" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="2138.6666666666665" y="1572" class="bt">Phase 14 · Conflicting answers</text>
+<text x="2138.6666666666665" y="1595" class="t">Prompts to explain the difference</text>
+<circle cx="2446.0" cy="1620" r="12" class="bdg"/>
+<text x="2446.0" y="1625" class="bdgt" text-anchor="middle">4</text>
+<circle cx="2474.0" cy="1620" r="12" class="bdg"/>
+<text x="2474.0" y="1625" class="bdgt" text-anchor="middle">7</text>
+<circle cx="2502.0" cy="1620" r="12" class="bdg"/>
+<text x="2502.0" y="1625" class="bdgt" text-anchor="middle">8</text>
+<rect x="40.0" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="52.0" y="1674" class="bt">Phase 15 · Homunculus guide</text>
+<text x="52.0" y="1697" class="t">No model calls; authored lines</text>
+<circle cx="415.3333333333333" cy="1722" r="12" class="bdg"/>
+<text x="415.3333333333333" y="1727" class="bdgt" text-anchor="middle">6</text>
+<rect x="457.3333333333333" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="469.3333333333333" y="1674" class="bt">Phase 16 · Homunculus conversation</text>
+<text x="469.3333333333333" y="1697" class="t">Hosted model calls; scripted self-harm response</text>
+<text x="469.3333333333333" y="1715" class="t">the owner ruled</text>
+<circle cx="832.6666666666666" cy="1722" r="12" class="bdg"/>
+<text x="832.6666666666666" y="1727" class="bdgt" text-anchor="middle">6</text>
+<rect x="874.6666666666666" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="886.6666666666666" y="1674" class="bt">Phase 17 · Install and reminders</text>
+<text x="886.6666666666666" y="1697" class="t">Installable web app; one reminder a day, opt-in</text>
+<rect x="1292.0" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1304.0" y="1674" class="bt">Phase 18 · Docs</text>
+<text x="1304.0" y="1697" class="t">Docs and housekeeping</text>
+<rect x="1709.3333333333333" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1721.3333333333333" y="1674" class="bt">Phase 19 · Wish and shrine</text>
+<text x="1721.3333333333333" y="1697" class="t">Comet, wishing-well, shrine with incense</text>
+<rect x="2126.6666666666665" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="2138.6666666666665" y="1674" class="bt">No phase · Hod analyser</text>
+<text x="2138.6666666666665" y="1697" class="t">Reads the content of journals and chats</text>
+<circle cx="2502.0" cy="1722" r="12" class="bdg"/>
+<text x="2502.0" y="1727" class="bdgt" text-anchor="middle">8</text>
+<text x="40" y="1784" class="h">Later</text>
+<rect x="40.0" y="1796" width="602.0" height="68" rx="8" class="s lt"/>
+<text x="52.0" y="1820" class="bt">Tiers and payments</text>
+<text x="52.0" y="1843" class="t">After the proof of concept</text>
+<rect x="666.0" y="1796" width="602.0" height="68" rx="8" class="s lt"/>
+<text x="678.0" y="1820" class="bt">iOS and Android ports</text>
+<text x="678.0" y="1843" class="t">After the proof-of-concept web app</text>
+<rect x="1292.0" y="1796" width="602.0" height="68" rx="8" class="s lt"/>
+<text x="1304.0" y="1820" class="bt">The project's own “matrix”</text>
+<text x="1304.0" y="1843" class="t">Based on the owner's own psychometric tuning</text>
+<rect x="1918.0" y="1796" width="602.0" height="68" rx="8" class="s lt"/>
+<text x="1930.0" y="1820" class="bt">Chakra mirror</text>
+<text x="1930.0" y="1843" class="t">To explore blockages</text>
+</svg>
