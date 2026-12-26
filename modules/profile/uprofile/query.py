@@ -60,6 +60,9 @@ def opened(conn, subjects, as_of=None, modules=None, reg=None):
         except export.ExportError:
             continue
         out[sub] = _passage().open_snapshot(snap, as_of, modules)
+        if modules is None:  # a filtered view holds one sphere's shares only: no pooled position can be made from them
+            from descent import pool
+            out[sub]["pooled"] = pool.of_modules(out[sub]["modules"])  # beside the modules, not in them: no take holds one
     return out, reg
 
 

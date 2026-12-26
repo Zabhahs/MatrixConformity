@@ -4070,6 +4070,7 @@
       "journal": "hod",
       "anima_animus": "yesod",
       "aacs": "yesod",
+      "polar": "yesod",
       "symbol": "letters",
       "insights": "malkhut",
       "sky": "malkhut",
@@ -4080,6 +4081,9 @@
       "style": "malkhut",
       "scene": "malkhut",
       "writeup": "malkhut"
+    },
+    "pooled_namespaces": {
+      "polar": "values pooled at the Yesod gather from the shares that reach it (resolution T1 of docs/OPEN-ITEMS.md; docs/design/essence.md section 8). The namespace sits at Yesod, so its route is Tav alone. Nothing in it is stored; modules/descent/pool.py makes it at the gather and at every opening."
     },
     "design_doc": "docs/audit/architecture-council/resolution.md",
     "gather_contract": {
@@ -4102,8 +4106,10 @@
         "NO EXTRA: every reading is a registered key of its namespace (the engines' frame, period lists and sky detail included); nothing of a take's extra passes; a take stored before its readings were keys is read forward at read time (descent/legacy.py; docs/VISION.md, fifteenth statement)",
         "BOTH CHARTS: jyotish.* and babylonian.* are both gathered when both are stored; the two readings complement each other (implementation_plan.md D7), and where only one can be shown the output takes the one with the higher fidelity (Da'at)",
         "LETTERS: symbol.active travels with the route of the station of each binding's key (via.key)",
+        "POOL: for each line the registry lists as pooled (axes.json pooled, held 'pooled'), adds the shares of that line that reach the gather after the gates (the sums across shares; the position; the spread and the band 1.96 x spread / sqrt n; the placement test, at least half of the items the person can be shown and never fewer than 3; the one-sided flag; coverage and confidence), through modules/polar score.line_numbers, and records which shares it pooled. It does not reweight, fill in or change a share. A share a closed gate withheld, or that no sphere sent, is not pooled: the position is still placed if the shares that arrived meet the rule, and its record names the missing sphere (resolutions T1 and T5). The result is a key of the pooled namespace polar (ruling.pooled_namespaces) at Yesod, route Tav alone; it is never stored",
         "REFUSE: a namespace with no station, and any Malkhut namespace (insights.*, scene) offered as a source, is a load error listed under gather.unresolved"
       ],
+      "pool_input": "the shares are keys of their home namespaces (<module>.polar_share.<LINE>, each held 'passage' with a passages row whose polar is {line, as: share}); each reaches the gather on its home's route, the upper spheres' on Resh, Tiferet's and the lower stations' on their own channels. The gather reads no answer: a share carries six numbers (pull_sum, answered, shown, pull_square_sum, toward_a, toward_b)",
       "provenance_view": "outputs may open a vessel directly only through a provenance view that exposes ruling.provenance_fields and the names / values of keys already gathered"
     },
     "design_verification": "audit.py verify_design(): every design edge joins two known nodes on a channel that exists between their stations; each station's first edge follows its route (ruling.routes); every route is a connected chain of channels ending at Yesod; the gather is the only line or surround inlet to Malkhut and every Malkhut node has it; every node that reads into Malkhut as found has a design source edge; provenance edges leave only the vessels; Malkhut writes only its own record; every namespace maps to a station; the proposals cover each owner question.",

@@ -168,8 +168,8 @@ class AppCase(unittest.TestCase):
     def polar_proof(self, subject, as_of=None):
         """The polar readings of one person's opened profile against modules/polar score.py on the answers the home modules hold:
         each module's current take (PAS: every take and supplement set its replay reads). Each one-sphere line must equal score.py's
-        record for the line; the shares of each line, added as the gather's pooling step will add them (polar.home.pooled), must give
-        its position and number answered. -> {"lines": n, "pooled": n} checked."""
+        record for the line; the shares of each line, added as the gather's pooling step adds them (descent.pool), must give
+        its position and number answered. A PAS block that holds key observations only (the supplements given alone) has its share too (X27). -> {"lines": n, "pooled": n} checked."""
         from polar import home, score as S
         snap = self.app.store.snapshot(subject, as_of, strict=False)
         view = passage.open_snapshot(snap, as_of)
@@ -180,8 +180,6 @@ class AppCase(unittest.TestCase):
             takes = list(b.get("history") or []) + [{"observation": b.get("observation"), "values": b.get("values") or {},
                                                       "answers": b.get("answers") or {}, "extra": b.get("extra") or {}}]
             use = takes + list(b.get("answer_sets") or []) if mod == "pas" else takes[-1:]
-            if not any(passage.take_answers(mod, takes[-1], snap).values()):
-                continue  # a block that holds key observations only (the PAS supplements given alone) has no vessel, so no share
             for t in use:
                 o = t.get("observation") or {}
                 if not o.get("observation_id") or o.get("rater") == "observer":
@@ -1286,8 +1284,10 @@ class BirthPointerAndExport(AppCase):
         # each is a key observation with its record; the latest of them is the block's own observation (no key_meta of its own)
         self.assertTrue(set(b["key_meta"]) < stored and len(stored - set(b["key_meta"])) == 1)
         opened = as_of_view(ex["profile_loose"])["blocks"]["pas"]
-        self.assertEqual({k: v for k, v in opened["values"].items() if HELD.get(k) == "passage"},
+        # the polar shares are readings no scorer made: the supplements' answers give a share too (X27), held to score.py by polar_proof
+        self.assertEqual({k: v for k, v in opened["values"].items() if HELD.get(k) == "passage" and k not in passage.polar_keys()},
                          {k: v for k, v in self.scorer_values("pas").items() if HELD.get(k) == "passage"})
+        self.assertEqual({k for k in opened["values"] if k in passage.polar_keys()}, {k for k in passage.polar_keys() if k.startswith("pas.polar_share.")})
         self.assertEqual(opened["observation"], b["observation"])
 
     def test_a_pas_session_the_replay_does_not_reproduce_is_stored_as_the_scorer_made_it(self):
@@ -1359,4 +1359,8 @@ class BirthPointerAndExport(AppCase):
         self.assertEqual((r["home"], r["worked_out"]), ("qcae", True))
         self.assertEqual(r["route"][-1], 10)
         self.assertNotIn("qcae.total", ex["readings"])  # removed, not worked out
-        self.assertTrue(all(HELD.get(k) == "passage" for k in ex["readings"]))
+        self.assertTrue(all(HELD.get(k) in ("passage", "pooled") for k in ex["readings"]))
+        pooled = {k: v for k, v in ex["readings"].items() if HELD.get(k) == "pooled"}  # the Yesod gather's positions (T1): listed, not stored
+        self.assertTrue(pooled)
+        self.assertEqual({(v["home"], v["station"], tuple(v["route"]), v["worked_out"]) for v in pooled.values()}, {("polar", "yesod", (10,), True)})
+        self.assertFalse(set(pooled) & set(q["values"]))

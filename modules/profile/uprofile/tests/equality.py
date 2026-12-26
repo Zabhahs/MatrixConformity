@@ -33,6 +33,8 @@ def opened_cells(conn, subjects, as_of):
                 if v is not None:
                     out[(sub, k)] = _norm(*query._cells(reg.get(k, register=False), v)) + (
                         "worked out" if held.get(k) == "passage" else "stored",)
+        for k, v in d["pooled"].items():  # the polar positions made of shares: no take holds them
+            out[(sub, k)] = _norm(*query._cells(reg.get(k, register=False), v)) + ("pooled",)
     return out
 
 
@@ -99,7 +101,7 @@ def population_keys(conn, n=8):
 
 
 def table_rows(conn):
-    """The readings table as comparable rows: (w_value, w_take, w_stored, w_meta without built_at)."""
+    """The readings table as comparable rows: (w_value, w_take, w_stored, w_meta without built_at, w_pooled)."""
     w = [tuple(r) for r in conn.execute(
         "SELECT s.uid, o.uid, a.key, w.num, w.txt, w.jsn, w.is_current FROM w_value w JOIN observation o ON o.id = w.observation_id "
         "JOIN subject s ON s.id = o.subject_id JOIN axis a ON a.id = w.axis_id ORDER BY s.uid, o.uid, a.key")]
@@ -111,7 +113,10 @@ def table_rows(conn):
         "JOIN subject s ON s.id = o.subject_id JOIN axis a ON a.id = c.axis_id ORDER BY s.uid, o.uid, a.key")]
     m = [tuple(r) for r in conn.execute(
         "SELECT s.uid, m.as_of, m.versions, m.stale FROM w_meta m JOIN subject s ON s.id = m.subject_id ORDER BY s.uid")]
-    return w, t, c, m
+    p = [tuple(r) for r in conn.execute(
+        "SELECT s.uid, a.key, w.jsn FROM w_pooled w JOIN subject s ON s.id = w.subject_id JOIN axis a ON a.id = w.axis_id "
+        "ORDER BY s.uid, a.key")]
+    return w, t, c, m, p
 
 
 __all__ = ["problems", "population_keys", "table_rows", "v_now_cells", "opened_cells", "command_cells", "readings"]

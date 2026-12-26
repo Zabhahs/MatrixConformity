@@ -281,11 +281,9 @@ def _steps(essence):
 def polar(essence):
     """The polar readings of the PAS answers (X4, T1): the module's share of each line of several spheres. Made from the
     latest answer to each question over every take and supplement set the essence holds, in the order they were stored, as
-    the profile holds them now. The take itself must hold answers: a block whose only record is a key observation (the
-    supplements given alone, which store no take) has no vessel to open, and a take stored before answers were kept has none
-    to make a share of."""
-    if not essence.take or not any((essence.answers or {}).values()):
-        return {}
+    the profile holds them now. An answer counts once on its line wherever it was given (X27 of docs/OPEN-ITEMS.md), so the
+    supplements given alone, which store no take, give a share too: the profile attaches it to the key observation the block
+    stands on. A take stored before answers were kept has none to make a share of (home.readings gives {} for no answers)."""
     answers, pointed = {}, {}
     for st in _steps(essence):
         for inst, rows in (st.answers or {}).items():

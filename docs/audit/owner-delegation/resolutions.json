@@ -25,8 +25,8 @@
  "undo": "Say “no pooling”: the POOL step and the `polar` namespace come out (nothing stored needs moving), and the positions are made by option A, option C, or not at all.",
  "ask": "",
  "meanwhile": "",
- "status": "shares built (group 7); POOL to apply (group 8)",
- "notes": "Same question in the tree area (T1) and the polar area (P-05); both resolved B and both challengers let them stand. The P-05 challenger's additions (statement 14 in the basis; build_data.py and the export schema field) are taken. Group 7 (2026-12-20) built the shares: each home module's readings.py works out its share of each of the 15 lines, 40 keys named <module>.polar_share.<LINE> (pas 15, raadsr 8, borderline 8, anima_animus 6, qcae 3), held 'passage' in the registry with a passages row that carries polar {line, as: share}, six numbers each (pull_sum, answered, shown, pull_square_sum, toward_a, toward_b). Nothing pools them. Still to apply, in group 8: the POOL step and the pooled namespace polar at Yesod in tree.json, the pooled row kind in the registry, audit.py, and the T1 documents' wording of the pooling. Undo of what is built: say 'no pooling' and the shares stay as readings nothing reads, or say 'no shares' and the 40 keys and their rows come out of the registry and the readings.py files."
+ "status": "applied (group 8, 2026-12-26); the shares were built in group 7",
+ "notes": "Same question in the tree area (T1) and the polar area (P-05); both resolved B and both challengers let them stand. The P-05 challenger's additions (statement 14 in the basis; build_data.py and the export schema field) are taken. Group 7 (2026-12-20) built the shares: each home module's readings.py works out its share of each of the 15 lines, 40 keys named <module>.polar_share.<LINE> (pas 15, raadsr 8, borderline 8, anima_animus 6, qcae 3), held 'passage' in the registry with a passages row that carries polar {line, as: share}, six numbers each (pull_sum, answered, shown, pull_square_sum, toward_a, toward_b). Nothing pools them. Still to apply, in group 8: the POOL step and the pooled namespace polar at Yesod in tree.json, the pooled row kind in the registry, audit.py, and the T1 documents' wording of the pooling. Undo of what is built: say 'no pooling' and the shares stay as readings nothing reads, or say 'no shares' and the 40 keys and their rows come out of the registry and the readings.py files. Applied 2026-12-26 (group 8): modules/descent/pool.py makes the 15 positions (`polar.people` to `polar.care`, held 'pooled', 422 axes) at the Yesod gather and at every opening through home.pooled and score.line_numbers, from the shares that reach the gather after the gates; tree.json has the namespace `polar` at Yesod (route Tav alone), `ruling.pooled_namespaces` and the POOL step; audit.py knows a pooled namespace; the registry has the row kind and `registry.pooled()`; the readings table has `w_pooled` (migration 4) and a `pooled` branch of `v_now`. Nothing is stored. C9's 'not registry keys' no longer holds for the 46 shares and lines since group 7, and not for the 15 positions since group 8. Documents edited in group 8: docs/audit/council/resolution.md section 4.4 (POOL), polar-axes.md, polar-spec.json, docs/modules/polar.md and pas.md. Left, outside group 8's files: the wording 'not built yet' in modules/polar/build_data.py (lines 55-60), modules/polar/data/lines.json (made_at_note) and modules/polar/tests/test_data.py (line 77 asserts it), and the explorer's label in tools/explorer/js/panels.js (line 605); the keeper of modules/polar and T7 change them (build_data.py is re-run, then the polar and explorer tests). The explorer and star-map print belong to T5's to_apply and to T7."
 },
 {
  "id": "T2",
@@ -103,8 +103,8 @@
  "undo": "Say “(a)” and the mark is dropped, or “(c)” and the position waits until every sphere is open.",
  "ask": "",
  "meanwhile": "",
- "status": "to apply",
- "notes": "The tree resolver chose (a) and the polar resolver (b); both challengers let theirs stand. Taken (b) with the mark kept to the internal tool, which meets the tree resolver's point that nothing is added to the person's screen."
+ "status": "applied (group 8, 2026-12-26) except the explorer and print, which are T7",
+ "notes": "The tree resolver chose (a) and the polar resolver (b); both challengers let theirs stand. Taken (b) with the mark kept to the internal tool, which meets the tree resolver's point that nothing is added to the person's screen. Applied 2026-12-26 (group 8): a position is placed when the shares that reached the gather meet the placement rule, read on the arrived shares' own counts (shown is the sum of their shown); the record carries `missing_sphere`, the sorted list of the modules that ask on the line and sent no share (empty when none), beside `pooled_from`. The mark is in the gather, the opened view and the readings table (`w_pooled.jsn`); it reaches no person's screen. The explorer and the print do not carry it yet (T7). On the 313-person copy (as of 2026-12-26), in the 1,254 lines with a missing sphere, answered, position, sd and half_width equal score.py's and shown is smaller in 1,223 of them, which places 351 lines score.py does not place and none the other way."
 },
 {
  "id": "T6",
@@ -2565,5 +2565,85 @@
  "meanwhile": "",
  "status": "nothing to change (rides with Q4)",
  "notes": "Raised by the group 3 and group 6 builders (the rulings file's identity, TC3-18) and the group 6 verifier (the feed take ids and the reading versions). Decided by delegation on 2026-12-20 and reported to the owner with its undo word."
+},
+{
+ "id": "X26",
+ "merged": [
+  "essence change group 8: where MF is made, now that the AACS answers are part of it"
+ ],
+ "area": "The tree and the data",
+ "question": "Is the masculine and feminine line (MF) still one of the six one-sphere lines, worked out by Anima / Animus from its own answers and the AACS answers, or does the AACS have its own share of it and MF becomes a pooled line?",
+ "class": "B",
+ "resolution": "MF stays one of the six one-sphere lines of X4. Anima / Animus works it out from its own answers and the AACS answers, as built in group 7: the current take reads the AACS take up to the view date, an earlier take up to its own date.",
+ "reasoning": "Both instruments sit at Yesod, so the sphere reads only its own answers, and the line keeps one home with the module that works it out. The strongest case for the other course: an essence then holds no other module's take.",
+ "basis": "Statement 20: \u201censure compliance with that style of kabbalah and sefirot\u201d; statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 21",
+ "to_apply": [
+  "docs/OPEN-ITEMS.md, docs/design/essence.md, CHANGELOG.md and task.md: the point is recorded as decided (done 2026-12-26)."
+ ],
+ "undo": "Say 'give AACS its own share of MF'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "applied (group 7)",
+ "notes": "Raised by the group 7 builder and its review (no resolution provided for one module's essence holding another module's take). Decided by delegation on 2026-12-21 and reported to the owner with its undo word. Undo: drop SIBLING_ANSWERS in modules/anima_animus/readings.py, add the AACS share `aacs.polar_share.MF` and move MF to the pooled lines (a pooled row, a registry axis)."
+},
+{
+ "id": "X27",
+ "merged": [
+  "essence change group 8: PAS supplements given alone and the PAS share"
+ ],
+ "area": "The tree and the data",
+ "question": "Does a PAS supplement answer given in a session with no PAS take count in a PAS share of a polar line?",
+ "class": "B",
+ "resolution": "Yes (group 7's course B). The share is attached to the key observation the PAS block stands on, so the answers count once on their line wherever they were given, and the pooled line equals what score.py gives for the same answers.",
+ "reasoning": "An answer given counts once on its line, wherever it was given. Without a share, a pooled line would leave out answers score.py counts. The strongest case for the other course: a share with no take is a reading with no take of its own.",
+ "basis": "Statement 20: \u201censure compliance with that style of kabbalah and sefirot\u201d; statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 21",
+ "to_apply": [
+  "docs/OPEN-ITEMS.md, docs/design/essence.md, CHANGELOG.md and task.md: the point is recorded as decided (done 2026-12-26)."
+ ],
+ "undo": "Say 'no share without a take'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "applied (group 8, 2026-12-26)",
+ "notes": "Raised by the group 7 builder. Decided by delegation on 2026-12-21 and reported to the owner with its undo word. Built in group 8: the PAS polar reading no longer asks for a take or an answer of the take's own; rows_for attaches the share to the key observation the block stands on; the 12 kept_stored key observations and every other output are unchanged (the comparison passes). Undo: put back the 'essence has its own answers' test in modules/pas/readings.py polar()."
+},
+{
+ "id": "X28",
+ "merged": [
+  "essence change group 8: a polar line or share is a reading of the current take"
+ ],
+ "area": "The tree and the data",
+ "question": "Is a polar line or share a reading of the current take, as every reading is (PAS by its replay over its takes), or does an item skipped on a retake carry over from the earlier take?",
+ "class": "B",
+ "resolution": "A reading of the current take. An item skipped on a retake is not carried over from the earlier take.",
+ "reasoning": "One rule for every reading. The strongest case for the other course: score.py takes the latest answer to each question over every take, so for 156 of the 1,496 one-sphere lines of the 313-person copy score.py over every take gives another line than the current take does.",
+ "basis": "Statement 20: \u201censure compliance with that style of kabbalah and sefirot\u201d; statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 21",
+ "to_apply": [
+  "docs/OPEN-ITEMS.md, docs/design/essence.md, CHANGELOG.md and task.md: the point is recorded as decided (done 2026-12-26)."
+ ],
+ "undo": "Say 'carry skipped polar items over'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "applied (group 7)",
+ "notes": "Raised by the group 7 builder. Decided by delegation on 2026-12-21 and reported to the owner with its undo word. Recorded with it: score.py over every take gives another line for 156 of the 1,496 one-sphere lines of the 313-person copy."
+},
+{
+ "id": "X29",
+ "merged": [
+  "essence change group 8: items worded toward both poles in a share's two counts"
+ ],
+ "area": "The tree and the data",
+ "question": "In a share's two counts of answered items worded toward each pole, how is a forced choice or a scale with both ends named counted?",
+ "class": "B",
+ "resolution": "Toward both poles, so the one-sided mark of the pooled line equals score.py's.",
+ "reasoning": "It is the only way six numbers reproduce score.py's one-sided flag. The strongest case for the other course: an item that is worded both ways is not worded toward one pole.",
+ "basis": "Statement 20: \u201censure compliance with that style of kabbalah and sefirot\u201d; statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 21",
+ "to_apply": [
+  "docs/OPEN-ITEMS.md, docs/design/essence.md, CHANGELOG.md and task.md: the point is recorded as decided (done 2026-12-26)."
+ ],
+ "undo": "Say 'count two-way items toward neither pole'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "applied (group 7)",
+ "notes": "Raised by the group 7 builder (C8 is silent on it). Decided by delegation on 2026-12-21 and reported to the owner with its undo word."
 }
 ]

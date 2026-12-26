@@ -307,8 +307,8 @@ are worked out too. Nothing is stored. Under option A, 15 positions per person w
 6 one-sphere lines worked out.
 
 And since group 7 (2026-12-20): the 6 one-sphere lines and the 40 shares are registry keys, held "passage" (X4 and T1), so the 46 are
-counted in the registry: 230 passage keys and 407 axes. The 15 pooled positions are not built yet (group 8), and are not registry keys
-until then. The count of 184 in the tables below is of the keys before group 7.
+counted in the registry: 230 passage keys and 407 axes. Since group 8 (2026-12-26) the 15 pooled positions are registry keys too, held
+"pooled" (T1): 15 more axes (422 in all) and none of them stored. The count of 184 in the tables below is of the keys before group 7.
 
 | Polar values | Stored | Worked out at each descent |
 | --- | ---: | ---: |
@@ -630,7 +630,7 @@ out: Hod's row reads 14 and the total 173. Since T8 (2026-12-19) Netzach's row r
 out on Tzadi) and the total 180. Since X21 (2026-12-20) Yesod's row reads 39 (the four Anima / Animus routing answers are
 made again from the answer rows) and the total 184. (Since group 7, 2026-12-20, the 46 polar readings are added to the passage keys, 230 in all; the table below counts the keys as before.) The two read-at columns were counted by the audit before X21 and are
 not counted again: the clarity map reads the four routing answers, so Da'at's column is higher by the keys it reads.
-| Polar values under option B (not registry keys, C9) | Passage | Worked out at each descent |
+| Polar values under option B (the 46 are passage keys since group 7; the 15 pooled are held "pooled" since group 8) | Passage (46) and pooled (15) | Worked out at each descent |
 | --- | --- | ---: |
 | shares of the 15 cross-sphere lines | each sphere's own channel (Yod, Lamed, Nun, Resh; inside Yesod) | 40 |
 | the 15 pooled positions | made at the Yesod gather, leave by Tav | 15 |
@@ -804,7 +804,7 @@ Each entry in `axes[]` gains `held`:
   `journal.last` make `journal.span_days` for a journal take stored before its entries were kept (the
   passages row names them, with that condition);
 - `"pooled"` (TC3-16): made at the Yesod gather from shares, not stored. Used only for the 15
-  cross-sphere polar positions, and only if the owner ratifies the pooling step (section 8).
+  cross-sphere polar positions (15 keys since group 8, `polar.people` to `polar.care`; the pooling step was ratified by T1).
 
 `consistency.score.paibor` is named in `axes[]` (today it is registered only through the family
 `consistency.score.*`, status "proposed"). The chart takes' pointer to the birth observation is
@@ -1340,6 +1340,12 @@ right. The values are held by the tests of modules/polar (`test_home.py`), by `B
 proof on the 313-person population. Nothing on screen differs: Da'at's `has_data` leaves the polar keys out, which keeps the clarity map, the
 scene, the insights and the write-up equal to the old build's.
 
+**Added to the list (2026-12-26, for group 8, under T1 and T5 of `docs/OPEN-ITEMS.md`, both decided by delegation).** The 15 pooled
+polar positions are made at the Yesod gather and no take holds them. One entry marked "group 8", of the kind "added", for the output `*gather`,
+names each of the 15 keys (`keys/polar.<line>`). A pooled key has no history entry and no readings output, so no further entry is needed. The old
+build has no such key, so the entry sets the key aside whatever its value is; the values are held by the tests (`descent/tests/test_pool.py`,
+`Battery`, `PolarKinds`) and by the proof on the 313-person population, not by the comparison.
+
 **M2 (2026-12-20, X24 of `docs/OPEN-ITEMS.md`, decided by delegation).** The one allowed difference the plan listed for M2, the
 `jyotish.dasha` feed record in a Borderline side block written at a finish (C25), does not show: the Borderline take stores only the
 nine feed switches (statement 16), never the values the feeds read. No entry was added and the comparison passes with none; a
@@ -1446,7 +1452,7 @@ Rulings on matters the questions did not ask:
 ## Appendix A: every worked-out reading, with its passage
 
 172 keys (174 since T11 added `journal.entries_count` and `journal.words`; 173 since X13 held `babylonian.omens`
-stored, 2026-12-13; 180 since T8 moved seven SOI-R norm keys here, 2026-12-19; 184 since X21 moved the four Anima / Animus routing answers here, 2026-12-20). "Read at" names the reading places found by the audit's reader scan: Tiferet (the
+stored, 2026-12-13; 180 since T8 moved seven SOI-R norm keys here, 2026-12-19; 184 since X21 moved the four Anima / Animus routing answers here, 2026-12-20; 230 since group 7 added the 46 polar readings, which the rows below do not list: the registry's `passages` rows that carry `polar` are their list). The 15 pooled positions of group 8 are held "pooled", not "passage": they are made at the Yesod gather from shares and belong to no sphere's passage, so no row here is theirs (the registry's `pooled` list is). "Read at" names the reading places found by the audit's reader scan: Tiferet (the
 coordinate), Da'at (clarity and fidelity), the letters (symbol bindings), the gather (today's as-of
 reader and the raised self-harm flag), insights, scene, write-up, the prototype screen, the next PAS take,
 and the PAS function itself. Eleven Borderline keys have no producer today; they hold no value now or
@@ -1762,7 +1768,7 @@ to work out with their readers) and in Appendix A.
 | 5 | PAS | `pas` | 16 | 21 | 72 | 0b; the replay of section 5, rule 6 |
 | 6 | Borderline (Tiferet), on its own | `borderline` | 31 | 55 | 67 | 0b; groups 3 and 5 (its feeds); M2's document |
 | 7 | The polar lines | each home module | | 6 one-sphere lines; 40 shares | | 0b; the shares only on ratification of choice 1 (ratified by T1, 2026-12-13; built 2026-12-20, "Group 7, as built") |
-| 8 | The pooling | the gather | | 15 positions | | the owner's choices 1 and 5a |
+| 8 | The pooling | the gather | | 15 positions | | the owner's choices 1 and 5a (T1 and T5, decided by delegation; built 2026-12-26, "Group 8, as built") |
 
 *Note, 2026-12-13 (tree-council-4).* The groups are by module. Since the Babylonian reading moved to
 Hod, group 1 ("Da'at and Hod") no longer holds all of Hod, and group 2 ("The chart engines") spans
@@ -2091,6 +2097,27 @@ to its whole record. What group 8 must know is in the CHANGELOG block "the essen
 the polar keys (a take with any answer has them, where no other reading could be made, which would have opened a gate and changed the clarity, the scene, the insights
 and the write-up). No polar line or share reaches a person's screen. The comparison passes with 12 entries marked "group 7".
 
+*Group 8, as built (2026-12-26; T1 and T5 of `docs/OPEN-ITEMS.md`, decided by delegation; X26 to X29, decided by delegation on 2026-12-21).* The 15
+positions that draw on several spheres are pooled at the Yesod gather, at every descent and at every opening, and stored by no take. What was built:
+(1) `modules/descent/pool.py`: `pool(values)` adds, for each of the registry's 15 `pooled` rows, the shares of its line that reached the gather
+(`home.pooled`, which calls `score.line_numbers`; no formula is written again) and returns `polar.<line>`, the line's record plus `pooled_from` (the
+share keys added) and `missing_sphere` (the modules that ask on the line and sent no share; empty when none is missing). `yesod_gather` calls it after
+the gates and the lower stations, so a share a closed gate withheld is not added; the key is stamped by `stamp` as any key is: namespace `polar`,
+station Yesod, route Tav alone (all read from tree.json). (2) The registry: held `pooled` (15 axes, 422 in all), a `pooled` list of 15 rows with the line
+and function, `registry.pooled()` that lists each line's shares, home, station and channel from the `passages` rows and tree.json, and the module `polar` at
+Yesod. (3) tree.json: `ruling.namespace_stations.polar`, `ruling.pooled_namespaces`, and the POOL step and its input in `gather_contract`;
+`audit.py` knows a pooled namespace (it must sit at the inlet station, whose route is empty, and needs no graph node). (4) The readings table:
+`passage.readings_block` lists the 15 in the export's `readings` block; `query.opened` puts `pooled` beside `modules` in the opened view (not inside
+`open_snapshot`, so no scorer is handed it); migration 4 adds `w_pooled` (one row per subject and key) and a `pooled` branch of `v_now`. (5) X27: PAS
+answers given in a session with no PAS take count in a PAS share; the PAS `polar` reading no longer asks for a take. (6) T5: where a sphere that asks
+on a line has no share, the position is placed if the shares that arrived meet the placement rule, and `missing_sphere` names the sphere. `shown` is the
+sum of the arrived shares' `shown`, so the rule (half of `shown`, never fewer than 3) is read on what arrived. Nothing reaches a person's screen: Da'at's
+`has_data`, the scorers and the scene are untouched, and the comparison shows only the 15 added keys (one entry marked "group 8"). Proven on the
+313-person population (a copy, as of 2026-12-26): every pooled position and number answered equals `score.py` on the same answers (4,371 lines); where every
+asking sphere has a share (3,117) the whole record equals `score.py`'s; in the 1,254 lines where a sphere is missing, the position, `answered`, spread and
+band equal `score.py`'s, and `shown` is smaller in 1,223 of them, which places 351 lines that `score.py` does not place (it counts every item the person
+could be shown, the missing sphere's included) and none the other way. What the next step must know is in the CHANGELOG block "the essence change, group 8".
+
 Borderline comes after groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group
 6).
@@ -2104,8 +2131,8 @@ differences listed there and nothing else. A group is done when the comparison i
 
 From the resolution's "For the owner" (corrected list):
 
-1. Whether the Yesod gather may pool the shares (yes; or no, with A, no positions, or Malkhut).
-2. A position when a sphere's share is shut out by a closed gate (placed, marked, or not placed).
+1. Whether the Yesod gather may pool the shares (yes; or no, with A, no positions, or Malkhut). Resolved under statement 21 (T1 of `docs/OPEN-ITEMS.md`, decided by delegation, 2026-12-13): yes; built in group 8 (2026-12-26).
+2. A position when a sphere's share is shut out by a closed gate (placed, marked, or not placed). Resolved under statement 21 (T5 of `docs/OPEN-ITEMS.md`, decided by delegation, 2026-12-13): placed if the shares that arrived meet the rule, and marked `missing_sphere`; built in group 8 (2026-12-26).
 3. Other people in the weekly sky print (own positions only, other people by a rule you give, or the
    explorer only).
 4. Decision 4, the inputs below Keter (labelled on Bet and a channel of Tiferet, or left off the paths). Resolved

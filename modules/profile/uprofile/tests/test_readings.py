@@ -120,7 +120,27 @@ class Equality(Population):
         held = registry_mod.held()
         shown = {k[1] for k in got if held.get(k[1]) == "passage"}
         self.assertGreater(len(shown), 20)       # the readings of QCAE, AACS, Jyotish and Babylonian, worked out
-        self.assertTrue(all(v[3] == ("worked out" if held.get(k[1]) == "passage" else "stored") for k, v in got.items()))
+        self.assertTrue(all(v[3] == {"passage": "worked out", "pooled": "pooled"}.get(held.get(k[1]), "stored") for k, v in got.items()))
+
+    def test_the_pooled_polar_positions_are_cells_of_v_now_held_pooled_and_stored_nowhere(self):
+        """T1, group 8: a position made of shares has no take, so it has a row of w_pooled and a `pooled` cell of v_now with no
+        observation; no value, w_value or v_reading row holds it; dropping the table and making it again gives the same rows."""
+        readings.rebuild(self.conn, as_of=AS_OF)
+        rows = self.conn.execute("SELECT subject, axis, observation, observed_at, module, station FROM v_now WHERE held = 'pooled'").fetchall()
+        self.assertGreater(len(rows), 3)
+        self.assertEqual({(r[2], r[3], r[4], r[5]) for r in rows}, {(None, None, "polar", "yesod")})
+        self.assertEqual(len(rows), self.count("SELECT count(*) FROM w_pooled"))
+        for t in ("value", "w_value"):
+            self.assertEqual(self.count("SELECT count(*) FROM %s v JOIN axis a ON a.id = v.axis_id WHERE a.key LIKE 'polar.%%'" % t), 0)
+        before = equality.table_rows(self.conn)
+        readings.drop(self.conn)
+        readings.rebuild(self.conn, as_of=AS_OF)
+        self.assertEqual(equality.table_rows(self.conn), before)
+
+    def test_a_filtered_opened_view_holds_no_pooled_positions(self):
+        """One sphere's shares cannot make a position: the other asking spheres would be named missing, wrongly."""
+        docs, _ = query.opened(self.conn, self.subjects[:1], AS_OF, ["qcae"])
+        self.assertNotIn("pooled", docs[self.subjects[0]])
 
     def test_the_four_anima_animus_routing_answers_are_worked_out_readings_in_v_now(self):
         """X21: a new take stores no value for the four routing answers; they are readings made from its answer rows, so v_now
@@ -371,7 +391,7 @@ class Reference(StoreCase):
         want = registry_mod.held()
         got = dict(self.conn.execute("SELECT key, held FROM axis").fetchall())
         self.assertEqual({k: got[k] for k in want}, want)
-        self.assertEqual(set(got.values()) - {None}, {"stored", "passage", "removed"})
+        self.assertEqual(set(got.values()) - {None}, {"stored", "passage", "removed", "pooled"})
         # the opened view's rule for removed keys (DROP_REMOVED) is not restated in the store: no column holds it
         self.assertNotIn("drops_removed", self.conn.columns("module"))
         # an answer is filed under its module when it is stored (and for an old row, at the next sync)
@@ -563,7 +583,7 @@ class OldStores(unittest.TestCase):
         self.assertEqual(sorted(digest), sorted(self.expected[name]))
         conn = adapter.connect(store)
         try:
-            self.assertEqual(adapter.schema_version(conn), 3)
+            self.assertEqual(adapter.schema_version(conn), 4)
             self.assertEqual(conn.execute("SELECT count(*) FROM w_value").fetchone()[0], 0)    # empty until the first rebuild
             self.assertEqual(conn.execute("SELECT count(*) FROM v_now").fetchone()[0], conn.execute(
                 "SELECT count(*) FROM w_take").fetchone()[0])
@@ -579,6 +599,9 @@ class OldStores(unittest.TestCase):
                         if v is not None:
                             n, t, j = query._cells(reg.get(k, register=False), v)
                             want[(sub, k)] = (None if n is None else float(n), t, None if j is None else json.loads(j))
+                for k, v in d["pooled"].items():
+                    n, t, j = query._cells(reg.get(k, register=False), v)
+                    want[(sub, k)] = (None, t, json.loads(j))
             got = {(r[0], r[1]): (None if r[2] is None else float(r[2]), r[3], None if r[4] is None else json.loads(r[4]))
                    for r in conn.execute("SELECT subject, axis, num, txt, json FROM v_now")}
             self.assertEqual(got, want)
@@ -600,13 +623,14 @@ class OldStores(unittest.TestCase):
 
 
 class Migration(StoreCase):
-    def test_a_new_store_is_at_version_3_with_the_tables_empty(self):
-        self.assertEqual(adapter.schema_version(self.conn), 3)
-        for t in ("w_value", "w_take", "w_stored", "w_meta"):
+    def test_a_new_store_is_at_version_4_with_the_tables_empty(self):
+        self.assertEqual(adapter.schema_version(self.conn), 4)
+        for t in ("w_value", "w_take", "w_stored", "w_meta", "w_pooled"):
             self.assertEqual(self.count("SELECT count(*) FROM %s" % t), 0)
         for v in ("v_reading", "v_now"):
             self.assertIn(v, self.conn.views())
         self.assertIn("-- 0003_readings.sql", db.schema_sql("postgres"))
+        self.assertIn("-- 0004_pooled.sql", db.schema_sql("postgres"))
 
     def test_a_dropped_table_makes_a_refresh_do_nothing_not_fail(self):
         self.ingest(qcae_essence("q-1", "2026-12-01T10:00:00Z"), "observation", "S", module="qcae")
@@ -615,6 +639,17 @@ class Migration(StoreCase):
         self.assertFalse(readings.mark_stale(self.conn, "S", "x"))
         readings.create(self.conn)
         self.assertEqual(readings.refresh(self.conn, "S", AS_OF) > 0, True)
+
+    def test_a_store_whose_readings_table_was_dropped_at_version_3_still_upgrades(self):
+        """Migration 4 re-makes v_now; PostgreSQL checks the view's tables, so it makes the tables itself if they were dropped."""
+        self.ingest(qcae_essence("q-1", "2026-12-01T10:00:00Z"), "observation", "S", module="qcae")
+        readings.drop(self.conn)
+        self.conn.execute("DELETE FROM schema_migration WHERE version = 4")
+        self.conn.commit()
+        self.assertEqual(db.migrate(self.conn), ["0004_pooled.sql"])
+        self.assertEqual(adapter.schema_version(self.conn), 4)
+        readings.create(self.conn)
+        self.assertGreater(readings.refresh(self.conn, "S", AS_OF), 0)
 
 
 if __name__ == "__main__":

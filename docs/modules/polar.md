@@ -20,7 +20,7 @@ the rule and the key those call as a library: `home.py` (group 7, 2026-12-20) is
 `readings.py` call. The 6 lines are keys of their home (`anima_animus.polar.mf`, `.draw`, `.face`,
 `soir.polar.sex`, `raadsr.polar.senses`, `.manner`) and the 40 shares are `<module>.polar_share.<LINE>`
 (pas 15, raadsr 8, borderline 8, anima_animus 6, qcae 3); all are held `passage` in the registry and stored
-by no take. Not built yet: POOL (group 8), and real people's positions read from their gather (T7). Until
+by no take. The POOL step is built (group 8, 2026-12-26: `modules/descent/pool.py` makes the 15 positions `polar.people` to `polar.care` from the shares that reach the Yesod gather, through `home.pooled`). Not built yet: real people's positions read from their gather (T7). Until
 then the explorer works every position out from the answers with `score.py`, for generated and real
 people alike; what `score.py` and `table.py` compute is unchanged.
 
@@ -398,8 +398,7 @@ people, 59 takes) and on 5,000 generated people (17,663 takes) none differ. Roun
   a column (birth date, age, sex at birth) the arrow marks that column and the last column shows the
   answers.
 - **Legend tab.** The channels, each line's three nearest lines with angles, worked out from the
-  export's directions, and where each line's position is made (pooled at the Yesod gather, not built
-  yet; or worked out where read in its home module, on its channel).
+  export's directions, and where each line's position is made (pooled at the Yesod gather, built in group 8; or worked out where read in its home module, on its channel).
 - **Time.** The as-of slider (a day per step; Play moves a week at a time) works everyone out again at
   that date with the in-page scorer; the export's date is the right end.
 - **Exports.** PNG of the current view (with its readout written in the corner); CSV of the selected

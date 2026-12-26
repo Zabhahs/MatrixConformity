@@ -756,7 +756,7 @@ def readings_block(gather, snapshot=None):
     registry = _uregistry()
     data = registry.load_data()
     held = registry.held(data)
-    rows = {r["key"]: r for r in registry.passages(data)}
+    rows = {r["key"]: r for r in registry.passages(data) + registry.pooled(data)}  # a pooled position is listed too (T1)
     stored = {}
     for m, b in ((snapshot or {}).get("modules") or {}).items():
         if isinstance(b, dict):
@@ -764,7 +764,7 @@ def readings_block(gather, snapshot=None):
     out = {}
     for k in sorted(gather.keys):
         row = rows.get(k)
-        if row is None or held.get(k) != "passage":
+        if row is None or held.get(k) not in ("passage", "pooled"):
             continue
         g = gather.keys[k]
         out[k] = {"value": g.value, "home": row.get("home"), "station": row.get("station"),

@@ -68,7 +68,7 @@ def build_parser():
     p = sub.add_parser("bench", help="compare storage layouts on profile snapshots")
     p.add_argument("files", nargs="+")
     p.add_argument("--subjects", type=int, default=313, help="subjects to extrapolate to")
-    p = sub.add_parser("rebuild-readings", help="work the readings out again into the readings table (w_value, w_take, w_stored, w_meta)")
+    p = sub.add_parser("rebuild-readings", help="work the readings out again into the readings table (w_value, w_take, w_stored, w_meta, w_pooled)")
     p.add_argument("--subject", help="one subject (default: everyone)")
     p.add_argument("--as-of", dest="as_of", metavar="DATE",
                    help="the date the readings that depend on it are worked out for (default today, UTC)")

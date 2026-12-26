@@ -533,7 +533,7 @@ else changes when it is dropped.
 (`uprofile/query.py` `opened`, which is `descent.passage.open_snapshot`), through the same reading functions
 (`modules/<m>/readings.py`). No reading formula is written a second time, in Python or in SQL. A new reading function or a
 new key reaches the table at the next rebuild and needs no change here.
-The registry counts now are 93 stored, 230 passage and 84 removed keys (184 passage until group 7 added the 46 polar readings, below; X21 moved the four Anima / Animus routing answers,
+The registry counts now are 93 stored, 230 passage, 84 removed and 15 pooled keys (184 passage until group 7 added the 46 polar readings, below; X21 moved the four Anima / Animus routing answers,
 `anima_animus.input.sex_now`, `orientation`, `presentation` and `partner_presentation`, from stored to passage). A new take of
 that module stores no value for them: they are made again from its answer rows, so they are rows of `w_value` and appear in `v_now`
 as `worked out`. A take stored before X21 holds the four values; they are read as before, and they are in the table too. The
@@ -583,8 +583,8 @@ the table was already right for Borderline.
 numbers: `pull_sum`, `answered`, `shown`, `pull_square_sum`, `toward_a`, `toward_b`). They are worked out by each home module's
 `readings.py` (calling `modules/polar/home.py`) and are rows of `w_value` and cells of `v_now`, labelled `worked out`, like any reading
 held `passage`; `rows_for` attaches each to its home's take (a sphere with no take, or a PAS block that holds key observations only, has none).
-The values are JSON (`jsn`), so a question reads them with the database's JSON functions (question 11). Nothing pools the shares: the 15
-positions wait for the pooling step (group 8). The registry sync digest changed with `axes.json`, so a store built before is marked for
+The values are JSON (`jsn`), so a question reads them with the database's JSON functions (question 11). The gather pools the shares
+into the 15 positions (group 8, below). The registry sync digest changed with `axes.json`, so a store built before is marked for
 `rebuild-readings --stale`. On a copy of the 313-person population (SQLite and a local PostgreSQL 16, equal): built as an earlier store holds it
 (59,803 `w_value` rows), all 313 were due for `--stale`; the command made 76,746 rows (10.3 s on SQLite, 20.6 s on PostgreSQL), 16,943 of
 them the polar readings (46 keys, 10,870 of them current, which are 10,870 cells of `v_now`), none was due after it, and the 59,803 rows that were
@@ -592,17 +592,37 @@ there are unchanged. `server/tests/test_readings_table.py` `PolarKinds` builds p
 to the opened view, the six lines equal to `score.py` on the answers the home modules hold, and the shares of each line, added, equal to
 its position; its third test takes the polar rows out of the built table and marks it as built before the change, finds every subject due, and brings the table in line with `rebuild-readings --stale`.
 
+**The pooled polar positions, since storage group 8 (2026-12-26; T1 and T5 of `docs/OPEN-ITEMS.md`).** The 15 lines that draw on several
+spheres have a position, `polar.people` to `polar.care`, held `pooled` in the registry (422 axes now): the Yesod gather adds the shares of a line
+that reach it (`descent/pool.py`, through `modules/polar` `home.pooled` and `score.line_numbers`) and the opened view does the same for the
+shares of the profile (`query.opened` gives `pooled` beside `modules`; `open_snapshot` does not, so no scorer is handed one). A position is a
+vector, JSON like the six one-sphere lines: `placed`, `position`, `answered`, `shown`, `coverage`, `sd`, `half_width`, `confidence`,
+`one_sided`, `pooled_from` (the share keys added) and `missing_sphere` (the modules that ask on the line and sent no share; `[]` when none).
+It is made of the shares that arrived: `shown` is the sum of their `shown`, so a line is placed when half of what those spheres could show (never
+fewer than 3) is answered, and `missing_sphere` says which sphere is not in it. No take holds a pooled position, so `w_value` (one row per take)
+cannot: migration 4 (`0004_pooled.sql`, the one new migration of group 8) adds `w_pooled` (`subject_id`, `axis_id`, `jsn`) and a branch of `v_now`
+for it: `held` is `pooled`, `module` is `polar` (its station is Yesod, its path Tav), and `observation` and `observed_at` are empty, because no
+observation is behind it; `num` and `txt` are empty, as for any vector reading. `v_reading` (one row per take) does not list it. The rebuild
+fills `w_pooled` from the same opened view as every other row, so `v_now` equals the opened view (`equality.problems`, which now includes the
+pooled cells) and `drop-readings` drops the table with the rest. The opened view has no gates (Da'at's clarity is not part of it), so its pooled
+positions are those of a gather with every gate open; a person whose gate Da'at closes sees the gather's, which leave that sphere's share out and
+name it. The 15 are the only rows of `v_now` with `held = 'pooled'`. A store built before has no `w_pooled` rows: the registry digest changed, so
+every subject is due for `rebuild-readings --stale` (`PolarKinds.test_a_store_built_before_the_pooled_positions_is_brought_in_line_by_rebuild_stale`
+builds the earlier store under the registry of group 7 and brings it in line). New takes store no pooled key and no share. PAS supplements given in a session with no PAS take count in a PAS share (X27), which `rows_for` attaches to the key
+observation the block stands on, as it does any reading of a block that has no take.
+
 | Table | One row per | Holds |
 |---|---|---|
 | `w_value` | worked-out reading of a take | `observation_id`, `axis_id`, `num`, `txt`, `jsn` (as the `value` table holds a stored value), `is_current` (1 for the module's current take, 0 for an earlier one). Index `(axis_id, is_current, num)`: one reading across everyone. |
 | `w_take` | observation that is, or was, a module's take | `observation_id`, `is_current`: which observation is each module's current take for a subject, chosen as the opened view chooses it (a key observation that gives a current value counts as current). |
 | `w_stored` | stored cell the opened profile shows now | `observation_id`, `axis_id`: the stored values of the current takes (and of the key observations their values came from) that the opened document holds, as the rebuild finds them in that document. The value itself stays in `value`. |
+| `w_pooled` | subject and pooled key | `subject_id`, `axis_id`, `jsn`: the polar positions the gather pools from several spheres' shares (held `pooled`, migration 4); no take is behind them. |
 | `w_meta` | subject | `built_at`, `as_of` (the date the readings were worked out for), `versions` (the reading functions' versions, `module=version;…`), `stale` and `stale_note`. |
 | `tree_path` | path of the tree | `n`, `letter` (Hebrew), `translit` (its name: Lamed, Bet, …), `class`, `sphere_a`, `sphere_b` (the two stations it joins). 22 rows. |
 | `module_route` | step of a module's route | `module`, `step`, `path`: each module's route to Malkhut, from `modules/structure/tree.json` (the station's route, then Tav). |
 
 `tree_path`, `module_route`, `module.leaves_by` (the path a module's readings leave by, from `registry.passage_of`),
-`axis.held` (`stored`, `passage` or `removed`) and `item.module` (the module that files each answer)
+`axis.held` (`stored`, `passage`, `removed` or `pooled`) and `item.module` (the module that files each answer)
 are synced from `tree.json` and the registry at every open, as `station` is. None is typed into code. Answers and readings
 can be grouped by sphere with them: `station`, or a join on `module_route` and `tree_path`. The number register is used
 where a free choice already existed (313 people, seed 786 for the generated population); no table is laid out by numbers.
@@ -610,7 +630,7 @@ where a free choice already existed (313 people, seed 786 for the generated popu
 | View | One row per | Columns |
 |---|---|---|
 | `v_reading` | worked-out reading of a take, current or earlier | subject, module, station, path, letter, axis, num, txt, json, observed_at, observation, is_current, held (always `worked out`) |
-| `v_now` | value a profile holds now | subject, module, station, path, letter, axis, num, txt, json, observed_at, observation, held |
+| `v_now` | value a profile holds now | subject, module, station, path, letter, axis, num, txt, json, observed_at, observation, held (`stored`, `worked out` or `pooled`) |
 
 In both, `station` is the module's sphere, `path` is the number and `letter` the Hebrew letter name of the path its readings
 leave by, `txt` carries the level label of a level axis, and `held` says whether the value is `stored` (a row of `value`) or
@@ -1003,9 +1023,61 @@ GROUP BY g.txt ORDER BY g.txt;
 
 Measured on the 313-person population: SQLite 6.9 ms, PostgreSQL 13.2 ms, the same 4 rows on both: man 81 people, -0.667; non-binary 11, -0.353; unknown 20, -0.227; woman 74, 0.587.
 
-**Not answerable yet.** Two of the fifteen, a part of question 11, and one part of question 15:
+**Question 16. Where people sit on all 21 polar lines, and how often a position is made without one of its spheres (group 8)**
 
-- **Question 11, the 15 lines that draw on several spheres.** The table holds each sphere's share of each such line (`<module>.polar_share.<LINE>`, 40 keys), not the position: the position is the pooled sum of the shares, made at the Yesod gather, which is group 8. A query that added the shares in SQL would write the pooling a second time, so none is given here. Where people sit on all 21 lines and how they cluster stays open until then.
+Since group 8 the 15 lines that draw on several spheres are in the table too, as `polar.<line>` with `held = 'pooled'` (§3.10): the position the Yesod
+gather pools from the shares, for each person who has at least one share of the line. With the six lines of question 11 that is all 21. How many people
+have each, how many are placed, and the mean position (PostgreSQL, then SQLite):
+
+```sql
+SELECT axis, count(*) AS people,
+       count(*) FILTER (WHERE CAST(json AS JSONB) ->> 'placed' = 'true') AS placed,
+       round(CAST(avg(CAST(CAST(json AS JSONB) ->> 'position' AS NUMERIC)) AS NUMERIC), 3) AS mean_position
+FROM v_now
+WHERE axis IN ('anima_animus.polar.mf', 'anima_animus.polar.draw', 'anima_animus.polar.face', 'soir.polar.sex', 'raadsr.polar.senses', 'raadsr.polar.manner', 'polar.people', 'polar.ease', 'polar.open', 'polar.read', 'polar.feel', 'polar.bonds', 'polar.fits', 'polar.self', 'polar.mood', 'polar.stress', 'polar.mind', 'polar.heart', 'polar.focus', 'polar.change', 'polar.care')
+GROUP BY axis ORDER BY axis;
+```
+
+```sql
+SELECT axis, count(*) AS people, sum(json_extract(json, '$.placed')) AS placed,
+       round(avg(json_extract(json, '$.position')), 3) AS mean_position
+FROM v_now
+WHERE axis IN ('anima_animus.polar.mf', 'anima_animus.polar.draw', 'anima_animus.polar.face', 'soir.polar.sex', 'raadsr.polar.senses', 'raadsr.polar.manner', 'polar.people', 'polar.ease', 'polar.open', 'polar.read', 'polar.feel', 'polar.bonds', 'polar.fits', 'polar.self', 'polar.mood', 'polar.stress', 'polar.mind', 'polar.heart', 'polar.focus', 'polar.change', 'polar.care')
+GROUP BY axis ORDER BY axis;
+```
+
+Measured on a copy of the 313-person population (2026-12-26, median of five): SQLite 15.8 ms, PostgreSQL 42.1 ms, the same 21 rows on both. The 15 pooled
+lines, people with the line and placed: bonds 279 / 218, care 279 / 230, change 304 / 264, ease 286 / 238, feel 295 / 278, fits 304 / 278, focus 286 / 281,
+heart 300 / 225, mind 296 / 167, mood 279 / 230, open 303 / 204, people 286 / 260, read 305 / 281, self 279 / 223, stress 290 / 218; mean positions from
+-0.546 (mind) to 0.415 (bonds). The six lines are as in question 11. (Plain `LIKE 'polar.%'` instead of the list reads the whole view and took 660 ms on SQLite.)
+
+The same lines, with how many are made without a sphere that asks on them (the `missing_sphere` mark of T5), and how many of those are placed anyway
+(PostgreSQL, then SQLite):
+
+```sql
+SELECT axis, count(*) AS people,
+       count(*) FILTER (WHERE CAST(json AS JSONB) ->> 'placed' = 'true') AS placed,
+       count(*) FILTER (WHERE jsonb_array_length(CAST(json AS JSONB) -> 'missing_sphere') > 0) AS with_a_sphere_missing,
+       count(*) FILTER (WHERE CAST(json AS JSONB) ->> 'placed' = 'true'
+                          AND jsonb_array_length(CAST(json AS JSONB) -> 'missing_sphere') > 0) AS placed_with_one_missing
+FROM v_now WHERE held = 'pooled'
+GROUP BY axis ORDER BY axis;
+```
+
+```sql
+SELECT axis, count(*) AS people, sum(json_extract(json, '$.placed')) AS placed,
+       sum(json_array_length(json_extract(json, '$.missing_sphere')) > 0) AS with_a_sphere_missing,
+       sum(json_extract(json, '$.placed') AND json_array_length(json_extract(json, '$.missing_sphere')) > 0) AS placed_with_one_missing
+FROM v_now WHERE held = 'pooled'
+GROUP BY axis ORDER BY axis;
+```
+
+Measured on the same copy: SQLite 9.9 ms, PostgreSQL 71.4 ms, the same 15 rows on both. Of the 4,371 pooled rows (306 people), 1,254 are made without a sphere that
+asks on the line and 756 of those are placed anyway; for example `polar.read` 305 people, 281 placed, 132 with a sphere missing, 108 of them placed;
+`polar.bonds` and `polar.self` 279 people each, 41 with a sphere missing, none placed. The spheres named as missing, counted over the 1,254 rows: RAADS-R 521, PAS 501, Borderline 242, QCAE 200, Anima / Animus 198 (a row can name more than one). The `pooled` rows of `v_now` are those of a gather with every gate open (the opened view has no gates). The mark is not a verdict: a position placed on fewer spheres' answers is placed by the rule of T5, and says which sphere it lacks.
+
+**Not answerable yet.** Three of the fifteen, and one part of question 15:
+
 - **Question 12. Which insight rules fire most, and for whom.** The insights are worked out for each request and not stored anywhere. The table holds readings, not the rules that fired. Recording the fired rule ids with each rebuild is a later step.
 - **Question 15, the birth-time uncertainty part.** The minutes of uncertainty are not a reading in the table; the Jyotish take's confidence is derived from them only when they were given. The 313-person population has two charts, so this was not tried.
 - **Question 14. How close a person's own masculine-to-feminine rating is to an observer's (anima_animus.polarity.gap).** No observer answers exist for real people: the observer invitation is not built. The reading is made only where an observer's form was given.

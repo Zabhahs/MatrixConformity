@@ -1,9 +1,9 @@
 # Open items: everything that waited for you
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
-There are 146 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Sixteen of them (X10 to X25) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
+There are 150 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Twenty of them (X10 to X29) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
 27 points are asked below, in 23 questions (Q6 is settled by your own words, see "Already settled"; Q27 is the newest); the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
-119 are resolved: 16 settled outright by your own words, and 103 resolved in line with them.
+123 are resolved: 16 settled outright by your own words, and 107 resolved in line with them.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
@@ -195,7 +195,7 @@ Decided: at the Yesod gather, at every descent, never stored. Each sphere works 
 Your words: "these axes need to be polar scales" (18); "we should maintain the original essence except where it necessitates contact with other data for transformations upon the descent" (19); "Especially at yesod, where many intakes arrive. This is essentially hidden layers no?" (14); "3) ensure compliance with that style of kabbalah and sefirot" (20).
 What changes: the gather gains POOL; the tree file records the positions at Yesod; the polar design and data files say Yesod.
 Undo: say "no pooling".
-Status: shares built (group 7, 2026-12-20); POOL to apply (group 8). Each of the five spheres that ask polar questions (PAS, QCAE, RAADS-R, Borderline, Anima / Animus) now works out its own share of each of the 15 lines, 40 shares of six numbers in all, named `<module>.polar_share.<LINE>` (for example `pas.polar_share.READ`). They are readings of their sphere, not stored, and nothing adds them up yet. The POOL step, the namespace `polar` at Yesod and the pooled row in the registry are group 8. Undo of what is built: say "no shares" and the 40 keys come out of the registry and the readings files.
+Status: applied (group 8, 2026-12-26); the shares were built in group 7 (2026-12-20). The gather's POOL step (`modules/descent/pool.py`) adds the shares that reach it and makes the 15 positions `polar.people` to `polar.care`, held `pooled` in the registry, in the namespace `polar` at Yesod (route Tav alone). They are made at the gather and at every opening of a profile, and nothing stores them. A share a closed gate withheld is not added (T5). The registry's 'not registry keys' in the third council's C9 no longer holds for the 46 since group 7, and not for the 15 since group 8. Undo of the pooling: say "no pooling". Undo of the shares: say "no shares". Group 7 built the shares: each of the five spheres that ask polar questions (PAS, QCAE, RAADS-R, Borderline, Anima / Animus) now works out its own share of each of the 15 lines, 40 shares of six numbers in all, named `<module>.polar_share.<LINE>` (for example `pas.polar_share.READ`). They are readings of their sphere and are not stored. Undo of what is built: say "no shares" and the 40 keys come out of the registry and the readings files.
 
 **T3. How are sums of answers worked out?**
 Decided: one function per reading, kept in its home module, run each time that sphere is opened, never stored.
@@ -208,6 +208,7 @@ Decided: yes, if enough answers arrive (half the items you can be shown, at leas
 Your words: "I need to fully understand the dimensionality." (14); "Use those values to inform the engine." (15).
 What changes: the POOL step sets the mark; the explorer shows it.
 Undo: say "no mark", or "wait until every sphere is open".
+Status: applied (group 8, 2026-12-26), except the explorer and the star-map print, which are the next step (T7). A position is placed when the shares that reached the gather meet the rule, read on what arrived: half of the items those spheres could show, at least 3. Its record names the spheres that ask on the line and sent no share (`missing_sphere`). On the 313-person copy, 1,254 of the 4,371 pooled lines had a sphere missing: the answers, the position, the spread and the band equal what `score.py` gives, and the items shown are fewer in 1,223 of them, so 351 lines are placed here that `score.py` does not place (it counts every item the person could be shown, the missing sphere's too) and none the other way.
 
 **T8. How is the SOI-R norm position kept (where a person sits against the published group for their age and sex)?**
 Decided: the SOI-R take keeps a pointer to the birth date and sex it used; the position is worked out when read, on the path Tzadi. Five fewer stored values per take. That outputs stay the same is the third council's inference.
@@ -492,6 +493,38 @@ Your words: "ensure compliance with that style of kabbalah and sefirot" (20); st
 What changes: nothing. A change to the rulings file still changes what a new take opens to, until Q4 is answered.
 Status: nothing to build now.
 Undo: say "record what the coordinate read now".
+
+**X26. The masculine and feminine line (MF): one sphere's line, or pooled with the AACS?**
+Decided: it stays one of the six one-sphere lines, by your delegation on 2026-12-21. Anima / Animus works it out from its own answers and the AACS answers, as built in group 7: the current take reads the AACS take up to the view date, an earlier take up to its own date.
+Why it came up: five of MF's eleven questions are AACS answers, and no resolution said that one module's essence may hold another module's take.
+Your words: "ensure compliance with that style of kabbalah and sefirot" (20); "those values need to go with the correct module to comply with the sefira" (16).
+What changes: nothing. Both instruments sit at Yesod, so the sphere reads only its own answers.
+Status: applied (group 7).
+Undo: say "give AACS its own share of MF".
+
+**X27. PAS supplements given alone: do they count in a PAS share?**
+Decided: yes, by your delegation on 2026-12-21. The share is attached to the key observation the PAS block stands on.
+Why it came up: a session that gives the supplements alone stores no PAS take, so without this the pooled line would leave out answers that `score.py` counts.
+Your words: "these axes need to be polar scales" (18); "ensure compliance with that style of kabbalah and sefirot" (20).
+What changes: an answer given counts once on its line wherever it was given, and the pooled line equals what `score.py` gives for the same answers.
+Status: applied (group 8, 2026-12-26). No stored value and no other output moved.
+Undo: say "no share without a take".
+
+**X28. A polar line or share is a reading of the current take.**
+Decided: yes, as every reading is (PAS by its replay over its takes), by your delegation on 2026-12-21. An item skipped on a retake is not carried over from the earlier take.
+Why it came up: `score.py` takes the latest answer to each question over every take. Over every take it gives another line than the current take does for 156 of the 1,496 one-sphere lines of the 313-person copy.
+Your words: "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19).
+What changes: nothing stored; one rule for every reading.
+Status: applied (group 7).
+Undo: say "carry skipped polar items over".
+
+**X29. A forced choice or a two-ended scale in a share's counts.**
+Decided: it counts toward both poles, by your delegation on 2026-12-21, so the one-sided mark of a pooled line equals `score.py`'s.
+Why it came up: the design counts answered items worded toward each pole and says nothing of an item worded toward both.
+Your words: "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19).
+What changes: nothing stored.
+Status: applied (group 7).
+Undo: say "count two-way items toward neither pole".
 
 ### The polar axes and the explorer
 

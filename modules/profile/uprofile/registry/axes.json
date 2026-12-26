@@ -1,5 +1,5 @@
 {
- "about": "Universal Profile axis registry: every dimension the system measures. Data; edit by hand. Design: docs/modules/profile.md. status 'proposed' marks names or ranges this registry or an upstream document had to assume. axes[].held says what a sphere keeps of each key (docs/design/essence.md section 4.1): 'stored' (essence, a value made where spheres meet, bookkeeping), 'passage' (worked out when its vessel is opened, by the function its passages row names) or 'removed' (nothing reads it; the entry stays so old values decode). passages: one row per reading worked out at a passage, with its home, what it is made from, its function and that function's version (section 4.2); `not_made` marks a row whose function does not make the reading yet, so the scorer keeps storing it; `kept_stored` marks a row whose function makes the reading but whose key observation a session with no take of the module still stores, as the scorer made it, with the reason (since group 5b of the essence change, 12 PAS rows carry it: a session that gives the supplements alone has no take, and its key observations are all the profile's PAS block has; a take stores none of the 21 PAS readings, X22 of docs/OPEN-ITEMS.md; the 19 PAS rows that carried it from group 5 to group 5b, and the six dated Jyotish readings before them, are no longer stored on new takes, X17 of docs/OPEN-ITEMS.md). A row's station and passage (path, letter, from, to) are not kept here: uprofile.registry.passages works them out from modules/structure/tree.json, as an axis's station comes from its module's station there. So moving a module to another station is a change of tree.json alone; registry/items.json, which names the paths of the chart pointers, is then made again by `python -m exams build`. A row that carries `polar` ({line, as}) is one of the 46 polar readings of group 7 of the essence change (X4 and T1 of docs/OPEN-ITEMS.md): `as` \"line\" for a one-sphere line (`anima_animus.polar.mf` and five more) and \"share\" for a sphere's share of a line that draws on several spheres (`<module>.polar_share.<LINE>`, 40); each is held 'passage', worked out by its home's readings.py through modules/polar/home.py, stored by no take, and no reader counts it as a reading to show (descent.passage.polar_keys).",
+ "about": "Universal Profile axis registry: every dimension the system measures. Data; edit by hand. Design: docs/modules/profile.md. status 'proposed' marks names or ranges this registry or an upstream document had to assume. axes[].held says what a sphere keeps of each key (docs/design/essence.md section 4.1): 'stored' (essence, a value made where spheres meet, bookkeeping), 'passage' (worked out when its vessel is opened, by the function its passages row names) or 'removed' (nothing reads it; the entry stays so old values decode). passages: one row per reading worked out at a passage, with its home, what it is made from, its function and that function's version (section 4.2); `not_made` marks a row whose function does not make the reading yet, so the scorer keeps storing it; `kept_stored` marks a row whose function makes the reading but whose key observation a session with no take of the module still stores, as the scorer made it, with the reason (since group 5b of the essence change, 12 PAS rows carry it: a session that gives the supplements alone has no take, and its key observations are all the profile's PAS block has; a take stores none of the 21 PAS readings, X22 of docs/OPEN-ITEMS.md; the 19 PAS rows that carried it from group 5 to group 5b, and the six dated Jyotish readings before them, are no longer stored on new takes, X17 of docs/OPEN-ITEMS.md). A row's station and passage (path, letter, from, to) are not kept here: uprofile.registry.passages works them out from modules/structure/tree.json, as an axis's station comes from its module's station there. So moving a module to another station is a change of tree.json alone; registry/items.json, which names the paths of the chart pointers, is then made again by `python -m exams build`. A row that carries `polar` ({line, as}) is one of the 46 polar readings of group 7 of the essence change (X4 and T1 of docs/OPEN-ITEMS.md): `as` \"line\" for a one-sphere line (`anima_animus.polar.mf` and five more) and \"share\" for a sphere's share of a line that draws on several spheres (`<module>.polar_share.<LINE>`, 40); each is held 'passage', worked out by its home's readings.py through modules/polar/home.py, stored by no take, and no reader counts it as a reading to show (descent.passage.polar_keys). pooled: one row per value made at the Yesod gather from shares (held 'pooled'): its home (the pooled namespace), the line, the function and the rule for finding its shares among the passages rows; registry.pooled() lists the shares and their channels, read from tree.json. Nothing pooled is stored.",
  "version": 1,
  "types": {
   "integer": "whole number (num column)",
@@ -212,6 +212,16 @@
    "default_confidence": 0.8,
    "half_life_days": 730,
    "items_total": 6
+  },
+  {
+   "code": "polar",
+   "station": "yesod",
+   "route": "10",
+   "doc": "docs/modules/polar.md",
+   "retest_interval_days": null,
+   "default_confidence": null,
+   "half_life_days": null,
+   "items_total": null
   },
   {
    "code": "symbol",
@@ -5192,6 +5202,171 @@
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution X4 of docs/OPEN-ITEMS.md; modules/polar/home.py",
    "meaning": "Where the person stands on the line FACE, My feminine or masculine side brings out my best (-1) to My feminine or masculine side brings out my worst (+1), from the answers this sphere holds. Worked out when the sphere is opened and never stored; read in the readings table and the opened view."
+  },
+  {
+   "key": "polar.people",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the PEOPLE line (Happy on my own to Wants people around me) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line PEOPLE, Happy on my own (-1) to Wants people around me (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.ease",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the EASE line (Shy, nervous with people to At ease with people) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line EASE, Shy, nervous with people (-1) to At ease with people (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.open",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the OPEN line (Keeps my feelings to myself to Shows and shares my feelings) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line OPEN, Keeps my feelings to myself (-1) to Shows and shares my feelings (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.read",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the READ line (People are a puzzle to me to Reads people easily) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line READ, People are a puzzle to me (-1) to Reads people easily (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.feel",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the FEEL line (Unmoved, hard-hearted to Moved by others, tender-hearted) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line FEEL, Unmoved, hard-hearted (-1) to Moved by others, tender-hearted (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.bonds",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the BONDS line (Steady, secure relationships to Stormy, clinging relationships) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line BONDS, Steady, secure relationships (-1) to Stormy, clinging relationships (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.fits",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the FITS line (Changes myself to fit in to Stays my own self) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line FITS, Changes myself to fit in (-1) to Stays my own self (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.self",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the SELF line (Sure of who I am to Unsure of who I am, empty inside) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line SELF, Sure of who I am (-1) to Unsure of who I am, empty inside (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.mood",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the MOOD line (Even-keeled to Moods and temper swing) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line MOOD, Even-keeled (-1) to Moods and temper swing (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.stress",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the STRESS line (Holds together under pressure to Comes apart under pressure) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line STRESS, Holds together under pressure (-1) to Comes apart under pressure (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.mind",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the MIND line (Down to earth, here and now to Lives in ideas and possibilities) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line MIND, Down to earth, here and now (-1) to Lives in ideas and possibilities (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.heart",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the HEART line (Goes by rules and logic to Goes by feeling) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line HEART, Goes by rules and logic (-1) to Goes by feeling (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.focus",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the FOCUS line (Deep in a few things to Spread across many things, easily distracted) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line FOCUS, Deep in a few things (-1) to Spread across many things, easily distracted (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.change",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the CHANGE line (Likes life calm and settled to Craves change and intensity) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line CHANGE, Likes life calm and settled (-1) to Craves change and intensity (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+  },
+  {
+   "key": "polar.care",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided, pooled_from [the share keys added], missing_sphere [the modules that ask on the line and sent no share]}",
+   "aggregation": "descent/pool.py at the Yesod gather: the sum of the shares of the CARE line (Careful, keeps myself safe to Impulsive, acts against myself) that reach it, through modules/polar score.line_numbers",
+   "retest": "none",
+   "status": "proposed",
+   "held": "pooled",
+   "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
+   "meaning": "Where the person stands on the line CARE, Careful, keeps myself safe (-1) to Impulsive, acts against myself (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   }
  ],
  "passages": [
@@ -9366,6 +9541,143 @@
    "alias": "borderline.bollas.screen_objects",
    "key": "borderline.bollas.screen_objects_and_the_contractual_false_self",
    "source": "docs/audit/decisions-council/rulings.json key_renames; used by modules/visualizer/maps/motion.json"
+  }
+ ],
+ "pooled": [
+  {
+   "key": "polar.people",
+   "home": "polar",
+   "line": "PEOPLE",
+   "basis": "the shares of the PEOPLE line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: PEOPLE, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.ease",
+   "home": "polar",
+   "line": "EASE",
+   "basis": "the shares of the EASE line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: EASE, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.open",
+   "home": "polar",
+   "line": "OPEN",
+   "basis": "the shares of the OPEN line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: OPEN, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.read",
+   "home": "polar",
+   "line": "READ",
+   "basis": "the shares of the READ line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: READ, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.feel",
+   "home": "polar",
+   "line": "FEEL",
+   "basis": "the shares of the FEEL line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: FEEL, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.bonds",
+   "home": "polar",
+   "line": "BONDS",
+   "basis": "the shares of the BONDS line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: BONDS, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.fits",
+   "home": "polar",
+   "line": "FITS",
+   "basis": "the shares of the FITS line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: FITS, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.self",
+   "home": "polar",
+   "line": "SELF",
+   "basis": "the shares of the SELF line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: SELF, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.mood",
+   "home": "polar",
+   "line": "MOOD",
+   "basis": "the shares of the MOOD line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: MOOD, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.stress",
+   "home": "polar",
+   "line": "STRESS",
+   "basis": "the shares of the STRESS line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: STRESS, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.mind",
+   "home": "polar",
+   "line": "MIND",
+   "basis": "the shares of the MIND line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: MIND, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.heart",
+   "home": "polar",
+   "line": "HEART",
+   "basis": "the shares of the HEART line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: HEART, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.focus",
+   "home": "polar",
+   "line": "FOCUS",
+   "basis": "the shares of the FOCUS line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: FOCUS, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.change",
+   "home": "polar",
+   "line": "CHANGE",
+   "basis": "the shares of the CHANGE line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: CHANGE, as: share}; its station and channel are read from tree.json"
+  },
+  {
+   "key": "polar.care",
+   "home": "polar",
+   "line": "CARE",
+   "basis": "the shares of the CARE line, added at the Yesod gather and read through modules/polar score.line_numbers (docs/design/essence.md section 8; resolution T1)",
+   "function": "descent.pool.pool",
+   "version": "1",
+   "shares": "every passages row whose polar is {line: CARE, as: share}; its station and channel are read from tree.json"
   }
  ]
 }

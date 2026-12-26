@@ -14,6 +14,8 @@ any time. docs/modules/profile.md, "Queries across profiles: the readings table"
     w_take   which observation is each module's current take for a subject, chosen as the opened view chooses it
     w_stored the stored cells the opened view shows now (observation, axis), taken from the opened document itself, so
              v_now joins on it and does not restate the opened view's rule for which stored value is current
+    w_pooled the polar positions made at the gather from several spheres' shares (held 'pooled'): they have no take, so one
+             row per subject and key (migration 4)
     w_meta   per subject: when its rows were built, the as-of date they were worked out for, the reading functions'
              versions, and whether the last refresh failed (stale)
     v_reading, v_now   views over them (migrations/0003_readings.sql)
@@ -30,7 +32,7 @@ from . import registry as registry_mod
 from .adapter import begin_write, now_iso, render
 from .db import MIGRATIONS
 
-TABLES = ("w_value", "w_take", "w_stored", "w_meta")
+TABLES = ("w_value", "w_take", "w_stored", "w_meta", "w_pooled")
 VIEWS = ("v_reading", "v_now")
 MARKER = "-- ==== the readings table"
 
@@ -69,10 +71,14 @@ def enabled(conn):
 
 
 def ddl(dialect="sqlite"):
-    """The statements that make the w_ tables and the two views: the part of migration 3 after its marker line."""
-    with open(os.path.join(MIGRATIONS, "0003_readings.sql"), encoding="utf-8") as f:
-        text = f.read()
-    return render(text[text.index(MARKER):], dialect)
+    """The statements that make the w_ tables and the two views: the part of migrations 3 and 4 after their marker line."""
+    text = ""
+    for name in sorted(n for n in os.listdir(MIGRATIONS) if n.endswith(".sql")):
+        with open(os.path.join(MIGRATIONS, name), encoding="utf-8") as f:
+            t = f.read()
+        if MARKER in t:
+            text += t[t.index(MARKER):].rstrip() + ";\n"
+    return render(text, dialect)
 
 
 def create(conn):
@@ -115,10 +121,11 @@ def _observation_ids(conn, subject):
 
 
 def rows_for(conn, subject, as_of, reg=None):
-    """([w_value rows], [w_take rows], [w_stored rows]) of one subject, from the opened view (query.opened), as of `as_of`.
+    """([w_value rows], [w_take rows], [w_stored rows], [w_pooled rows]) of one subject, from the opened view (query.opened), as of `as_of`.
     A w_value row is (observation_id, axis_id, num, txt, jsn, is_current), a w_take row (observation_id, is_current), a
     w_stored row (observation_id, axis_id): the stored cell the opened document shows for a key, found by the key's own
-    provenance (key_meta) or, without one, the module's current take."""
+    provenance (key_meta) or, without one, the module's current take. A w_pooled row is (axis_id, jsn): a polar position made of
+    shares has no take, so it is the subject's own row (jsn: the record)."""
     held = registry_mod.held()
     docs, reg = query.opened(conn, [subject], as_of, reg=reg)
     doc = docs.get(subject) or {}
@@ -167,7 +174,11 @@ def rows_for(conn, subject, as_of, reg=None):
             oid = by_uid.get((m or {}).get("observation_id")) or by_key.get((k, (m or {}).get("observed_at")))
             if oid is not None:
                 takes[oid] = 1
-    return [values[k] for k in sorted(values)], sorted(takes.items()), sorted(stored)
+    pooled = []
+    for k, v in sorted((doc.get("pooled") or {}).items()):
+        a = reg.get(k, register=False)
+        pooled.append((a.id, a.encode(v)[2]))
+    return [values[k] for k in sorted(values)], sorted(takes.items()), sorted(stored), pooled
 
 
 def _subject_id(conn, uid):
@@ -187,14 +198,17 @@ def refresh(conn, subject, as_of=None, reg=None, commit=True):
     as_of = as_of or today()
     begin_write(conn)
     try:
-        wrows, trows, srows = rows_for(conn, subject, as_of, reg)
+        wrows, trows, srows, prows = rows_for(conn, subject, as_of, reg)
         conn.execute("DELETE FROM w_value WHERE observation_id IN (SELECT id FROM observation WHERE subject_id = ?)", (sid,))
         conn.execute("DELETE FROM w_take WHERE observation_id IN (SELECT id FROM observation WHERE subject_id = ?)", (sid,))
         conn.execute("DELETE FROM w_stored WHERE observation_id IN (SELECT id FROM observation WHERE subject_id = ?)", (sid,))
+        conn.execute("DELETE FROM w_pooled WHERE subject_id = ?", (sid,))
         conn.executemany("INSERT INTO w_value (observation_id, axis_id, num, txt, jsn, is_current) VALUES (?, ?, ?, ?, ?, ?)",
                          wrows)
         conn.executemany("INSERT INTO w_take (observation_id, is_current) VALUES (?, ?)", trows)
         conn.executemany("INSERT INTO w_stored (observation_id, axis_id) VALUES (?, ?)", srows)
+        conn.executemany("INSERT INTO w_pooled (subject_id, axis_id, jsn) VALUES (?, ?, ?)",
+                         [(sid,) + r for r in prows])
         conn.execute("INSERT INTO w_meta (subject_id, built_at, as_of, versions, stale, stale_note) VALUES (?, ?, ?, ?, 0, NULL) "
                      "ON CONFLICT (subject_id) DO UPDATE SET built_at = excluded.built_at, as_of = excluded.as_of, "
                      "versions = excluded.versions, stale = 0, stale_note = NULL",

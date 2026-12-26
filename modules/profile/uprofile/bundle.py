@@ -14,7 +14,7 @@ Layout of a bundle directory:
     profile/<table>.jsonl    one JSON object per row, columns in table order, rows in primary-key order
     runner/<table>.jsonl     the exam runner's store, when it was included
 
-The readings table (w_value, w_take, w_stored, w_meta) and the tree's reference rows (tree_path, module_route) are left
+The readings table (w_value, w_take, w_stored, w_meta, w_pooled) and the tree's reference rows (tree_path, module_route) are left
 out of a bundle: import makes them again from the answers and tree.json, and runs ANALYZE on PostgreSQL. So are the
 columns the registry sync fills at import anyway (axis.held, item.module, module.leaves_by), and the manifest names the
 schema of the data it carries (CARRIED_SCHEMA), so a bundle written now can be read by the code from before the readings
@@ -62,7 +62,7 @@ STORES = {
     "profile": {"tables": PROFILE_TABLES, "migrations": db.MIGRATIONS, "version_table": db.VERSION_TABLE,
                 "data_tables": ("subject", "observation"),
                 # the readings table (docs/modules/profile.md) and the tree's reference rows are made again, not carried
-                "bookkeeping": ("schema_migration", "store_meta", "w_value", "w_take", "w_stored", "w_meta",
+                "bookkeeping": ("schema_migration", "store_meta", "w_value", "w_take", "w_stored", "w_meta", "w_pooled",
                                 "tree_path", "module_route")},
     "runner": {"tables": RUNNER_TABLES, "migrations": RUNNER_MIGRATIONS, "version_table": "runner_schema_migration",
                "data_tables": ("account",), "bookkeeping": ("runner_schema_migration",)},

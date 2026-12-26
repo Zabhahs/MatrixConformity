@@ -371,6 +371,24 @@ Group 6 of the build plan (Borderline: `borderline` at Tiferet), with X19 and X2
 - [x] Decided by delegation on 2026-12-20, after group 6 (the three points group 6 put "for the owner, via the orchestrator"): M2 is built (X24; see "2026-12-20 · the essence change, M2" below); the coordinate's record of the feed takes' ids and the reading versions, and the rulings file's identity (TC3-18), is not built now and rides with Q4 (X25). Until Q4 is answered nothing is recorded and every output is identical; a change to the rulings file changes what a new take opens to.
 - [x] Group 5b (X22 (ii), PAS's 19 readings) was built after this group: see "2026-12-20 · the essence change, group 5b" below. Still not built, as instructed: the checks and refusals of section 4.4 (Q5), anything about how the other values made where spheres meet are stored (Q4), pooling (group 7 and 8), the motion map's stand-in (Q27).
 
+## 2026-12-26 · the essence change, group 8
+
+The pooling (T1 and T5 of `docs/OPEN-ITEMS.md`, decided by delegation; X26 to X29 decided by delegation on 2026-12-21): the 15 positions that draw on several spheres are pooled at the Yesod gather and stored by no take. Undo: T1 word 'no pooling', T5 word 'no mark' or 'wait until every sphere is open', X27 word 'no share without a take'; the CHANGELOG block lists what comes out.
+
+- [x] Proof first, on a copy of the 313-person store and in tests: every pooled position and number answered equals `score.py` on the same answers; the whole record where every asking sphere has a share; the gather equals the opened view with every gate open; the figures are in the CHANGELOG block.
+- [x] New takes store nothing new and nothing less: a pooled key is never stored. `DROP_REMOVED` unchanged (12 modules); the 15 pooled keys reach no scorer, Da'at's `has_data`, scene, insight or write-up.
+- [x] POOL: `modules/descent/pool.py` (`pool`, `of_modules`), called by `yesod_gather` after the gates; the key is a key of the namespace `polar` at Yesod, route Tav alone, read from tree.json and the registry.
+- [x] Registry: held `pooled` (15 axes, 422 in all), the `pooled` list, `registry.pooled()`, the module `polar`; tree.json (`namespace_stations.polar`, `pooled_namespaces`, the POOL step in `gather_contract`); `audit.py` knows a pooled namespace.
+- [x] T5: placed if the shares that arrived meet the rule; `missing_sphere` names the sphere that asks and sent no share. The explorer and the print do not carry it (T7).
+- [x] X27 built: PAS supplements given alone count in a PAS share; the 12 `kept_stored` key observations and every other output are unchanged.
+- [x] The readings table: migration 4 (`w_pooled`, a `pooled` branch of `v_now`), `rows_for` returns the pooled rows, `query.opened` gives `pooled`; `PolarKinds` and the uprofile tests hold `v_now` equal to the opened view (SQLite and PostgreSQL); `rebuild-readings --stale` brings an earlier store in line.
+- [x] Comparison against 747e637: one entry marked "group 8" (142 in all), 15 keys named, none "ignore".
+- [x] After the two checks: migration 4 makes the readings tables itself for a PostgreSQL store whose readings were dropped (tested on PostgreSQL); `query.opened` pools only without a module filter; the 15 axes' text no longer names stations; `pool.rows` is cached with `lru_cache`.
+- [ ] Left for the keeper of modules/polar and T7: the wording "not built yet" in modules/polar/build_data.py (55-60), data/lines.json and tests/test_data.py (77), and the label in tools/explorer/js/panels.js (605).
+- [ ] Owner's point: whether a sphere that was simply not taken counts in `shown` and in the missing-sphere mark (see the report).
+- [x] Records: `docs/design/essence.md` ("Group 8, as built", counts, section 10), `docs/modules/profile.md` (3.10, question 16), `docs/audit/council/resolution.md` (POOL), polar-axes.md, polar-spec.json, docs/modules/polar.md; OPEN-ITEMS.md and resolutions.json (T1 and T5 applied, X26 to X29 recorded; 150 objects); CHANGELOG.
+- [ ] Not built, as instructed: the explorer reading real people's 21 positions from their gather and showing the mark (T7), then X2 and the whole review; the motion map's stand-in (Q27); the checks of section 4.4 (Q5); anything about how the other values made where spheres meet are stored (Q4).
+
 ## 2026-12-20 · the essence change, group 7
 
 The polar lines (X4 and T1 of `docs/OPEN-ITEMS.md`, both decided by delegation): the 6 one-sphere lines and the 40 shares, worked out by each home module. POOL is group 8. Undo: see the CHANGELOG block; T1 word 'no shares' or 'no pooling', X4 word 'name another place'.

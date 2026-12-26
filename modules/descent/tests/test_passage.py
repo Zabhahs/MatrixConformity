@@ -522,19 +522,22 @@ class GroupSevenWorksOutThePolarReadings(unittest.TestCase):
         self.assertEqual(got(own)["answered"] - got(ptr)["answered"], 1)
         self.assertEqual(got(own)["shown"], got(ptr)["shown"])
 
-    def test_pas_makes_no_share_for_a_block_of_key_observations_only(self):
+    def test_pas_makes_a_share_of_supplements_given_alone(self):
+        """X27: an answer given counts once on its line wherever it was given, so the supplements of a session with no PAS take
+        give a PAS share, the one the same answers give in a take."""
         from pas import readings
-        pasq = {str(i): "ab"[i % 2] for i in range(1, 71)}
         sup = {"pasqc.%d" % i: 1 + i % 5 for i in range(1, 16)}
+        sets = [{"observation": {"observation_id": "set-1", "observed_at": "2026-06-02T00:00:00Z"}, "answers": {"pasqc": sup}}]
+        polar = lambda e: {k: v for k, v in readings.work_out(e).items() if k in passage.polar_keys()}
+        alone = polar(Essence("pas", take={}, answers={}, answer_sets=sets))
+        self.assertEqual(alone, polar(Essence("pas", take={"observation_id": "pas-1", "observed_at": "2026-06-01T00:00:00Z"},
+                                              answers={"pasq": {}}, answer_sets=sets)))
+        self.assertEqual(len(alone), 15)
+        self.assertGreater(sum(v["answered"] for v in alone.values()), 0)
+        self.assertFalse(polar(Essence("pas", take={}, answers={})))  # no answer at all: nothing to make a share of
+        pasq = {str(i): "ab"[i % 2] for i in range(1, 71)}
         take = {"observation_id": "pas-1", "observed_at": "2026-06-01T00:00:00Z", "readings_version": "1"}
-        e = Essence("pas", take=take, answers={"pasq": pasq})
-        shares = {k: v for k, v in readings.work_out(e).items() if k in passage.polar_keys()}
-        self.assertEqual(len(shares), 15)
-        self.assertEqual(shares["pas.polar_share.PEOPLE"]["answered"], 6)  # the 6 PASQ questions on PEOPLE; PASQB none answered
-        # the same essence, with the take empty (a key observation stands for the block): no vessel, no share
-        self.assertFalse({k for k in readings.work_out(Essence("pas", take={}, answers={}, answer_sets=[
-            {"observation": {"observation_id": "set-1", "observed_at": "2026-06-02T00:00:00Z"}, "answers": {"pasqc": sup}}]))
-            if k in passage.polar_keys()})
+        self.assertEqual(polar(Essence("pas", take=take, answers={"pasq": pasq}))["pas.polar_share.PEOPLE"]["answered"], 6)
 
     def test_da_ats_coverage_does_not_count_a_polar_reading_as_a_reading_to_show(self):
         from visualizer.resolver.fidelity import Daat

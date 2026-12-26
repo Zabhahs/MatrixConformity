@@ -15,7 +15,7 @@ Two kinds of reading, both worked out when the home's vessel is opened and never
   a share             a line whose namespace is "polar" draws on several spheres. Each sphere that owns questions on it works
                       out its part, `<home>.polar_share.<LINE>`, from its own answers only: six numbers (SHARE_FIELDS).
                       Nothing pools them here: adding the shares of a line gives what score.py gives for the whole line
-                      (`pooled`, which is the sum the gather's pooling step will make, and which the tests use).
+                      (`pooled`, the sum the gather's pooling step, modules/descent/pool.py, makes; the tests use it too).
 
 Which module owns a question is the item list the exam definitions generate (registry/items.json: the sphere each answer is
 filed under, its instrument and its code). Nothing here names a station, a channel or a module's questions.
@@ -199,7 +199,7 @@ def readings(module, answers, forms=None, data=None, m=None, pointed=None):
     return out
 
 
-# ---- the sum of the shares (what the pooling step makes; here for the proof and the tests) --------------
+# ---- the sum of the shares (what the pooling step in modules/descent/pool.py calls; the proof and the tests use it too) ----
 def pooled(shares, line_id, data=None):
     """The position of a line of several spheres from the shares of its homes ([{SHARE_FIELDS}], those that reach), as the
     gather's pooling step adds them (C8 of docs/audit/tree-council-3/resolution.md): the sums, the position, the spread and

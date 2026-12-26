@@ -328,6 +328,14 @@ Yesod gather. This covers the figure and its surroundings, image, sound and text
 - The **Yesod gather** collects the relay, Netzach, Hod, Yesod's own namespace and the active
   symbols. It applies the as-of date and the module gates: a closed vessel contributes no key.
   It records each key's route.
+- **POOL** (resolution T1 of `docs/OPEN-ITEMS.md`, decided by delegation under statement 21; built
+  2026-12-26). After the gates, the gather adds the shares of each of the 15 polar lines that draw on
+  several spheres that reached it and makes the position `polar.<line>`: the sums, the position, the
+  band, the placement test, coverage, confidence and the list of shares pooled
+  (`modules/descent/pool.py`, through `modules/polar` `score.line_numbers`). It reweights, fills in
+  and changes no share. The position is a key of the namespace `polar` at Yesod, route Tav alone, and
+  is stored by no take. A share a closed gate withheld is not added; the position is still placed if
+  the shares that arrived meet the rule, and its record names the sphere that is missing (T5).
 
 **Surround.** These pass as surrounding light, which means they reach every body zone and the
 whole scene, may light, reflect and enclose, and set no figure-shaping parameter:

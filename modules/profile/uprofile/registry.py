@@ -23,7 +23,7 @@ def load_data(path=AXES_JSON):
         return json.load(f)
 
 
-HELD = ("stored", "passage", "removed")  # axes[].held (docs/design/essence.md section 4.1); "pooled" only on ratification
+HELD = ("stored", "passage", "removed", "pooled")  # axes[].held (docs/design/essence.md section 4.1); pooled: made at the Yesod gather (T1)
 
 
 def held(data=None):
@@ -62,6 +62,27 @@ def passages(data=None, tree=None):
     for r in data.get("passages") or []:
         p = passage_of(r.get("home"), tree)
         out.append(dict(r, **p) if p else dict(r))
+    return out
+
+
+def pooled(data=None, tree=None):
+    """The registry's `pooled` rows: one per value made at the Yesod gather from shares (held 'pooled', resolution T1), each with
+    its station and passage worked out from tree.json (passage_of, as for a passages row) and the shares it is made from: every
+    passages row whose `polar` is {line, as: share} for the row's line, each with its home, station and the channel it
+    leaves its sphere by. axes.json keeps no copy of a share's station or channel. -> [row + {"shares": [{"key", "home",
+    "station", "passage"}]}]."""
+    data = data or load_data()
+    tree = load_tree() if tree is None else tree
+    shares = {}
+    for r in passages(data, tree):
+        pl = r.get("polar") or {}
+        if pl.get("as") == "share":
+            shares.setdefault(pl["line"], []).append({"key": r["key"], "home": r["home"], "station": r.get("station"),
+                                                      "passage": r.get("passage")})
+    out = []
+    for r in data.get("pooled") or []:
+        p = passage_of(r.get("home"), tree)
+        out.append(dict(r, **(p or {}), shares=sorted(shares.get(r.get("line"), []), key=lambda s: s["key"])))
     return out
 
 

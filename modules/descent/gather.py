@@ -13,7 +13,7 @@ import os
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timezone
 
-from . import passage
+from . import passage, pool
 from .asof import to_date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -415,6 +415,11 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
             g = stamp(tree, k, v, ns, km.get("observation_id", oid))
             if g:
                 keys[k] = g
+    # POOL (resolutions T1, T5): the polar positions made of the shares that arrived after the gates; stored by no take
+    for k, v in pool.pool({k: g.value for k, g in keys.items()}).items():
+        g = stamp(tree, k, v, k.split(".", 1)[0])
+        if g:
+            keys[k] = g
     # letters: symbol.active, each binding with the route of its key
     if active_symbols is not None:
         routes = []

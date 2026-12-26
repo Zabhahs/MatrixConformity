@@ -630,12 +630,25 @@ class PolarKinds(TP.SequenceCase):
         self.assertEqual(c.execute("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id WHERE a.key IN (%s)" % names).fetchone()[0], 0)
         # a share or line whose home has no take is absent: nobody who took no PAS exam has a PAS share
         who = lambda prefix: {s for s, k in opened if k.startswith(prefix)}
-        self.assertEqual(who("pas.polar_share."), {self.people[n] for n in ("everything", "pas_only")})
+        # supplements given alone store no PAS take, but their answers count once on their lines, so they have a PAS share too (X27)
+        self.assertEqual(who("pas.polar_share."), {self.people[n] for n in ("everything", "pas_only", "supplements_alone")})
         self.assertEqual(who("qcae.polar_share."), {self.people[n] for n in ("everything", "qcae_only", "retake")})
         self.assertEqual(who("soir.polar."), {self.people[n] for n in ("everything", "soir_only")})
         self.assertEqual(who("raadsr.polar."), {self.people[n] for n in ("everything", "raadsr_only", "retake")})
         self.assertEqual(who("anima_animus.polar"), {self.people[n] for n in ("everything", "yesod_only")})
         self.assertEqual(c.execute("SELECT count(*) FROM w_meta WHERE stale <> 0").fetchone()[0], 0)
+        # the pooled positions (group 8): cells of v_now held `pooled`, no take behind them, stored nowhere; they are the gather's
+        # (all gates open: the opened view has no gates), and a person has one for each line some sphere of theirs sent a share of
+        from descent import descend
+        pooled = c.execute("SELECT subject, axis, observation, json FROM v_now WHERE held = 'pooled'").fetchall()
+        self.assertEqual({r[2] for r in pooled}, {None})
+        self.assertEqual(who("polar."), {s for n, s in self.people.items() if n != "soir_only"})
+        self.assertEqual(sum(r[0] == self.people["everything"] for r in pooled), 15)
+        g = descend(self.app.store.snapshot(self.people["everything"], AS_OF, strict=False), as_of=AS_OF)
+        for sub, axis, _, js in pooled:
+            if sub == self.people["everything"]:
+                self.assertEqual(json.loads(js), g.get(axis), axis)
+        self.assertEqual(c.execute("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id WHERE a.key LIKE 'polar.%'").fetchone()[0], 0)
 
     def test_the_lines_equal_score_and_the_shares_added_give_its_position(self):
         """Each person's opened view against modules/polar score.py on the answers the home modules hold: each module's current take
@@ -674,6 +687,31 @@ class PolarKinds(TP.SequenceCase):
         self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), [])
         self.assertGreater(c.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % names).fetchone()[0], 20)
         self.assertEqual(equality.problems(c, subjects, AS_OF, keys), {})
+
+    def test_a_store_built_before_the_pooled_positions_is_brought_in_line_by_rebuild_stale(self):
+        """The readings table of an earlier store (built under the registry of group 7) has no pooled row and no w_pooled rows. The
+        registry change marks every subject stale; `rebuild-readings --stale` makes the rows again and v_now equals the opened view."""
+        from uprofile import registry as R
+        self.build()
+        c = self.conn()
+        subjects = sorted(self.people.values())
+        old = copy.deepcopy(R.load_data())      # the registry as group 7 left it: none of the 15 pooled keys
+        gone = {a["key"] for a in old["axes"] if a.get("held") == "pooled"}
+        self.assertEqual(len(gone), 15)
+        old["axes"] = [a for a in old["axes"] if a["key"] not in gone]
+        old["pooled"] = []
+        R.sync(c, data=old)
+        c.execute("DELETE FROM w_pooled")
+        c.execute("UPDATE w_meta SET versions = ?", (readings.versions_text(c),))
+        c.commit()
+        self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), [])
+        self.assertEqual(c.execute("SELECT count(*) FROM v_now WHERE held = 'pooled'").fetchone()[0], 0)
+        R.sync(c)
+        self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), subjects)
+        out = readings.rebuild(c, stale_only=True, as_of=AS_OF)
+        self.assertEqual((out["failed"], out["subjects"]), ({}, len(subjects)))
+        self.assertGreater(c.execute("SELECT count(*) FROM v_now WHERE held = 'pooled'").fetchone()[0], 20)
+        self.assertEqual(equality.problems(c, subjects, AS_OF), {})
 
 
 def without_borderline():

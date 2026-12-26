@@ -266,7 +266,7 @@ class HeldAndPassages(unittest.TestCase):
     table (tests/fixtures/derived_keys_table.json)."""
     TABLE = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "derived_keys_table.json"))["keys"]
     HELD = {"ESSENCE": "stored", "MADE WHERE SPHERES MEET": "stored", "BOOKKEEPING": "stored", "DOUBTFUL": "stored",
-            "WORK OUT AT THE PASSAGE": "passage", "REMOVE": "removed"}
+            "WORK OUT AT THE PASSAGE": "passage", "REMOVE": "removed", "MADE AT THE GATHER": "pooled"}
 
     def test_every_entry_held_as_the_table_says(self):
         held = registry.held(DATA)
@@ -331,8 +331,8 @@ class HeldAndPassages(unittest.TestCase):
         from collections import Counter
         # the audit's 118 / 172 / 71, then T11 (docs/OPEN-ITEMS.md): of the 15 journal counts stored, 2 are worked
         # out and 13 removed; then X13: babylonian.omens held stored; then T8: 7 SOI-R norm keys stored to passage; then X21:
-        # the four Anima / Animus routing answers stored to passage; then group 7: 46 new polar keys held passage
-        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 93, "passage": 230, "removed": 84})
+        # the four Anima / Animus routing answers stored to passage; then group 7: 46 new polar keys held passage; then group 8: the 15 pooled positions held pooled
+        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 93, "passage": 230, "removed": 84, "pooled": 15})
 
 
 class Postgres(unittest.TestCase):

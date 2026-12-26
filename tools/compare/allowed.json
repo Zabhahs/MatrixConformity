@@ -1,5 +1,5 @@
 {
-  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md). The entries marked group 3 were added with group 3 of the Build plan (2026-12-19); those that cite X19 were added to section 10's list the same day, on the precedents X14 and X17 and under X19 itself (docs/OPEN-ITEMS.md), decided by the owner's delegation on 2026-12-19. The entries marked group 4 were added with group 4 of the Build plan (2026-12-20) and cite X19. The entries marked dedupe 1 were added with the first step of the second copies' removal (2026-12-20); they cite X21 (decided by delegation on 2026-12-20 under statement 28 of docs/VISION.md; Q6 is answered by it) and name each key or path. The entries marked group 5 were added with group 5 of the Build plan (2026-12-20); those that cite X19 or X21 were decided by delegation (docs/OPEN-ITEMS.md) and name each key or path. The entries marked group 6 were added with group 6 of the Build plan (2026-12-20); those that cite X19 or X22 were decided by delegation (docs/OPEN-ITEMS.md) and name each key or path. The entries marked group 5b were added with group 5b of the Build plan (2026-12-20); they cite X22 (ii) or X19, decided by delegation (docs/OPEN-ITEMS.md), and name each key or path. The two group 5b entries that set aside a whole object (the export's key_meta and superseded_values) name it under `whole`: the object may go as one only when every leaf it held is named by a removal entry of the output, so a key not named stays a difference (reviewed 2026-12-20). No entry is marked M2: the one difference section 10 lists for it (the jyotish.dasha feed record in a Borderline side block, C25) cannot show, because a Borderline take stores only the feed switches (X24 of docs/OPEN-ITEMS.md). The entries marked group 7 were added with group 7 of the Build plan (2026-12-20): the 46 polar readings (the 6 one-sphere lines of X4 and the 40 shares of T1, decided by delegation, docs/OPEN-ITEMS.md) are new keys held 'passage', so every gather and every opened view shows them as added; each entry names each key. The export's readings block is already set aside by the 0a entry.",
+  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md). The entries marked group 3 were added with group 3 of the Build plan (2026-12-19); those that cite X19 were added to section 10's list the same day, on the precedents X14 and X17 and under X19 itself (docs/OPEN-ITEMS.md), decided by the owner's delegation on 2026-12-19. The entries marked group 4 were added with group 4 of the Build plan (2026-12-20) and cite X19. The entries marked dedupe 1 were added with the first step of the second copies' removal (2026-12-20); they cite X21 (decided by delegation on 2026-12-20 under statement 28 of docs/VISION.md; Q6 is answered by it) and name each key or path. The entries marked group 5 were added with group 5 of the Build plan (2026-12-20); those that cite X19 or X21 were decided by delegation (docs/OPEN-ITEMS.md) and name each key or path. The entries marked group 6 were added with group 6 of the Build plan (2026-12-20); those that cite X19 or X22 were decided by delegation (docs/OPEN-ITEMS.md) and name each key or path. The entries marked group 5b were added with group 5b of the Build plan (2026-12-20); they cite X22 (ii) or X19, decided by delegation (docs/OPEN-ITEMS.md), and name each key or path. The two group 5b entries that set aside a whole object (the export's key_meta and superseded_values) name it under `whole`: the object may go as one only when every leaf it held is named by a removal entry of the output, so a key not named stays a difference (reviewed 2026-12-20). No entry is marked M2: the one difference section 10 lists for it (the jyotish.dasha feed record in a Borderline side block, C25) cannot show, because a Borderline take stores only the feed switches (X24 of docs/OPEN-ITEMS.md). The entries marked group 7 were added with group 7 of the Build plan (2026-12-20): the 46 polar readings (the 6 one-sphere lines of X4 and the 40 shares of T1, decided by delegation, docs/OPEN-ITEMS.md) are new keys held 'passage', so every gather and every opened view shows them as added; each entry names each key. The export's readings block is already set aside by the 0a entry. The entry marked group 8 was added with group 8 of the Build plan (2026-12-26): the 15 pooled polar positions (T1 and T5 of docs/OPEN-ITEMS.md, decided by delegation) are new keys of the gather, held 'pooled' and named one by one; no take holds them, so no readings output shows them.",
   "allowed": [
     {
       "name": "snapshot ids",
@@ -2190,6 +2190,29 @@
       "paths": [
         "*/values/soir.polar.sex",
         "*/history/*/values/soir.polar.sex"
+      ]
+    },
+    {
+      "name": "group 8: the 15 pooled polar positions are added to the gather",
+      "group": "group 8, the pooling: T1 and T5 of docs/OPEN-ITEMS.md, decided by delegation (statement 21). Each position is new: the old build has no polar position, so every gather shows it as added, and nothing a gather already shows changes. They are made at the Yesod gather from the shares that reach it and stored by no take; each key is named.",
+      "kind": "added",
+      "outputs": "*gather",
+      "paths": [
+        "keys/polar.people",
+        "keys/polar.ease",
+        "keys/polar.open",
+        "keys/polar.read",
+        "keys/polar.feel",
+        "keys/polar.bonds",
+        "keys/polar.fits",
+        "keys/polar.self",
+        "keys/polar.mood",
+        "keys/polar.stress",
+        "keys/polar.mind",
+        "keys/polar.heart",
+        "keys/polar.focus",
+        "keys/polar.change",
+        "keys/polar.care"
       ]
     }
   ]
