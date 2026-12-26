@@ -390,9 +390,10 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
     # 2. gates, applied once
     closed = sorted(m for m in set(view["blocks"]) | set(ns_st)
                     if daat.get("clarity.gate." + m) is False)
-    keys, unresolved = {}, []
+    keys, unresolved, withheld = {}, [], {}
     for k, g in relay.items():
         if g.namespace in closed and not g.surround and k not in RAISED_THROUGH_GATES:
+            withheld[k] = g.value   # POOL counts the items of a withheld share as shown, never its answers (X30)
             continue
         keys[k] = g
     notes = list(view["notes"])
@@ -409,14 +410,17 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
                 unresolved.append({"where": "modules.%s" % mod, "key": k,
                                    "reason": "%s is Malkhut's own record; outputs do not read it as a source" % ns})
                 continue
-            if st not in LOWER or ns in closed:
+            if st not in LOWER:
+                continue
+            if ns in closed:
+                withheld[k] = v
                 continue
             km = b["key_meta"].get(k) or {}
             g = stamp(tree, k, v, ns, km.get("observation_id", oid))
             if g:
                 keys[k] = g
     # POOL (resolutions T1, T5): the polar positions made of the shares that arrived after the gates; stored by no take
-    for k, v in pool.pool({k: g.value for k, g in keys.items()}).items():
+    for k, v in pool.pool({k: g.value for k, g in keys.items()}, withheld).items():
         g = stamp(tree, k, v, k.split(".", 1)[0])
         if g:
             keys[k] = g

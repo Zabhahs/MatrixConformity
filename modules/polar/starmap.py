@@ -134,6 +134,7 @@ def build(people, at, previous=None, data=None, generated=False, made_at=None):
             ("colour", _rgb_hex(line_colour(data, colour_line, sc["lines"][colour_line]["position"]))),
             ("confidence", _r(sum(conf) / len(conf), 4) if conf else None), ("fit", sp["fit"]),
             ("lines_placed", sp["lines_placed"]), ("held", held),
+            ("built_without", sorted({m for r in (p.get("gathered") or {}).values() if r["placed"] for m in r.get("missing_sphere") or ()})),
             ("first_print", (ps.get("first_print") or previous["print_id"]) if ps else pid)]))
     return OrderedDict([
         ("print_id", pid), ("as_of", moment), ("made_at", made_at or table.now_iso()),
@@ -151,18 +152,25 @@ def build(people, at, previous=None, data=None, generated=False, made_at=None):
 
 
 # ---- where the people come from -------------------------------------------------------------------------
-def people_from_table(doc):
-    """An explorer export (python3 -m polar table): each person's answers as written there."""
-    return [{"star_id": p["star_id"], "rows": p["answers"]} for p in doc["people"]], bool(doc["export"].get("generated"))
+def people_from_table(doc, at=None):
+    """An explorer export (python3 -m polar table): each person's answers as written there, and the gathered positions of the
+    take in force at `at` (a real person's; the print names the spheres they were built without)."""
+    at = at or doc["export"]["as_of"]
+    def gathered(p):
+        took = [t["gathered"] for t in p["takes"] if t.get("gathered") and t["as_of"] <= at]
+        return took[-1] if took else None
+    return [{"star_id": p["star_id"], "rows": p["answers"], "gathered": gathered(p)} for p in doc["people"]], \
+        bool(doc["export"].get("generated"))
 
 
 def people_from_records(records, at, salt=table.DEFAULT_SALT):
     """People records (table.from_runner_db, from_export_files, synth.population): the visible answers of the
-    sessions finished by the time `at`."""
+    sessions finished by the time `at`, and a real person's gathered positions at the print moment."""
     out = []
     for p in records:
         rows = [a for s in p["sessions"] if table.finished(s, at) for a in s["answers"]]
-        out.append({"star_id": table.star_id(p["person_id"], salt), "rows": rows})
+        out.append({"star_id": table.star_id(p["person_id"], salt), "rows": rows,
+                    "gathered": table.gathered_lines(S.load(), p["snapshot"], print_moment(at)) if p.get("snapshot") else None})
     return out
 
 

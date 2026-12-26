@@ -1149,7 +1149,7 @@ pooled, so the faces stay beside the new value.
    owner's ratification.
 7. **Nothing is stored.** Malkhut reads the positions on Tav, like every other value.
 8. **A closed gate** withholds that sphere's share, by the ruled gate step ("a closed vessel
-   contributes no key"). Whether a position missing a share is shown is the owner's (choice 2).
+   contributes no key"). A position missing a share is placed when the answers that arrived meet the rule (T5, X30).
 9. **Each answer counts once.** A share skips an answer its sphere holds only by pointer (section 1.2).
 
 **The weekly sky print (as ruled, TC3-23).** `polar-axes.md` (h) item 17 plans it "beside the gather
@@ -2097,7 +2097,7 @@ to its whole record. What group 8 must know is in the CHANGELOG block "the essen
 the polar keys (a take with any answer has them, where no other reading could be made, which would have opened a gate and changed the clarity, the scene, the insights
 and the write-up). No polar line or share reaches a person's screen. The comparison passes with 12 entries marked "group 7".
 
-*Group 8, as built (2026-12-26; T1 and T5 of `docs/OPEN-ITEMS.md`, decided by delegation; X26 to X29, decided by delegation on 2026-12-21).* The 15
+*Group 8, as built (2026-12-26; T1 and T5 of `docs/OPEN-ITEMS.md`, decided by delegation; X26 to X29, decided by delegation on 2026-12-21; the count of `shown` corrected on 2026-12-26 by X30).* The 15
 positions that draw on several spheres are pooled at the Yesod gather, at every descent and at every opening, and stored by no take. What was built:
 (1) `modules/descent/pool.py`: `pool(values)` adds, for each of the registry's 15 `pooled` rows, the shares of its line that reached the gather
 (`home.pooled`, which calls `score.line_numbers`; no formula is written again) and returns `polar.<line>`, the line's record plus `pooled_from` (the
@@ -2110,13 +2110,17 @@ Yesod. (3) tree.json: `ruling.namespace_stations.polar`, `ruling.pooled_namespac
 `passage.readings_block` lists the 15 in the export's `readings` block; `query.opened` puts `pooled` beside `modules` in the opened view (not inside
 `open_snapshot`, so no scorer is handed it); migration 4 adds `w_pooled` (one row per subject and key) and a `pooled` branch of `v_now`. (5) X27: PAS
 answers given in a session with no PAS take count in a PAS share; the PAS `polar` reading no longer asks for a take. (6) T5: where a sphere that asks
-on a line has no share, the position is placed if the shares that arrived meet the placement rule, and `missing_sphere` names the sphere. `shown` is the
-sum of the arrived shares' `shown`, so the rule (half of `shown`, never fewer than 3) is read on what arrived. Nothing reaches a person's screen: Da'at's
+on a line has no share, the position is placed if the answers that arrived meet the placement rule, and `missing_sphere` names the sphere. As first built,
+`shown` was the sum of the arrived shares' `shown`; **X30 (step T7, 2026-12-26, decided by delegation) corrected that**: `shown` counts every item the person
+can be shown on the line, whichever sphere asks it and whether or not it sent a share, as `score.py` counts it. A sphere that sent none shows what its items
+show with no answers (`home.share` on its items); a share a closed gate withheld keeps its own `shown`, and its answers are not counted. The gather passes
+the withheld shares to `pool` for that count only. Nothing reaches a person's screen: Da'at's
 `has_data`, the scorers and the scene are untouched, and the comparison shows only the 15 added keys (one entry marked "group 8"). Proven on the
-313-person population (a copy, as of 2026-12-26): every pooled position and number answered equals `score.py` on the same answers (4,371 lines); where every
-asking sphere has a share (3,117) the whole record equals `score.py`'s; in the 1,254 lines where a sphere is missing, the position, `answered`, spread and
-band equal `score.py`'s, and `shown` is smaller in 1,223 of them, which places 351 lines that `score.py` does not place (it counts every item the person
-could be shown, the missing sphere's included) and none the other way. What the next step must know is in the CHANGELOG block "the essence change, group 8".
+313-person population (a copy, as of 2026-12-26): every pooled position and number answered equals `score.py` on the same answers (4,371 lines). Before X30
+the whole record was equal only where every asking sphere had a share (3,117 lines); in the other 1,254 `shown` was smaller in 1,223, which placed 351 lines
+that `score.py` does not place. After X30, with every gate open, the whole record equals `score.py`'s in all 4,371 lines (0 differences). The pooled rows
+kept in `w_pooled` before X30 hold the old count; the text of the 15 axes in `axes.json` was corrected, which moves the registry digest, so every store is
+due for `rebuild-readings --stale` (313 of 313 on the copy). What the next step must know is in the CHANGELOG block "the essence change, group 8".
 
 Borderline comes after groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group
@@ -2132,7 +2136,7 @@ differences listed there and nothing else. A group is done when the comparison i
 From the resolution's "For the owner" (corrected list):
 
 1. Whether the Yesod gather may pool the shares (yes; or no, with A, no positions, or Malkhut). Resolved under statement 21 (T1 of `docs/OPEN-ITEMS.md`, decided by delegation, 2026-12-13): yes; built in group 8 (2026-12-26).
-2. A position when a sphere's share is shut out by a closed gate (placed, marked, or not placed). Resolved under statement 21 (T5 of `docs/OPEN-ITEMS.md`, decided by delegation, 2026-12-13): placed if the shares that arrived meet the rule, and marked `missing_sphere`; built in group 8 (2026-12-26).
+2. A position when a sphere's share is shut out by a closed gate (placed, marked, or not placed). Resolved under statement 21 (T5 of `docs/OPEN-ITEMS.md`, decided by delegation, 2026-12-13): placed if the answers that arrived meet the rule (half of all the items the person can be shown, X30), and marked `missing_sphere`; built in group 8 (2026-12-26); the explorer words the mark "built without X" and the print carries it, in step T7 (2026-12-26).
 3. Other people in the weekly sky print (own positions only, other people by a rule you give, or the
    explorer only).
 4. Decision 4, the inputs below Keter (labelled on Bet and a channel of Tiferet, or left off the paths). Resolved
@@ -2150,7 +2154,7 @@ From the resolution's "For the owner" (corrected list):
    gather. Resolved under statement 21 (T8 of `docs/OPEN-ITEMS.md`, decided by delegation, 2026-12-19): a pointer
    worked out on Tzadi; built with group 3.
 9. The explorer's people: generated people with the library function and real people from their
-   gather; everyone with the library function; or generated people only.
+   gather; everyone with the library function; or generated people only. Resolved under statement 21 (T7 of `docs/OPEN-ITEMS.md`, decided by delegation, 2026-12-13): real people from their own gather, generated people with the library function; built in step T7 (2026-12-26): each take of a real person in the explorer's file carries `gathered`.
 10. A notice: the self-harm flag is worked out once its answers are stored, and always raised.
 
 Also the owner's: the six doubtful keys, left untouched (`derived-keys.md`, "Where 'possible' is

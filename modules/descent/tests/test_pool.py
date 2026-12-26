@@ -47,8 +47,8 @@ class Pool(unittest.TestCase):
         for k, rec in got.items():
             line = k.split(".", 1)[1].upper()
             self.assertEqual((rec["position"], rec["answered"]), (want[line]["position"], want[line]["answered"]), k)
-            if not rec["missing_sphere"]:  # every sphere that asks on the line sent a share: the whole record is score.py's
-                self.assertEqual({f: rec[f] for f in home.LINE_FIELDS if f in rec}, {f: want[line][f] for f in home.LINE_FIELDS if f in want[line]}, k)
+            # no gate is closed (a sphere not taken only shows its items): the whole record is score.py's (X30)
+            self.assertEqual({f: rec[f] for f in home.LINE_FIELDS if f in rec}, {f: want[line][f] for f in home.LINE_FIELDS if f in want[line]}, k)
 
     def test_an_ask_once_answer_is_counted_where_it_was_given(self):
         """QCAE 25 filled from QCAE 24 (the pair qcae24-25 asks once): the pointer is another record's answer, so the share and the
@@ -77,7 +77,8 @@ class Pool(unittest.TestCase):
         self.assertIn("pas", b["missing_sphere"])     # it has no vessel
         self.assertNotIn("raadsr", a["missing_sphere"])
         self.assertLess(b["answered"], a["answered"])
-        # placed on what arrived: the rule is read on the shares that reached the gather (T5)
+        # the withheld sphere's items still count as shown, its answers do not (X30)
+        self.assertEqual(b["shown"], a["shown"])
         self.assertEqual(b["placed"], b["answered"] >= max(-(-b["shown"] // 2), 3))
         for k in both.keys:
             if k.startswith("polar."):

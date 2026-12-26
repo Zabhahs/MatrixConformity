@@ -173,6 +173,19 @@
     };
   }
 
+  // Resolution T7: a real person's line positions are the gathered ones of the take in force at iso (their own descent, with
+  // Da'at's gates; the export's `gathered`). The page's scorer keeps the rest: the answers behind, the sphere and the views.
+  // A line the gather made none of is not placed. Generated people have no gather and are scored here as before.
+  const NONE = { placed: false, position: null, answered: 0, shown: 0, coverage: 0, sd: null, half_width: null, confidence: 0, one_sided: false };
+  function withGathered(raw, sc, iso) {
+    let g = null;
+    (raw.takes || []).forEach((t) => { if (t.gathered && msOf(t.as_of) <= msOf(iso)) g = t.gathered; });
+    if (!g || raw.generated) return sc;
+    const lines = {};
+    Object.keys(sc.lines).forEach((id) => { lines[id] = Object.assign({}, sc.lines[id], g[id] || NONE); });
+    return Object.assign({}, sc, { lines });
+  }
+
   function age(birthMs, atMs) { return birthMs === null ? null : Math.round(((atMs - birthMs) / DAY / 365.2425) * 100) / 100; }
 
   // ---- birth place region from latitude and longitude alone (the export carries no country): coarse boxes
@@ -258,5 +271,5 @@
     return y + "-W" + String(w).padStart(2, "0");
   }
 
-  PX.data = { DAY, isoOf, msOf, endOfDayIso, parseText, readFileChunked, readError, checkDoc, prepPerson, age, catFields, toCSV, isoWeek };
+  PX.data = { DAY, isoOf, msOf, endOfDayIso, parseText, readFileChunked, readError, checkDoc, prepPerson, withGathered, age, catFields, toCSV, isoWeek };
 })(window);

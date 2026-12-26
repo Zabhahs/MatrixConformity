@@ -30,7 +30,7 @@ CHECKS = ("load_from_disk", "switch_groups", "sphere_view", "click_point", "filt
           "reversed_tag", "number_filter_typing", "parallel_poles", "observer_twin", "zoom_and_ticks", "starmap_orientation",
           "compare_stars", "all_lines_group_small", "labels_off_marks", "fit_leaders_and_fade", "legibility", "drop_file",
           "play_to_end", "trails_by_date", "print_with_previous", "near_links_readable", "readout_folds", "look_along_labels",
-          "bar_flags_own_line", "print_matches_cli", "served", "big")
+          "bar_flags_own_line", "gathered_positions", "soir_form", "print_matches_cli", "served", "big")
 
 
 def _node():

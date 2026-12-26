@@ -598,8 +598,9 @@ that reach it (`descent/pool.py`, through `modules/polar` `home.pooled` and `sco
 shares of the profile (`query.opened` gives `pooled` beside `modules`; `open_snapshot` does not, so no scorer is handed one). A position is a
 vector, JSON like the six one-sphere lines: `placed`, `position`, `answered`, `shown`, `coverage`, `sd`, `half_width`, `confidence`,
 `one_sided`, `pooled_from` (the share keys added) and `missing_sphere` (the modules that ask on the line and sent no share; `[]` when none).
-It is made of the shares that arrived: `shown` is the sum of their `shown`, so a line is placed when half of what those spheres could show (never
-fewer than 3) is answered, and `missing_sphere` says which sphere is not in it. No take holds a pooled position, so `w_value` (one row per take)
+The answers are those of the shares that arrived; `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or
+not that sphere sent a share (X30, 2026-12-26: group 8 first counted only the arrived shares' items), so a line is placed when half of all that could be
+shown (never fewer than 3) is answered, as `score.py` places it, and `missing_sphere` says which sphere's answers are not in it. No take holds a pooled position, so `w_value` (one row per take)
 cannot: migration 4 (`0004_pooled.sql`, the one new migration of group 8) adds `w_pooled` (`subject_id`, `axis_id`, `jsn`) and a branch of `v_now`
 for it: `held` is `pooled`, `module` is `polar` (its station is Yesod, its path Tav), and `observation` and `observed_at` are empty, because no
 observation is behind it; `num` and `txt` are empty, as for any vector reading. `v_reading` (one row per take) does not list it. The rebuild
@@ -607,7 +608,7 @@ fills `w_pooled` from the same opened view as every other row, so `v_now` equals
 pooled cells) and `drop-readings` drops the table with the rest. The opened view has no gates (Da'at's clarity is not part of it), so its pooled
 positions are those of a gather with every gate open; a person whose gate Da'at closes sees the gather's, which leave that sphere's share out and
 name it. The 15 are the only rows of `v_now` with `held = 'pooled'`. A store built before has no `w_pooled` rows: the registry digest changed, so
-every subject is due for `rebuild-readings --stale` (`PolarKinds.test_a_store_built_before_the_pooled_positions_is_brought_in_line_by_rebuild_stale`
+every subject is due for `rebuild-readings --stale` (the same again for X30: the text of the 15 axes and of the 40 shares changed, and the count of `shown` in `w_pooled` with it; `PolarKinds.test_a_store_built_before_the_pooled_positions_is_brought_in_line_by_rebuild_stale`
 builds the earlier store under the registry of group 7 and brings it in line). New takes store no pooled key and no share. PAS supplements given in a session with no PAS take count in a PAS share (X27), which `rows_for` attaches to the key
 observation the block stands on, as it does any reading of a block that has no take.
 
@@ -1047,8 +1048,8 @@ GROUP BY axis ORDER BY axis;
 ```
 
 Measured on a copy of the 313-person population (2026-12-26, median of five): SQLite 15.8 ms, PostgreSQL 42.1 ms, the same 21 rows on both. The 15 pooled
-lines, people with the line and placed: bonds 279 / 218, care 279 / 230, change 304 / 264, ease 286 / 238, feel 295 / 278, fits 304 / 278, focus 286 / 281,
-heart 300 / 225, mind 296 / 167, mood 279 / 230, open 303 / 204, people 286 / 260, read 305 / 281, self 279 / 223, stress 290 / 218; mean positions from
+lines, people with the line and placed (after X30 and a rebuild; 3,244 placed, 351 fewer than before it): bonds 279 / 218, care 279 / 212, change 304 / 232, ease 286 / 208, feel 295 / 234, fits 304 / 217, focus 286 / 237,
+heart 300 / 206, mind 296 / 149, mood 279 / 214, open 303 / 204, people 286 / 247, read 305 / 229, self 279 / 223, stress 290 / 214; mean positions from
 -0.546 (mind) to 0.415 (bonds). The six lines are as in question 11. (Plain `LIKE 'polar.%'` instead of the list reads the whole view and took 660 ms on SQLite.)
 
 The same lines, with how many are made without a sphere that asks on them (the `missing_sphere` mark of T5), and how many of those are placed anyway
@@ -1073,7 +1074,7 @@ GROUP BY axis ORDER BY axis;
 ```
 
 Measured on the same copy: SQLite 9.9 ms, PostgreSQL 71.4 ms, the same 15 rows on both. Of the 4,371 pooled rows (306 people), 1,254 are made without a sphere that
-asks on the line and 756 of those are placed anyway; for example `polar.read` 305 people, 281 placed, 132 with a sphere missing, 108 of them placed;
+asks on the line and 405 of those are placed anyway (756 before X30); for example `polar.read` 305 people, 229 placed, 132 with a sphere missing, 56 of them placed;
 `polar.bonds` and `polar.self` 279 people each, 41 with a sphere missing, none placed. The spheres named as missing, counted over the 1,254 rows: RAADS-R 521, PAS 501, Borderline 242, QCAE 200, Anima / Animus 198 (a row can name more than one). The `pooled` rows of `v_now` are those of a gather with every gate open (the opened view has no gates). The mark is not a verdict: a position placed on fewer spheres' answers is placed by the rule of T5, and says which sphere it lacks.
 
 **Not answerable yet.** Three of the fifteen, and one part of question 15:

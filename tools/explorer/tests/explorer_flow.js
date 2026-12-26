@@ -1187,6 +1187,47 @@ checks.bar_flags_own_line = async (browser) => {
   return { ok, detail: { who, bars: bars.slice(0, 6), n: bars.length, errors } };
 };
 
+// resolutions T7 and T5: a real person's line positions are the gathered ones of the take in force at the date (a line the
+// gather made none of is not placed), the person panel words the missing-sphere mark "built without X", and a date before
+// every take leaves the page's own score
+checks.gathered_positions = async (browser) => {
+  const { ctx, page, errors } = await openDisk(browser);
+  const r = await page.evaluate(() => {
+    const S = window.EXPLORER, p = S.people[0], id = S.model.lineIds[0], other = S.model.lineIds[1];
+    p.raw.generated = false;
+    const g = { placed: true, position: 0.5, answered: 4, shown: 9, coverage: 0.4444, sd: 0.1, half_width: 0.2, confidence: 0.35, one_sided: false, missing_sphere: ["pas", "qcae"] };
+    p.raw.takes.forEach((t) => { t.gathered = {}; t.gathered[id] = g; });
+    const sc = { lines: { [id]: { placed: true, position: -0.9 }, [other]: { placed: true, position: 0.9 } } };
+    const early = PX.data.withGathered(p.raw, sc, "1900-01-01T00:00:00Z") === sc;
+    PX.app.setAsOf(S.asOfMs);
+    PX.app.select(p.i, false);
+    return { id, other, early, pos: p.cur.lines[id].position, otherPlaced: p.cur.lines[other].placed, star: (PX.app.starmap(null).stars.find((x) => x.star_id === p.star) || {}).built_without };
+  });
+  await settle(page, 500);
+  const text = await page.evaluate(() => document.querySelector("#tab-person").textContent);
+  await ctx.close();
+  const ok = errors.length === 0 && r.early && r.pos === 0.5 && r.otherPlaced === false && (!r.star || r.star.join() === "pas,qcae") && /built without pas, qcae/.test(text);
+  return { ok, detail: { r, mark: /built without pas, qcae/.test(text), errors } };
+};
+
+// resolution X2: a SOI-R answer marked 5-point is scaled as a 5-point answer (every SEX item answered 5: the top of the 5-point
+// scale, the middle of the 9-point one); the generated population has no 5-point answers, so the page's reading is held here
+checks.soir_form = async (browser) => {
+  const { ctx, page, errors } = await openDisk(browser);
+  const r = await page.evaluate(() => {
+    const S = window.EXPLORER, p = S.people.find((q) => q.raw.answers.some((a) => a.exam === "soir"));
+    const sex = (form) => {
+      const raw = JSON.parse(JSON.stringify(p.raw));
+      raw.answers.forEach((a) => { if (a.exam === "soir") { a.answer = 5; a.skipped = false; if (form) a._meta = { form }; } });
+      const rows = PX.data.prepPerson(S.model, raw, 0).rows;
+      return S.model.score(rows, S.doc.export.as_of, { behind: false, ghosts: false, views: false }).lines.SEX.position;
+    };
+    return { nine: sex(null), five: sex("5-point") };
+  });
+  await ctx.close();
+  return { ok: errors.length === 0 && r.nine === 0 && Math.abs(r.five - 0.7778) < 1e-3, detail: { r, errors } };
+};
+
 // the page's print at the export's date, for the Python side to compare with python3 -m polar starmap
 // (test_explorer_browser.py runs the command line and compares star by star)
 checks.print_matches_cli = async (browser) => {
