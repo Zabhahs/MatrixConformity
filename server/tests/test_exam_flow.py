@@ -399,6 +399,25 @@ class Idempotency(Base):
         self.assertEqual(st, 404)
 
 
+class ProfileReadOnce(unittest.TestCase):
+    """Inside one call that writes answers only the profile values are read once for each account and thread;
+    nothing is kept after the call."""
+
+    def test_one_read_in_a_call_and_none_kept(self):
+        calls = []
+        r = Runner(None, profile_values=lambda aid: calls.append(aid) or {"k": len(calls)})
+        with r._profile_once():
+            self.assertEqual((r.profile_values(1), r.profile_values(1)), ({"k": 1}, {"k": 1}))
+            self.assertEqual(r.profile_values(2), {"k": 2})            # another account has its own read
+            seen = []
+            th = threading.Thread(target=lambda: seen.append(r.profile_values(1)))
+            th.start()
+            th.join()
+            self.assertEqual(seen, [{"k": 3}])                          # another thread reads for itself
+        self.assertEqual(r.profile_values(1), {"k": 4})                 # outside the call: read again
+        self.assertEqual(calls, [1, 2, 1, 1])
+
+
 class Lifecycle(Base):
     def test_write_after_finish_is_409(self):  # 18
         sid = self.new_session(["qcae"])

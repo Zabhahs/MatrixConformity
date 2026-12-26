@@ -301,7 +301,7 @@ The registry tables are synced from `axes.json` on every open; when `axes.json` 
 the same as at the last sync (a hash in `store_meta`, key `registry`), nothing is written, so an open stays
 a few statements on a hosted PostgreSQL. The skip covers the registry rows only: the pivot views keep their own
 hash and are checked on every open, and `registry.SYNC_VERSION` is part of the hash, so a change to the sync's own
-code (raise the number) syncs every store once more. `registry.sync(conn, force=True)` writes regardless. Axis ids never change. A
+code (raise the number) syncs every store once more. The digest and the file reads are kept in the process (3.11). `registry.sync(conn, force=True)` writes regardless. Axis ids never change. A
 level list may only grow at the end, because stored values are level indexes; a sync that would
 reorder levels stops with an error naming the axis.
 
@@ -1082,6 +1082,33 @@ asks on the line and 405 of those are placed anyway (756 before X30); for exampl
 - **Question 12. Which insight rules fire most, and for whom.** The insights are worked out for each request and not stored anywhere. The table holds readings, not the rules that fired. Recording the fired rule ids with each rebuild is a later step.
 - **Question 15, the birth-time uncertainty part.** The minutes of uncertainty are not a reading in the table; the Jyotish take's confidence is derived from them only when they were given. The 313-person population has two charts, so this was not tried.
 - **Question 14. How close a person's own masculine-to-feminine rating is to an observer's (anima_animus.polarity.gap).** No observer answers exist for real people: the observer invitation is not built. The reading is made only where an observer's form was given.
+
+### 3.11 Speed
+
+Where the time goes is not the arithmetic: it is the same work done again. These are the things that are kept, for how
+long, and what makes each one refresh (2026-12-26, `CHANGELOG.md`). Nothing is kept from one request to the next of a person's profile.
+
+| Kept | Where | Until |
+|---|---|---|
+| `registry/axes.json`, `visualizer/schema/profile.schema.json` (`registry.load_data`, `export.load_schema`), as `tree.json` already was | the process | the file's modification time or size changes: the next call reads it again |
+| The PASQ key files (`pas/pasq.py`), the schema's allowed symbols (`pas/observe.py`), the insights rule and lexicon files and the write-up templates (`insights.engine.read_json`) | the process | the same |
+| The registry sync digest (`registry._sync_digest`), for the registry's own loaded objects only | the process | the file, the tree, the item map or `DROP_REMOVED` gives a different object, or `SYNC_VERSION` changes. A registry a caller hands to `sync` is never remembered |
+| The pivot-view SQL (`views.pivot_sql`) | the process | the store's modules or axes differ: it is asked of every store each time and kept for the same rows |
+| The Axis objects of a store (`registry._axis_of`), one for each stored `axis` row | the process | the row's values differ (a row read from the store each open; nothing writes an attribute of an Axis) |
+| The exam runner's profile values (`Runner._profile_once`) | one call that writes answers only (an answer, the export's loop), one thread, one account | the end of that call |
+| A session's frozen question list, parsed (`Runner._seq`) | the process, up to 16 sessions | the session's stored text differs |
+
+A caller must not change what these give: the files and the SQL are shared. A test that wants a changed registry copies it first
+(`copy.deepcopy(registry.load_data())`). A file rewritten with the same size inside the file system's clock tick (a few
+milliseconds) is not seen as changed.
+
+The rest is done once instead of more than once: an answer reads the stored answers once (`Runner.answer` hands them from the
+save to the next question); `App._exam_profile_values` takes one snapshot; `ProfileStore.snapshot` asks a SQLite file whether
+the person is there before it opens the store (no migrations, sync or views to find nothing; PostgreSQL always opens); the polar
+table reads everyone's `subject.*` keys in one query (`v_current` ranks the whole store, so a query for each person read it all
+again each time); `descent/passage.py` copies an opened view with a small copy of dicts, lists and plain values (anything else
+by `copy.deepcopy`); `polar/score.py` makes each view line's items and pulls once. A SQLite store is still opened for each use:
+a kept connection was tried by the audit and not taken (see `CHANGELOG.md`).
 
 ## 4. Ingest
 

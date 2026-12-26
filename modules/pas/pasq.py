@@ -24,9 +24,19 @@ class PasqKeyError(ValueError):
     pass
 
 
+_FILES = {}
+
+
 def _load(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    """A key file, read once per change of the file. Nothing that load_key hands out is changed by its callers
+    (score_primitive, score_basic and from_pasq only read it), so the parsed file is shared."""
+    st = os.stat(path)
+    stamp = (st.st_mtime_ns, st.st_size)
+    got = _FILES.get(path)
+    if got is None or got[0] != stamp:
+        with open(path, encoding="utf-8") as f:
+            got = _FILES[path] = (stamp, json.load(f))
+    return got[1]
 
 
 def from_instrument_format(raw):

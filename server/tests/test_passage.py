@@ -7,6 +7,7 @@ stored value of every reading the take holds. Run from server/: python -m unitte
 import copy
 import json
 import os
+import time
 import unittest
 from unittest import mock
 
@@ -434,6 +435,7 @@ class DaatSessionRecords(AppCase):
 
     def test_a_later_session_is_combined_from_the_records(self):
         s1, _ = self.session(["qcae", "raadsr"])
+        time.sleep(1.1)  # the sessions finish in distinct seconds, as they do for a person (the clock drops microseconds)
         s2, _ = self.session(["anima_animus", "raadsr"])
         st, ex = self.call("GET", "/api/me/export")
         c = ex["profile"]["modules"]["consistency"]

@@ -115,14 +115,14 @@ def _snapshot(path):
             conn.close()
 
 
-def _profile_about(conn, subject):
-    """subject.* keys of one subject from the profile store's v_current: the About-you answers and birth data."""
-    vals = {}
-    for r in conn.execute("SELECT axis, num, txt, json FROM v_current WHERE subject = ? AND axis LIKE 'subject.%'",
-                          (subject,)):
+def _profile_about(conn):
+    """{subject: {axis: value}} of the subject.* keys in the profile store's v_current: the About-you answers and birth
+    data. One query for everyone: v_current ranks every value of the store, so a query for each person read it all again."""
+    out = {}
+    for r in conn.execute("SELECT subject, axis, num, txt, json FROM v_current WHERE axis LIKE 'subject.%'"):
         v = r["txt"] if r["txt"] is not None else (r["num"] if r["num"] is not None else _loads(r["json"]))
-        vals[r["axis"]] = v
-    return vals
+        out.setdefault(r["subject"], {})[r["axis"]] = v
+    return out
 
 
 def from_runner_db(runner_db, profile_db=None):
@@ -137,10 +137,11 @@ def from_runner_db(runner_db, profile_db=None):
 def _people(conn, pconn):
     acols = {r[1] for r in conn.execute("PRAGMA table_info(account)")}
     people = []
+    about = _profile_about(pconn) if pconn else {}
     for acc in conn.execute("SELECT * FROM account ORDER BY id").fetchall():
         acc = dict(acc)
         ay = empty_about_you()
-        prof = _profile_about(pconn, acc["subject_uid"]) if pconn else {}
+        prof = about.get(acc["subject_uid"], {})
         b = conn.execute("SELECT * FROM birth WHERE account_id = ?", (acc["id"],)).fetchone()
         b = dict(b) if b else {}
         ay["birth_date"] = prof.get("subject.birth.date") or b.get("date")

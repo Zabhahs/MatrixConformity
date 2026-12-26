@@ -145,7 +145,7 @@ coverage, sd, half_width, confidence, one_sided; the 15 add `pooled_from` and `m
 file's format name is unchanged: an older file has no `gathered` and is read as before. The snapshot itself is not written to the file.
 
 Sources: the exam runner's SQLite store (`account`, `birth`, `exam_session`, `answer`) and, when
-given, the profile store's `subject.*` keys from `v_current` (birth data, sex at birth, gender
+given, the profile store's `subject.*` keys from `v_current`, read for everyone in one query (birth data, sex at birth, gender
 identity), both read from a private copy so the stores get no lock and no side files; files from
 `GET /api/me/export`; or the generator. About-you: the profile store first, then the runner's `birth`
 table; sex at birth and gender identity fall back to the person's own Anima / Animus routing answers

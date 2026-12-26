@@ -530,3 +530,19 @@ Statement 28 ("Deduplicate - ssot", `docs/VISION.md`), decided by delegation as 
 - [x] Suites: see the CHANGELOG block for the tests changed and added
 - [ ] Part two, a later step: the polar table and explorer read the profile's answers; the runner's 12 copied birth columns; each question's text kept once instead of in every session; the export's runner answers (`exam_sessions`) and its second profile block (`profile_loose`)
 - [x] Not included: what Da'at keeps in the profile stays stored, and Q4 is still the owner's; the runner's answer rows after a finish stay kept and unread (X21 decided this; deleting them cannot be undone)
+
+## 2026-12-26 · efficiency, step 1: one profile read for each answer, settings files read once, one query for the polar table
+
+Statement 30 (`docs/VISION.md`): the time is the same work done again, not the mathematics. No output, stored value, key, format or migration moves.
+
+- [x] One profile read for each answer: `Runner._profile_once` (one call that writes answers only, one thread, one account; dropped at its end), used in `Runner.answer` and the export's loop; `App._exam_profile_values` takes one snapshot; the frozen question list is parsed once (`Runner._seq`, read-only uses only, read through); `Runner.answer` hands the saved answers to the next question (per answer: answers read 2 to 1, snapshots 4 to 1)
+- [x] Settings files read once by the file's stamp: the registry file, the profile schema, the PASQ key files, the schema's allowed symbols, the insights rule and lexicon files, the write-up templates; the sync digest (with `SYNC_VERSION` in the key), the view SQL and the Axis objects remembered for the same inputs; a changed registry file is picked up (`test_registry.SettingsFileRead`)
+- [x] `ProfileStore.snapshot` asks a SQLite file for the person before it opens the store
+- [x] Polar table: one query for everyone's `subject.*` rows; the view lines' items and pulls made once; the 313-person table is byte-equal old to new (72 MB)
+- [x] `descent/passage.py` `_clone` in place of `copy.deepcopy`: the five readings tables equal row by row on the 313-person copy; no shared container in 26,044 copies
+- [x] Two clock gaps in tests (`test_wechsler_keeps_its_modification`, `test_a_later_session_is_combined_from_the_records`), 12 runs each, 12 passes
+- [x] Comparison against 747e637: PASS, 31 tasks, 734 outputs, 0 with differences; `allowed.json` unchanged (142)
+- [x] Whole battery's finish result and the full export byte-equal with a fixed clock, 54a484a against this tree
+- [x] Suites: see the CHANGELOG block (the times before and after are there)
+- [x] Docs: `docs/modules/profile.md` section 3.11 Speed, `docs/modules/server.md`, `docs/modules/polar.md`
+- [ ] Not built: a kept SQLite connection; anything remembered about a person's profile from one request to the next; the decoding of stored answers; a second step changes how the checks are run

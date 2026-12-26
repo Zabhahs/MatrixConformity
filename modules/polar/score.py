@@ -147,6 +147,10 @@ class Data:
             if r["line"]:
                 self.on_line[r["line"]].append(k)
         self.views = V["views"]
+        # each view line's items and pulls depend only on the definitions: made once, not for every take
+        self.view_line_keys = {(v["id"], l["id"]): ([(k["exam"], k["item"]) for k in v["key"] if k["line"] == l["id"]],
+                                                    {(k["exam"], k["item"]): k["pull"] for k in v["key"] if k["line"] == l["id"]})
+                               for v in self.views for l in v["lines"]}
         self.versions = OrderedDict([("lines", L["version"]), ("key", K["version"]), ("rule", self.rule["version"]),
                                      ("frame", self.frame["version"]), ("views", V["version"])])
         self.ideal_lines = set(self.rule["ideal_point"]["applies_to"])
@@ -475,8 +479,7 @@ def score_views(data, latest, forms=None):
     for v in data.views:
         lines = OrderedDict()
         for l in v["lines"]:
-            ks = [(k["exam"], k["item"]) for k in v["key"] if k["line"] == l["id"]]
-            pulls = {(k["exam"], k["item"]): k["pull"] for k in v["key"] if k["line"] == l["id"]}
+            ks, pulls = data.view_line_keys[v["id"], l["id"]]
             lines[l["id"]] = score_items(data, ks, pulls, "signed", latest, forms)
         point = [lines[l["id"]]["position"] for l in v["lines"]]
         out[v["id"]] = OrderedDict([("outside_frame", bool(v.get("outside_frame"))), ("lines", lines),

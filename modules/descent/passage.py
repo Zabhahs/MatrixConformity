@@ -316,6 +316,20 @@ def _answer_sets(module, take, block, as_of):
     return out
 
 
+_PLAIN = (str, int, float, bool, type(None))
+
+
+def _clone(x):
+    """copy.deepcopy for a snapshot's dicts, lists and plain values, without its memo of every object met (several times
+    faster). Two references to one list inside what is copied become two lists; anything not plain goes to deepcopy."""
+    t = type(x)
+    if t is dict:
+        return {k: _clone(v) for k, v in x.items()}
+    if t is list:
+        return [_clone(v) for v in x]
+    return x if t in _PLAIN else copy.deepcopy(x)
+
+
 def essence_of(module, take, block=None, as_of=None, values=None, view=None, history=None, sibling_until=None):
     """The Essence of one take (section 3.1). values: the take's values as the opening reads them (stored keys,
     read forward when the take is older than its keys); default the take's own. sibling_until: the date the answers of a
@@ -331,9 +345,9 @@ def essence_of(module, take, block=None, as_of=None, values=None, view=None, his
                 answers[inst] = rows
                 if sp.get(inst):
                     pointed[inst] = set(sp[inst])
-    ess = Essence(module=module, take=copy.deepcopy(take.get("observation") or {}),
+    ess = Essence(module=module, take=_clone(take.get("observation") or {}),
                   answers=answers, answer_sets=_answer_sets(module, take, block, as_of),
-                  values=vals, extra=copy.deepcopy(take.get("extra") or {}), history=list(history or []))
+                  values=vals, extra=_clone(take.get("extra") or {}), history=list(history or []))
     ess.pointed = pointed
     return ess
 
@@ -739,9 +753,9 @@ def open_snapshot(snapshot, as_of=None, modules=None):
     for m, b in view["blocks"].items():
         if modules is not None and m not in modules:
             continue
-        out[m] = {"observation": copy.deepcopy(b["observation"]), "values": copy.deepcopy(b["values"]),
-                  "key_meta": copy.deepcopy(b["key_meta"]), "history": copy.deepcopy(b["history"]),
-                  "extra": copy.deepcopy(b["extra"])}
+        out[m] = {"observation": _clone(b["observation"]), "values": _clone(b["values"]),
+                  "key_meta": _clone(b["key_meta"]), "history": _clone(b["history"]),
+                  "extra": _clone(b["extra"])}
     return {"as_of": str(view["as_of"]), "snapshot_id": view["snapshot_id"], "subject_id": view["subject_id"],
             "modules": out}
 

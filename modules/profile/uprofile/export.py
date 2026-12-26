@@ -17,6 +17,7 @@ except ImportError:  # run from outside modules/ (mclog.py lives there)
     _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))
     import mclog
 import json
+import os
 import re
 from datetime import datetime, timezone
 
@@ -45,9 +46,18 @@ class ExportError(Exception):
     pass
 
 
+_SCHEMAS = {}
+
+
 def load_schema(path=SCHEMA):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    """The profile schema. Read once per change of the file; callers do not change what they are given."""
+    st = os.stat(path)
+    key = (st.st_mtime_ns, st.st_size)
+    got = _SCHEMAS.get(path)
+    if got is None or got[0] != key:
+        with open(path, encoding="utf-8") as f:
+            got = _SCHEMAS[path] = (key, json.load(f))
+    return got[1]
 
 
 def schema_modules(schema):
