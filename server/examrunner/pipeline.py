@@ -198,9 +198,9 @@ class ProfileStore:
 
     def _ident(self):
         try:
-            return (os.stat(self.path).st_ino,)
+            return (os.stat(adapter.sqlite_path(self.path)).st_ino,)
         except (OSError, ValueError):
-            return ()  # no file yet, or a database URL
+            return ()  # no file yet, or a PostgreSQL URL
 
     def _new_store(self):
         self.connections_opened += 1

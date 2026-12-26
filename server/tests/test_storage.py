@@ -74,6 +74,20 @@ class ProfileStoreFile(unittest.TestCase):
     """The SQLite profile store the server opens for each use."""
     DOC = {"observation": {"observation_id": "o1", "observed_at": "2026-01-01T00:00:00Z"}, "values": {"subject.gender_identity": "woman"}}
 
+    def test_a_deleted_store_file_is_made_again(self):
+        """The migrations and the registry sync run once per store file: a file deleted under a running server gets them again."""
+        for form in ("%s", "sqlite:///%s"):
+            with self.subTest(form):
+                p = os.path.join(H.tempdir(self), "p.sqlite")
+                store = ProfileStore(form % p)
+                store.append("A", "subject", self.DOC)
+                for f in (p, p + "-wal", p + "-shm"):
+                    if os.path.exists(f):
+                        os.remove(f)
+                self.assertIsNone(store.snapshot("A"))
+                store.append("A", "subject", self.DOC)
+                self.assertIsNotNone(store.snapshot("A"))
+
     def test_a_person_is_read_from_the_stores_own_file(self):
         """A directory name with characters a URL gives a meaning to: the store beside it is not read, no stray file is made."""
         d = H.tempdir(self)
