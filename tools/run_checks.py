@@ -14,7 +14,7 @@ import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, te
 
 # name: (directory to run in, start folder, top folder) as in `python3 -m unittest discover -s start -t top`
 PKGS = ("exams consistency insights anima_animus raadsr soir aacs borderline pas qcae descent writeup polar "
-        "intake babylonian jyotish visualizer/resolver visualizer/astrofait").split()
+        "intake babylonian jyotish visualizer/resolver visualizer/astrofait garden").split()
 SUITES = {"server": ("server", "tests", "."), "server-pg": ("server", "tests", ".")}
 SUITES.update({p: ("modules", p + "/tests", ".") for p in PKGS})
 SUITES.update({"profile": ("modules/profile", "uprofile/tests", "."),

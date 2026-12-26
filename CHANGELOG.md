@@ -231,6 +231,20 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
 
 Pull request #8 (draft). Fourteen commits, 5ccca03 to 9aea7ce, all on 2026-12-12. Only three changed a versioned thing.
 
+### 2026-12-26 · track 2, phase 11a: the Tree of Life endpoint and scene data
+Third plan, phase 11a (implementation_plan.md). Decisions S1 to S3 taken by delegation (docs/tracks/track-2.md).
+- New routes `GET /api/me/tree` and `GET /api/me/tree/{station}`: each station's state (dark, kindled, revealed, whole, deepened), stage in words, modules, insights, write-up sections and what would reveal more. Da'at is hidden until two instruments have been compared. No score is in either response.
+- The scene gains `tree` and the style gains `circle`. The four sample scenes were re-resolved: each gained `tree`, `style.circle` and its explain entry, and the hash of the style map changed. No other value moved.
+- `tools/compare/allowed.json`: two entries (the added scene fields; the style map's hash, old to new).
+- New: `server/examrunner/tree.py`, `modules/structure/spheres.py`, `modules/structure/spheres.json`, `server/tests/test_tree.py`. No migration, no registry key, no stored value changes.
+
+### 2026-12-26 · track 2, phase 12 (first part): the garden's data and server side
+Third plan, phase 12. Decisions G1 to G3 taken by delegation (docs/tracks/track-2.md).
+- Migration `0009_garden.sql`: the `login_day` table (one row per account and local day), for SQLite and PostgreSQL. The store bundle carries it.
+- New module `modules/garden/` (the two meters of days and the level; `maxims.json` ships empty for the owner to fill), the map `modules/visualizer/maps/garden.json`, `scene.garden` in the resolver (only when the login days are passed), `GET /api/me/garden`.
+- `tools/compare/allowed.json`: one entry (the served scene carries the garden).
+- Not yet in: the garden drawn in the renderer; the maxim and meters on the Today screen.
+
 ### 2026-12-26 · efficiency, step 1: one profile read for each answer, settings files read once, one query for the polar table
 Statement 30 (docs/VISION.md): "40 minutes is insane ... i want it done NEARLY INSTANTLY ... WITHOUT COMPROMISING QUALITY". The audit found that the time is not the mathematics: it is the same work done again. No take stores anything different, no registry key, stored value, format version or migration moves, and `allowed.json` is unchanged (142 entries).
 - Counts: server tests 253 (252 and `test_exam_flow.ProfileReadOnce`); uprofile tests 129 (128 and `test_registry.SettingsFileRead`); descent 126, polar 98, structure 21, tools/compare tests 13, explorer 8 are as before.
