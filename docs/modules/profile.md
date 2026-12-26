@@ -208,7 +208,7 @@ A module's station and route are read from `modules/structure/tree.json` (`rulin
 
 **Families.** A key the registry does not list, under a known module, is registered when it is
 first stored: from its family when one matches (`borderline.states.*`, `intake.lang.*`,
-`journal.*`, `subject.*`, `clarity.*` …, status `proposed`), else with a type read from the value (status
+`journal.*`, `subject.*`, `clarity.*`, the thematic groups' readings under each module's `groups` …, status `proposed`), else with a type read from the value (status
 `unregistered`). Ingest prints a warning for each. A namespace that is not a module is refused.
 
 **Aliases.** Old names map to the registry's key on ingest. The decisions council's

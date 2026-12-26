@@ -76,6 +76,16 @@ class RegistryData(unittest.TestCase):
             for k in r["requires"]:
                 self.assertTrue(known(k), "rule %s requires %s, not in the registry" % (r["id"], k))
 
+    def test_every_thematic_group_reading_registered(self):
+        """`<module>.groups.<group id>`: a family per module (a band in words), and allowed by the schema."""
+        from uprofile.export import schema_allows
+        fams = {f["pattern"]: f for f in DATA["families"]}
+        for g in load(os.path.join(MODULES, "exams", "groups.json"))["groups"]:
+            key = "%s.groups.%s" % (g["module"], g["id"])
+            self.assertEqual(fams[g["module"] + ".groups.*"]["type"], "text", key)
+            self.assertTrue(schema_allows(SCHEMA, g["module"], key), key)
+            self.assertFalse(schema_allows(SCHEMA, g["module"], key + ".x"), key)
+
     def test_every_sample_key_registered(self):
         for name in ("sample_full.json", "sample_jyotish_only.json", "sample_babylonian_only.json",
                      "sample_babylonian_place.json"):
