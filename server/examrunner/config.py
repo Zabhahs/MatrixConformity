@@ -2,7 +2,7 @@
 import os
 from dataclasses import dataclass, field
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from . import REPO
 # the Babylonian driver as modules/babylonian/build.sh leaves it (the default when it exists)
 BABYLONIAN_DRV = os.path.join(REPO, "modules", "babylonian", "build", "drv_bab")
 

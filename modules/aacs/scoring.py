@@ -6,9 +6,9 @@ least 5 of the 6 are answered.
 """
 import json
 import os
-from datetime import datetime, timezone
 
 import mclog
+import mcobs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORM_PATH = os.path.join(HERE, "..", "instruments", "aacs.json")
@@ -19,7 +19,7 @@ LO, HI = 0, 10
 MIN_ITEMS = 5
 KEY = "aacs.continuum"
 DECIMALS = 4
-SOURCE_FACTOR = {"in_app": 1.0, "transcribed": 0.95, "engine": 1.0, "computed": 1.0, "synthetic": 1.0}
+SOURCE_FACTOR = mcobs.SOURCE_FACTOR
 
 
 class ScoringError(ValueError):
@@ -66,10 +66,6 @@ def continuum(answers):
     return round(sum(answers.values()) / float(len(answers)) / HI, DECIMALS)
 
 
-def _now():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-
-
 @mclog.traced("aacs.score")
 def score(responses, previous=None, observed_at=None, source=None, observation_id=None):
     """responses: {"aacs": {"1": 4, ... | {"answer": 4}}} (exam -> item -> answer; exam-level "_at" and
@@ -90,7 +86,7 @@ def score(responses, previous=None, observed_at=None, source=None, observation_i
         "observation_id": observation_id or meta.get("observation_id") or "obs-aacs-%d" % (len(history) + 1),
         "instrument": INSTRUMENT,
         "instrument_version": INSTRUMENT_VERSION,
-        "observed_at": observed_at or meta.get("observed_at") or block.get("_at") or meta.get("at") or _now(),
+        "observed_at": observed_at or meta.get("observed_at") or block.get("_at") or meta.get("at") or mcobs.now_iso(),
         # the share of the form answered, times the source factor
         "confidence": round(len(answers) / float(len(ITEMS)) * SOURCE_FACTOR[src], DECIMALS),
         "retake_count": meta.get("retake_count", len(history)),

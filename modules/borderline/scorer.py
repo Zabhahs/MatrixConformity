@@ -6,8 +6,8 @@ modules/visualizer/schema/profile.schema.json. Every value is 0-1 unless the coo
 sets another range (then observation.value_range says which).
 """
 import mclog
+import mcobs
 import copy
-import datetime as _dt
 import json
 import os
 import re
@@ -560,8 +560,7 @@ def _score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=Non
         (values if accepts is None or accepts(k) else outside)[k] = v
 
     answered_draft = len(ans)
-    when = observed_at or answers.get("observed_at") or \
-        _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    when = observed_at or answers.get("observed_at") or mcobs.now_iso()
     obs_out = {
         "observation_id": "obs-bl-" + re.sub(r"[^0-9]", "", when)[:14],
         "instrument": "borderline composite",

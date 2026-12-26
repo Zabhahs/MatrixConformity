@@ -25,8 +25,6 @@ from .db import SCHEMA
 from .ingest import BABYLONIAN_CONFIDENCE, SUPERSEDED, join_responses, join_windows, save_snapshot
 from .registry import Registry
 
-OBS_ORDER = ("observation_id", "instrument", "instrument_version", "observed_at", "confidence", "retake_count",
-             "rater", "source", "items_answered", "items_total")
 CONFIDENCE_BASIS = "module default, docs/visualizer/clarity-and-scene.md 2.5"
 # The snapshot format. "2" (docs/design/essence.md section 9): each take, the earlier ones too, carries its
 # `answers` ({instrument: {item: answer}}) and its `extra`; a block carries its sphere's `answer_sets` (role

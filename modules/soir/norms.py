@@ -20,7 +20,7 @@ import json
 import math
 import os
 
-from .scoring import AGGREGATIONS, FACETS, FORMS, TOP
+from .scoring import AGGREGATIONS, FACETS, FORMS
 
 NORMS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "norms.json")
 SEXES = ("male", "female")
@@ -148,11 +148,6 @@ def z(value, aggregation, form, sex, age, key, norms=None):
     """Distance of a score from its group's mean, in SDs."""
     r = cell(form, sex, age, key, norms)
     return (to_item_mean(value, aggregation, key) - r["m"]) / r["sd"]
-
-
-def mean_frac(form, sex, age, key, norms=None):
-    """The group's mean as a fraction of the form's item range: (M - 1) / (top - 1)."""
-    return (cell(form, sex, age, key, norms)["m"] - 1) / float(TOP[form] - 1)
 
 
 def row_sex(values):

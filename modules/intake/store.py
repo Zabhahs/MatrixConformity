@@ -46,8 +46,6 @@ COLS = ("id", "source", "conversation", "identity", "display", "kind", "ts_utc",
         "src_order", "native_id", "reply_native", "react_native", "reaction", "text", "attachments",
         "edited", "unsent", "time_inferred", "thash", "meta")
 
-LOG_FIELDS = ("id", "pos", "conversation", "kind", "ts_utc", "local", "tz", "text", "attachments",
-              "edited", "unsent", "reply_to", "react_to", "reaction", "time_inferred", "meta")
 
 
 class Store:

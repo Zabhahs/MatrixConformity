@@ -42,10 +42,6 @@ def render(sql, dialect="sqlite"):
     return sql
 
 
-def is_url(target):
-    return isinstance(target, str) and re.match(r"^(postgres(ql)?|sqlite)://", target) is not None
-
-
 def dialect_of(target):
     return "postgres" if isinstance(target, str) and re.match(r"^postgres(ql)?://", target) else "sqlite"
 

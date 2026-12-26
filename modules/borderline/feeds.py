@@ -22,7 +22,6 @@ REMOVED = ("soir.behavior", "soir.desire_behavior_gap", "anima_animus.projection
 RECORDED_ONLY = ("jyotish.dasha", "jyotish.sade_sati")
 
 STATES = ("on", "fixed", "off")
-DIMS = ("ei", "rf", "au")
 
 from pas import signals as pas_signals  # noqa: E402  (each signal is its home module's reading)
 from qcae import signals as qcae_signals  # noqa: E402

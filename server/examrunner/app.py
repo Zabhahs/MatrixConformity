@@ -25,16 +25,16 @@ from . import geo as geo_mod
 from . import outputs
 from . import owner
 from .config import Config
+from . import REPO
 from .db import DB, dumps, loads
 from .oidc import OIDC, AuthError
 from .pipeline import BIRTH_KEY_FIELDS, EARLIER_GROUPS, Pipeline, ProfileStore, VERSION_FIELD, group_rows
-from .runner import NotFound, Runner, RunnerError, catalogue, now_iso
+from .runner import TIME_RE, Runner, RunnerError, catalogue, now_iso
 
 MAX_BODY = 256 * 1024
 DEMOGRAPHIC_FIELDS = ("sex_at_birth", "gender_identity")
 # fields of the birth record kept only in the runner's `birth` table (how the place was found, when)
 BIRTH_RECORD_ONLY = ("geocoder", "country_code", "updated_at")
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Served from the same origin as the API (MC_SERVE_UI): the prototype UI and the soul renderer. The
 # URL paths mirror the repository, so the prototype's relative path to the renderer holds.
 STATIC_ROOTS = {"/ui/prototype/": os.path.join(REPO, "ui", "prototype"),
@@ -341,7 +341,7 @@ class App:
         if born > (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=14)).date():
             raise HTTPError(400, "date: a birth date cannot be in the future")
         t = b.get("time")
-        if t is not None and not re.match(r"^\d{2}:\d{2}$", str(t)):
+        if t is not None and not TIME_RE.match(str(t)):
             raise HTTPError(400, "time: HH:MM (local clock at the birth place), or null when unknown")
         fold = b.get("fold")
         if fold is not None and fold not in (0, 1):
@@ -627,15 +627,8 @@ class App:
         a = self.db.one("SELECT subject_uid FROM account WHERE id = ?", (account_id,))
         return a and self.store.snapshot(a["subject_uid"], None, strict=False)
 
-    @staticmethod
-    def _values_of(snap):
-        out = {}
-        for b in (snap or {}).get("modules", {}).values():
-            out.update(b.get("values") or {})
-        return out
-
     def _profile_values(self, account_id):
-        return self._values_of(self._profile_snapshot(account_id))
+        return ProfileStore.values_of(self._profile_snapshot(account_id))
 
     def _exam_reads(self):
         """The profile keys the exam items read to word or skip an item (`fills.by`, `profile_fill.key`,
@@ -656,7 +649,7 @@ class App:
         sphere works out when its vessel is opened (the registry holds it `passage`: the primitive pole a PASQB or a
         pasqbs item is worded from), the opened value. Only the homes of those keys are opened."""
         snap = self._profile_snapshot(account_id)  # one read for both the stored and the opened values
-        out = self._values_of(snap)
+        out = ProfileStore.values_of(snap)
         reg = passage.registry_passages()
         worked = {k for k in self._exam_reads() if reg["held"].get(k) == "passage"}
         homes = {r["home"] for r in reg["passages"] if r["key"] in worked}

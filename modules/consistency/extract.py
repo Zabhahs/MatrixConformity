@@ -10,6 +10,8 @@ import json
 import os
 import re
 
+from soir import scoring as soir_scoring
+
 from . import scales
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -173,8 +175,8 @@ def raadsr_items():
 def soir_items():
     lines = _read(SOIR_DOC)
     out = []
-    facet = {1: "Behavior", 2: "Behavior", 3: "Behavior", 4: "Attitude", 5: "Attitude", 6: "Attitude",
-             7: "Desire", 8: "Desire", 9: "Desire"}
+    facet = {n: k.split(".")[1].capitalize() for k, ns in soir_scoring.FACETS.items() if k != "soir.global"
+             for n in ns}
     for i, ln in enumerate(lines, 1):
         m = re.match(r"^\| (\d) \| (.+?) \| (.+?) \|$", ln)
         if not m:
@@ -184,7 +186,7 @@ def soir_items():
         tf = "the past 12 months" if "past 12 months" in text else "none stated"
         out.append({"exam": "soir", "item": str(n), "text": text, "text_kind": "item wording",
                     "source": f"{SOIR_DOC}:{i}", "response_scale": scales.SCALES[sid].describe(),
-                    "reverse_keyed": n == 6, "scoring": {"subscale": facet[n]}, "time_frame": tf})
+                    "reverse_keyed": n in soir_scoring.REVERSED, "scoring": {"subscale": facet[n]}, "time_frame": tf})
     return out
 
 

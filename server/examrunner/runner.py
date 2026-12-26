@@ -6,11 +6,13 @@ Never a score.
 """
 import contextlib
 import datetime as dt
+import functools
 import json
 import re
 import secrets
 import threading
 
+import mcobs
 from exams import administration, load, load_all
 from exams.loader import exam_ids
 
@@ -56,8 +58,13 @@ class Conflict(RunnerError):
         self.extra = extra
 
 
-def now_iso():
-    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+now_iso = mcobs.now_iso
+
+
+@functools.lru_cache(maxsize=64)
+def _sequence(raw):
+    """A session's frozen sequence, parsed once per stored text. Read only: Runner.sequence() gives a copy."""
+    return loads(raw)
 
 
 def load_decisions(path):
@@ -103,7 +110,6 @@ class Runner:
         self.decisions = decisions
         self._read_profile = profile_values or (lambda account_id: {})  # for `fills` and `prefill`
         self._memo = threading.local()  # the profile values read once inside one `_profile_once` call, for that thread only
-        self._seqs = {}  # session id -> (sequence text, parsed): the frozen sequence, parsed once while its text is the same
         # the session's consistency check as Da'at's session record in the profile (the app's
         # _session_record); without a profile, the session's own stored copy
         self.session_record = session_record or (lambda account_id, row: loads(row["consistency"]))
@@ -128,16 +134,6 @@ class Runner:
             yield
         finally:
             self._memo.values = None
-
-    def _seq(self, row):
-        """The session's frozen sequence, parsed once while its text is the same: for reading only (`sequence` gives a copy)."""
-        text = row["sequence"]
-        got = self._seqs.get(row["id"])
-        if got is None or got[0] != text:
-            if len(self._seqs) > 16:
-                self._seqs.clear()
-            got = self._seqs[row["id"]] = (text, loads(text))
-        return got[1]
 
     # ---- sessions ----------------------------------------------------------------------------
     def create(self, account_id, exams):
@@ -194,7 +190,7 @@ class Runner:
         resolvable and `show_if` met by the answers of items that are themselves on the path. Computed
         from the answers each time, never stored. An item that was answered keeps its place whatever
         the profile says now."""
-        seq = self._seq(row)
+        seq = _sequence(row["sequence"])
         ans = self.answers(row["id"]) if ans is None else ans
         prof = None
         shown = set()
@@ -290,7 +286,7 @@ class Runner:
         ans = self.answers(sid)
         prof = None
         items = []
-        for q in loads(row["sequence"]):
+        for q in _sequence(row["sequence"]):
             if not q["asked"] or q["respondent"] != "subject":
                 continue
             key = (q["exam"], q["item"])
@@ -322,7 +318,7 @@ class Runner:
         row = self.session(account_id, sid)
         exam, item = body.get("exam"), str(body.get("item"))
         if not any(q["exam"] == exam and q["item"] == item and q["asked"] and q["respondent"] == "subject"
-                   for q in loads(row["sequence"])):
+                   for q in _sequence(row["sequence"])):
             raise ItemNotFound("%s.%s is not an item of this session" % (exam, item))
         at = _client_at(body)
         with self.db.lock, self.db.conn.transaction():
@@ -452,7 +448,7 @@ class Runner:
         if row["status"] != "open":
             raise Conflict("this exam session is %s" % row["status"], status=row["status"])
         exam, item = exam, str(item)
-        q = next((x for x in self._seq(row) if x["exam"] == exam and x["item"] == item
+        q = next((x for x in _sequence(row["sequence"]) if x["exam"] == exam and x["item"] == item
                   and x["asked"] and x["respondent"] == "subject"), None)
         if q is None:
             raise ItemNotFound("%s.%s is not a question of this session" % (exam, item))
@@ -573,7 +569,7 @@ class Runner:
                 out.setdefault(e, {})[i] = a
         # items filled from the profile (profile_fill with answer: true) and not answered in the session
         prof = None
-        for q in loads(row["sequence"]):
+        for q in _sequence(row["sequence"]):
             pf = q.get("profile_fill")
             a = ans.get((q["exam"], q["item"]))
             if not (pf and pf.get("answer")) or (a is not None and not a["skipped"]):
@@ -645,7 +641,7 @@ class Runner:
     def consistency_responses(self, account_id, sid):
         """exam -> item -> {answer, at, before_16} of the visible answers, under the consistency registry's ids."""
         row = self.session(account_id, sid)
-        seq = loads(row["sequence"])
+        seq = _sequence(row["sequence"])
         reg = {(q["exam"], q["item"]): q["registry"] for q in seq if q.get("registry")}
         out = {}
         for (e, i), a in self.visible_answers(account_id, row).items():

@@ -26,7 +26,6 @@
     for (k in (G.values || {})) if (k.indexOf(m + ".") === 0 && G.values[k] != null) out[k] = G.values[k];
     return out;
   }
-  function fmt(x, n) { return typeof x === "number" ? x.toFixed(n == null ? 2 : n) : esc(x); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function day(s) { return new Date(s + "T00:00:00Z").getTime(); }
   function iso(t) { return new Date(t).toISOString().slice(0, 10); }

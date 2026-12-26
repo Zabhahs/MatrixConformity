@@ -17,9 +17,11 @@ import uuid
 
 import mclog
 from consistency import check as ccheck
+from borderline.scorer import DRAFT_BLOCKS as BORDERLINE_BLOCKS
 from consistency import readings as creadings
 from consistency.registry import Registry
 from descent import passage
+from pas.supplement import BLOCKS as PAS_SUPPLEMENT_BLOCKS
 from uprofile import adapter
 from uprofile import readings as preadings
 from uprofile import registry as preg
@@ -28,13 +30,11 @@ from uprofile.store import Store
 from .runner import load_decisions, now_iso
 
 WECHSLER_FORMS = {"WAIS": "WAIS", "WAIS-R": "WAIS-R", "WB": "Wechsler-Bellevue", "WB/G": "WB/G"}
-BORDERLINE_BLOCKS = ("dcs", "icd11bp", "bollas")
 # subject.birth.<key> -> the birth record's field
 BIRTH_KEY_FIELDS = {"subject.birth." + k: f for k, f in (
     ("date", "date"), ("time", "time"), ("time_uncertainty_min", "time_uncertainty_min"), ("place", "place_name"),
     ("lat", "lat"), ("lon", "lon"), ("tz", "tz"), ("geonameid", "geonameid"), ("utc", "utc"), ("utc_offset", "utc_offset"),
     ("offset_source", "offset_source"), ("time_check", "time_check"))}
-PAS_SUPPLEMENT_BLOCKS = ("pasqbs", "pasqc")  # scored by modules/pas (supplement.py)
 # Answers a scorer reads from the account's earlier finished sessions when this session has none of them
 # (runner.earlier_answers; each group from its own latest complete set): ptarousal (scored with QCAE), the
 # PAI-BOR items and each Borderline item block (scored with Borderline, which every session may re-score).
@@ -195,10 +195,19 @@ class ProfileStore:
         self._depth = 0
         self.connections_opened = 0   # connections this object made, and uses it served (the tests count them)
         self.opens = 0
+        self._synced = None  # the store file last migrated and synced: done once per file, not per connection
+
+    def _ident(self):
+        try:
+            return (os.stat(self.path).st_ino,)
+        except (OSError, ValueError):
+            return ()  # no file yet, or a database URL
 
     def _new_store(self):
         self.connections_opened += 1
-        return Store(self.path)
+        s = Store(self.path, sync=self._ident() != self._synced)
+        self._synced = self._ident()
+        return s
 
     @contextlib.contextmanager
     def open(self):
@@ -300,6 +309,18 @@ class ProfileStore:
         committed together at the end of the block, or not at all."""
         with self.open() as s, s.transaction():
             yield s
+
+    def values(self, subject):
+        """Every current profile value of the subject, {key: value}."""
+        return self.values_of(self.snapshot(subject, None, strict=False))
+
+    @staticmethod
+    def values_of(snap):
+        """Every current value of a snapshot (or None), {key: value}."""
+        out = {}
+        for b in ((snap or {}).get("modules") or {}).values():
+            out.update(b.get("values") or {})
+        return out
 
     def snapshot(self, subject, as_of=None, strict=False):
         """strict=False keeps keys the schema does not yet admit (the Borderline flags) in `values`,
@@ -637,7 +658,7 @@ class Pipeline:
         if filled.get("raadsr") and any(k.isdigit() for k in filled["raadsr"]):
             jobs.append(("raadsr", lambda: [score_raadsr(raadsr_in, at)]))
         if filled.get("soir"):
-            jobs.append(("soir", lambda: [score_soir(filled, at, self._values(subject))]))
+            jobs.append(("soir", lambda: [score_soir(filled, at, self.store.values(subject))]))
         if filled.get("pasq") or "pasqb" in ans or "pas_wechsler" in ans or pas_supplement_answers(ans):
             jobs.append(("pas", lambda: score_pas(ans, filled, at, self._pas_prior(subject), seq)))
         if "anima_animus" in ans or "type_modes" in ans:
@@ -972,14 +993,6 @@ class Pipeline:
             items.append((k, v, meta))
         return (store or self.store).append_keys(subject, module, items)
 
-    def _values(self, subject):
-        """Every current profile value of the subject, {key: value}."""
-        snap = self.store.snapshot(subject, None, strict=False)
-        out = {}
-        for b in ((snap or {}).get("modules") or {}).values():
-            out.update(b.get("values") or {})
-        return out
-
     def _has(self, subject, module):
         snap = self.store.snapshot(subject, None, strict=False)
         return bool(snap and module in snap.get("modules", {}))
@@ -1141,5 +1154,3 @@ class Pipeline:
             "values": {}})
         return True
 
-    def clear_jyotish(self, subject, reason):
-        return self.clear_chart(subject, "jyotish", reason)

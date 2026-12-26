@@ -93,10 +93,6 @@ def _instrument_format(scale_id, sc, time_frame=None, stem=None):
     return f
 
 
-def _item_options(fmt):
-    return [o["value"] for o in fmt.get("options") or []]
-
-
 # ---------------------------------------------------------------- shared pieces
 
 def _exam(id, title, short, module, registry_exam, sources, blocks, items, formats, **extra):

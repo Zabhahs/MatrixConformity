@@ -1,11 +1,11 @@
 """Scores one administration into the `modules.anima_animus` block of a profile snapshot
 (modules/visualizer/schema/profile.schema.json)."""
 import mclog
-import datetime as dt
+import mcobs
 
 from . import routing, scoring
 from .config import Config
-from .scoring import FIGURES, MODES, OBS, TMF
+from .scoring import FIGURES, MODES, OBS
 
 NS = "anima_animus."
 OTHER_MODULES = ("aacs",)  # exams scored by another module (modules/aacs), skipped in the exam form
@@ -35,10 +35,6 @@ def answers_as_given(data, bank):
 
 def _r(x):
     return None if x is None else round(x, ROUND)
-
-
-def _now():
-    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def _previous_block(prev):
@@ -116,7 +112,7 @@ def score(data, cfg=None, bank=None, previous=None):
 
     v, pol = values_of(inp, ans, observers, cfg, bank, data.get("integration_anchors"))
 
-    observed_at = data.get("observed_at") or _now()
+    observed_at = data.get("observed_at") or mcobs.now_iso()
     source = data.get("source", "in_app")
     self_ids = [i for i in self_allowed if bank.items[i]["profile_key"] != NS + "polarity.observer"]
     answered = sum(1 for i in self_ids if i in ans)
