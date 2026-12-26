@@ -50,6 +50,12 @@ def writeup_screen(doc):
             "vocabulary": doc["vocabulary"]}
 
 
+def readings_block(g, snapshot):
+    """The export's `readings` (docs/design/essence.md section 9): descent.passage.readings_block."""
+    from descent import passage
+    return passage.readings_block(g, snapshot)
+
+
 def profile_screen(snapshot):
     """Which vessels hold something, as of when: no values."""
     if not snapshot:

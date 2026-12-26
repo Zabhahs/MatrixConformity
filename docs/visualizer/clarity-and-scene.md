@@ -202,9 +202,9 @@ F_borderline = C_borderline · mean(F_source(f) over feeds f that are on) · Q_b
 
 From how many channels of OBJECTIVE section 4 each module drives and how much the others read it:
 
-| PAS | Jyotish and Babylonian (shared) | Borderline | Anima / Animus | QCAE | RAADS-R | SOI-R | Journal |
-|---|---|---|---|---|---|---|---|
-| 0.18 | 0.14 | 0.14 | 0.14 | 0.11 | 0.11 | 0.10 | 0.08 |
+| PAS | Jyotish and Babylonian (shared) | Borderline | Anima / Animus | QCAE | RAADS-R | SOI-R | Journal | AACS |
+|---|---|---|---|---|---|---|---|---|
+| 0.173 | 0.134 | 0.134 | 0.134 | 0.106 | 0.106 | 0.096 | 0.077 | 0.04 |
 
 The Babylonian reading has no weight of its own: it shares the Jyotish weight with the Jyotish
 reading in proportion to fidelity (section 2.1). Da'at (`F_daat`, section 3.7.2) uses the same shares.
@@ -212,6 +212,12 @@ reading in proportion to fidelity (section 2.1). Da'at (`F_daat`, section 3.7.2)
 PAS carries texture and form (nine dimensions). Jyotish carries base colour, colour shift, sky and
 metal. Borderline carries rhythm and sound and synthesises the rest. Anima / Animus carries sound
 and the figures. QCAE, RAADS-R and SOI-R each carry one channel. Journal is supporting evidence.
+
+AACS weight 0.04 was set on 2026-12-12 on the owner's instruction (VISION statement 14). The AACS yields
+one dimension (`aacs.continuum`) from six direct questions, a single, direct surface on the
+masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the
+journal's weight and under a third of the Anima / Animus form's. The other eight weights are each
+scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.
 
 ### 2.9 Worked numbers
 
@@ -223,7 +229,7 @@ Computed with the formulas above and the values in `tables`, as of 2026-12-10.
 |---|---|---|---|---|---|
 | Jyotish | 1.0 | 0.393 | 0.5 (no agreement data) | 0.925 | **0.638** |
 
-`F_total = 0.14 · 0.638 = 0.089`. Emergence stage 0, **membrane** (position 0.89, close to
+`F_total = 0.134 · 0.638 = 0.085`. Emergence stage 0, **membrane** (position 0.85, close to
 struggle).
 
 **Case 2: birth data plus QCAE and RAADS-R**, one complete take each (QCAE 2026-11-20, RAADS-R
@@ -238,10 +244,10 @@ struggle).
 Cross-check: QCAE cognitive 56 → (56 − 19) / 57 = 0.649; RAADS-R social relatedness 24 →
 24 / 62 = 0.387, flipped 0.613; A = 1 − |0.649 − 0.613| = 0.964.
 
-`F_total = 0.14 · 0.638 + 0.11 · 0.654 + 0.11 · 0.688 = 0.237`. Stage 1, **struggle**
-(position 1.91). If the Borderline composite is run on these modules (5 of 13 feeds, mean source
+`F_total = 0.134 · 0.638 + 0.106 · 0.654 + 0.106 · 0.688 = 0.228`. Stage 1, **struggle**
+(position 1.85). If the Borderline composite is run on these modules (5 of 13 feeds, mean source
 fidelity 0.662, confidence 0.70): `F_borderline = 0.385 · 0.662 · 0.70 = 0.178`, and
-`F_total = 0.262`, stage 2, **melt**.
+`F_total = 0.252`, stage 2, **melt**.
 
 **Case 3: everything, with retakes** (`sample_full.json`).
 
@@ -256,18 +262,18 @@ fidelity 0.662, confidence 0.70): `F_borderline = 0.385 · 0.662 · 0.70 = 0.178
 | Journal | 0.909 | 1.000 | 0.500 | 0.694 | 0.662 |
 | Borderline | 1.0 | – | – | 0.692 | 0.553 (source mean 0.799) |
 
-`F_total = 0.755`. Stage 4, **figure** (position 4.52). The QCAE / RAADS-R cross-check is counted
+`F_total = 0.725`. Stage 4, **figure** (position 4.37). The QCAE / RAADS-R cross-check is counted
 once (§2.4 amendment): `sample_full.json` carries `consistency.score.qcae` and `.raadsr`, so the
 pair enters only through `A_div`, which lowers K for QCAE (0.843 before) and RAADS-R (0.871 before)
-and the total from 0.757. Values as `python3 -m visualizer.resolver` computes them. Reaching **manifest** (0.85) takes a
+and the total from 0.727. Values as `python3 -m visualizer.resolver` computes them. Reaching **manifest** (0.85) takes a
 further retake of the slow instruments (PAS, Anima / Animus), the Borderline composite retaken,
 or more writing.
 
 The table is `sample_full.json` without its Babylonian reading. The sample now also carries the
 full Babylonian reading of the same birth (the engine's real run, confidence 0.55, F 0.488)
 beside Jyotish; the two complement each other (`tables.shared_weight`), so the birth chart's
-fidelity is `1 - (1 - 0.847)(1 - 0.488) = 0.922` and `F_total = 0.755 + 0.14 · (0.922 - 0.847) =
-0.765`. Jyotish keeps the higher fidelity and draws the sky.
+fidelity is `1 - (1 - 0.847)(1 - 0.488) = 0.922` and `F_total = 0.725 + 0.134 · (0.922 - 0.847) =
+0.735`. Jyotish keeps the higher fidelity and draws the sky.
 
 ### 2.10 What can be computed from the repository today
 
@@ -408,7 +414,7 @@ key in the gather and is listed under `closed`, so no map can read it. Map rules
 the parameters that module would set keep the map's `default`, and each map's defaults are the
 null contribution (weight 0, no shape, no voice), not a typical value.
 
-**The soul with Jyotish only** (`sample_jyotish_only.json`, total 0.089, stage membrane):
+**The soul with Jyotish only** (`sample_jyotish_only.json`, total 0.085, stage membrane):
 
 - **Sky:** present and fairly precise. `sky_detail` 0.51, 2,841 stars, the Kumbha Moon in
   Shatabhisha drawn sharp, the Meena ascendant smeared over 3.8°.
@@ -557,7 +563,7 @@ neutral (a missing value counts as 0.5):
 | `manner.shake_s` | struggle.shake_s × (1.6 − 1.2 · recovery) |
 | `manner.shake_amplitude` | 0.05 + 0.25 · recovery |
 
-Two people with the same fidelity as case 2 (total 0.237):
+Two people with the same fidelity as case 2 (total 0.228):
 
 | | Impatient, forceful, frantic, jolts (0.9, 0.9, 0.2, 0.9) | Patient, hesitant, methodical, gathers (0.2, 0.2, 0.85, 0.1) |
 |---|---|---|
@@ -589,7 +595,7 @@ All of it is in `tables.body` of `maps/clarity.json`.
 | Scheme | Source (lexicon `access`) | Status | Used for |
 |---|---|---|---|
 | Sefirot on the body (Adam Kadmon) | Tikkunei Zohar 17a, second introduction, *Patach Eliyahu* (full text; confirmed "mocha chokhmah", "Binah libba", "Malkhut peh"): Chesed right arm, Gevurah left arm, Tiferet the body, Netzach and Hod the two thighs, Yesod the sign of the covenant, Malkhut the mouth, Chokhmah the brain, Binah the heart; Cordovero, *Pardes Rimonim*. Kircher's figure is replaced (the Lurianic tree, owner decision 1) | sourced | The primary scheme: owners of every zone |
-| Module stations | `docs/audit/tree-of-life.md`: Keter the subject's inputs, Chokhmah Jyotish, Binah PAS, Chesed QCAE, Gevurah RAADS-R, Tiferet Borderline (and the relay), Netzach SOI-R, Hod chat and journal intake (and the text analysis), Yesod Anima / Animus (and the gather), Malkhut the rendered soul, Da'at the consistency check; the Universal Profile is the vessels, not Malkhut | sourced (project) | Maps each sefirah to a module row. The `journal` row is Hod (journal and chat intake); it is named `hod` if the owner accepts `docs/audit/architecture-council/resolution.md` §6 item 6 |
+| Module stations | `docs/audit/tree-of-life.md`: Keter the subject's inputs, Chokhmah Jyotish, Binah PAS, Chesed QCAE, Gevurah RAADS-R, Tiferet Borderline (and the relay), Netzach SOI-R, Hod the Babylonian reading, chat and journal intake (and the text analysis), Yesod Anima / Animus (and the gather), Malkhut the rendered soul, Da'at the consistency check; the Universal Profile is the vessels, not Malkhut | sourced (project) | Maps each sefirah to a module row. The `journal` row is Hod (journal and chat intake); it is named `hod` if the owner accepts `docs/audit/architecture-council/resolution.md` §6 item 6 |
 | Kalapurusha (Jyotish) | Brihat Parashara Hora Shastra ch. 4, the limbs of Kalapurusha (recall): Mesha head, Vrishabha face, Mithuna arms and shoulders, Karka heart, Simha belly, Kanya waist, Tula lower belly, Vrischika genitals, Dhanu thighs, Makara knees, Kumbha calves, Meena feet | sourced | Raises the Jyotish row in the zones its chart occupies (3.7.4) |
 | Zodiacal melothesia | Manilius, *Astronomica* IV (recall) | sourced | Noted alternative, not used (3.7.3) |
 | Planetary organs | Ptolemy, *Tetrabiblos* III.12 (recall): Saturn right ear, spleen, bladder, bones; Jupiter lungs, arteries, seed; Mars left ear, kidneys, veins, genitals; Sun eyes, brain, heart, right side; Venus liver, flesh; Mercury tongue, speech, bile, buttocks; Moon stomach, belly, womb, left side | sourced | Where a planetary or metal glyph is inscribed on the body (3.7.5) |
@@ -598,7 +604,7 @@ All of it is in `tables.body` of `maps/clarity.json`.
 
 Rows are the eight modules plus `daat`, the cross-exam consistency check (`consistency.*`):
 `F_daat = Σ_m W_m · gate_m · K_m`, the importance-weighted consistency ingredient of the modules
-present (case 1 0.070, case 2 0.231, case 3 0.785). `*` is a uniform share over all nine rows.
+present (case 1 0.067, case 2 0.231, case 3 0.785). `*` is a uniform share over all nine rows.
 `dir` is the zone's direction from the body's centre, used to place pushes.
 
 | Zone | Sefirah | Owners | Status | Basis |
@@ -615,10 +621,13 @@ present (case 1 0.070, case 2 0.231, case 3 0.785). `*` is a uniform share over 
 | `belly` | Tiferet into Yesod | borderline 0.5, anima_animus 0.5 | proposed | Between the torso and Yesod on the middle pillar |
 | `loins` | Yesod | anima_animus 1.0 | sourced | *Patach Eliyahu*: Yesod the sign of the covenant |
 | `right_leg` | Netzach | soir 1.0 | sourced | *Patach Eliyahu*: Netzach the right thigh |
-| `left_leg` | Hod | journal 1.0 | sourced | *Patach Eliyahu*: Hod the left thigh |
+| `left_leg` | Hod | journal 1.0 | sourced | *Patach Eliyahu*: Hod the left thigh; the Babylonian reading stands in (row_stand_in) |
 | `tail` | Yesod into Malkhut | anima_animus 0.6, `*` 0.4 | proposed | The base of the spine, where Yesod passes into Malkhut by the channel Tav (path 10); for tails, coils and roots |
 | `feet` | Malkhut | `*` 0.6, soir 0.2, journal 0.2 | proposed | Malkhut the feet on the earth in Adam Kadmon diagrams; Malkhut's aspect toward Netzach and Hod in the union (*Pardes Rimonim* 8:23, confirmed; the Ari tree has no Netzach-Malkhut or Hod-Malkhut path). Fidelity weights delivered through the gather |
 | `envelope` | Binah (the palace) and Malkhut | pas 0.4, `*` 0.6 | proposed | The space and walls around the body: vessel, halo, orbit, flames; Binah is the palace that gives form (audit 1.1) |
+
+`tables.body.row_stand_in`: the Babylonian reading stands in for the `jyotish` row and the `journal`
+row; each row takes the higher fidelity (tree-council-4, TC4-10 as corrected).
 
 Malkhut, the rendered soul, is the whole figure; it shows in the zones as the uniform shares in
 `crown`, `face`, `tail`, `feet` and `envelope`.
@@ -685,11 +694,11 @@ The resolved matrix is published as `clarity.zone_matrix`.
 
 | Zone | 1 Jyotish only | 2 + QCAE, RAADS-R | 3 everything |
 |---|---|---|---|
-| crown | 0.079 | 0.246 | 0.760 |
+| crown | 0.078 | 0.246 | 0.760 |
 | head_right | 0.437 | 0.497 | 0.816 |
 | head_left | 0.028 | 0.088 | 0.761 |
-| face | 0.059 | 0.183 | 0.735 |
-| throat | 0.073 | 0.236 | 0.776 |
+| face | 0.058 | 0.183 | 0.735 |
+| throat | 0.071 | 0.236 | 0.776 |
 | chest | 0.046 | 0.104 | 0.673 |
 | back | 0.028 | 0.303 | 0.715 |
 | right_arm | 0.028 | 0.507 | 0.787 |
@@ -699,9 +708,9 @@ The resolved matrix is published as `clarity.zone_matrix`.
 | right_leg | 0.079 | 0.134 | 0.798 |
 | left_leg | 0.079 | 0.134 | 0.709 |
 | tail | 0.048 | 0.151 | 0.765 |
-| feet | 0.121 | 0.232 | 0.764 |
-| envelope | 0.059 | 0.183 | 0.760 |
-| `F_daat` | 0.070 | 0.231 | 0.785 |
+| feet | 0.120 | 0.232 | 0.764 |
+| envelope | 0.058 | 0.183 | 0.760 |
+| `F_daat` | 0.067 | 0.231 | 0.785 |
 
 Case 1: every zone gets something from Jyotish (at least 0.028); its own Chokhmah zone and the
 zones its chart occupies (feet, legs, crown) get more. Case 2: QCAE and RAADS-R light the arms
@@ -910,7 +919,7 @@ Schema: `modules/visualizer/schema/scene.schema.json`.
   "snapshot_id": "...", "previous_snapshot_id": "...", "as_of": "YYYY-MM-DD",
   "resolved_at": "...", "maps": { "clarity.json": "<hash>", "...": "..." },
   "sky": { }, "metal": { }, "form": { }, "motion": { }, "style": { },
-  "clarity": { "total": 0.755, "curve": 0.961, "emergence": 4.52, "emergence_stage": 4, "emergence_name": "figure", "gate": { }, "...": "..." },
+  "clarity": { "total": 0.725, "curve": 0.934, "emergence": 4.37, "emergence_stage": 4, "emergence_name": "figure", "gate": { }, "...": "..." },
   "explain": { "<ns>.<param>": { "map": "...", "rule": 3, "status": "proposed", "basis": "...", "inputs": [ { "key": "...", "route": [17, 9, 10], "letters": ["Lamed", "Resh", "Tav"], "station": "chesed" } ], "value": 0 } },
   "symbols": [ { "id": "...", "via": { }, "status": "...", "values": { } } ],
   "unresolved": [ { "where": "...", "expression": "...", "reason": "..." } ]

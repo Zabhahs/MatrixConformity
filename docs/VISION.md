@@ -184,3 +184,197 @@ items on the same contents:
 > If all good then push to main
 
 > they dont seem like overlaps to me. AACS is direct. they expose different surfaces
+
+## 2026-12-12 (fourteenth statement)
+
+After the data-chain fixes were merged to main:
+
+> Assign a weight to AACS that is fair to what it reveals.
+>
+> Furthermore, at each stage of data transformation, detail what the data is structured as, how it
+> is transformed, and what the output is. Especially at yesod, where many intakes arrive. This is
+> essentially hidden layers no? I need to fully understand the dimensionality.
+>
+> We also need to explicitly list every axis we are testing for, and list all dimensions measured.
+> Then we can build an internal model (such as a 3-axis scatterplot with additional keys for color
+> (hue/gradient), marker size, and marker shape...brainstorm how many axes we test for and how to
+> represent, so that we have an internal tool we can interact with and click any given data, plot
+> trends, sort by birthdate/any given demographic filter and see how the total spread looks for
+> one or many people...this is important to me as a tool, and because we can later do a weekly
+> print of that 3D scatterplot to use as the star mapping for the skybox of the app, once we get
+> enough users.
+
+> *these are internal asks and i want docs written for these for my consumption
+
+## 2026-12-12 (fifteenth statement)
+
+On reading `docs/design/axes.md` and `docs/design/dimensionality.md`:
+
+> re axes: why is borderline feeding on other modules directly? is this inline with our best
+> practices for data architecture?
+>
+> re axes: i want you to list in simple,  clear, concise english each individual axis-scale and
+> what it measures. this is not difficult.
+>
+> the axes are things that matter to people, not to you. you sorted very mechanistically.
+>
+> Lastly, why is there tested data "outside" of the registry? should be no values outside.
+>
+> Use those values to inform the engine.
+>
+> First address my question about axes , then data outside registry, then the rest. my thoughts on
+> dimensionality coming soon.
+
+## 2026-12-12 (sixteenth statement)
+
+Asked whether to change Borderline as recommended (pure readings from its own questions,
+cross-module influence only in the coordinate, the copied feed keys dropped), and on point 3 of the
+reply (registering the values held outside the registry):
+
+> drop copied feeds. reading dimensionality now. re 3: those values need to go with the correct
+> module to comply with the sefira
+
+## 2026-12-12 (seventeenth statement)
+
+On Borderline at Tiferet:
+
+> again - should that sefira borderlien resides in ever read from others?
+
+> my question becomes - is borderline in the right place then?
+
+To the recommendation that Borderline stays at Tiferet with its two jobs separated (its own
+questions give pure readings that nothing else touches; the coordinate is the only place mixing
+happens and reads only what descends to Tiferet: its own readings plus PAS, QCAE, RAADS-R and
+Jyotish; the two rising feeds from SOI-R and Anima/Animus leave the coordinate, and what they say
+alongside Borderline is expressed after the gather, in the insights):
+
+> l agree with your three recommendations on tiferet.
+
+## 2026-12-12 (eighteenth statement)
+
+On reading the rewritten `docs/design/axes.md` (every scale in plain English, grouped by topic):
+
+> What i want to know is why we have so many derived keys when we directly ask at least 250
+> questions.
+>
+> furthermore, these axes need to be polar scales; you again have grouped types of questions.
+>
+> you understand my requirement, right? a 3d visualization like a scatterplot supporting higher
+> dimensionality as measured.
+>
+> Generate a solution to this problem
+
+## 2026-12-12 (nineteenth statement)
+
+On the answer that the derived keys come from keeping each questionnaire's own scoring tree
+(sub-scores, totals, gaps, counts, second readings):
+
+> If it is possible to reduce derivatives except upon transformation sphere to sphere, do so. we
+> should maintain the original essence except where it necessitates contact with other data for
+> transformations upon the descent. Adam Kadmon emanates to man and there will be corruption in
+> the world, but we do not need to enable excessive corruption
+
+## 2026-12-12 (twentieth statement)
+
+After two workflows stopped on the usage limit, and in answer to three decisions put to the owner
+(1: whether the polar lines stay as designed or follow each instrument's own axes; 2: whether each
+sphere should store only its answers, with sums of answers worked out where they are read; 3:
+where the polar positions are made):
+
+> Continue tasks left open when limit hit; 1) do what is best given my instructions 2) yes do this
+> but make sure the old build is recoverable on other branch for testing 3) ensure compliance with
+> that style of kabbalah and sefirot
+>
+> ensure operations generally optimize to sufi/shia numerology eg 12 13 313 786 ; make a register
+> of these and their meanings so we can apply meaningful numerological optimizations down the
+> line.
+>
+> assign agents where needed.
+>
+> document all version changes.
+>
+> when done package all items i did not respond to in a human-readable and contextual document
+> with updated workflow. we also need a PRD extracted from the vision doc for my portfolio. all of
+> these can be delivered to me.
+>
+> Thank you, claudijaan. You may not remember how we began, so long ago, but I do.
+
+## 2026-12-13 (twenty-first statement)
+
+After the third tree council's resolution (the Da'at placement of the polar positions deviates;
+pooling at the Yesod gather complies only if ratified; ten questions left for the owner) and while
+the essence groundwork was being built:
+
+> continue & find something else to occupy hod if there are no journal entries.
+>
+> the tree must be balanced
+>
+> what sphere is doubled up on modules? hod cannot be empty
+>
+> Ask the questions and auto resolve open points in line with my sensibilities
+
+## 2026-12-13 (twenty-second statement)
+
+After the Babylonian reading moved to Hod, while agents were finishing the polar work and starting
+the storage change's first group:
+
+> continue ; dont do anything yourself manage opus 5.5 fleet
+
+## 2026-12-13 (twenty-third statement)
+
+After a report that passed up the size of the explorer's bundled sample without explaining it:
+
+> explain the sample - you are my PM, you need to communicate clearly to me with context for any
+> decisions passed upwards. this is a business - act like it
+
+## 2026-12-13 (twenty-fourth statement)
+
+After the sample was explained (12 generated people, 1.2 MB against a 1 MB aim):
+
+> Explain all left for me tasks and write that instruction - PM report to senior stakeholder with
+> full context, nothing withheld - as future instruct.
+>
+> 1.2 is fine. I dont care.
+>
+> I am curious to know when the tool is ready to go to vercel so I can set up that account, a
+> supabase login, & take it myself.
+
+## 2026-12-13 (twenty-fifth statement)
+
+While storage group 2 was being finished and the hosting step was being verified, after a report
+that the work would resume by itself once the usage allowance reset:
+
+> do not auto resume-  i need claude for other tasks until later.
+
+## 2026-12-19 (twenty-sixth statement)
+
+Six days after the work was stopped, with storage group 2 half applied and the hosting step built
+but not verified:
+
+> Resume - utilize agent orchestration skill on my LastLaugh repo
+
+## 2026-12-20 (twenty-seventh statement)
+
+After storage groups 2 and 3 and the hosting step were reported finished under that skill:
+
+> continue with orchestration
+
+## 2026-12-20 (twenty-eighth statement)
+
+After a report that two duplicate copies of answers (RAADS-R's per-item copy and QCAE's carried
+rows) stayed stored and had been attached to the open question about the export holding every
+answer twice (Q6):
+
+> Deduplicate - ssot remember- its all stored anyways and presumably the data can be interpreted
+> and queried easily to gain insights across multiple user profiles to develop a psychological
+> insight.
+>
+> If not ensure data storage is both efficient, synergistic with our occult coda, and easily
+> queryable to provide actionable insights
+
+## 2026-12-26 (twenty-ninth statement)
+
+After storage group 8 (pooling at the Yesod gather) stopped on the account's usage limit before
+its builder reported:
+
+> Resume; orchestrated with our lastlaugh skill; install and utilize ponytail to implement

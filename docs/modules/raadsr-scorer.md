@@ -1,5 +1,12 @@
 # RAADS-R scorer
 
+> **2026-12-12, readings as keys** (docs/VISION.md, fifteenth, sixteenth and nineteenth statements).
+> `raadsr.autistic_overlap` (0–1, `modules/raadsr/signals.py`) is a key of the take; Borderline's
+> coordinate reads it from here. `extra.thresholds` is removed: whether a scale is at its published
+> cut is a banding of the scale's own value and is not stored (compare with `key.CUT`). `extra` keeps
+> `items` (per-item points and the answers they score), `cover` (cover answers and the copies of
+> `subject.*` the take was given), `derived`, `missing` and `pending_part_b` (provenance).
+
 Code: `modules/raadsr/` (Python 3 standard library; the tests also use `jsonschema`). It
 scores one RAADS-R administration exactly as `docs/modules/raads-r.md` states the key and
 writes the `raadsr` entry of the Universal Profile
@@ -69,9 +76,10 @@ the consistency module makes therefore enters the score:
   is derived; the item is then listed in `extra.pending_part_b` and its subscale stays out.
 - Any other `ask_once` scale derivation the consistency module writes.
 
-A derived item scores like an answered one. It is marked `derived: true` in `extra.items`,
-listed in `extra.derived` with its source (exam, item, the source answer and, for a split
+A derived item scores like an answered one. The scorer marks it `derived: true` in `extra.items`,
+lists it in `extra.derived` with its source (exam, item, the source answer and, for a split
 response, `before_16`) and overlap id, and counted in `observation.items_derived`.
+A take the exam runner stores since 2026-12-20 (X21) carries neither `extra.items` nor `extra.derived`: the answers are its answer rows (an item answered from another record is a pointer row), and the readings are the same.
 `--no-derive` scores the answers as given.
 
 ### 2.2 Cover fields

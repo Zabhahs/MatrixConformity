@@ -128,8 +128,14 @@ class EndToEnd(unittest.TestCase):
         # the JSON export carries the scores
         st, ex = c("GET", "/api/me/export")
         self.assertEqual(st, 200)
-        self.assertIn("qcae.total", ex["profile"]["modules"]["qcae"]["values"])
-        self.assertIn("jyotish.mahadasha", ex["profile"]["modules"]["jyotish"]["values"])
+        # a QCAE take stores its answers only (group 3): the export's readings block carries the scores, and the removed
+        # qcae.total is nowhere
+        self.assertEqual(ex["profile"]["modules"]["qcae"]["values"], {})
+        self.assertIn("qcae.cognitive", ex["readings"])
+        self.assertNotIn("qcae.total", ex["readings"])
+        # a chart take stores no dated reading (X17 of docs/OPEN-ITEMS.md): the export's readings block gives it
+        self.assertNotIn("jyotish.mahadasha", ex["profile"]["modules"]["jyotish"]["values"])
+        self.assertIn("jyotish.mahadasha", ex["readings"])
         self.assertEqual(len(ex["exam_sessions"][0]["answers"]), 31)
 
 
@@ -310,7 +316,7 @@ class LiveUI(unittest.TestCase):
         st, prof = c("GET", "/api/me/profile")
         self.assertTrue({"qcae", "soir", "subject", "consistency"} <= set(prof["modules"]))
         st, exp = c("GET", "/api/me/export")
-        self.assertIn("soir.global", exp["profile"]["modules"]["soir"]["values"])
+        self.assertIn("soir.global", exp["readings"])  # worked out from the SOI-R answers (group 3)
         st, _ = c("POST", "/api/auth/logout")
         st, _ = c("GET", "/api/me")
         self.assertEqual(st, 401)

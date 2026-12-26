@@ -407,5 +407,23 @@
   "symbols": [],
   "status": "proposed",
   "basis": "docs/OBJECTIVE.md section 5; docs/modules/qcae.md Scoring (range 19-76)"
+ },
+ {
+  "id": "QCAE-PT-UNDER-AROUSAL",
+  "title": "How your perspective taking holds when you are stirred up",
+  "group": "pattern",
+  "modules": ["qcae"],
+  "requires": ["qcae.perspective_taking_stability", "qcae.perspective_taking"],
+  "when": "true",
+  "when_text": "always: the perspective-taking stability reading set beside everyday perspective taking (two of the person's own readings compared; no cut-off)",
+  "strength": "clamp(abs(qcae.perspective_taking_stability - frac(qcae.perspective_taking)), 0, 1) * 0.8 + 0.2",
+  "says": "When you are stirred up, your perspective taking {=if(qcae.perspective_taking_stability < frac(qcae.perspective_taking), 'holds less well than', 'holds as well as, or better than,')} your everyday perspective taking would suggest.",
+  "do": [
+   "{=if(qcae.perspective_taking_stability < frac(qcae.perspective_taking), 'In a heated moment, ask what the other person is feeling before you answer: the skill is there, the heat hides it.', 'Use the steadiness you keep under pressure: in a heated exchange you can be the one who names what each side feels.')}",
+   "Notice which situations stir you most, and try the step above there first."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/instruments/borderline_pas.json block ptarousal (draft; qcae.perspective_taking_stability, proposed scoring); docs/modules/qcae.md (perspective taking); a comparison of two of the person's own readings, no cut-off"
  }
 ]

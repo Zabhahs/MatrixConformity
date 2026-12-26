@@ -12,16 +12,15 @@
     "pas": "pas_stress"
   },
   "feeds_mean": {
-    "note": "The feeds the council's 'feeds' component names, with the signal each is read through. anima_animus.projection and anima_animus.stage are named by the council but no normalisation to 0-1 is defined for them, so they are listed under unnormalised and left out until one is.",
+    "note": "The feeds the council's 'feeds' component names that descend to Tiferet, with the signal each is read through (its home module's key). The council also named soir.desire_behavior_gap, anima_animus.projection and anima_animus.stage; they rise to Tiferet from below and left the coordinate on the owner's ruling (docs/VISION.md, seventeenth statement). The weights in rulings.json are unchanged.",
     "signals": {
       "pas.contact": "pas_contact_instability",
       "pas.compensation": "pas_repression",
       "pas.digit_symbol": "pas_episodic",
       "pas.regression": "pas_regression",
-      "soir.desire_behavior_gap": "soir_gap_abs",
       "qcae.contagion_vs_perspective": "qcae_signature"
     },
-    "unnormalised": ["anima_animus.projection", "anima_animus.stage"]
+    "unnormalised": []
   },
   "central_features_pattern": "central features ([0-9][0-9,\\s]*[0-9])",
   "central_weight_pattern": "c_i\\s*=\\s*([0-9.]+)"

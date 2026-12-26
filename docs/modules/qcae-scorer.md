@@ -1,5 +1,17 @@
 # QCAE scorer (modules/qcae)
 
+> **2026-12-12, readings as keys** (docs/VISION.md, fifteenth, sixteenth and nineteenth statements).
+> `qcae.perspective_taking_stability` is written to `values` (no longer `extra.proposed`), and
+> `qcae.contagion_vs_perspective` (`modules/qcae/signals.py`, 0–1, read by Borderline's coordinate) is
+> a key of the take. `extra.proposed.ptarousal` keeps only how the stability was made (status, basis,
+> items answered). The PT spread across takes is no longer stored (a value made from the module's own
+> earlier values that nothing reads; `scoring.pt_spread` still computes it). `extra.responses` and
+> `extra.ptarousal_responses` stay: they are the answers, which the profile store files as response
+> rows (the standalone CLI path has no other store for them). The exam runner leaves
+> `extra.ptarousal_responses` out of a take that carried the six answers over from an earlier observation
+> (X21, 2026-12-20): `carried_over` names where they are. Where this page says the stability sits
+> under `extra.proposed`, read `values`.
+
 Code: `modules/qcae/` (Python 3 standard library). Tests: `modules/qcae/tests/`.
 Scoring follows [`qcae.md`](qcae.md), which is the source of record. This page describes the
 code. Where the code had to assume something, the assumption is marked **proposed**.

@@ -128,11 +128,14 @@ negative face is showing.
   `docs/instruments/jungian.md` 1.6 compares it with the TMF; whether to keep the TMF in the AACS
   slots with its CC BY attribution, add an AACS-form block, or both, is open (`TODO.md` §3).
 - Normalised `(mean − 1) / 6`, feminine high (`polarity_range` [1, 7], `polarity_feminine_high`).
+- The scale, its sign and the self-rating as the conscious position are settled (T30, by delegation under
+  statement 21, 2026-12-20). The neutral band stays a working value, revisited after the owner's full test
+  (statement 9). The AACS is not the polarity read: statements 11 to 13 adopted it as its own module.
 - Neutral band (proposed): raw mean 3.5-4.5 (0.417-0.583 normalised), parameter
   `anima_animus.polarity.neutral_band_raw`; it affects the compliance read and the write-up only.
 
 The polarity read is taken twice: once rated by the subject and once by an observer. The gap
-between the two is stored as its own value. Routing uses the `presentation` input, not the
+between the two is worked out as its own value when the vessel is opened (since group 4, 2026-12-20). Routing uses the `presentation` input, not the
 polarity read.
 
 The TMF item stems are printed in the article; the observer form is drafted in the instruments document.
@@ -189,6 +192,27 @@ was found under that name.
 - `anima_animus.polarity.self`, `anima_animus.polarity.observer`, `anima_animus.polarity.gap`
 - `anima_animus.type.IS`, `.ES`, `.IN`, `.EN`, `.IT`, `.ET`, `.IF`, `.EF`
 - `anima_animus.type.dominant`, `.auxiliary`, `.inferior`
+- Since 2026-12-12 (docs/VISION.md, fifteenth statement; before, the take's `extra`):
+  `anima_animus.anima.stage_mean.1` … `.stage_mean.4` and `anima_animus.animus.stage_mean.1` …
+  `.stage_mean.4` (the raw 1–5 mean of each stage's items), `anima_animus.anima.face_score` and
+  `anima_animus.animus.face_score` (positive-face mean less negative-face mean, −4…4), and
+  `anima_animus.polarity.observer_scores` (each observer's polarity). The integration value and its
+  components, the routing summaries (eros, compensatory and classical figure, own gender, same-sex,
+  plural) and the type ties are made from other values of the module and are not stored (nineteenth
+  statement). Anima / Animus is no longer a Borderline feed (seventeenth statement).
+- Since 2026-12-20 (group 4 of the essence change, docs/design/essence.md): a new take stores its answers, the
+  four routing answers that are not worked out (`.sex_now`, `.orientation`, `.presentation`,
+  `.partner_presentation`) and no reading. The 34 readings above (figure steps, figure, stages, faces, polarity,
+  type scores and ranks) are worked out when the vessel is opened (`modules/anima_animus/readings.py`); the 13
+  removed keys (`.input.sex_at_birth`, `.input.gender_identity`, the eight stage means, the two face scores and
+  `.polarity.observer_scores`) are no longer stored, and an older take loses them when it is opened. The routing
+  answers "About you" holds (sex at birth and gender identity) are pointers to it, as before. Nothing stored was
+  rewritten.
+- Since X21 (2026-12-20, second copies, part one): the four routing answers have one home, the answer rows (a pointer
+  where "About you" gave the answer). A new take stores no value for them; the reading function makes them again from
+  the rows (`ANSWER_KEYS` in `modules/anima_animus/readings.py`), so every reader finds them as before. A take stored
+  before keeps its values and is read as before. So the sentence above holds for takes written from 2026-12-20 until
+  X21: since X21 a new take stores no routing answer as a value.
 
 ## Symbols
 
@@ -213,3 +237,5 @@ entries are listed by `python3 symbols.py bound anima_animus` (run from `modules
 - **Axes:** the three reads of this document (stage, polarity, type). OBJECTIVE's "carrier" is the
   type read's inferior mode; "integration" is the AIIA frame that organises the stage read, not a
   separate scored axis.
+
+Added on 2026-12-20 (group 7 of the essence change, docs/design/essence.md; resolutions X4 and T1 of docs/OPEN-ITEMS.md, decided by delegation): Anima / Animus works out the three polar lines made of its answers, `anima_animus.polar.mf`, `anima_animus.polar.draw` and `anima_animus.polar.face` (X4; MF is made of the TMF and own-presentation answers and of the AACS answers, so the essence of an Anima / Animus take also holds the latest AACS take's answers: `SIBLING_ANSWERS` in modules/anima_animus/readings.py), and its share of six lines that draw on several spheres: `anima_animus.polar_share.<LINE>` for the lines OPEN, READ, FITS, MIND, HEART and CHANGE (T1, from the type-mode answers). They are made inside Yesod and leave by Tav. Nothing of this is stored by any take: it is worked out when the vessel is opened, by `modules/polar/home.py` (a library over `modules/polar/score.py`), held `passage` in the registry, and leaves by Tav with its other readings. A person's screen shows none of it. A take with no answers of the sphere has none, and an old take (stored before its answers) none. See docs/modules/polar.md and docs/design/polar-axes.md section (g).

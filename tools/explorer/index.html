@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pole Sphere explorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+<header id="top">
+  <h1>Pole Sphere explorer</h1>
+  <span id="source" class="muted">loading…</span>
+  <span id="genBadge" class="badge warn" hidden>generated people, not real</span>
+  <span class="grow"></span>
+  <button id="btnLeft" class="btn small" title="Hide or show the left panel (View, One or many, Channels, Filters)">Left panel</button>
+  <button id="btnRight" class="btn small" title="Hide or show the right panel (Person, Lines, List, Parallel, Legend, Check)">Right panel</button>
+  <label class="btn" title="Open an export written by python3 -m polar table (or synth)">Open file…<input id="file" type="file" accept=".json,.js,application/json" hidden></label>
+  <button id="btnSample" class="btn" title="Load the bundled generated sample">Sample</button>
+  <button id="btnPng" class="btn" title="Save the current view as a PNG image">PNG</button>
+  <button id="btnCsv" class="btn" title="Save the selected people (or, with none selected, everyone shown) as CSV">CSV</button>
+  <button id="btnPrint" class="btn" title="Write the weekly star-map print (starmap format) at the last print moment on or before the as-of date. The run at the fixed weekly time is python3 -m polar starmap --dir, started by a scheduler outside this page">Star map print</button>
+</header>
+
+<div id="main">
+  <aside id="left">
+    <nav id="jump" title="Jump to a section of this panel">
+      <button data-jump="secView">View</button><button data-jump="secMany">1 or many</button><button data-jump="secFilters">Filters</button><button data-jump="chanBlock">Channels</button>
+    </nav>
+    <section id="secView">
+      <h2>View</h2>
+      <div id="groupBtns" class="groupbtns"></div>
+      <div id="viewBtns" class="row wrap"></div>
+      <div id="freePick" class="freepick" hidden></div>
+      <div id="timePick" class="freepick" hidden></div>
+      <p id="viewNote" class="note"></p>
+      <label class="chk"><input type="checkbox" id="optAllLines"> all 21 lines in a group view</label>
+      <div class="row"><button id="btnReset" class="btn small" title="Restore the fixed frame and the default turn">Reset view</button></div>
+      <p class="note">Drag to turn, wheel to zoom toward the mouse, right-drag or ctrl-drag to pan. Double-click a point to turn about it, a line to look along it, empty space to come back to the centre.</p>
+    </section>
+    <section id="secMany">
+      <h2>One or many</h2>
+      <div class="row seg" id="modeBtns">
+        <button data-mode="cloud" class="on">Cloud</button><button data-mode="solo">Solo</button><button data-mode="compare">Compare</button>
+      </div>
+      <p class="note" id="modeNote">Everyone passing the filters. Click a point to select it; shift-click adds it to the compare set (up to 5).</p>
+      <div class="row wrap">
+        <button id="btnMarkA" class="btn small" title="Keep the mean of each line over the people shown now as group marker A">Mark group A</button>
+        <button id="btnMarkB" class="btn small" title="Same, as group marker B">Mark group B</button>
+        <button id="btnMarkClear" class="btn small">Clear markers</button>
+      </div>
+      <div id="markers" class="note"></div>
+    </section>
+    <section id="secFilters">
+      <h2>Filters <button id="btnClearFilters" class="btn small">clear</button></h2>
+      <div id="filters"></div>
+    </section>
+    <section>
+      <details id="chanBlock">
+      <summary><h2>Channels</h2><span class="chsum" id="chanSum"></span></summary>
+      <label class="field">Hue <select id="selHue"></select></label>
+      <label class="field">Size <select id="selSize">
+        <option value="answers">answers behind the point (log)</option>
+        <option value="confidence">confidence</option>
+        <option value="age">age at the as-of date</option>
+        <option value="none">same for everyone</option>
+      </select></label>
+      <label class="field">Shape <select id="selShape"></select></label>
+      <label class="field">Opacity <select id="selOpacity">
+        <option value="auto">confidence (group view) or fit (sphere view)</option>
+        <option value="confidence">confidence of the shown lines</option>
+        <option value="fit">fit (sphere view)</option>
+        <option value="none">same for everyone</option>
+      </select></label>
+      <label class="field">Isolate line <select id="selIsolate"></select></label>
+      <label class="field">Split into panels by <select id="selSplit"></select></label>
+      <label class="chk"><input type="checkbox" id="optTrails" checked> trails for selected people</label>
+      <label class="chk"><input type="checkbox" id="optTrailsAll"> trails for everyone shown (up to 400)</label>
+      <label class="chk"><input type="checkbox" id="optSpikesAll" checked> spikes on everyone at close zoom (up to 400)</label>
+      <label class="chk"><input type="checkbox" id="optGhosts" checked> ghosts for selected people</label>
+      <label class="chk"><input type="checkbox" id="optContext" checked> faint cloud behind Solo and Compare (click to pick)</label>
+      <label class="field">Density haze <select id="selHaze"><option value="auto">when more than 800 are shown</option><option value="on">on</option><option value="off">off</option></select></label>
+      </details>
+    </section>
+  </aside>
+
+  <section id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="ov"></canvas>
+    <div id="readout"></div>
+    <div id="hover" hidden></div>
+    <div id="hint" hidden></div>
+    <div id="msg" hidden></div>
+    <div id="drop" hidden>Drop an export file here</div>
+  </section>
+
+  <aside id="right">
+    <div id="rightGrip" title="Drag to widen or narrow this panel; double-click for its usual width"></div>
+    <nav id="tabs">
+      <button data-tab="person" class="on">Person</button>
+      <button data-tab="lines">Lines</button>
+      <button data-tab="list">List</button>
+      <button data-tab="parallel">Parallel</button>
+      <button data-tab="legend">Legend</button>
+      <button data-tab="check">Check</button>
+    </nav>
+    <div id="tab-person" class="tab on"></div>
+    <div id="tab-lines" class="tab"></div>
+    <div id="tab-list" class="tab"></div>
+    <div id="tab-parallel" class="tab"></div>
+    <div id="tab-legend" class="tab"></div>
+    <div id="tab-check" class="tab"></div>
+  </aside>
+</div>
+
+<footer id="time">
+  <button id="btnPlay" class="btn small" title="Play the as-of date forward, a week at a time">Play</button>
+  <label for="asof">As of</label>
+  <input id="asof" type="range" min="0" max="1" step="1" value="1">
+  <span id="asofLabel" class="mono"></span>
+  <button id="btnNow" class="btn small" title="Back to the export's as-of date">Export date</button>
+  <span id="status" class="muted"></span>
+</footer>
+
+<!-- classic scripts: they work opened from disk (file://) and served over http -->
+<script src="js/glh.js"></script>
+<script src="js/scorer.js"></script>
+<script src="js/data.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/panels.js"></script>
+<script src="explorer.js"></script>
+</body>
+</html>

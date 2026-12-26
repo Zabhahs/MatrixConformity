@@ -9,6 +9,7 @@ cd "$(dirname "$0")"
 python3 -c "import jwt, cryptography, jsonschema, timezonefinder, tzdata" 2>/dev/null \
   || python3 -m pip install -r requirements.txt
 export MC_DATA_DIR="${MC_DATA_DIR:-$PWD/data}"
+export MC_PORT="${MC_PORT:-8750}"  # a PORT left in the shell (container hosts set it) does not move the local app
 export MC_DEV_LOGIN="${MC_DEV_LOGIN:-1}"
 export MC_GUEST_LOGIN="${MC_GUEST_LOGIN:-1}"
 export MC_OWNER_PASS_HASH="${MC_OWNER_PASS_HASH:-$(cat owner_pass_hash.default)}"

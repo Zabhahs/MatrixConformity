@@ -1,0 +1,20 @@
+{
+ "about": "sha256 of each output (json, sorted keys, indent 1) of the commit fc438b1 code on each old store; see make_old_stores.py",
+ "as_of": "2026-12-10",
+ "old_store_before_step": {
+  "current": "0ddd25c66e476804136f9eb3064bc0ff26e1c917405ec9afab490d61c2740f66",
+  "export A": "38a3018596c6f1938b2da372f8262959be8b22979d7fc51194b0bf87b2ee41ca",
+  "export B": "c2a4ac714701f3efd4deeb42c1950ac4a26a3063bed012c3f211067a3d29de99",
+  "export C": "009ad3f51cd97b6966a5a0b819edb42dc48241dc29bc61dbba898e49ee95d2bd",
+  "pivot qcae": "142205da07ea5f5912d8abbbd37a0dba2fc7a01c8e05cc1e118283f3a9f54690",
+  "population qcae.cognitive": "44a165cd1a49ab64ea7a479603514870e458b8c17610f06222c1118c15e02e28"
+ },
+ "old_store_old_build": {
+  "current": "3b1d851b6de41a8673fb65103909703915d6658ab37adcc0e2e57e428d5ce502",
+  "export A": "839225631375ad7dbe607d6a4645718a0de966c344c627a5fcb6d31e8cff1160",
+  "export B": "1c533780968675721d61fb83293e0411f31fb2d91b63382784e1291e7abc8243",
+  "export C": "721243616590dec01ef6df6681f9c6fea11ec41550c836783db0ecb551fd1055",
+  "pivot qcae": "e773d1aef6fbd3e96baf81fc75df91f9a8b627f16a69483ca3bb971adb6b961d",
+  "population qcae.cognitive": "44a165cd1a49ab64ea7a479603514870e458b8c17610f06222c1118c15e02e28"
+ }
+}

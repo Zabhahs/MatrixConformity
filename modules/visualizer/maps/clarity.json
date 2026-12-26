@@ -1076,7 +1076,7 @@
         "clarity.gate.aacs": "coverage('aacs') > 0"
       },
       "status": "proposed",
-      "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. It has an importance weight of 0 in tables.importance_weights and is not in clarity.total until the owner gives it one, so adding it moves no other vessel's clarity."
+      "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged."
     },
     {
       "when": "true",
@@ -1095,20 +1095,22 @@
       "when": "true",
       "set": {
         "clarity.components.borderline.coverage": "coverage('borderline')",
+        "clarity.components.borderline.retakes": "retakes('borderline')",
+        "clarity.components.borderline.consistency": "consistency('borderline')",
         "clarity.components.borderline.confidence": "confidence('borderline')",
         "clarity.borderline": "fidelity('borderline')",
         "clarity.gate.borderline": "coverage('borderline') > 0"
       },
       "status": "proposed",
-      "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate."
+      "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own."
     },
     {
       "when": "true",
       "set": {
-        "clarity.total": "0.18*clarity.pas + 0.14*chart_fidelity() + 0.14*clarity.borderline + 0.14*clarity.anima_animus + 0.11*clarity.qcae + 0.11*clarity.raadsr + 0.10*clarity.soir + 0.08*clarity.journal"
+        "clarity.total": "0.173*clarity.pas + 0.134*chart_fidelity() + 0.134*clarity.borderline + 0.134*clarity.anima_animus + 0.106*clarity.qcae + 0.106*clarity.raadsr + 0.096*clarity.soir + 0.077*clarity.journal + 0.04*clarity.aacs"
       },
       "status": "proposed",
-      "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other (tables.shared_weight): the birth-chart weight (0.14) multiplies chart_fidelity() = 1 - (1 - f_j)(1 - f_b), so a profile with both readings has a higher birth-chart fidelity than either alone, and a single reading keeps its own."
+      "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The AACS has weight 0.04 (set on 2026-12-12 on the owner's instruction, VISION statement 14): it yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's, and the other eight weights are each scaled by 0.96 so the total stays 1 with their proportions unchanged. The Jyotish and Babylonian readings complement each other (tables.shared_weight): the birth-chart weight (0.134) multiplies chart_fidelity() = 1 - (1 - f_j)(1 - f_b), so a profile with both readings has a higher birth-chart fidelity than either alone, and a single reading keeps its own."
     },
     {
       "when": "true",
@@ -1343,15 +1345,15 @@
       "borderline"
     ],
     "importance_weights": {
-      "pas": 0.18,
-      "jyotish": 0.14,
-      "borderline": 0.14,
-      "anima_animus": 0.14,
-      "qcae": 0.11,
-      "raadsr": 0.11,
-      "soir": 0.1,
-      "journal": 0.08,
-      "aacs": 0.0
+      "pas": 0.173,
+      "jyotish": 0.134,
+      "borderline": 0.134,
+      "anima_animus": 0.134,
+      "qcae": 0.106,
+      "raadsr": 0.106,
+      "soir": 0.096,
+      "journal": 0.077,
+      "aacs": 0.04
     },
     "shared_weight": {
       "modules": [
@@ -1360,7 +1362,7 @@
       ],
       "weight_of": "jyotish",
       "status": "proposed",
-      "basis": "implementation_plan.md D7: the Babylonian reading complements the Jyotish one rather than replacing it, and both read the same birth. The owner's ruling: complement, higher fidelity. The birth chart's fidelity is the complementary combination 1 - (1 - f_j)(1 - f_b): with one reading it is that reading's fidelity, with both it is higher than either. The birth-chart (Chokhmah) weight of importance_weights.jyotish multiplies it in clarity.total; in Da'at's consistency sum the two readings split that weight in proportion to their fidelity."
+      "basis": "implementation_plan.md D7: the Babylonian reading complements the Jyotish one rather than replacing it, and both read the same birth. The owner's ruling: complement, higher fidelity. The birth chart's fidelity is the complementary combination 1 - (1 - f_j)(1 - f_b): with one reading it is that reading's fidelity, with both it is higher than either. The birth-chart weight of importance_weights.jyotish multiplies it in clarity.total; in Da'at's consistency sum the two readings split that weight in proportion to their fidelity."
     },
     "ingredient_weights": {
       "retakes": 0.3,
@@ -1520,60 +1522,6 @@
           "anima_animus.type.IF",
           "anima_animus.type.EF"
         ]
-      }
-    },
-    "borderline_feeds": {
-      "pas.contact": {
-        "source": "pas",
-        "timing": false
-      },
-      "pas.compensation": {
-        "source": "pas",
-        "timing": false
-      },
-      "pas.digit_symbol": {
-        "source": "pas",
-        "timing": false
-      },
-      "pas.regression": {
-        "source": "pas",
-        "timing": false
-      },
-      "soir.behavior": {
-        "source": "soir",
-        "timing": false
-      },
-      "soir.desire_behavior_gap": {
-        "source": "soir",
-        "timing": false
-      },
-      "raadsr.social_relatedness": {
-        "source": "raadsr",
-        "timing": false
-      },
-      "raadsr.sensory_motor": {
-        "source": "raadsr",
-        "timing": false
-      },
-      "qcae.contagion_vs_perspective": {
-        "source": "qcae",
-        "timing": false
-      },
-      "anima_animus.projection": {
-        "source": "anima_animus",
-        "timing": false
-      },
-      "anima_animus.stage": {
-        "source": "anima_animus",
-        "timing": false
-      },
-      "jyotish.dasha": {
-        "source": "jyotish",
-        "timing": true
-      },
-      "jyotish.sade_sati": {
-        "source": "jyotish",
-        "timing": true
       }
     },
     "cross_checks": [
@@ -1890,6 +1838,9 @@
       "row_stand_in": {
         "jyotish": [
           "babylonian"
+        ],
+        "journal": [
+          "babylonian"
         ]
       },
       "zone_defs": {
@@ -1917,7 +1868,7 @@
             "jyotish": 1.0
           },
           "status": "sourced",
-          "basis": "Chokhmah, right brain on the Adam Kadmon figure (access recall); Chokhmah = Jyotish in the audit."
+          "basis": "Chokhmah, right brain on the Adam Kadmon figure (access recall); Chokhmah = Jyotish in the audit. The Babylonian reading still stands in for the Jyotish row, as the backup chart (row_stand_in; tree-council-4, TC4-10 as corrected)."
         },
         "head_left": {
           "dir": [
@@ -2065,7 +2016,7 @@
             "journal": 1.0
           },
           "status": "sourced",
-          "basis": "Hod, left thigh (Patach Eliyahu; access recall); Hod = journal and chat intake."
+          "basis": "Hod, left thigh (Patach Eliyahu; access recall); Hod = journal and chat intake. The Babylonian reading stands in for the journal row (row_stand_in; tree-council-4, TC4-10)."
         },
         "tail": {
           "dir": [

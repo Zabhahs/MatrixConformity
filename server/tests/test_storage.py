@@ -118,6 +118,7 @@ class OwnerPassphrase(unittest.TestCase):
         self.assertEqual(start["owner_hash_source"], "generated")
 
 
+@unittest.skipIf(H.PG_ALL, "the SQLite backup command, on SQLite files")
 class BackupRestore(unittest.TestCase):
     def run_cli(self, env, *args):
         r = subprocess.run([sys.executable, "-m", "examrunner"] + list(args), cwd=H.SERVER, env=env,
@@ -164,7 +165,7 @@ class EndToEndPostgres(test_e2e.EndToEnd):
         cls.dbname = "examrunner_test_%s" % uuid.uuid4().hex[:10]
         with psycopg.connect(PG, autocommit=True) as c:
             c.execute('CREATE DATABASE "%s"' % cls.dbname)
-        url = "%s/%s" % (PG.rsplit("/", 1)[0], cls.dbname)
+        url = H.pg_url(PG, cls.dbname)  # keeps ?sslmode=... when the server URL has it
         orig = H.config
 
         def config(tmp, **kw):

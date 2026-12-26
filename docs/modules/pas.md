@@ -324,6 +324,31 @@ For each of `pas.ei`, `pas.rf`, `pas.au`: `primitive` (pole and strength), `comp
 (u+, u, c, c+), `modification` (u+, u, c, c+). Plus `pas.digit_symbol`, `pas.normal_level`
 and the full PAS formula string.
 
+Since 2026-12-12 (docs/VISION.md, fifteenth and sixteenth statements) the PAS take also carries:
+
+- the direct readings that were in its `extra`: `pas.ei.first_pole_share`, `pas.rf.first_pole_share`,
+  `pas.au.first_pole_share`, `pas.hl.first_pole_share` (PASQ Primitive), `pas.ei.compensation_scaled`,
+  `pas.rf.compensation_scaled`, `pas.au.compensation_scaled` (PASQ Basic, 0–12),
+  `pas.ei.modification_score`, `pas.rf.modification_score`, `pas.au.modification_score` (pasqc, 0–1),
+  `pas.ei.awareness`, `pas.rf.awareness`, `pas.au.awareness`, `pas.ei.defended_tension`,
+  `pas.rf.defended_tension`, `pas.au.defended_tension` (pasqbs, 0–1);
+- the 0–1 readings Borderline's coordinate reads as its PAS feeds, computed here at Binah
+  (`modules/pas/signals.py`, proposed weights): `pas.contact_instability`, `pas.repression`,
+  `pas.episodic`, `pas.regression`, `pas.stress`.
+
+The NL formula's working and each subtest's deviation from the rounded NL are not stored (nineteenth
+statement: steps inside the module that nothing downstream reads).
+
+Since 2026-12-20 (groups 5 and 5b of the build plan, `docs/design/essence.md`) a new take stores the answers and none of its
+readings: not the 16 direct readings listed above (they are removed keys: nothing reads them), and not the 21 others, which are worked
+out when the take is opened (`work_out` in modules/pas/readings.py, a replay of every PAS take and answer set). Group 5 left 19 of the 21 stored
+on the take; group 5b (X22 of `docs/OPEN-ITEMS.md`, decided by delegation) took them out, with the key observations a PASQ part or
+a supplement folded into a take would have given, and the key metadata they carried. One thing is still stored: a session that
+gives the supplements and no PAS take (the `borderline_pas` exam on its own) stores 12 of the readings as key observations, as the
+scorer made them (the Contact bands, the compensation states, the Contact stability, the formula and the signals made from
+them); the passages rows of those 12 are marked `kept_stored` in the registry, with the reason. With no take, they are all the profile's
+PAS block has: the block's observation, from which the clarity reads its confidence, is the latest of them.
+
 ## Decisions council rulings (proposed)
 
 `docs/audit/decisions-council/resolution.md` §6 and `rulings.json` `keys.pas`; proposed until the owner ratifies them.
@@ -336,3 +361,5 @@ and the full PAS formula string.
   `half_up`).
 - **`pas.digit_symbol`:** the chart notation `l+`, `l`, `m`, `h`, `h+` (Table 2 / Table 1 rows).
   The prose names u / c are display aliases and are never stored.
+
+Added on 2026-12-20 (group 7 of the essence change, docs/design/essence.md; resolutions X4 and T1 of docs/OPEN-ITEMS.md, decided by delegation): PAS works out its share of each of the 15 polar lines that draw on several spheres: 15 keys `pas.polar_share.<LINE>` (PEOPLE, EASE, OPEN, READ, FEEL, BONDS, FITS, SELF, MOOD, STRESS, MIND, HEART, FOCUS, CHANGE, CARE), each six numbers (`pull_sum`, `answered`, `shown`, `pull_square_sum`, `toward_a`, `toward_b`) from the PASQ, PASQB and supplement answers. Like every PAS reading it is made from the replay: the latest answer to each question over every PAS take and supplement set. A session that gives the supplements and no PAS take has a share too (X27 of docs/OPEN-ITEMS.md, decided by delegation, built in group 8: an answer given counts once on its line wherever it was given); the profile attaches it to the key observation the block stands on. Nothing of this is stored by any take: it is worked out when the vessel is opened, by `modules/polar/home.py` (a library over `modules/polar/score.py`), held `passage` in the registry, and leaves on this sphere's first channel with its other readings. A person's screen shows none of it. A take with no answers of the sphere has none, and an old take (stored before its answers) none. See docs/modules/polar.md and docs/design/polar-axes.md section (g).

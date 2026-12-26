@@ -101,6 +101,25 @@
         "saturn_status_now": "setting (2nd)"
       }
     },
+    "subject": {
+      "observation": {
+        "observation_id": "obs-subject-1",
+        "instrument": "birth data (PUT /api/me/birth)",
+        "observed_at": "2026-12-10T00:00:00Z",
+        "confidence": 1.0,
+        "retake_count": 0,
+        "rater": "self",
+        "source": "in_app"
+      },
+      "values": {
+        "subject.birth.date": "1990-01-01",
+        "subject.birth.time": "12:00",
+        "subject.birth.tz": "America/Los_Angeles",
+        "subject.birth.lat": 47.6,
+        "subject.birth.lon": -122.3,
+        "subject.birth.utc": "1990-01-01T20:00Z"
+      }
+    },
     "symbol": {
       "observation": {
         "observation_id": "obs-symbol-2026-12-10",

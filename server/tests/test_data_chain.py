@@ -40,6 +40,14 @@ class DataChain(unittest.TestCase):
         self.assertEqual(st, 200, ex)
         return ex["profile"]["modules"]
 
+    def opened(self, module):
+        """A module's values as its readers get them: the export's profile opened by the gather's as-of view
+        (descent/passage.py open_take works out the readings a take no longer stores, Build plan group 1)."""
+        from descent import as_of_view
+        st, ex = self.call("GET", "/api/me/export")
+        self.assertEqual(st, 200, ex)
+        return as_of_view(ex["profile_loose"])["blocks"][module]["values"]
+
     def answer_all(self, sid, answer=pick, skip=lambda q: False):
         st, nxt = self.call("GET", "/api/exam-sessions/%s/next" % sid)
         n = 0
@@ -56,13 +64,16 @@ class DataChain(unittest.TestCase):
     # ---- 1: a Borderline re-score keeps the item-derived values ----------------------------------------
     def test_borderline_rescore_keeps_item_parts(self):
         self.run_session(["borderline_pas"])
-        before = {k: v for k, v in self.mods()["borderline"]["values"].items() if k.startswith(ITEM_PARTS)}
+        # the readings of a Borderline take are worked out when it is opened (Build plan group 6: the take stores none), so
+        # the item-derived values are read from the opened view; the removed icd11 and Bollas total keys are not shown
+        before = {k: v for k, v in self.opened("borderline").items() if k.startswith(ITEM_PARTS)}
         self.assertIsNotNone(before.get("borderline.dsm.1"))
+        self.assertEqual({k for k in self.mods()["borderline"]["values"] if k.startswith(ITEM_PARTS)}, set())  # stored: none
         sid, _, fin = self.run_session(["qcae"])
         self.assertIn("borderline", fin["scored_modules"])  # re-scored (borderline_auto)
         bl = self.mods()["borderline"]
         self.assertEqual(bl["observation"]["observation_id"], "borderline-" + sid)
-        after = {k: v for k, v in bl["values"].items() if k.startswith(ITEM_PARTS)}
+        after = {k: v for k, v in self.opened("borderline").items() if k.startswith(ITEM_PARTS)}
         self.assertEqual(after, before)
 
     # ---- 2: consistency combines the sessions; an explanation does not re-date a session ----------------
@@ -75,11 +86,13 @@ class DataChain(unittest.TestCase):
                 return "now_and_young"
             return pick(q, n)
         sid_a, _, fin_a = self.run_session(["anima_animus", "raadsr"], contradict)
-        va = self.mods()["consistency"]["values"]
+        # since group 1 the combined take stores the comparisons, divergences and ask-once record; the scores and
+        # counts are worked out from them when the vessel is opened
+        va = self.opened("consistency")
         self.assertIsNotNone(va.get("consistency.score.raadsr"))
         self.assertIsNotNone(va.get("consistency.score.anima_animus"))
         self.run_session(["soir"])
-        vb = self.mods()["consistency"]["values"]
+        vb = self.opened("consistency")
         for e in ("raadsr", "anima_animus"):  # a later session that did not compare them leaves them
             self.assertEqual(vb.get("consistency.score." + e), va["consistency.score." + e], e)
         self.assertIsNotNone(vb.get("consistency.score.soir"))
@@ -90,7 +103,7 @@ class DataChain(unittest.TestCase):
         f = fin_a["follow_ups"][0]
         st, out = self.call("POST", "/api/exam-sessions/%s/explanations" % sid_a, {"id": f["id"], "text": "It changed."})
         self.assertEqual(st, 200, out)
-        vc = self.mods()["consistency"]["values"]
+        vc = self.opened("consistency")
         self.assertEqual(vc.get("consistency.score.soir"), vb["consistency.score.soir"])
         self.assertEqual(next(d for d in vc["consistency.divergences"] if d["id"] == f["id"])["explanation"],
                          "It changed.")
@@ -99,8 +112,11 @@ class DataChain(unittest.TestCase):
     # ---- 4: earlier answers come from finished sessions; a newer partial set does not hide a complete one --
     def test_earlier_answers_only_from_finished_complete_sets(self):
         sid_a, _, _ = self.run_session(["paibor"], lambda q, n: int(q["item"]) % 4)
-        total = self.mods()["borderline"]["values"]["borderline.paibor.total"]
-        self.assertIsNotNone(total)
+        # the PAI-BOR's raw total is a removed key (nothing reads it, group 6): the 24 features, worked out from the
+        # answers as given, say what was carried over
+        feats = lambda v: {k: x for k, x in v.items() if k.startswith("borderline.features.")}
+        total = feats(self.opened("borderline"))
+        self.assertEqual(len(total), 24)
         # an abandoned session with one PAI-BOR item answered (still open)
         st, xs = self.call("POST", "/api/exam-sessions", {"exams": ["paibor"]})
         self.call("PUT", "/api/exam-sessions/%s/answers/paibor/1" % xs["session_id"], {"answer": 3})
@@ -110,8 +126,9 @@ class DataChain(unittest.TestCase):
         st, fin = self.call("POST", "/api/exam-sessions/%s/finish" % xs["session_id"])
         self.assertEqual(st, 200, fin)
         self.run_session(["qcae"])  # re-scores Borderline from the earlier answers
-        v = self.mods()["borderline"]["values"]
-        self.assertEqual(v["borderline.paibor.total"], total)
+        v = self.opened("borderline")
+        self.assertEqual(feats(v), total)
+        self.assertNotIn("borderline.paibor.total", v)
         groups = (("paibor", ("",)),)
         got = self.app.runner.earlier_answers(self.aid(), "xs-none", groups)
         self.assertEqual(len(got["paibor"]), 24)
@@ -196,7 +213,7 @@ class DataChain(unittest.TestCase):
     # ---- 14: pasqbs is scored with the pole the subject saw --------------------------------------------------
     def test_pasqbs_scored_with_the_pole_shown(self):
         self.run_session(["pasq"])
-        prim = {d: self.mods()["pas"]["values"].get("pas.%s.primitive" % d) for d in ("ei", "rf", "au")}
+        prim = {d: self.opened("pas").get("pas.%s.primitive" % d) for d in ("ei", "rf", "au")}  # a take stores none (group 5b)
         self.assertTrue(all(prim.values()), prim)
         st, xs = self.call("POST", "/api/exam-sessions", {"exams": ["borderline_pas"]})
         sid = xs["session_id"]
@@ -206,7 +223,7 @@ class DataChain(unittest.TestCase):
         self.app.store.append_keys(self.uid(), "pas", [("pas.ei.primitive", other, {
             "observation_id": "t-flip", "observed_at": self.clock(), "rater": "self", "source": "in_app",
             "instrument": "test"})])
-        self.assertEqual(self.mods()["pas"]["values"]["pas.ei.primitive"], other)  # the profile's pole changed
+        self.assertEqual(self.opened("pas")["pas.ei.primitive"], other)  # the profile's pole changed
         import pas.observe
         seen, real = [], pas.observe.score
 

@@ -261,7 +261,7 @@ Time cells in generic sources: epoch seconds / milliseconds / microseconds, ISO-
 | `mine --name N -o FILE [-n N \| --minutes T] [--scope …] [--format text\|jsonl]` | every flag of a name with its context window, one file |
 | `export-analysis (--synth NAME\|PATH \| --log SPEAKER.jsonl [--actor-name A]) -o DIR [--only-actor A] [--budget 235000] [--day-offset 5] [--seed 0] [--sample N] [--entry-breaks space\|slash\|pipe]` | analysis reader chunks + manifest |
 | `stats [--source S]` | records, kinds, conversations, speakers per source; flags; actors |
-| `stats --journal [--source S] [--actor A]` | the `journal.*` profile per writer (§9.7) |
+| `stats --journal [--source S] [--actor A] [--entries]` | the `journal.*` profile per writer (§9.7); `--entries` adds the entries the profile store keeps |
 
 Examples:
 
@@ -460,6 +460,23 @@ writer (the actor when mapped, else `<source>:<identity>`):
 
 Words are runs of letters/digits (`\w+`, with internal apostrophes and hyphens), counted per line
 after the `> ` markers are removed.
+
+**What the profile keeps (2026-12-13, decided by delegation, T11 of `docs/OPEN-ITEMS.md`; group 1 of
+`docs/design/essence.md`'s build plan).** The entries themselves are Hod's essence. `stats --journal --entries`
+adds each writer's entries to its profile block (`entries`: text, title, UTC and local time, epoch, whether the
+time was inferred, source, conversation, and the number of quoted paragraphs when there are any). The profile
+store (`python3 -m uprofile ingest`) keeps them as answer rows of the journal take, instrument `journal`, codes
+`<n>.<field>`, and keeps no count. When the vessel is opened, `modules/intake/readings.py` works out
+`journal.entries_count`, `journal.words` and `journal.span_days` from them (`journal_counts`, the same code
+`stats --journal` reports with). The other 16 counts are not kept, because nothing reads them; `stats
+--journal` still reports them. A stats document without `entries` keeps the three counts that are read. A take
+stored before this keeps its counts; the opening drops the 16 that nothing reads. Each journal and chat intake
+take records `readings_version` "1", the version of `modules/intake/readings.py` it was made under.
+
+The chat intake's manifest (`intake.*`, §3.5): the store keeps `intake.messages`, `intake.coverage`,
+`intake.chunks_total`, `intake.actors`, `intake.first_day` and `intake.last_day`. `intake.span_days` is no
+longer stored; it is worked out from the first and last day when the vessel is opened. The chat messages are
+not kept in the profile: the manifest the store reads carries counts and chunk files, not the messages.
 
 ### 9.8 Examples
 

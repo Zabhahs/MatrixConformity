@@ -38,8 +38,8 @@ wordings are proposed in `docs/research/aacs/proposed-form.md`, awaiting the own
 From `modules/`:
 
 ```
-python -m exams build            # regenerate defs/*.json from the sources
-python -m exams build --check    # exit 1 and list the exams whose defs/ file is out of date
+python -m exams build            # regenerate defs/*.json and the profile registry's items.json
+python -m exams build --check    # exit 1 and list the files that are out of date
 python -m exams validate         # schema and cross-reference checks on every definition
 python -m exams list
 python -m exams show soir
@@ -56,6 +56,11 @@ from exams.loader import items_in_order
 
 Rebuild after any source above changes. `validate` reports a registry-backed item whose
 wording, reverse key, options or scale no longer matches the registry.
+
+The build also writes `modules/profile/uprofile/registry/items.json` from the definitions: the one list of
+every answer the profile can store, with the sphere each answer is filed under and the readings made from it
+(`docs/design/essence.md` section 4.3). It reads the axis registry's `passages` rows for those readings, so
+rebuild after they change too.
 
 ## Format (`exam-definition/1`)
 

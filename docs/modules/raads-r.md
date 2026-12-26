@@ -186,3 +186,23 @@ A total of 65 or greater is consistent with a clinical diagnosis of ASD; 64 or l
 
 `raadsr.social_relatedness`, `raadsr.circumscribed_interests`, `raadsr.language`,
 `raadsr.sensory_motor`, `raadsr.total`
+
+`raadsr.autistic_overlap` (0–1, proposed, `modules/raadsr/signals.py`): the mean of social relatedness and
+sensory-motor, each 0.5 at its published cut point and linear to its maximum. It was Borderline's feed
+signal and the key `borderline.states.autistic_overlap`; it is RAADS-R's own reading at Gevurah since
+2026-12-12 (docs/VISION.md, sixteenth and seventeenth statements), and Borderline's coordinate reads it from
+here. Whether each scale is at its cut point is not stored (nineteenth statement); a reader compares the
+score with the cut points in modules/raadsr/key.py (CUT).
+
+**What a new take stores (2026-12-19, docs/design/essence.md, Build plan group 3).** The 80 answers as answer rows
+(with the "before 16" part; the cover's gender and age as pointers to the answers they were filled from), the cover
+fields and the other bookkeeping in the side block, and `readings_version` (the version of modules/raadsr/readings.py).
+No `raadsr.*` value: the six readings are worked out by `work_out` in modules/raadsr/readings.py when the vessel is
+opened. The side block no longer keeps `items` (a second copy of the 80 answers, with their points) or `derived` (the items
+answered from other records, each again with its source): since 2026-12-20 (X21, statement 28) the exam runner leaves
+them out when the answer rows give every item the same option, and a derived item is then a pointer row that holds
+its source. Where the rows cannot be shown to give the same answers, the copy stays. The cover fields stay in the side
+block (they have no answer row). A take stored before keeps its stored readings, reads its answers from `items` and opens
+exactly as before.
+
+Added on 2026-12-20 (group 7 of the essence change, docs/design/essence.md; resolutions X4 and T1 of docs/OPEN-ITEMS.md, decided by delegation): RAADS-R works out the two polar lines made of its answers alone, `raadsr.polar.senses` and `raadsr.polar.manner` (X4; each the record of the line: placed, position, answered, shown, coverage, sd, half_width, confidence, one_sided), and its share of eight lines that draw on several spheres: `raadsr.polar_share.<LINE>` for the lines PEOPLE, EASE, OPEN, READ, FEEL, FITS, FOCUS and CHANGE (T1). An item answered from another record (ask once) is held by pointer, and is counted in the sphere where it was given, not in this share. Nothing of this is stored by any take: it is worked out when the vessel is opened, by `modules/polar/home.py` (a library over `modules/polar/score.py`), held `passage` in the registry, and leaves on this sphere's first channel with its other readings. A person's screen shows none of it. A take with no answers of the sphere has none, and an old take (stored before its answers) none. See docs/modules/polar.md and docs/design/polar-axes.md section (g).

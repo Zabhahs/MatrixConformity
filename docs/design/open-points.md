@@ -164,15 +164,16 @@ and store questions. None blocks the phases above, but L1 and L4 touch the score
 ## 6. Gaps
 
 ### In what is built
-- Not run against PostgreSQL (there was none in the build environment). SQLite passes.
+- PostgreSQL: run on a local PostgreSQL 16.15 server (2026-12-13); every server and profile test passes
+  with the stores on it, and on SQLite. Not run against Supabase itself (`docs/DEPLOY.md`).
 - Not tried on a real phone or with a real screen reader; checked in headless Chromium and by
   reading the markup.
 - If a phone's browser never gives back a lost graphics context, the Redraw button cannot revive
   the soul; the app would have to remount it. Not built.
 - The app does not notice changes made on another device until it is reopened or brought back to
   the front.
-- The Docker image builds neither ephemeris driver (`TODO.md` §6). Phase 3 must fix this for the
-  proof of concept.
+- The Docker image builds both ephemeris drivers and the headless Astrolog (since 2026-12-13, built and run
+  locally; `docs/DEPLOY.md`).
 - Sign-in tokens last 30 days and are never renewed, and no time zone is stored for a user, so
   "today" is UTC. Both are in phase 4.
 - The birth record keeps no history and no source for the time. Phase 5.
