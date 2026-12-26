@@ -903,5 +903,77 @@
   },
   "status": "proposed",
   "basis": "lexicon senex binding (jyotish.mahadasha Saturn); docs/OBJECTIVE.md 2.7 (cognitive-affective split readings)"
+ },
+ {
+  "id": "X-DESIRE-AHEAD-CLOSENESS",
+  "title": "Holding back from sex, beside difficulty with closeness",
+  "group": "relationship",
+  "modules": ["soir", "borderline"],
+  "requires": ["soir.desire", "soir.behavior", "borderline.features.3", "borderline.features.6", "borderline.features.8", "borderline.features.9", "borderline.features.12", "borderline.features.15", "borderline.features.16", "borderline.features.20"],
+  "when": "soir.desire > soir.behavior",
+  "when_text": "SOI-R desire above behaviour (a comparison of the person's two facets; no cut-off), with the Borderline interpersonal features answered",
+  "strength": "clamp(mean(soir_frac(soir.desire) - soir_frac(soir.behavior), mean(borderline.features.3, borderline.features.6, borderline.features.8, borderline.features.9, borderline.features.12, borderline.features.15, borderline.features.16, borderline.features.20)), 0, 1) * 0.8 + 0.2",
+  "says": "Your desire for sex without commitment runs ahead of what you act on, and your borderline answers describe difficulty with closeness. Read the two together: holding back can be part of how closeness is kept at a distance, not only a matter of choice.",
+  "do": [
+   "Notice whether the times you hold back are the times someone is getting close.",
+   "If they are, talk about the closeness first; the desire may follow once it feels safer."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/VISION.md, seventeenth statement: SOI-R no longer alters a Borderline reading (it was folded into the interpersonal deficit as sexual avoidance); what it says beside Borderline is said here, after the gather; docs/modules/borderline.md section 7 (the gap read as avoidance of sex); interpersonal features grouping in modules/borderline/data/params.json"
+ },
+ {
+  "id": "X-BEHAVIOR-AHEAD-IMPULSE",
+  "title": "Sex that runs ahead of desire, beside your impulsivity answers",
+  "group": "relationship",
+  "modules": ["soir", "borderline"],
+  "requires": ["soir.desire", "soir.behavior", "borderline.dsm.1", "borderline.dsm.2", "borderline.dsm.3", "borderline.dsm.4", "borderline.dsm.5", "borderline.dsm.6", "borderline.dsm.7", "borderline.dsm.8", "borderline.dsm.9"],
+  "when": "soir.behavior > soir.desire and argmax(borderline.dsm.1, borderline.dsm.2, borderline.dsm.3, borderline.dsm.4, borderline.dsm.5, borderline.dsm.6, borderline.dsm.7, borderline.dsm.8, borderline.dsm.9) != 4",
+  "when_text": "SOI-R behaviour above desire, and impulsivity (DSM criterion four) is not the strongest criterion (X-BEHAVIOR-AHEAD-CRITERION-4 covers that case); comparisons only, no cut-off",
+  "strength": "clamp(mean(soir_frac(soir.behavior) - soir_frac(soir.desire), frac(borderline.dsm.4)), 0, 1) * 0.8 + 0.2",
+  "says": "Your sexual behaviour runs ahead of your own desire. Impulsivity is not your strongest borderline criterion, so read the two side by side rather than as one: in sex, something other than impulse may be at work.",
+  "do": [
+   "After the next encounter, write down what you wanted from it besides sex.",
+   "If it was reassurance or escape, find one other way to get that and try it first."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/VISION.md, seventeenth statement: criterion four is what the person answered, with no SOI-R blend; the SOI-R sex area is set beside it here, after the gather, instead of blended into it; docs/modules/borderline.md section 7"
+ },
+ {
+  "id": "X-POLARITY-GAP-CLOSENESS",
+  "title": "How you and others see your masculine and feminine side, beside closeness",
+  "group": "relationship",
+  "modules": ["anima_animus", "borderline"],
+  "requires": ["anima_animus.polarity.gap", "borderline.features.3", "borderline.features.6", "borderline.features.8", "borderline.features.9", "borderline.features.12", "borderline.features.15", "borderline.features.16", "borderline.features.20"],
+  "when": "true",
+  "when_text": "always, with an observer's polarity rating and the Borderline interpersonal features answered: a reading set beside another, no cut-off",
+  "strength": "clamp(mean(abs(anima_animus.polarity.gap) / polarity_span(), mean(borderline.features.3, borderline.features.6, borderline.features.8, borderline.features.9, borderline.features.12, borderline.features.15, borderline.features.16, borderline.features.20)), 0, 1) * 0.8 + 0.2",
+  "says": "Your Anima / Animus readings set how you see your own masculine and feminine side beside how someone close to you sees it, and your borderline answers describe how closeness goes for you. The further apart the two views, the more of what you meet in a partner may be your own figure, seen outside.",
+  "do": [
+   "When a partner suddenly seems wonderful or impossible, ask which of your own qualities you might be seeing in them.",
+   "Ask the person who rated you which of your sides they see most, and compare it with your own view."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/VISION.md, seventeenth statement: the Anima / Animus projection feed left Borderline and is read beside it here, after the gather; docs/modules/anima-animus.md (the self-observer polarity gap read as projection); interpersonal features grouping in modules/borderline/data/params.json"
+ },
+ {
+  "id": "X-FIRST-STAGE-IDENTITY",
+  "title": "A figure at its first stage, beside a shifting sense of self",
+  "group": "pattern",
+  "modules": ["anima_animus", "borderline"],
+  "requires": ["anima_animus.figure.operative", "borderline.features.2", "borderline.features.5", "borderline.features.11", "borderline.features.19"],
+  "when": "stage_top(if(anima_animus.figure.operative == 'animus', 'animus', 'anima')) == 1",
+  "when_text": "the operative figure's stage spread weighs most on its first stage (its largest share; no cut-off), with the Borderline self-identity features answered",
+  "strength": "clamp(mean(borderline.features.2, borderline.features.5, borderline.features.11, borderline.features.19), 0, 1) * 0.8 + 0.2",
+  "says": "Your contrasexual figure weighs most on its first, bodily and immediate stage, and your borderline answers describe a sense of self that shifts. Read together: a figure still at its first stage can ask a partner to supply what the self has not yet settled.",
+  "do": [
+   "Notice when you take your sense of who you are from the person you are with.",
+   "Pick one thing you do for yourself alone each week, and keep it whoever you are with."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/VISION.md, seventeenth statement: the Anima / Animus stage feed left Borderline and is read beside it here, after the gather; docs/modules/anima-animus.md (the stages); self-identity features grouping in modules/borderline/data/params.json"
  }
 ]

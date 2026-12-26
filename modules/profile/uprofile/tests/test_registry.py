@@ -6,6 +6,7 @@ import os
 import sqlite3
 import sys
 import unittest
+from unittest import mock
 
 from uprofile import db, registry
 from uprofile.registry import Axis, Registry, RegistryError
@@ -146,11 +147,85 @@ class RegistryStore(StoreCase):
         for a in self.reg.by_key.values():
             self.assertEqual(a.station, self.reg.modules[a.module]["station"], a.key)
 
+    def test_a_module_moved_in_tree_json_moves_every_axis(self):
+        # moving a module to another station is a change of tree.json alone (the fourth tree council's move)
+        ns, routes = registry.tree_ruling()
+        moved = dict(ns, babylonian="hod")
+        with mock.patch.object(registry, "tree_ruling", return_value=(moved, routes)):
+            registry.sync(self.conn)
+        reg = Registry(self.conn)
+        self.assertEqual(reg.modules["babylonian"]["station"], "hod")
+        axes = [a for a in reg.by_key.values() if a.module == "babylonian"]
+        self.assertTrue(axes)
+        for a in axes:
+            self.assertEqual(a.station, "hod", a.key)
+        registry.sync(self.conn)  # back as tree.json has it
+
     def test_sync_is_idempotent_and_keeps_ids(self):
         before = {r["key"]: r["id"] for r in self.conn.execute("SELECT key, id FROM axis")}
-        registry.sync(self.conn)
+        registry.sync(self.conn, force=True)
         after = {r["key"]: r["id"] for r in self.conn.execute("SELECT key, id FROM axis")}
         self.assertEqual(before, after)
+
+    def test_an_unchanged_registry_is_not_written_again(self):
+        """Every open of the store syncs; with axes.json and the ruling as last synced, it writes nothing
+        (a hash in store_meta), so an open costs a few statements instead of some 400."""
+        key = next(iter(self.reg.by_key))
+        self.conn.execute("UPDATE axis SET unit = 'changed by hand' WHERE key = ?", (key,))
+        self.conn.commit()
+        registry.sync(self.conn)
+        self.assertEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
+        registry.sync(self.conn, force=True)
+        self.assertNotEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
+        self.assertTrue(self.conn.execute("SELECT value FROM store_meta WHERE key = 'registry'").fetchone()[0])
+
+    def test_an_unchanged_registry_still_rebuilds_a_missing_view(self):
+        """The skip covers the registry rows only: the pivot views keep their own hash and are checked on every open."""
+        from uprofile import views
+        names = [n for n in (self.conn.views() if hasattr(self.conn, "views") else
+                             [r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type = 'view'")])
+                 if n.startswith(views.PREFIX)]
+        self.assertTrue(names)
+        self.conn.execute("DROP VIEW %s" % names[0])
+        self.conn.commit()
+        registry.sync(self.conn)  # registry unchanged: no row is written, the view is back
+        again = (self.conn.views() if hasattr(self.conn, "views") else
+                 [r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type = 'view'")])
+        self.assertIn(names[0], again)
+
+    def test_a_new_sync_version_syncs_once_more(self):
+        key = next(iter(self.reg.by_key))
+        self.conn.execute("UPDATE axis SET unit = 'changed by hand' WHERE key = ?", (key,))
+        self.conn.commit()
+        with mock.patch.object(registry, "SYNC_VERSION", registry.SYNC_VERSION + 1):
+            registry.sync(self.conn)
+        self.assertNotEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
+
+    def test_a_store_synced_at_an_older_registry_is_synced_again_at_a_changed_one(self):
+        """The hash covers the whole of axes.json and the ruling, so any change the sync writes (a unit, a bound,
+        a level added at the end, a station) is written at the next open; a change to `held` or `passages`, which
+        the sync does not write, also changes it (one sync more, nothing different written)."""
+        def rows():
+            return ([tuple(r) for r in self.conn.execute("SELECT key, station, value_type, levels, unit, min_value, max_value, status FROM axis ORDER BY key")],
+                    [tuple(r) for r in self.conn.execute("SELECT * FROM axis_level ORDER BY 1, 2")])
+        now = rows()
+        old = json.loads(json.dumps(DATA))
+        graded = next(a for a in old["axes"] if a.get("levels") and len(a["levels"]) > 1)
+        short = graded["levels"][:-1]                     # the level the new registry added at the end
+        united = next(a for a in old["axes"] if a.get("unit"))
+        united["unit"] = "an older unit"
+        held = next(a for a in old["axes"] if a.get("held"))
+        held["held"] = "stored" if held["held"] != "stored" else "passage"   # not written by the sync
+        registry.sync(self.conn, old)
+        self.conn.execute("DELETE FROM axis_level WHERE axis_id = (SELECT id FROM axis WHERE key = ?) AND idx = ?",
+                          (graded["key"], len(short)))
+        self.conn.execute("UPDATE axis SET levels = ? WHERE key = ?", (json.dumps(short), graded["key"]))
+        self.conn.commit()
+        self.assertEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (united["key"],)).fetchone()[0], "an older unit")
+        registry.sync(self.conn)                          # the current registry: the hash differs, so it is written
+        self.assertEqual(rows(), now)
+        registry.sync(self.conn)                          # and now it is skipped
+        self.assertEqual(rows(), now)
 
     def test_level_reorder_refused(self):
         data = json.loads(json.dumps(DATA))
@@ -184,6 +259,80 @@ class RegistryStore(StoreCase):
             self.assertEqual(got, v, key)
             self.assertEqual(type(got) is bool, type(v) is bool, key)
         self.assertEqual(self.reg.get("pas.ei.primitive").encode("E+"), (0, None, None))
+
+
+class HeldAndPassages(unittest.TestCase):
+    """axes[].held and the passages list (docs/design/essence.md sections 4.1 and 4.2) agree with the audit's
+    table (tests/fixtures/derived_keys_table.json)."""
+    TABLE = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "derived_keys_table.json"))["keys"]
+    HELD = {"ESSENCE": "stored", "MADE WHERE SPHERES MEET": "stored", "BOOKKEEPING": "stored", "DOUBTFUL": "stored",
+            "WORK OUT AT THE PASSAGE": "passage", "REMOVE": "removed", "MADE AT THE GATHER": "pooled"}
+
+    def test_every_entry_held_as_the_table_says(self):
+        held = registry.held(DATA)
+        self.assertEqual(set(held), set(self.TABLE))
+        for key, action in self.TABLE.items():
+            self.assertEqual(held[key], self.HELD[action], key)
+        self.assertEqual(sorted(set(held.values())), sorted(registry.HELD))
+
+    def test_paibor_score_named(self):
+        self.assertIn("consistency.score.paibor", KEYS)
+
+    def test_passages_one_row_per_passage_key(self):
+        rows = registry.passages(DATA)
+        keys = [r["key"] for r in rows]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(set(keys), {k for k, a in self.TABLE.items() if a == "WORK OUT AT THE PASSAGE"})
+        # 172, and journal.entries_count and journal.words (T11), less babylonian.omens (held stored, X13), and the
+        # 7 SOI-R norm keys T8 moves to the passage, and the four routing answers of Anima / Animus (X21), and the 46 polar
+        # readings of group 7: 6 one-sphere lines (X4) and 40 shares of the lines that draw on several spheres (T1)
+        self.assertEqual(len(rows), 230)
+        tree = load(os.path.join(MODULES, "structure", "tree.json"))
+        for r in rows:
+            self.assertEqual(r["home"], r["key"].split(".", 1)[0], r["key"])
+            self.assertEqual(r["station"], tree["ruling"]["namespace_stations"][r["home"]], r["key"])
+            self.assertTrue(r["made_from"] and r["function"].endswith(".readings.work_out") and r["version"], r["key"])
+            route = tree["ruling"]["routes"][r["station"]]
+            inlet = tree["ruling"]["malkhut_inlet"]["path"]
+            self.assertEqual(r["passage"]["path"], route[0] if route else inlet, r["key"])  # Yesod: inside, then Tav
+
+    def test_station_and_passage_come_from_the_tree(self):
+        """The loader takes each row's station and passage from tree.json; axes.json keeps no copy of either,
+        and no axis keeps a copy of its module's station."""
+        tree = load(os.path.join(MODULES, "structure", "tree.json"))
+        for r in DATA["passages"]:
+            self.assertNotIn("station", r, r["key"])
+            self.assertNotIn("passage", r, r["key"])
+        for a in DATA["axes"]:
+            self.assertNotIn("station", a, a["key"])
+        for r in registry.passages(DATA, tree):
+            self.assertEqual({"station": r["station"], "passage": r["passage"]}, registry.passage_of(r["home"], tree),
+                             r["key"])
+        moved = json.loads(json.dumps(tree))
+        moved["ruling"]["namespace_stations"]["aacs"] = "hod"
+        row = next(r for r in registry.passages(DATA, moved) if r["key"] == "aacs.continuum")
+        self.assertEqual((row["station"], row["passage"]["path"], row["passage"]["letter"]), ("hod", 22, "Qof"))
+        self.assertEqual(registry.passage_of("consistency", tree)["passage"]["made"],
+                         "Bet, from Da'at's place on the Keter-Tiferet line")
+        self.assertIsNone(registry.passage_of("symbol", tree))
+
+    def test_made_from_names_what_the_function_reads(self):
+        # pas/readings.py files the PASQB answers by the definitions' order codes and show_if conditions
+        for r in DATA["passages"]:
+            if {"answers": "pasqb"} in r["made_from"]:
+                self.assertIn("modules/exams/defs/pasqb.json", [m.get("from") for m in r["made_from"]], r["key"])
+        # babylonian.omens had the one row whose function did not make the reading: since X13 of docs/OPEN-ITEMS.md
+        # (decided by delegation) it is held stored, essence by essence.md section 1.4 (b), and has no row
+        self.assertEqual(registry.held(DATA)["babylonian.omens"], "stored")
+        self.assertNotIn("babylonian.omens", [r["key"] for r in DATA["passages"]])
+        self.assertFalse([r["key"] for r in DATA["passages"] if r.get("not_made")])
+
+    def test_counts(self):
+        from collections import Counter
+        # the audit's 118 / 172 / 71, then T11 (docs/OPEN-ITEMS.md): of the 15 journal counts stored, 2 are worked
+        # out and 13 removed; then X13: babylonian.omens held stored; then T8: 7 SOI-R norm keys stored to passage; then X21:
+        # the four Anima / Animus routing answers stored to passage; then group 7: 46 new polar keys held passage; then group 8: the 15 pooled positions held pooled
+        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 93, "passage": 230, "removed": 84, "pooled": 15})
 
 
 class Postgres(unittest.TestCase):

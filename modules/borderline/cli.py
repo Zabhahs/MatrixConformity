@@ -84,7 +84,7 @@ def main(argv=None):
         params = scorer.load_params()
         fs, obs = feeds_mod.resolve(_load(a.profile), {}, params)
         print(json.dumps({"feeds": fs, "recorded_only": list(feeds_mod.RECORDED_ONLY),
-                          "signals": feeds_mod.signals(fs, obs, params)}, indent=2))
+                          "signals": feeds_mod.signals(fs, obs, params, feeds_mod.flatten(_load(a.profile))[0])}, indent=2))
         return 0
     snapshot = _load(a.profile)
     try:
@@ -109,7 +109,7 @@ def main(argv=None):
             f.write(text + "\n")
     else:
         print(text)
-    flag = mod["extra"]["flags"]
+    flag = {k: v for k, v in mod["values"].items() if k.startswith("borderline.flags.")}
     if any(flag.values()):
         print("flag: %s" % ", ".join(k for k, v in flag.items() if v), file=sys.stderr)
     return 0

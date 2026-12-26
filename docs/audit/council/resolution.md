@@ -101,6 +101,8 @@ strongest text the member gives, marked **(confirmed)** where §1 confirmed it.
 | *vessels* | the Universal Profile: one namespace per station, never merged | vessels, 0.7; Kircher pp. 303-304 (ten glasses) | vessels, high; Pardes 4:4 (confirmed) | vessels, 0.7; Scholem | **the vessels of every station, not a station** |
 | *letters* | the Symbol lexicon | letters of the 22 canals and the 32 paths, 0.75; Kircher p. 307 | letters, medium-high; SY 2:2 (confirmed) | letters, 0.65; CW 8 | **the letters on the paths** |
 
+*Amended 2026-12-13 by tree-council-4 (TC4-11, C4-7), decided by delegation (statement 21): the Hod row's occupant gains the Babylonian reading; the Yesod row's gains the AACS. The table keeps 13 rows.*
+
 ### 2.2 The contested placements
 
 - **SOI-R: Netzach.** All three place it there. The case for Yesod is that Yesod is also the
@@ -183,6 +185,8 @@ given for reference.
 | 20 | ע Ayin | simple | diagonal | Tiferet-Hod | Capricorn | 26 Ayin | none | intake / journal text → Bollas widening gyre, merger, DSM 8 |
 | 21 | צ Tzadi | simple | diagonal | Netzach-Yesod | Aquarius | 28 Tzadi | none | `soir.desire` → eros routing; **descent:** `soir.*` to the gather |
 | 22 | ק Qof | simple | diagonal | Hod-Yesod | Pisces | 30 Resh | none | partner language → `anima_animus.polarity.observer`, `.face`; **descent:** `journal.*`, `intake.*` to the gather |
+
+*Amended 2026-12-13 by tree-council-4 (TC4-11, C4-7): row 11 (He) keeps the Jyotish feed. The Babylonian part of the feed leaves: the Babylonian reading sits at Hod, and its birth data reaches Hod off the paths until decision 4 is applied (TC4-9, as corrected in C4-6).*
 
 **What falls out of the derivation.** None of the following were built into the rule:
 
@@ -324,6 +328,14 @@ Yesod gather. This covers the figure and its surroundings, image, sound and text
 - The **Yesod gather** collects the relay, Netzach, Hod, Yesod's own namespace and the active
   symbols. It applies the as-of date and the module gates: a closed vessel contributes no key.
   It records each key's route.
+- **POOL** (resolution T1 of `docs/OPEN-ITEMS.md`, decided by delegation under statement 21; built
+  2026-12-26). After the gates, the gather adds the shares of each of the 15 polar lines that draw on
+  several spheres that reached it and makes the position `polar.<line>`: the sums, the position, the
+  band, the placement test, coverage, confidence and the list of shares pooled
+  (`modules/descent/pool.py`, through `modules/polar` `score.line_numbers`). It reweights, fills in
+  and changes no share. The position is a key of the namespace `polar` at Yesod, route Tav alone, and
+  is stored by no take. A share a closed gate withheld is not added; the position is still placed if
+  the shares that arrived meet the rule, and its record names the sphere that is missing (T5).
 
 **Surround.** These pass as surrounding light, which means they reach every body zone and the
 whole scene, may light, reflect and enclose, and set no figure-shaping parameter:

@@ -227,7 +227,12 @@ class Profile(unittest.TestCase):
         for n in BIRTHS:
             for lvl in LEVELS:
                 r = run(n, lvl); pr = r["profile"]
-                self.assertEqual(set(pr), set(bab["properties"]), (n, lvl))
+                # every reading of the sky is a key (docs/VISION.md, fifteenth statement); a reading the input level
+                # cannot give (no place: no RAMC, no rise and set) is left out
+                self.assertLessEqual(set(pr), set(bab["properties"]), (n, lvl))
+                self.assertLessEqual({k for k in bab["properties"] if not k.startswith(("babylonian.frame.ramc", "babylonian.frame.lat",
+                                                                                         "babylonian.rise_set"))},
+                                     set(pr), (n, lvl))
                 for k, v in pr.items():
                     check(self, s, bab["properties"][k], v, f"{n} {lvl} {k}")
                 ob = r["observation"]
@@ -343,6 +348,10 @@ def check(t, s, sch, v, msg):
     if "enum" in sch:
         t.assertIn(v, sch["enum"], msg)
     ty = sch.get("type")
+    if isinstance(ty, list):  # a union, e.g. ["integer", "null"]
+        if v is None and "null" in ty:
+            return
+        ty = next(x for x in ty if x != "null")
     if ty:
         py = {"boolean": bool, "integer": int, "number": (int, float), "string": str, "array": list, "object": dict}[ty]
         t.assertIsInstance(v, py, msg)

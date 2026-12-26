@@ -291,7 +291,7 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <text class="g" x="1008" y="854" text-anchor="end"><tspan class="stl">Tiferet</tspan> M6</text>
 </g>
 <polyline class="a" points="792,730 792,829" marker-end="url(#ah)"/>
-<text class="l" x="802" y="778" text-anchor="start">13 declared feeds (none from AACS)</text>
+<text class="l" x="802" y="778" text-anchor="start">9 descending feeds: PAS, RAADS-R, QCAE, Jyotish (none rising)</text>
 <g class="node">
 <rect class="b io" x="1060" y="76" width="300" height="56" rx="28"/>
 <text class="t" x="1076" y="100">About you (asked once)</text>
@@ -349,7 +349,7 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <g class="node">
 <rect class="b built" x="40" y="940" width="1320" height="56" rx="8"/>
 <text class="t" x="56" y="964">Universal Profile store: the vessels</text>
-<text class="s" x="56" y="982">one namespace per station (subject.* for About you, at Keter), timestamped, never merged; each take keeps what it computed (the SOI-R norm in extra.norm); export --as-of gives a snapshot</text>
+<text class="s" x="56" y="982">one namespace per station (subject.* for About you, at Keter), timestamped, never merged; each take keeps what it computed as registered keys (the SOI-R norm as soir.norm.*; nothing outside the registry); export --as-of gives a snapshot</text>
 <text class="g" x="1348" y="962" text-anchor="end"><tspan class="stl">vessels</tspan> P</text>
 </g>
 <polyline class="a d" points="112,888 112,937" marker-end="url(#ah)"/>
@@ -390,7 +390,7 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <g class="node">
 <rect class="b built" x="40" y="1124" width="1320" height="56" rx="8"/>
 <text class="t" x="56" y="1148">Yesod gather: Malkhut’s only inlet (modules/descent; resolve.gather for every output)</text>
-<text class="s" x="56" y="1166">as-of date, Da’at’s gates, each key’s route; carries clarity.*, symbol.active and the measure (with the SOI-R take’s norm); the resolver, insights and write-up read this one gather</text>
+<text class="s" x="56" y="1166">as-of date, Da’at’s gates, each key’s route; carries clarity.*, symbol.active and the measure; nothing named extra; the resolver, insights and write-up read this one gather</text>
 <text class="g" x="1348" y="1146" text-anchor="end"><tspan class="stl">Yesod</tspan> G</text>
 </g>
 <polyline class="a" points="525,1096 525,1121" marker-end="url(#ah)"/>
@@ -398,7 +398,7 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <polyline class="a" points="875,1096 875,1121" marker-end="url(#ah)"/>
 <text class="l" x="885" y="1114" text-anchor="start">Resh</text>
 <polyline class="a" points="1110,996 1110,1121" marker-end="url(#ah)"/>
-<text class="l" x="1120" y="1070" text-anchor="start">Hod: Qof</text>
+<text class="l" x="1120" y="1070" text-anchor="start">Hod: Qof <tspan x="1120" dy="14">(babylonian.*,</tspan> <tspan x="1120" dy="14">intake.*, journal.*)</tspan></text>
 <polyline class="a" points="1250,996 1250,1121" marker-end="url(#ah)"/>
 <text class="l" x="1260" y="1070" text-anchor="start">Netzach: Tzadi</text>
 <polyline class="a" points="1350,996 1350,1121" marker-end="url(#ah)"/>
@@ -446,10 +446,10 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <g class="node">
 <rect class="b built" x="920" y="1252" width="440" height="120" rx="8"/>
 <text class="t" x="936" y="1276">Insights engine</text>
-<text class="s" x="936" y="1294">182 rules: 80 sourced, 102 proposed; 3 blocked</text>
+<text class="s" x="936" y="1294">190 rules: 80 sourced, 110 proposed; 3 blocked</text>
 <text class="s" x="936" y="1312">ranked by Da’at’s fidelity from the gather</text>
 <text class="s" x="936" y="1330">the subject’s text shows no scores; timing is exact</text>
-<text class="s" x="936" y="1348">writes insights.*; 112 tests and a rule check</text>
+<text class="s" x="936" y="1348">writes insights.*; 119 tests and a rule check</text>
 <text class="g" x="1348" y="1274" text-anchor="end"><tspan class="stl">Malkhut</tspan> O3</text>
 </g>
 <g class="node">
@@ -476,16 +476,16 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 
 <section>
 <h2>Status at a glance</h2>
-<div class="scroll"><table><thead><tr><th>Part</th><th>Station</th><th>Location</th><th>Status</th></tr></thead><tbody><tr><td>Chat and journal intake</td><td>Hod</td><td><code>modules/intake/</code></td><td><span class="st-code">Code, tested.</span> 83 tests in CI. <code>stats --journal</code> gives the <code>journal.*</code> keys, which the profile store ingests.</td></tr>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Station</th><th>Location</th><th>Status</th></tr></thead><tbody><tr><td>Chat and journal intake</td><td>Hod</td><td><code>modules/intake/</code></td><td><span class="st-code">Code, tested.</span> 83 tests in CI. <code>stats --journal</code> gives the <code>journal.*</code> keys, which the profile store ingests.</td></tr><tr><td>Babylonian sky reading</td><td>Hod</td><td><code>modules/babylonian/</code></td><td><span class="st-code">Code, tested in CI on a stub driver</span></td></tr>
 <tr><td>Consistency checker</td><td>Da’at</td><td><code>modules/consistency/</code></td><td><span class="st-code">Code, tested.</span> 70 tests in CI. Registries are data; the overlap and decisions councils’ rulings are applied.</td></tr>
 <tr><td>“About you”</td><td>Keter</td><td><code>server/examrunner/app.py</code>, <code>ui/prototype/live.html</code></td><td><span class="st-code">Code, tested.</span> Birth data, sex at birth and gender identity, asked once and stored as <code>subject.*</code> key observations, their only store (no account copy, no write-back from a session); the chart engines, the exam path, the SOI-R norm, the RAADS-R cover and the Anima / Animus routing read them from there.</td></tr>
-<tr><td>Letters and fidelity (C5)</td><td>Da’at</td><td><code>modules/visualizer/resolver/resolve.py</code> (<code>gather</code>), <code>fidelity.py</code></td><td><span class="st-code">Code, tested.</span> One formula, run once per gather with the symbol binding; the scene, the insights and the write-up read the same <code>clarity.*</code> and <code>symbol.active</code>. AACS has a vessel (weight 0 until the owner sets one). Formula proposed.</td></tr>
+<tr><td>Letters and fidelity (C5)</td><td>Da’at</td><td><code>modules/visualizer/resolver/resolve.py</code> (<code>gather</code>), <code>fidelity.py</code></td><td><span class="st-code">Code, tested.</span> One formula, run once per gather with the symbol binding; the scene, the insights and the write-up read the same <code>clarity.*</code> and <code>symbol.active</code>. AACS has a vessel (weight 0.04, set on 2026-12-12 on the owner’s instruction, VISION statement 14). Formula proposed.</td></tr>
 <tr><td>Jyotish engine</td><td>Chokhmah</td><td><code>modules/jyotish/</code></td><td><span class="st-code">Code, tested.</span> 12 tests in CI on the stub driver (recorded output of a real build); a real build uses the AstroFAIT source and ephemeris kept as a system module in <code>modules/astrofait/</code>.</td></tr>
 <tr><td>PAS scorer</td><td>Binah</td><td><code>modules/pas/</code></td><td><span class="st-code">Code, tested.</span> 48 tests in CI. Wechsler, PASQ (key probed against PASF), PASQ supplements.</td></tr>
 <tr><td>QCAE, RAADS-R, SOI-R scorers</td><td>Chesed, Gevurah, Netzach</td><td><code>modules/qcae/, raadsr/, soir/</code></td><td><span class="st-code">Code, tested.</span> 25, 36 and 51 tests in CI. Ranges, item counts and cut points are defined here and read by the insights and the clarity tables. The SOI-R norm position is computed once, at the take.</td></tr>
 <tr><td>Anima / Animus scorer</td><td>Yesod</td><td><code>modules/anima_animus/</code></td><td><span class="st-code">Code, tested.</span> 57 tests in CI, plus a scored fixture validated against the schema.</td></tr>
 <tr><td>AACS scorer</td><td>Yesod</td><td><code>modules/aacs/</code></td><td><span class="st-code">Code, tested.</span> Six 0-10 answers give <code>aacs.continuum</code>, a reading beside the TMF; no Borderline feed.</td></tr>
-<tr><td>Borderline composite</td><td>Tiferet</td><td><code>modules/borderline/</code></td><td><span class="st-code">Code, tested.</span> 33 tests in CI, plus a scored fixture validated against the schema.</td></tr>
+<tr><td>Borderline composite</td><td>Tiferet</td><td><code>modules/borderline/</code></td><td><span class="st-code">Code, tested.</span> 38 tests in CI, plus a scored fixture validated against the schema. Its own readings from its own answers only; the coordinate is the one mixing point, reading the descending feeds’ home keys (VISION statements 16, 17).</td></tr>
 <tr><td>Exam definitions</td><td></td><td><code>modules/exams/</code></td><td><span class="st-code">Code, tested.</span> <code>exams validate</code> and 23 tests in CI; drafts without validation in the instruments.</td></tr>
 <tr><td>Exam runner backend</td><td></td><td><code>server/</code></td><td><span class="st-code">Code, tested.</span> End to end over HTTP in CI: Google and Apple sign-in, dev login, birth data, local GeoNames, every exam, the scorers, the store, insights, write-up, export with scores.</td></tr>
 <tr><td>Universal Profile store</td><td>the vessels</td><td><code>modules/profile/</code></td><td><span class="st-code">Code, tested.</span> 37 tests in CI, plus ingest, export and insights on the export.</td></tr>
@@ -496,7 +496,7 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <tr><td>WebGL renderer</td><td>Malkhut</td><td><code>modules/visualizer/renderer/</code></td><td><span class="st-code">Code, not tested in CI.</span> Headless check in Chromium by hand.</td></tr>
 <tr><td>Visualizer maps, schemas, samples, shaders</td><td>Malkhut</td><td><code>modules/visualizer/{maps,schema,samples,shaders}/</code></td><td><span class="st-spec">Data / spec.</span> CI validates the samples against the profile schema.</td></tr>
 <tr><td>AstroFAIT armillary render</td><td>Malkhut (surround)</td><td><code>modules/visualizer/astrofait/</code></td><td><span class="st-code">Code, not tested in CI.</span> Prototype; needs a local Astrolog build.</td></tr>
-<tr><td>Insights engine</td><td>Malkhut</td><td><code>modules/insights/</code></td><td><span class="st-code">Code, tested.</span> 112 tests and <code>insights check</code> in CI. 182 rules, 3 blocked; ranked by Da’at’s fidelity; the subject’s text shows no scores, timing is exact.</td></tr>
+<tr><td>Insights engine</td><td>Malkhut</td><td><code>modules/insights/</code></td><td><span class="st-code">Code, tested.</span> 119 tests and <code>insights check</code> in CI. 190 rules, 3 blocked; ranked by Da’at’s fidelity; the subject’s text shows no scores, timing is exact.</td></tr>
 <tr><td>Write-up engine</td><td>Malkhut</td><td><code>modules/writeup/</code></td><td><span class="st-code">Code, tested.</span> <code>writeup check</code>, 18 tests and an HTML run in CI; reads the same gather as the scene.</td></tr>
 <tr><td>GeoNames place database</td><td></td><td><code>server/examrunner/geonames_import.py</code></td><td><span class="st-code">Code, tested.</span> Full cities1000 build in CI, cached monthly, with a search smoke test.</td></tr>
 <tr><td>Frutiger Aero UI prototype</td><td></td><td><code>ui/prototype/</code></td><td><span class="st-code">Code, not tested in CI.</span> Static; <code>pages.yml</code> publishes it once Pages is on.</td></tr>
@@ -598,7 +598,7 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <tr><td><span class="tag">C2</span></td><td>RAADS-R footings</td><td><code>config.py:25-36</code></td><td>now, young, both, lifetime, scored</td><td>0-1 value of each RAADS-R option per period, and which period is compared.</td></tr>
 <tr><td><span class="tag">C3</span></td><td>Long interval</td><td><code>config.py:40 LONG_INTERVAL_DAYS</code></td><td>90</td><td>Marks a divergence across a retake (no effect on flagging).</td></tr>
 <tr><td><span class="tag">C1</span></td><td>Overlap groups and decisions</td><td><code>modules/consistency/registry/overlaps.json</code></td><td>98 groups: 2 ask_once, 92 ask_both, 4 dropped</td><td>Which questions are removed, which are compared, and in which direction.</td></tr>
-<tr><td><span class="tag">C5</span></td><td>Fidelity formula and weights</td><td><code>docs/visualizer/clarity-and-scene.md §2, maps/clarity.json tables</code></td><td>F_m = C·(0.30R + 0.30K + 0.40Q); W_m PAS 0.18 … journal 0.08, AACS 0; cross-checks counted once</td><td>Clarity of every module, the emergence stage of the soul-image and the ranking of the insights (one formula, run once per gather). Proposed by the decisions council.</td></tr></tbody></table></div>
+<tr><td><span class="tag">C5</span></td><td>Fidelity formula and weights</td><td><code>docs/visualizer/clarity-and-scene.md §2, maps/clarity.json tables</code></td><td>F_m = C·(0.30R + 0.30K + 0.40Q); W_m PAS 0.173 … journal 0.077, AACS 0.04; cross-checks counted once</td><td>Clarity of every module, the emergence stage of the soul-image and the ranking of the insights (one formula, run once per gather). Proposed by the decisions council.</td></tr></tbody></table></div>
 </section>
 
 <section>
@@ -626,7 +626,7 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <tr><td><span class="tag">M3</span></td><td>Cut points</td><td><code>modules/raadsr/</code></td><td>total 65; subscales 31 / 15 / 4 / 16</td><td>Threshold crossings.</td></tr>
 <tr><td><span class="tag">M4</span></td><td>Aggregation and form</td><td><code>modules/soir/config.py, rulings.json</code></td><td>average, 9-point (council, proposed)</td><td>Output range of every facet.</td></tr>
 <tr><td><span class="tag">M5</span></td><td>Routing order; polarity</td><td><code>modules/anima_animus/config.py, rulings.json</code></td><td>C1 attitude, C2 eros first; TMF 7-point, neutral band 3.5-4.5</td><td>Which figure is operative; the polarity reading.</td></tr>
-<tr><td><span class="tag">M6</span></td><td>Feed switches</td><td><code>--feeds, modules/borderline/feeds.py</code></td><td>13 feeds, each on / fixed / off</td><td>Which modules move the composite.</td></tr>
+<tr><td><span class="tag">M6</span></td><td>Feed switches</td><td><code>--feeds, modules/borderline/feeds.py</code></td><td>9 descending feeds, each on / fixed / off</td><td>Which modules move the composite.</td></tr>
 <tr><td><span class="tag">M6</span></td><td>Coordinate formula and weights</td><td><code>modules/borderline/data/, rulings.json</code></td><td>weighted mean 0-1 (council, proposed)</td><td>Everything about the coordinate.</td></tr>
 <tr><td><span class="tag">DI</span></td><td>Item banks</td><td><code>modules/instruments/*.json, modules/exams/defs/</code></td><td>drafts without validation; pilot sizes in the documents</td><td>Which items the exams can ask.</td></tr>
 <tr><td><span class="tag">XR</span></td><td>Geocoder; time zone provider</td><td><code>server/examrunner/config.py (MC_GEOCODER, MC_TIMEZONE)</code></td><td>local GeoNames cities1000; timezonefinder</td><td>Where birth place and zone come from; Nominatim and Google are fallbacks.</td></tr></tbody></table></div>
@@ -650,8 +650,8 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <p>From <code>TODO.md</code>, where each line points to its detail.</p>
 <h3>Structure (Tree of Life)</h3><ul><li>Decisions 4-9: inputs below Keter, feeds for the 12 empty paths, Rahu / Ketu as the Teli, the Sefer Yetzirah lexicon tradition, partzufim, amending OBJECTIVE.md §4–5.</li></ul>
 <h3>Rulings to ratify</h3><ul><li>The decisions council’s rulings: overlap leftovers, polarity and routing, SOI-R average 9-point, the Borderline coordinate weights, the fidelity formula, key names.</li><li>The 13 insight thresholds set in the review (Anima / Animus, Borderline, QCAE instability, confidence low).</li></ul>
-<h3>Scorers, store and product</h3><ul><li>The owner points each scorer document lists; the observer polarity invite; RAADS-R cover fields kept in extra; qcae.perspective_taking_stability and the Jyotish frame as profile keys.</li><li>The UI prototype’s word and pearl bands; docs/modules/intake.md against the code.</li></ul>
-<h3>Module values still missing</h3><ul><li>Blocked: PAS indirect assessment, journal and chat content analysis (the Hod analyser).</li><li>Not produced in-app: observer polarity, LPFS-BF, PID-5-BF, ITQ, the state screeners, journal and chat uploads.</li><li>The AACS importance weight in <code>clarity.total</code> (0 until the owner sets one).</li></ul>
+<h3>Scorers, store and product</h3><ul><li>The owner points each scorer document lists; the observer polarity invite; RAADS-R cover fields kept in extra (answers and provenance); the derived values inside a module, for the reduction pass (VISION statement 19).</li><li>The UI prototype’s word and pearl bands; docs/modules/intake.md against the code.</li></ul>
+<h3>Module values still missing</h3><ul><li>Blocked: PAS indirect assessment, journal and chat content analysis (the Hod analyser).</li><li>Not produced in-app: observer polarity, LPFS-BF, PID-5-BF, ITQ, the state screeners, journal and chat uploads.</li></ul>
 <h3>GitHub</h3><ul><li>Pages is off until switched on in the repository settings; pages.yml runs on workflow_dispatch.</li><li>The renderer’s headless check and exams build --check are not CI steps.</li></ul>
 <h3>Future</h3><ul><li>A helper daemon: a small language model as a homunculus in a flask that explains the interface, later distilled from the person’s own profile.</li></ul>
 <p style="margin-top:16px">Full detail, with a file and line for every claim, is in the repository under <code>docs/ARCHITECTURE.md</code>, <code>docs/index/</code>, the module documents and <code>TODO.md</code>.</p>

@@ -15,6 +15,13 @@ def _read(path):
         return json.load(f)
 
 
+def wechsler_nl(inp):
+    """The rounded NL the scorer reads the symbols against (computed, not stored)."""
+    from pas import wechsler
+    return wechsler.read(inp["scores"], inp.get("test_form", "WAIS"), inp.get("norms"), inp.get("chart"),
+                         inp.get("nl_rounding") or "half_up")["nl"]["rounded"]
+
+
 def _write(path, obj):
     with open(path, "w", encoding="utf-8") as f:
         f.write(obj if isinstance(obj, str) else json.dumps(obj))
@@ -97,14 +104,19 @@ class Cli(unittest.TestCase):
 
     def test_published_strings_for_cases_2_and_3(self):
         # The Case Studies page prints 8.9(IucFccAuu) and 11.5(EucRucAuu).
+        # pas.formula is the one stored string; the plus-free spelling is a rendering of it (formula(plus=False))
+        from pas import wechsler
         for f, pub in (("case2_wais.json", "8.9(IucFccAuu)"), ("case3_waisr.json", "11.5(EucRucAuu)")):
-            e = observe.score(_read(example(f)))
-            self.assertEqual(e["extra"]["formula_letters"], pub)
+            inp = _read(example(f))
+            r = wechsler.read(inp["scores"], inp.get("test_form", "WAIS"))
+            self.assertEqual(wechsler.formula(round(r["nl"]["unrounded"], 1), r["symbols"], plus=False), pub)
+            e = observe.score(inp)
+            self.assertNotIn("formula_letters", e["extra"])
+            self.assertNotIn("nl29", e["extra"])  # the NL working is not stored (VISION.md, nineteenth statement)
 
     def test_nl_rounding_parameter(self):
         inp = _read(example("case3_waisr.json"))
-        e = observe.score(dict(inp, nl_rounding="half_even"))   # 11.5 -> 12 under half_even too
-        self.assertEqual(e["extra"]["nl29"]["rounded"], 12)
+        self.assertEqual(wechsler_nl(dict(inp, nl_rounding="half_even")), 12)   # 11.5 -> 12 under half_even too
         e = observe.score(dict(inp, nl_rounding="floor"))       # 11 -> Digit Span -2 reads I
         self.assertEqual(e["values"]["pas.ei.primitive"], "I")
         self.assertEqual(observe.params().get("pas.normal_level_rounding", "half_up"), "half_up")

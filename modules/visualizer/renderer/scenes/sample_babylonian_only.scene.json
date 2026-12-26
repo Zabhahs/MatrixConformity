@@ -2,271 +2,272 @@
  "armillary": null,
  "as_of": "2026-12-10",
  "clarity": {
+  "aacs": 0.0,
   "afterimage_persistence": 0.9,
   "anima_animus": 0.0,
-  "attempt_floor": 0.246005,
+  "attempt_floor": 0.246176,
   "attempt_limit": 1,
   "babylonian": 0.14268,
   "body_plan": [
    {
-    "definition": 0.0542,
+    "definition": 0.0598,
     "dir": [
      0.0,
      1.0,
      0.0
     ],
     "form": null,
-    "held": 0.0194,
+    "held": 0.0225,
     "key": "head",
-    "melt_order": 12,
+    "melt_order": 10,
     "part": "head",
     "prominence": 1.0,
     "push_affinity": 0.4,
-    "resolve": 0.1612,
-    "sharpness": 0.0447,
+    "resolve": 0.1635,
+    "sharpness": 0.0493,
     "zones": {
      "head_left": 0.5,
      "head_right": 0.5
     }
    },
    {
-    "definition": 0.0176,
+    "definition": 0.0657,
     "dir": [
      0.0,
      0.7557,
      0.6549
     ],
     "form": null,
-    "held": 0.0036,
+    "held": 0.0259,
     "key": "face",
-    "melt_order": 9,
+    "melt_order": 11,
     "part": "face",
     "prominence": 1.0,
     "push_affinity": 0.5,
-    "resolve": 0.1512,
-    "sharpness": 0.0145,
+    "resolve": 0.1662,
+    "sharpness": 0.0542,
     "zones": {
      "face": 1
     }
    },
    {
-    "definition": 0.0533,
+    "definition": 0.057,
     "dir": [
      0.0,
      0.9104,
      0.4138
     ],
     "form": null,
-    "held": 0.0189,
+    "held": 0.0209,
     "key": "neck",
-    "melt_order": 11,
+    "melt_order": 9,
     "part": "neck",
     "prominence": 1.0,
     "push_affinity": 0.1,
-    "resolve": 0.1608,
-    "sharpness": 0.044,
+    "resolve": 0.1623,
+    "sharpness": 0.047,
     "zones": {
      "throat": 1
     }
    },
    {
-    "definition": 0.0085,
+    "definition": 0.0141,
     "dir": [
      0.0,
      0.8321,
      0.5547
     ],
     "form": null,
-    "held": 0.0012,
+    "held": 0.0026,
     "key": "torso",
-    "melt_order": 8,
+    "melt_order": 7,
     "part": "torso",
     "prominence": 1.0,
     "push_affinity": 0.3,
-    "resolve": 0.1503,
-    "sharpness": 0.007,
+    "resolve": 0.1508,
+    "sharpness": 0.0116,
     "zones": {
      "back": 0.4,
      "chest": 0.6
     }
    },
    {
-    "definition": 0.0085,
+    "definition": 0.0141,
     "dir": [
      0.9806,
      0.1961,
      0.0
     ],
     "form": null,
-    "held": 0.0012,
+    "held": 0.0026,
     "key": "right_arm",
-    "melt_order": 6,
+    "melt_order": 5,
     "part": "right_arm",
     "prominence": 1.0,
     "push_affinity": 0.5,
-    "resolve": 0.1503,
-    "sharpness": 0.007,
+    "resolve": 0.1508,
+    "sharpness": 0.0116,
     "zones": {
      "right_arm": 1
     }
    },
    {
-    "definition": 0.0085,
+    "definition": 0.0141,
     "dir": [
      -0.9806,
      0.1961,
      0.0
     ],
     "form": null,
-    "held": 0.0012,
+    "held": 0.0026,
     "key": "left_arm",
     "melt_order": 3,
     "part": "left_arm",
     "prominence": 1.0,
     "push_affinity": 0.5,
-    "resolve": 0.1503,
-    "sharpness": 0.007,
+    "resolve": 0.1508,
+    "sharpness": 0.0116,
     "zones": {
      "left_arm": 1
     }
    },
    {
-    "definition": 0.0085,
+    "definition": 0.0141,
     "dir": [
      0.0,
      1.0,
      0.0
     ],
     "form": null,
-    "held": 0.0012,
+    "held": 0.0026,
     "key": "hands",
     "melt_order": 2,
     "part": "hands",
     "prominence": 1.0,
     "push_affinity": 1.0,
-    "resolve": 0.1503,
-    "sharpness": 0.007,
+    "resolve": 0.1508,
+    "sharpness": 0.0116,
     "zones": {
      "left_arm": 0.5,
      "right_arm": 0.5
     }
    },
    {
-    "definition": 0.0085,
+    "definition": 0.0141,
     "dir": [
      0.0,
      -0.0995,
      0.995
     ],
     "form": null,
-    "held": 0.0012,
+    "held": 0.0026,
     "key": "belly",
     "melt_order": 1,
     "part": "belly",
     "prominence": 1.0,
     "push_affinity": 0.2,
-    "resolve": 0.1503,
-    "sharpness": 0.007,
+    "resolve": 0.1508,
+    "sharpness": 0.0116,
     "zones": {
      "belly": 1
     }
    },
    {
-    "definition": 0.0085,
+    "definition": 0.0141,
     "dir": [
      0.0,
      -0.3624,
      0.932
     ],
     "form": null,
-    "held": 0.0012,
+    "held": 0.0026,
     "key": "loins",
-    "melt_order": 5,
+    "melt_order": 4,
     "part": "loins",
     "prominence": 1.0,
     "push_affinity": 0.1,
-    "resolve": 0.1503,
-    "sharpness": 0.007,
+    "resolve": 0.1508,
+    "sharpness": 0.0116,
     "zones": {
      "loins": 1
     }
    },
    {
-    "definition": 0.0085,
+    "definition": 0.0141,
     "dir": [
      0.4258,
      -0.9048,
      0.0
     ],
     "form": null,
-    "held": 0.0012,
+    "held": 0.0026,
     "key": "right_leg",
-    "melt_order": 7,
+    "melt_order": 6,
     "part": "right_leg",
     "prominence": 1.0,
     "push_affinity": 0.35,
-    "resolve": 0.1503,
-    "sharpness": 0.007,
+    "resolve": 0.1508,
+    "sharpness": 0.0116,
     "zones": {
      "right_leg": 1
     }
    },
    {
-    "definition": 0.0085,
+    "definition": 0.1054,
     "dir": [
      -0.4258,
      -0.9048,
      0.0
     ],
     "form": null,
-    "held": 0.0012,
+    "held": 0.0527,
     "key": "left_leg",
-    "melt_order": 4,
+    "melt_order": 12,
     "part": "left_leg",
     "prominence": 1.0,
     "push_affinity": 0.35,
-    "resolve": 0.1503,
-    "sharpness": 0.007,
+    "resolve": 0.1904,
+    "sharpness": 0.087,
     "zones": {
      "left_leg": 1
     }
    },
    {
-    "definition": 0.0176,
+    "definition": 0.0474,
     "dir": [
      0.0,
      -1.0,
      0.0
     ],
     "form": null,
-    "held": 0.0036,
+    "held": 0.0159,
     "key": "feet",
-    "melt_order": 10,
+    "melt_order": 8,
     "part": "feet",
     "prominence": 1.0,
     "push_affinity": 0.3,
-    "resolve": 0.1512,
-    "sharpness": 0.0145,
+    "resolve": 0.1586,
+    "sharpness": 0.0391,
     "zones": {
      "feet": 1
     }
    },
    {
-    "definition": 0.0051,
+    "definition": 0.0085,
     "dir": [
      0.0,
      -0.0995,
      0.995
     ],
     "form": "prima_materia",
-    "held": 0.0006,
+    "held": 0.0012,
     "key": "seed_core@prima_materia",
     "melt_order": 0,
     "part": "seed_core",
     "prominence": 1.0,
     "push_affinity": 0.2,
-    "resolve": 0.1501,
-    "sharpness": 0.0042,
+    "resolve": 0.1503,
+    "sharpness": 0.007,
     "zones": {
      "belly": 1
     }
@@ -274,6 +275,12 @@
   ],
   "borderline": 0.0,
   "components": {
+   "aacs": {
+    "confidence": 0.0,
+    "consistency": 0.5,
+    "coverage": 0.0,
+    "retakes": 0.0
+   },
    "anima_animus": {
     "confidence": 0.0,
     "consistency": 0.5,
@@ -290,7 +297,7 @@
     "confidence": 0.0,
     "consistency": 0.5,
     "coverage": 0.0,
-    "retakes": 0
+    "retakes": 0.0
    },
    "journal": {
     "confidence": 0.0,
@@ -330,14 +337,15 @@
    }
   },
   "curve": 0.0,
-  "daat": 0.07,
+  "daat": 0.067,
   "delta": null,
   "detune_cents": 25.0,
-  "emergence": 0.199752,
+  "emergence": 0.191192,
   "emergence_name": "membrane",
   "emergence_stage": 0,
   "form_resolution": 0.15,
   "gate": {
+   "aacs": false,
    "anima_animus": false,
    "babylonian": true,
    "borderline": false,
@@ -422,27 +430,27 @@
    "waver_rate": 0.52
   },
   "symbol": {},
-  "total": 0.019975,
+  "total": 0.019119,
   "translucency": 1.0,
   "vertex_snap": 64,
   "voice_count": 1,
   "zone": {
-   "back": 0.008507,
-   "belly": 0.008507,
-   "chest": 0.008507,
-   "crown": 0.023629,
-   "envelope": 0.017589,
-   "face": 0.017589,
-   "feet": 0.017589,
-   "head_left": 0.008507,
-   "head_right": 0.099823,
-   "left_arm": 0.008507,
-   "left_leg": 0.008507,
-   "loins": 0.008507,
-   "right_arm": 0.008507,
-   "right_leg": 0.008507,
-   "tail": 0.014547,
-   "throat": 0.053307
+   "back": 0.014094,
+   "belly": 0.014094,
+   "chest": 0.014094,
+   "crown": 0.039147,
+   "envelope": 0.02914,
+   "face": 0.065666,
+   "feet": 0.047403,
+   "head_left": 0.014094,
+   "head_right": 0.10541,
+   "left_arm": 0.014094,
+   "left_leg": 0.10541,
+   "loins": 0.014094,
+   "right_arm": 0.014094,
+   "right_leg": 0.014094,
+   "tail": 0.024101,
+   "throat": 0.056974
   },
   "zone_matrix": {
    "anima_animus": {
@@ -610,6 +618,14 @@
   }
  },
  "explain": {
+  "clarity.aacs": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": 0.0
+  },
   "clarity.afterimage_persistence": {
    "basis": "OBJECTIVE section 4: Clarity / resolution is driven by the fidelity metric.",
    "inputs": [
@@ -618,7 +634,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
    "value": 0.9
   },
@@ -638,9 +654,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 14,
+   "rule": 15,
    "status": "proposed",
-   "value": 0.246005
+   "value": 0.246176
   },
   "clarity.attempt_limit": {
    "basis": "More evidence lets the soul show more attempted forms and hold each one longer.",
@@ -650,7 +666,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 14,
+   "rule": 15,
    "status": "proposed",
    "value": 1
   },
@@ -658,7 +674,7 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.14268
   },
@@ -666,268 +682,268 @@
    "basis": "Owner: the body plan comes from the active symbols' forms and features (wings, horns, a second head, a tail, a glyph on the chest); each part's clarity reads the owners of its zones and the module that called the symbol up.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 10,
+   "rule": 11,
    "status": "proposed",
    "value": [
     {
-     "definition": 0.0542,
+     "definition": 0.0598,
      "dir": [
       0.0,
       1.0,
       0.0
      ],
      "form": null,
-     "held": 0.0194,
+     "held": 0.0225,
      "key": "head",
-     "melt_order": 12,
+     "melt_order": 10,
      "part": "head",
      "prominence": 1.0,
      "push_affinity": 0.4,
-     "resolve": 0.1612,
-     "sharpness": 0.0447,
+     "resolve": 0.1635,
+     "sharpness": 0.0493,
      "zones": {
       "head_left": 0.5,
       "head_right": 0.5
      }
     },
     {
-     "definition": 0.0176,
+     "definition": 0.0657,
      "dir": [
       0.0,
       0.7557,
       0.6549
      ],
      "form": null,
-     "held": 0.0036,
+     "held": 0.0259,
      "key": "face",
-     "melt_order": 9,
+     "melt_order": 11,
      "part": "face",
      "prominence": 1.0,
      "push_affinity": 0.5,
-     "resolve": 0.1512,
-     "sharpness": 0.0145,
+     "resolve": 0.1662,
+     "sharpness": 0.0542,
      "zones": {
       "face": 1
      }
     },
     {
-     "definition": 0.0533,
+     "definition": 0.057,
      "dir": [
       0.0,
       0.9104,
       0.4138
      ],
      "form": null,
-     "held": 0.0189,
+     "held": 0.0209,
      "key": "neck",
-     "melt_order": 11,
+     "melt_order": 9,
      "part": "neck",
      "prominence": 1.0,
      "push_affinity": 0.1,
-     "resolve": 0.1608,
-     "sharpness": 0.044,
+     "resolve": 0.1623,
+     "sharpness": 0.047,
      "zones": {
       "throat": 1
      }
     },
     {
-     "definition": 0.0085,
+     "definition": 0.0141,
      "dir": [
       0.0,
       0.8321,
       0.5547
      ],
      "form": null,
-     "held": 0.0012,
+     "held": 0.0026,
      "key": "torso",
-     "melt_order": 8,
+     "melt_order": 7,
      "part": "torso",
      "prominence": 1.0,
      "push_affinity": 0.3,
-     "resolve": 0.1503,
-     "sharpness": 0.007,
+     "resolve": 0.1508,
+     "sharpness": 0.0116,
      "zones": {
       "back": 0.4,
       "chest": 0.6
      }
     },
     {
-     "definition": 0.0085,
+     "definition": 0.0141,
      "dir": [
       0.9806,
       0.1961,
       0.0
      ],
      "form": null,
-     "held": 0.0012,
+     "held": 0.0026,
      "key": "right_arm",
-     "melt_order": 6,
+     "melt_order": 5,
      "part": "right_arm",
      "prominence": 1.0,
      "push_affinity": 0.5,
-     "resolve": 0.1503,
-     "sharpness": 0.007,
+     "resolve": 0.1508,
+     "sharpness": 0.0116,
      "zones": {
       "right_arm": 1
      }
     },
     {
-     "definition": 0.0085,
+     "definition": 0.0141,
      "dir": [
       -0.9806,
       0.1961,
       0.0
      ],
      "form": null,
-     "held": 0.0012,
+     "held": 0.0026,
      "key": "left_arm",
      "melt_order": 3,
      "part": "left_arm",
      "prominence": 1.0,
      "push_affinity": 0.5,
-     "resolve": 0.1503,
-     "sharpness": 0.007,
+     "resolve": 0.1508,
+     "sharpness": 0.0116,
      "zones": {
       "left_arm": 1
      }
     },
     {
-     "definition": 0.0085,
+     "definition": 0.0141,
      "dir": [
       0.0,
       1.0,
       0.0
      ],
      "form": null,
-     "held": 0.0012,
+     "held": 0.0026,
      "key": "hands",
      "melt_order": 2,
      "part": "hands",
      "prominence": 1.0,
      "push_affinity": 1.0,
-     "resolve": 0.1503,
-     "sharpness": 0.007,
+     "resolve": 0.1508,
+     "sharpness": 0.0116,
      "zones": {
       "left_arm": 0.5,
       "right_arm": 0.5
      }
     },
     {
-     "definition": 0.0085,
+     "definition": 0.0141,
      "dir": [
       0.0,
       -0.0995,
       0.995
      ],
      "form": null,
-     "held": 0.0012,
+     "held": 0.0026,
      "key": "belly",
      "melt_order": 1,
      "part": "belly",
      "prominence": 1.0,
      "push_affinity": 0.2,
-     "resolve": 0.1503,
-     "sharpness": 0.007,
+     "resolve": 0.1508,
+     "sharpness": 0.0116,
      "zones": {
       "belly": 1
      }
     },
     {
-     "definition": 0.0085,
+     "definition": 0.0141,
      "dir": [
       0.0,
       -0.3624,
       0.932
      ],
      "form": null,
-     "held": 0.0012,
+     "held": 0.0026,
      "key": "loins",
-     "melt_order": 5,
+     "melt_order": 4,
      "part": "loins",
      "prominence": 1.0,
      "push_affinity": 0.1,
-     "resolve": 0.1503,
-     "sharpness": 0.007,
+     "resolve": 0.1508,
+     "sharpness": 0.0116,
      "zones": {
       "loins": 1
      }
     },
     {
-     "definition": 0.0085,
+     "definition": 0.0141,
      "dir": [
       0.4258,
       -0.9048,
       0.0
      ],
      "form": null,
-     "held": 0.0012,
+     "held": 0.0026,
      "key": "right_leg",
-     "melt_order": 7,
+     "melt_order": 6,
      "part": "right_leg",
      "prominence": 1.0,
      "push_affinity": 0.35,
-     "resolve": 0.1503,
-     "sharpness": 0.007,
+     "resolve": 0.1508,
+     "sharpness": 0.0116,
      "zones": {
       "right_leg": 1
      }
     },
     {
-     "definition": 0.0085,
+     "definition": 0.1054,
      "dir": [
       -0.4258,
       -0.9048,
       0.0
      ],
      "form": null,
-     "held": 0.0012,
+     "held": 0.0527,
      "key": "left_leg",
-     "melt_order": 4,
+     "melt_order": 12,
      "part": "left_leg",
      "prominence": 1.0,
      "push_affinity": 0.35,
-     "resolve": 0.1503,
-     "sharpness": 0.007,
+     "resolve": 0.1904,
+     "sharpness": 0.087,
      "zones": {
       "left_leg": 1
      }
     },
     {
-     "definition": 0.0176,
+     "definition": 0.0474,
      "dir": [
       0.0,
       -1.0,
       0.0
      ],
      "form": null,
-     "held": 0.0036,
+     "held": 0.0159,
      "key": "feet",
-     "melt_order": 10,
+     "melt_order": 8,
      "part": "feet",
      "prominence": 1.0,
      "push_affinity": 0.3,
-     "resolve": 0.1512,
-     "sharpness": 0.0145,
+     "resolve": 0.1586,
+     "sharpness": 0.0391,
      "zones": {
       "feet": 1
      }
     },
     {
-     "definition": 0.0051,
+     "definition": 0.0085,
      "dir": [
       0.0,
       -0.0995,
       0.995
      ],
      "form": "prima_materia",
-     "held": 0.0006,
+     "held": 0.0012,
      "key": "seed_core@prima_materia",
      "melt_order": 0,
      "part": "seed_core",
      "prominence": 1.0,
      "push_affinity": 0.2,
-     "resolve": 0.1501,
-     "sharpness": 0.0042,
+     "resolve": 0.1503,
+     "sharpness": 0.007,
      "zones": {
       "belly": 1
      }
@@ -935,10 +951,42 @@
    ]
   },
   "clarity.borderline": {
-   "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate.",
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 7,
+   "rule": 8,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.aacs.confidence": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.aacs.consistency": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": 0.5
+  },
+  "clarity.components.aacs.coverage": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.aacs.retakes": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
    "status": "proposed",
    "value": 0.0
   },
@@ -978,7 +1026,7 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.4
   },
@@ -986,7 +1034,7 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.5
   },
@@ -994,7 +1042,7 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.333333
   },
@@ -1002,23 +1050,39 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.393469
   },
   "clarity.components.borderline.confidence": {
-   "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate.",
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": 0.0
   },
-  "clarity.components.borderline.coverage": {
-   "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate.",
+  "clarity.components.borderline.consistency": {
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 7,
+   "rule": 8,
+   "status": "proposed",
+   "value": 0.5
+  },
+  "clarity.components.borderline.coverage": {
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 8,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.borderline.retakes": {
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 8,
    "status": "proposed",
    "value": 0.0
   },
@@ -1026,7 +1090,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.0
   },
@@ -1034,7 +1098,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.5
   },
@@ -1042,7 +1106,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.0
   },
@@ -1050,7 +1114,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.0
   },
@@ -1222,7 +1286,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 11,
+   "rule": 12,
    "status": "proposed",
    "value": 0.0
   },
@@ -1230,9 +1294,9 @@
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.07
+   "value": 0.067
   },
   "clarity.detune_cents": {
    "basis": "Sound goes from a filtered drone to focused, pitched voices as the profile resolves.",
@@ -1242,7 +1306,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
    "value": 25.0
   },
@@ -1254,9 +1318,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 12,
+   "rule": 13,
    "status": "proposed",
-   "value": 0.199752
+   "value": 0.191192
   },
   "clarity.emergence_name": {
    "basis": "Owner: emergence is a struggle, not a fade-in: an amorphous blob with a person inside punching to get out; with more clarity it takes shape, melts halfway, shakes off the melt and regains focus. Thresholds in tables.emergence_stages; behaviour in clarity.struggle.*.",
@@ -1266,7 +1330,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 12,
+   "rule": 13,
    "status": "proposed",
    "value": "membrane"
   },
@@ -1278,7 +1342,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 12,
+   "rule": 13,
    "status": "proposed",
    "value": 0
   },
@@ -1290,9 +1354,17 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
    "value": 0.15
+  },
+  "clarity.gate.aacs": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": false
   },
   "clarity.gate.anima_animus": {
    "basis": "Coverage by parts (tables.anima_animus_coverage_parts); self-observer polarity gap enters consistency (docs/modules/anima-animus.md, Polarity read).",
@@ -1306,15 +1378,15 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": true
   },
   "clarity.gate.borderline": {
-   "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate.",
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": false
   },
@@ -1322,7 +1394,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": false
   },
@@ -1374,7 +1446,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
    "value": 1
   },
@@ -1386,7 +1458,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
    "value": 0.85
   },
@@ -1398,7 +1470,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 14,
+   "rule": 15,
    "status": "proposed",
    "value": 0.15
   },
@@ -1406,7 +1478,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.0
   },
@@ -1426,7 +1498,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
    "value": 300.0
   },
@@ -1441,7 +1513,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.013056
   },
@@ -1453,7 +1525,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.31
   },
@@ -1465,7 +1537,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.72
   },
@@ -1480,7 +1552,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.245532
   },
@@ -1495,7 +1567,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.3396
   },
@@ -1507,7 +1579,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.2139
   },
@@ -1522,7 +1594,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.975936
   },
@@ -1534,7 +1606,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 15,
+   "rule": 16,
    "status": "proposed",
    "value": 0.0
   },
@@ -1554,7 +1626,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
    "value": 150.0
   },
@@ -1582,7 +1654,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 18,
+   "rule": 19,
    "status": "proposed",
    "value": 0.2
   },
@@ -1594,7 +1666,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 15,
+   "rule": 16,
    "status": "proposed",
    "value": 0.1
   },
@@ -1612,7 +1684,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 26,
+   "rule": 27,
    "status": "proposed",
    "value": 0.114144
   },
@@ -1632,7 +1704,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
    "value": 0.0
   },
@@ -1647,7 +1719,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 26,
+   "rule": 27,
    "status": "proposed",
    "value": 426
   },
@@ -1659,7 +1731,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 0.02
   },
@@ -1671,7 +1743,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 2.5
   },
@@ -1683,7 +1755,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 0.5
   },
@@ -1695,7 +1767,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.2
   },
@@ -1707,7 +1779,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 1.0
   },
@@ -1719,7 +1791,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 0.97
   },
@@ -1731,7 +1803,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 1.2
   },
@@ -1743,7 +1815,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 1.0
   },
@@ -1755,7 +1827,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 1.0
   },
@@ -1767,7 +1839,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.35
   },
@@ -1775,7 +1847,7 @@
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.25
   },
@@ -1787,7 +1859,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.0
   },
@@ -1795,7 +1867,7 @@
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.5
   },
@@ -1807,7 +1879,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.6
   },
@@ -1815,7 +1887,7 @@
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.25
   },
@@ -1827,7 +1899,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 1.2
   },
@@ -1835,7 +1907,7 @@
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.35
   },
@@ -1843,7 +1915,7 @@
    "basis": "Owner: the body plan comes from the active symbols' forms and features (wings, horns, a second head, a tail, a glyph on the chest); each part's clarity reads the owners of its zones and the module that called the symbol up.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 10,
+   "rule": 11,
    "status": "proposed",
    "value": {
     "belly": 0.0417,
@@ -1869,7 +1941,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.25
   },
@@ -1881,7 +1953,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 0.15
   },
@@ -1893,7 +1965,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 1.2
   },
@@ -1905,7 +1977,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 2.0
   },
@@ -1913,7 +1985,7 @@
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.4
   },
@@ -1921,7 +1993,7 @@
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 1.5
   },
@@ -1933,7 +2005,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.95
   },
@@ -1945,7 +2017,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 0.09
   },
@@ -1957,7 +2029,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
    "value": 0.52
   },
@@ -1965,12 +2037,12 @@
    "basis": "docs/modules/symbols.md section 5: active symbols add their stored clarity value; their evidence is the fidelity of the module that called them up.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 20,
+   "rule": 21,
    "status": "proposed",
    "value": {}
   },
   "clarity.total": {
-   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other (tables.shared_weight): the birth-chart weight (0.14) multiplies chart_fidelity() = 1 - (1 - f_j)(1 - f_b), so a profile with both readings has a higher birth-chart fidelity than either alone, and a single reading keeps its own.",
+   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The AACS has weight 0.04 (set on 2026-12-12 on the owner's instruction, VISION statement 14): it yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's, and the other eight weights are each scaled by 0.96 so the total stays 1 with their proportions unchanged. The Jyotish and Babylonian readings complement each other (tables.shared_weight): the birth-chart weight (0.134) multiplies chart_fidelity() = 1 - (1 - f_j)(1 - f_b), so a profile with both readings has a higher birth-chart fidelity than either alone, and a single reading keeps its own.",
    "inputs": [
     {
      "key": "clarity.pas"
@@ -1992,12 +2064,15 @@
     },
     {
      "key": "clarity.journal"
+    },
+    {
+     "key": "clarity.aacs"
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 8,
+   "rule": 9,
    "status": "proposed",
-   "value": 0.019975
+   "value": 0.019119
   },
   "clarity.translucency": {
    "basis": "OBJECTIVE section 4: Clarity / resolution is driven by the fidelity metric.",
@@ -2007,7 +2082,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
    "value": 1.0
   },
@@ -2019,7 +2094,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
    "value": 64
   },
@@ -2031,7 +2106,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
    "value": 1
   },
@@ -2039,135 +2114,135 @@
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.008507
+   "value": 0.014094
   },
   "clarity.zone.belly": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.008507
+   "value": 0.014094
   },
   "clarity.zone.chest": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.008507
+   "value": 0.014094
   },
   "clarity.zone.crown": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.023629
+   "value": 0.039147
   },
   "clarity.zone.envelope": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.017589
+   "value": 0.02914
   },
   "clarity.zone.face": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.017589
+   "value": 0.065666
   },
   "clarity.zone.feet": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.017589
+   "value": 0.047403
   },
   "clarity.zone.head_left": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.008507
+   "value": 0.014094
   },
   "clarity.zone.head_right": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.099823
+   "value": 0.10541
   },
   "clarity.zone.left_arm": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.008507
+   "value": 0.014094
   },
   "clarity.zone.left_leg": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.008507
+   "value": 0.10541
   },
   "clarity.zone.loins": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.008507
+   "value": 0.014094
   },
   "clarity.zone.right_arm": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.008507
+   "value": 0.014094
   },
   "clarity.zone.right_leg": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.008507
+   "value": 0.014094
   },
   "clarity.zone.tail": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.014547
+   "value": 0.024101
   },
   "clarity.zone.throat": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.053307
+   "value": 0.056974
   },
   "clarity.zone_matrix": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
    "value": {
     "anima_animus": {
@@ -2826,44 +2901,38 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.moon_sign_uncertain",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "clarity.gate.anima_animus"
@@ -2914,7 +2983,7 @@
    "value": 0.021402
   },
   "form.attempts": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -2928,7 +2997,7 @@
    ]
   },
   "form.attributes": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -2936,7 +3005,7 @@
    "value": []
   },
   "form.base.primitive": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -2944,7 +3013,7 @@
    "value": "blob"
   },
   "form.candidates": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -2952,7 +3021,7 @@
    "value": []
   },
   "form.companions": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -2960,7 +3029,7 @@
    "value": []
   },
   "form.deformations": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -2968,7 +3037,6 @@
    "value": []
   },
   "form.detail": {
-   "basis": "OBJECTIVE section 4 gives clarity/resolution to the fidelity metric; form reads it for geometric resolution.",
    "inputs": [
     {
      "key": "clarity.form_resolution"
@@ -2980,7 +3048,7 @@
    "value": 0.15
   },
   "form.glyphs": {
-   "basis": "Grammar: a sign that is not the primary is carried on the primary.",
+   "basis": "OBJECTIVE section 4 gives clarity/resolution to the fidelity metric; form reads it for geometric resolution.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 222,
@@ -2988,7 +3056,7 @@
    "value": []
   },
   "form.layers": {
-   "basis": "The lexicon binds Compensation to coagulatio: an acquired fixed layer set over the Primitive.",
+   "basis": "The lexicon binds Modification to a second, less stable coagulation, the adult surface.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 204,
@@ -3002,7 +3070,7 @@
    }
   },
   "form.library": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -3017,7 +3085,7 @@
    }
   },
   "form.primary": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -3025,7 +3093,7 @@
    "value": "prima_materia"
   },
   "form.shadow": {
-   "basis": "The lexicon binds a large gap to shadow and projection and a small gap to coniunctio.",
+   "basis": "von Franz's four stages as four constructions blended by the stored spread.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 213,
@@ -3033,7 +3101,7 @@
    "value": 0.0
   },
   "form.symmetry": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -4743,58 +4811,50 @@
     {
      "key": "babylonian.sun_sign",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.moon_sign",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.moon_sign_uncertain",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
-     "key": "babylonian.extra.positions.Moon.signs",
+     "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -4837,7 +4897,7 @@
    ]
   },
   "sky.below_horizon_dim": {
-   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (babylonian.extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
+   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (its provenance, extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 46,
@@ -4848,18 +4908,16 @@
    "basis": "The tropical zero point against the Babylonian sidereal zodiac (Britton 2010, SE mode 38); the Chaldean system placed the solstices and equinoxes within the signs (Geminus, docs/research/babylonian-sky/horoscopes.md 3.1).",
    "inputs": [
     {
-     "key": "babylonian.extra.zodiac.ayanamsa_deg",
+     "key": "babylonian.ayanamsa_deg",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -4884,21 +4942,19 @@
    ]
   },
   "sky.frame.asc_lon": {
-   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (babylonian.extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
+   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (its provenance, extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
    "inputs": [
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -4907,21 +4963,19 @@
    "value": 256.3417
   },
   "sky.frame.conventional": {
-   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (babylonian.extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
+   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (its provenance, extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
    "inputs": [
     {
-     "key": "babylonian.extra.frame.frame_known",
+     "key": "babylonian.frame.known",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -4930,7 +4984,7 @@
    "value": true
   },
   "sky.frame.culmination_alt": {
-   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (babylonian.extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
+   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (its provenance, extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 46,
@@ -4938,21 +4992,19 @@
    "value": 57.46
   },
   "sky.frame.frame_known": {
-   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (babylonian.extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
+   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (its provenance, extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
    "inputs": [
     {
-     "key": "babylonian.extra.frame.frame_known",
+     "key": "babylonian.frame.known",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -4961,7 +5013,7 @@
    "value": "date"
   },
   "sky.frame.mirror_x": {
-   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (babylonian.extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
+   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (its provenance, extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 46,
@@ -4972,18 +5024,16 @@
    "basis": "The seven bodies of the horoscopes (Moon, Sun, Jupiter, Venus, Mercury, Saturn, Mars; no nodes) with their gods and writings (docs/research/babylonian-sky/horoscopes.md 4; Rochberg 1998 p. 28; Kasak and Veede). Colours: tables.babylonian_bodies, Mars red and Jupiter white from their names, the others the graha colours of the same planet. Sizes reuse rule 17. Uniform brightness: the Jyotish strengths (dig bala, uchcha bala, cheshta bala, combustion) have no Babylonian counterpart.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Jupiter.lat",
+     "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -4997,16 +5047,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5020,16 +5068,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5043,16 +5089,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5066,16 +5110,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5089,16 +5131,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5112,16 +5152,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5135,16 +5173,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5158,16 +5194,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5181,16 +5215,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5208,16 +5240,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5231,16 +5261,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5252,18 +5280,16 @@
    "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Jupiter.sign_uncertain",
+     "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5277,16 +5303,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5300,16 +5324,14 @@
     {
      "key": "babylonian.visibility.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5321,18 +5343,16 @@
    "basis": "The seven bodies of the horoscopes (Moon, Sun, Jupiter, Venus, Mercury, Saturn, Mars; no nodes) with their gods and writings (docs/research/babylonian-sky/horoscopes.md 4; Rochberg 1998 p. 28; Kasak and Veede). Colours: tables.babylonian_bodies, Mars red and Jupiter white from their names, the others the graha colours of the same planet. Sizes reuse rule 17. Uniform brightness: the Jyotish strengths (dig bala, uchcha bala, cheshta bala, combustion) have no Babylonian counterpart.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Mars.lat",
+     "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5346,16 +5366,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5369,16 +5387,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5392,16 +5408,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5415,16 +5429,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5438,16 +5450,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5461,16 +5471,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5484,16 +5492,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5507,16 +5513,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5530,16 +5534,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5557,16 +5559,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5580,16 +5580,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5601,18 +5599,16 @@
    "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Mars.sign_uncertain",
+     "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5626,16 +5622,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5649,16 +5643,14 @@
     {
      "key": "babylonian.visibility.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5670,18 +5662,16 @@
    "basis": "The seven bodies of the horoscopes (Moon, Sun, Jupiter, Venus, Mercury, Saturn, Mars; no nodes) with their gods and writings (docs/research/babylonian-sky/horoscopes.md 4; Rochberg 1998 p. 28; Kasak and Veede). Colours: tables.babylonian_bodies, Mars red and Jupiter white from their names, the others the graha colours of the same planet. Sizes reuse rule 17. Uniform brightness: the Jyotish strengths (dig bala, uchcha bala, cheshta bala, combustion) have no Babylonian counterpart.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Mercury.lat",
+     "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5695,16 +5685,14 @@
     {
      "key": "babylonian.visibility.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5718,16 +5706,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5741,16 +5727,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5764,16 +5748,14 @@
     {
      "key": "babylonian.visibility.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5787,16 +5769,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5810,16 +5790,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5833,16 +5811,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5856,16 +5832,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5879,16 +5853,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5906,16 +5878,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5929,16 +5899,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5950,18 +5918,16 @@
    "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Mercury.sign_uncertain",
+     "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5975,16 +5941,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5998,16 +5962,14 @@
     {
      "key": "babylonian.visibility.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6019,18 +5981,16 @@
    "basis": "The seven bodies of the horoscopes (Moon, Sun, Jupiter, Venus, Mercury, Saturn, Mars; no nodes) with their gods and writings (docs/research/babylonian-sky/horoscopes.md 4; Rochberg 1998 p. 28; Kasak and Veede). Colours: tables.babylonian_bodies, Mars red and Jupiter white from their names, the others the graha colours of the same planet. Sizes reuse rule 17. Uniform brightness: the Jyotish strengths (dig bala, uchcha bala, cheshta bala, combustion) have no Babylonian counterpart.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Moon.lat",
+     "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6044,16 +6004,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6067,16 +6025,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6090,16 +6046,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6113,16 +6067,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6136,16 +6088,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6159,16 +6109,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6182,16 +6130,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6205,16 +6151,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6228,16 +6172,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6255,16 +6197,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6278,16 +6218,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6299,46 +6237,16 @@
    "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Moon.sign_uncertain",
+     "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
-    },
-    {
-     "key": "babylonian.extra.positions.Moon.lon_range",
-     "letters": [
-      "Chet",
-      "Resh",
-      "Tav"
-     ],
-     "route": [
-      14,
-      9,
-      10
-     ],
-     "station": "chokhmah"
-    },
-    {
-     "key": "babylonian.extra.positions.Moon.signs",
-     "letters": [
-      "Chet",
-      "Resh",
-      "Tav"
-     ],
-     "route": [
-      14,
-      9,
-      10
-     ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6350,46 +6258,16 @@
    "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Moon.sign_uncertain",
+     "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
-    },
-    {
-     "key": "babylonian.extra.positions.Moon.lon_range",
-     "letters": [
-      "Chet",
-      "Resh",
-      "Tav"
-     ],
-     "route": [
-      14,
-      9,
-      10
-     ],
-     "station": "chokhmah"
-    },
-    {
-     "key": "babylonian.extra.positions.Moon.signs",
-     "letters": [
-      "Chet",
-      "Resh",
-      "Tav"
-     ],
-     "route": [
-      14,
-      9,
-      10
-     ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6408,46 +6286,16 @@
    "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Moon.sign_uncertain",
+     "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
-    },
-    {
-     "key": "babylonian.extra.positions.Moon.lon_range",
-     "letters": [
-      "Chet",
-      "Resh",
-      "Tav"
-     ],
-     "route": [
-      14,
-      9,
-      10
-     ],
-     "station": "chokhmah"
-    },
-    {
-     "key": "babylonian.extra.positions.Moon.signs",
-     "letters": [
-      "Chet",
-      "Resh",
-      "Tav"
-     ],
-     "route": [
-      14,
-      9,
-      10
-     ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6461,16 +6309,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6482,18 +6328,16 @@
    "basis": "The seven bodies of the horoscopes (Moon, Sun, Jupiter, Venus, Mercury, Saturn, Mars; no nodes) with their gods and writings (docs/research/babylonian-sky/horoscopes.md 4; Rochberg 1998 p. 28; Kasak and Veede). Colours: tables.babylonian_bodies, Mars red and Jupiter white from their names, the others the graha colours of the same planet. Sizes reuse rule 17. Uniform brightness: the Jyotish strengths (dig bala, uchcha bala, cheshta bala, combustion) have no Babylonian counterpart.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Saturn.lat",
+     "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6507,16 +6351,14 @@
     {
      "key": "babylonian.visibility.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6530,16 +6372,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6553,16 +6393,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6576,16 +6414,14 @@
     {
      "key": "babylonian.visibility.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6599,16 +6435,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6622,16 +6456,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6645,16 +6477,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6668,16 +6498,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6691,16 +6519,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6718,16 +6544,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6741,16 +6565,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6762,18 +6584,16 @@
    "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Saturn.sign_uncertain",
+     "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6787,16 +6607,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6810,16 +6628,14 @@
     {
      "key": "babylonian.visibility.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6841,16 +6657,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6864,16 +6678,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6887,16 +6699,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6910,16 +6720,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6933,16 +6741,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6956,16 +6762,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6979,16 +6783,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7002,16 +6804,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7025,16 +6825,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7052,16 +6850,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7075,16 +6871,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7096,18 +6890,16 @@
    "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Sun.sign_uncertain",
+     "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7121,16 +6913,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7142,18 +6932,16 @@
    "basis": "The seven bodies of the horoscopes (Moon, Sun, Jupiter, Venus, Mercury, Saturn, Mars; no nodes) with their gods and writings (docs/research/babylonian-sky/horoscopes.md 4; Rochberg 1998 p. 28; Kasak and Veede). Colours: tables.babylonian_bodies, Mars red and Jupiter white from their names, the others the graha colours of the same planet. Sizes reuse rule 17. Uniform brightness: the Jyotish strengths (dig bala, uchcha bala, cheshta bala, combustion) have no Babylonian counterpart.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Venus.lat",
+     "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7167,16 +6955,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7190,16 +6976,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7213,16 +6997,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7236,16 +7018,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7259,16 +7039,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7282,16 +7060,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7305,16 +7081,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7328,16 +7102,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7351,16 +7123,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7378,16 +7148,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7401,16 +7169,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7422,18 +7188,16 @@
    "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
-     "key": "babylonian.extra.positions.Venus.sign_uncertain",
+     "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7447,16 +7211,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7470,16 +7232,14 @@
     {
      "key": "babylonian.visibility.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7537,100 +7297,86 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7642,18 +7388,16 @@
    "basis": "The lit fraction and the waxing half come from the Moon-Sun elongation (astronomy; the engine's moon block); the Lunar Three of the horoscopes are measured on the same phases (docs/research/babylonian-sky/horoscopes.md 7). The 0.5 floor is rule 23's.",
    "inputs": [
     {
-     "key": "babylonian.extra.moon.illuminated",
+     "key": "babylonian.moon.illuminated",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7665,18 +7409,16 @@
    "basis": "The lit fraction and the waxing half come from the Moon-Sun elongation (astronomy; the engine's moon block); the Lunar Three of the horoscopes are measured on the same phases (docs/research/babylonian-sky/horoscopes.md 7). The 0.5 floor is rule 23's.",
    "inputs": [
     {
-     "key": "babylonian.extra.moon.waxing",
+     "key": "babylonian.moon.waxing",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7685,7 +7427,7 @@
    "value": true
   },
   "sky.observer": {
-   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life, from the real Sun's altitude for the viewer's place; the place is the subject's birth place unless the app has the device's. The Jyotish engine's own place is the same birth place, for profiles without the subject.* record.",
+   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life, from the real Sun's altitude for the viewer's place; the place is the subject's birth place unless the app has the device's. subject.birth.* is the one store of the birth place; the engines' copies of their input are provenance and do not pass the gather (docs/VISION.md, fifteenth statement).",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 55,
@@ -7716,18 +7458,16 @@
    "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [
     {
-     "key": "babylonian.extra.reading_utc",
+     "key": "babylonian.reading_utc",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7865,7 +7605,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 17,
    "status": "proposed",
-   "value": 0.8488
+   "value": 0.8497
   },
   "style.demeanour_presets": {
    "basis": "motion.json tables.demeanour_regions (22 names).",
@@ -7975,7 +7715,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 13,
    "status": "proposed",
-   "value": 0.58
+   "value": 0.5809
   },
   "style.flicker_hz": {
    "basis": "motion.md section 1 hand-off table: style reads velocity, definition, seam, affect_intensity, detach, flicker_hz, emo.smooth, seam_glow.",
@@ -8187,7 +7927,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 40,
    "status": "proposed",
-   "value": 0.576
+   "value": 0.5744
   },
   "style.pulse_kick": {
    "basis": "motion.md section 1 hand-off table: style reads velocity, definition, seam, affect_intensity, detach, flicker_hz, emo.smooth, seam_glow.",
@@ -8306,7 +8046,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 17,
    "status": "proposed",
-   "value": 4.3292
+   "value": 4.3131
   },
   "style.stage": {
    "basis": "OBJECTIVE section 4: clarity / resolution is driven by the profile fidelity metric; clarity-and-scene.md 3.2: clarity.emergence lets the style map cross-fade stage looks.",
@@ -8322,7 +8062,7 @@
    "rule": 0,
    "status": "sourced",
    "value": {
-    "fraction": 0.1998,
+    "fraction": 0.1912,
     "index": 0,
     "look": "Dithered point haze in the shape of the primary form inside a membrane blob above the plinth, at 256x144 in thick mist; no polygons; the figure inside shows only as pressure on the membrane.",
     "name": "haze"
@@ -9006,12 +8746,12 @@
   "vessel": null
  },
  "maps": {
-  "modules/visualizer/maps/clarity.json": "c876ff55b44ed6599a10e943f821a2fbd4d98d5f70ed2863a3b31b01b528d334",
-  "modules/visualizer/maps/familiar.json": "c1a5b15da4958b4f2d95fccfbeab2d62e8fe76f158d93c14de9973f8a8f72e61",
-  "modules/visualizer/maps/forms.json": "2afc71b0f930661d24cf0cd21677f3f374498abbfaf0778979e7ac5529f414de",
+  "modules/visualizer/maps/clarity.json": "03e284362758c4c8e19f5202fb6f010337ec56acaf15cbd7e5a2c972ee8718d9",
+  "modules/visualizer/maps/familiar.json": "56993eb97386b4a4f7ed28dfbfc8fdd0f29918d35c03719ceb6763800d4fd57d",
+  "modules/visualizer/maps/forms.json": "3849accb8f39d832b2d10dfb50de4bdec69219c93933cac3f2471ea90e40c5f2",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
-  "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
-  "modules/visualizer/maps/skybox.json": "74f755b7557b4b500a7c3310dfb97747445b860433b50bf89199609b94b484aa",
+  "modules/visualizer/maps/motion.json": "580401ef4a64144a67068434f9a09289c0ae36c12fc16e70e75cc372dd07efb6",
+  "modules/visualizer/maps/skybox.json": "11ecf90510afa709cdf2a5ab5fac5f41c6cb1b9b7563e442cacc3257ab1c8e70",
   "modules/visualizer/maps/style.json": "b96f275f1422c3594ee2836ec212344084f3d9d8bc7f6326f0479b0d0037505b"
  },
  "metal": {
@@ -10417,16 +10157,16 @@
   "audio_interp": "zoh",
   "audio_lowpass_hz": 300.0,
   "audio_predelay_ms": 60,
-  "audio_reverb_decay_s": 7.80025,
-  "audio_reverb_mix": 0.69001,
-  "audio_sample_rate": 8604,
-  "audio_wow_depth": 0.0076,
+  "audio_reverb_decay_s": 7.80881,
+  "audio_reverb_mix": 0.69044,
+  "audio_sample_rate": 8578,
+  "audio_wow_depth": 0.00762,
   "avatar_shadow": 0.25,
-  "band_amp": 0.8188,
+  "band_amp": 0.8197,
   "band_speed": 0.08,
   "band_width": 0.06,
-  "blend_additive": 0.98002,
-  "bloom": 0.70403,
+  "blend_additive": 0.98088,
+  "bloom": 0.70489,
   "cam_angles": [
    "regard",
    "icon",
@@ -10435,7 +10175,7 @@
    "over"
   ],
   "cam_cut_interval_s": 0,
-  "cam_distance": 5.70057,
+  "cam_distance": 5.70485,
   "cam_drift_deg_s": 0.72104,
   "cam_fov_deg": 50,
   "cam_mode": "drift",
@@ -10450,7 +10190,7 @@
   "drip_density": 0.2,
   "drip_len": 0.5,
   "dropout_len_s": 0.12,
-  "dropout_rate": 0.11744,
+  "dropout_rate": 0.11762,
   "dropout_rows": 4,
   "emotion_presets": [
    "contentment",
@@ -10476,8 +10216,8 @@
   ],
   "familiar_trail_gain": 0.5,
   "figure_exposure": 0.5,
-  "figure_exposure_day": 0.49001,
-  "flicker": 0.17499,
+  "figure_exposure_day": 0.49044,
+  "flicker": 0.17526,
   "flicker_hz": 12.0,
   "floor_reflect": 0.0,
   "fog_far": 9.0,
@@ -10502,10 +10242,10 @@
    30,
    31
   ],
-  "fresnel_power": 1.25993,
+  "fresnel_power": 1.25736,
   "gaze_lag_s": 2.5,
   "gaze_precut": 0.35,
-  "gaze_track": 0.33909,
+  "gaze_track": 0.33823,
   "ghost_count": 0,
   "ghost_gain": 0.35,
   "ghost_interval_s": 0.1272,
@@ -10527,15 +10267,15 @@
   "grade_saturation": 0.23243,
   "grade_warmth": 0.07783,
   "halo_colour": "#e6f0fa",
-  "halo_intensity": 0.45585,
+  "halo_intensity": 0.45688,
   "halo_kind": "rings",
-  "halo_radius": 1.85984,
+  "halo_radius": 1.8607,
   "hidden_complement": 1.0,
   "hidden_gain": 0.8,
   "hidden_present_threshold": 0.6,
   "inner_gain": 0.35,
   "internal_res": [
-   269,
+   268,
    151
   ],
   "light_steps": 4,
@@ -10544,7 +10284,7 @@
   "melt_linger": 0.8,
   "melt_sag": 0.5,
   "melt_spread": 0.3,
-  "membrane_budget": 96,
+  "membrane_budget": 95,
   "membrane_film": 4.8,
   "membrane_gain": 1.0,
   "membrane_inflate": 0.25,
@@ -10554,12 +10294,12 @@
   "membrane_thinning": 0.6,
   "obj_quant": 70,
   "opacity_face": 0.04,
-  "opacity_rim": 0.51998,
+  "opacity_rim": 0.51912,
   "palette": [
    "#cfe6ff"
   ],
-  "point_count": 1060,
-  "poly_budget": 16,
+  "point_count": 1066,
+  "poly_budget": 15,
   "post_bloom_knee": 0.4,
   "post_bloom_levels": 2,
   "post_bloom_strength": 0.55,
@@ -10583,19 +10323,19 @@
   "post_rays_density": 0.85,
   "post_rays_strength": 1.0,
   "post_rays_threshold": 0.9,
-  "post_rays_trail_catch": 0.576,
+  "post_rays_trail_catch": 0.5744,
   "post_vignette": 0.3,
-  "present_gain": 0.43009,
+  "present_gain": 0.43308,
   "pulse_kick": 0.2792,
   "push_width": 0.5746,
   "pushes": [],
   "rim_tint": "#3a2a66",
   "scan_density": 32,
-  "scan_depth": 0.59001,
+  "scan_depth": 0.59044,
   "scan_phase": 0.0,
   "scan_speed": 4,
-  "screen_door": 0.76005,
-  "secondary_opacity": 0.01998,
+  "screen_door": 0.76176,
+  "secondary_opacity": 0.01912,
   "secondary_register": {
    "additive": 1.0,
    "fresnel_power": 1.2,
@@ -10629,10 +10369,10 @@
    "moon_diameter_deg": 3.0,
    "moon_surface": "moon"
   },
-  "sky_veil": 0.59001,
-  "snap_px": 4.3292,
+  "sky_veil": 0.59044,
+  "snap_px": 4.3131,
   "stage": {
-   "fraction": 0.1998,
+   "fraction": 0.1912,
    "index": 0,
    "look": "Dithered point haze in the shape of the primary form inside a membrane blob above the plinth, at 256x144 in thick mist; no polygons; the figure inside shows only as pressure on the membrane.",
    "name": "haze"
@@ -10970,7 +10710,7 @@
    }
   ],
   "tear_open": 0.0,
-  "texture_mix": 0.03995,
+  "texture_mix": 0.03824,
   "texture_res": 3,
   "time_of_day": {
    "day": {
@@ -11032,7 +10772,7 @@
   "trail_break": 0.0,
   "trail_break_block": 8,
   "trail_chroma_px": 1.0,
-  "trail_complement": 0.0799,
+  "trail_complement": 0.07648,
   "trail_decay": 0.3197,
   "trail_drift": [
    0,
@@ -11041,7 +10781,7 @@
   "trail_entangle": 0.4,
   "trail_feed": 1.0,
   "trail_floor": 0.006,
-  "trail_gain": 0.95993,
+  "trail_gain": 0.95736,
   "trail_zoom": 1.003,
   "void_ambient": 0.06,
   "void_colour": "#07060c",

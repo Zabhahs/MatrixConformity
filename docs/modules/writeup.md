@@ -1,5 +1,9 @@
 # Write-up engine (modules/writeup)
 
+> **2026-12-12**: the write-up reads the same gather, in which every reading is a key and nothing is
+> named `extra` (docs/VISION.md, fifteenth statement). Borderline's gate follows its own answered items
+> (seventeenth statement); the self-harm flag is still raised through a closed gate.
+
 The write-up is the profile in words, at Malkhut. It reads the profile only through the Yesod
 gather, fills one set of templates per module plus a synthesis, adds the insights engine's own
 text, and renders Markdown and HTML. Status: proposed.

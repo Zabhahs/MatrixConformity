@@ -440,9 +440,18 @@ def run(registry, raw_responses, now=None):
                    "retake_count": 0, "rater": "computed", "source": "computed",
                    "items_answered": sum(1 for r in answers.values() if not r.get("derived") and not r.get("profile")),
                    "items_total": sum(1 for e, _ in registry.order if e in exams_seen)}
+    # Every comparison made (its magnitude, flag and weight) is Da'at's reading of the answers' agreement, so
+    # a key, consistency.comparisons (docs/VISION.md, fifteenth statement). extra keeps the skipped overlaps
+    # (provenance) and the filled responses (the answers the scorers read; see docs/modules/consistency.md).
+    values["consistency.comparisons"] = comparisons
     return {"observation": observation, "values": values,
-            "extra": {"comparisons": comparisons, "skipped": skipped,
-                      "filled_responses": dump_responses(answers)}}
+            "extra": {"skipped": skipped, "filled_responses": dump_responses(answers)}}
+
+
+def comparisons_of(result):
+    """A check's comparisons: the key, or (a result stored before it was a key) extra.comparisons."""
+    v = (result.get("values") or {}).get("consistency.comparisons")
+    return v if v is not None else (result.get("extra") or {}).get("comparisons") or []
 
 
 def scores(comparisons, registry):
@@ -479,9 +488,8 @@ def combine(results, registry=None):
         raise ValueError("no consistency results to combine")
     comps, divs, derived, src = {}, {}, {}, {}
     for n, r in enumerate(results):
-        ex = r.get("extra") or {}
         own = {d["id"]: d for d in r["values"].get("consistency.divergences") or []}
-        for c in ex.get("comparisons") or []:
+        for c in comparisons_of(r):
             comps[c["id"]] = c
             src[c["id"]] = (r.get("observation") or {}).get("observation_id") or n
             divs.pop(c["id"], None)
@@ -497,9 +505,10 @@ def combine(results, registry=None):
     dl = [divs[c["id"]] for c in flagged]
     values.update({"consistency.divergences": dl, "consistency.count": len(dl),
                    "consistency.unexplained": sum(1 for d in dl if not d.get("explanation")),
-                   "consistency.asked_once": list(derived.values()), "consistency.compared": len(comparisons)})
+                   "consistency.asked_once": list(derived.values()), "consistency.compared": len(comparisons),
+                   "consistency.comparisons": copy.deepcopy(comparisons)})  # what the scores are computed from
     extra = copy.deepcopy(last.get("extra") or {})
-    extra["comparisons"] = copy.deepcopy(comparisons)  # the comparisons the scores above are computed from
+    extra.pop("comparisons", None)
     extra["sources"] = src
     return {"observation": copy.deepcopy(last["observation"]), "values": values, "extra": extra}
 

@@ -1,0 +1,464 @@
+{
+ "PEOPLE": [
+  [
+   "HEART",
+   27.6,
+   "opposite sign"
+  ],
+  [
+   "SELF",
+   27.8,
+   "opposite sign"
+  ],
+  [
+   "SENSES",
+   28.0,
+   "opposite sign"
+  ],
+  [
+   "BONDS",
+   39.4,
+   "same sign"
+  ]
+ ],
+ "EASE": [
+  [
+   "MANNER",
+   27.4,
+   "opposite sign"
+  ],
+  [
+   "FACE",
+   27.9,
+   "opposite sign"
+  ],
+  [
+   "MIND",
+   28.9,
+   "same sign"
+  ],
+  [
+   "STRESS",
+   37.6,
+   "same sign"
+  ]
+ ],
+ "OPEN": [
+  [
+   "MOOD",
+   27.1,
+   "same sign"
+  ],
+  [
+   "CHANGE",
+   28.2,
+   "opposite sign"
+  ],
+  [
+   "DRAW",
+   29.5,
+   "same sign"
+  ],
+  [
+   "READ",
+   37.1,
+   "same sign"
+  ]
+ ],
+ "READ": [
+  [
+   "MOOD",
+   27.7,
+   "same sign"
+  ],
+  [
+   "MIND",
+   28.1,
+   "same sign"
+  ],
+  [
+   "CARE",
+   29.0,
+   "opposite sign"
+  ],
+  [
+   "OPEN",
+   37.1,
+   "same sign"
+  ]
+ ],
+ "FEEL": [
+  [
+   "HEART",
+   27.7,
+   "opposite sign"
+  ],
+  [
+   "MANNER",
+   27.9,
+   "opposite sign"
+  ],
+  [
+   "DRAW",
+   28.0,
+   "opposite sign"
+  ],
+  [
+   "SELF",
+   38.3,
+   "opposite sign"
+  ]
+ ],
+ "BONDS": [
+  [
+   "STRESS",
+   27.6,
+   "opposite sign"
+  ],
+  [
+   "SENSES",
+   27.7,
+   "opposite sign"
+  ],
+  [
+   "FACE",
+   27.7,
+   "same sign"
+  ],
+  [
+   "FOCUS",
+   38.3,
+   "same sign"
+  ]
+ ],
+ "MF": [
+  [
+   "FOCUS",
+   27.6,
+   "opposite sign"
+  ],
+  [
+   "SEX",
+   28.1,
+   "opposite sign"
+  ],
+  [
+   "OPEN",
+   44.2,
+   "opposite sign"
+  ],
+  [
+   "BONDS",
+   44.8,
+   "opposite sign"
+  ]
+ ],
+ "FITS": [
+  [
+   "MOOD",
+   28.1,
+   "same sign"
+  ],
+  [
+   "SENSES",
+   28.2,
+   "same sign"
+  ],
+  [
+   "HEART",
+   44.6,
+   "same sign"
+  ],
+  [
+   "FACE",
+   44.9,
+   "opposite sign"
+  ]
+ ],
+ "MANNER": [
+  [
+   "EASE",
+   27.4,
+   "opposite sign"
+  ],
+  [
+   "FEEL",
+   27.9,
+   "opposite sign"
+  ],
+  [
+   "CARE",
+   44.1,
+   "same sign"
+  ],
+  [
+   "SELF",
+   44.7,
+   "same sign"
+  ]
+ ],
+ "SELF": [
+  [
+   "PEOPLE",
+   27.8,
+   "opposite sign"
+  ],
+  [
+   "SEX",
+   28.3,
+   "opposite sign"
+  ],
+  [
+   "HEART",
+   28.6,
+   "same sign"
+  ],
+  [
+   "CARE",
+   38.2,
+   "same sign"
+  ]
+ ],
+ "MOOD": [
+  [
+   "OPEN",
+   27.1,
+   "same sign"
+  ],
+  [
+   "READ",
+   27.7,
+   "same sign"
+  ],
+  [
+   "FITS",
+   28.1,
+   "same sign"
+  ],
+  [
+   "DRAW",
+   38.8,
+   "same sign"
+  ]
+ ],
+ "STRESS": [
+  [
+   "BONDS",
+   27.6,
+   "opposite sign"
+  ],
+  [
+   "FACE",
+   27.7,
+   "opposite sign"
+  ],
+  [
+   "FOCUS",
+   28.1,
+   "opposite sign"
+  ],
+  [
+   "EASE",
+   37.6,
+   "same sign"
+  ]
+ ],
+ "MIND": [
+  [
+   "CARE",
+   27.7,
+   "opposite sign"
+  ],
+  [
+   "READ",
+   28.1,
+   "same sign"
+  ],
+  [
+   "EASE",
+   28.9,
+   "same sign"
+  ],
+  [
+   "FACE",
+   39.1,
+   "opposite sign"
+  ]
+ ],
+ "HEART": [
+  [
+   "PEOPLE",
+   27.6,
+   "opposite sign"
+  ],
+  [
+   "FEEL",
+   27.7,
+   "opposite sign"
+  ],
+  [
+   "SELF",
+   28.6,
+   "same sign"
+  ],
+  [
+   "DRAW",
+   38.0,
+   "same sign"
+  ]
+ ],
+ "FOCUS": [
+  [
+   "MF",
+   27.6,
+   "opposite sign"
+  ],
+  [
+   "STRESS",
+   28.1,
+   "opposite sign"
+  ],
+  [
+   "CHANGE",
+   28.4,
+   "opposite sign"
+  ],
+  [
+   "BONDS",
+   38.3,
+   "same sign"
+  ]
+ ],
+ "CHANGE": [
+  [
+   "DRAW",
+   27.6,
+   "opposite sign"
+  ],
+  [
+   "OPEN",
+   28.2,
+   "opposite sign"
+  ],
+  [
+   "FOCUS",
+   28.4,
+   "opposite sign"
+  ],
+  [
+   "FEEL",
+   39.4,
+   "same sign"
+  ]
+ ],
+ "CARE": [
+  [
+   "MIND",
+   27.7,
+   "opposite sign"
+  ],
+  [
+   "SEX",
+   28.0,
+   "opposite sign"
+  ],
+  [
+   "READ",
+   29.0,
+   "opposite sign"
+  ],
+  [
+   "SELF",
+   38.2,
+   "same sign"
+  ]
+ ],
+ "SENSES": [
+  [
+   "BONDS",
+   27.7,
+   "opposite sign"
+  ],
+  [
+   "PEOPLE",
+   28.0,
+   "opposite sign"
+  ],
+  [
+   "FITS",
+   28.2,
+   "same sign"
+  ],
+  [
+   "FACE",
+   38.1,
+   "opposite sign"
+  ]
+ ],
+ "SEX": [
+  [
+   "CARE",
+   28.0,
+   "opposite sign"
+  ],
+  [
+   "MF",
+   28.1,
+   "opposite sign"
+  ],
+  [
+   "SELF",
+   28.3,
+   "opposite sign"
+  ],
+  [
+   "READ",
+   38.6,
+   "same sign"
+  ]
+ ],
+ "DRAW": [
+  [
+   "CHANGE",
+   27.6,
+   "opposite sign"
+  ],
+  [
+   "FEEL",
+   28.0,
+   "opposite sign"
+  ],
+  [
+   "OPEN",
+   29.5,
+   "same sign"
+  ],
+  [
+   "HEART",
+   38.0,
+   "same sign"
+  ]
+ ],
+ "FACE": [
+  [
+   "STRESS",
+   27.7,
+   "opposite sign"
+  ],
+  [
+   "BONDS",
+   27.7,
+   "same sign"
+  ],
+  [
+   "EASE",
+   27.9,
+   "opposite sign"
+  ],
+  [
+   "SENSES",
+   38.1,
+   "opposite sign"
+  ]
+ ]
+}

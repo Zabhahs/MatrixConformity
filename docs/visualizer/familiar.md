@@ -771,15 +771,15 @@ down at its feet.
 | `familiar.behaviour` | facing |
 | `familiar.attention` | 0.725 |
 | `familiar.gaze` | soul |
-| `familiar.clarity` | 0.870 |
+| `familiar.clarity` | 0.859 |
 | `familiar.resolution` | 0.89 |
-| `familiar.visibility` | 0.909 |
+| `familiar.visibility` | 0.901 |
 | `familiar.triangle_budget` | 352 |
 | `familiar.colour` | #f4f4f0 (albedo coat) |
 
 Values for `sample_full.json` without its Babylonian reading. With it (the full Babylonian reading
 beside Jyotish, which still leads) the creature is the same; the higher total raises the curve, so
-`familiar.clarity` is 0.873 and `familiar.visibility` 0.911.
+`familiar.clarity` is 0.863 and `familiar.visibility` 0.904.
 
 **Date only, same birth date** (place known, no time):
 

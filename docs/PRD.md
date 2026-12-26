@@ -1,6 +1,6 @@
 # MatrixConformity: product requirements
 
-Date: 2026-12-26
+Date: 2026-12-26 (status brought up to `main` after pull requests #8, #10 and #11 were merged that day; see [section 8](#8-phasing-and-current-status))
 
 MatrixConformity is a multi-instrument personal-dimensionality app: psychometric, astrological and
 depth-psychological readings are written to one Universal Profile, each kept on its own axis, and
@@ -303,8 +303,8 @@ The fourth statement's streak meter supersedes the loop council's earlier "no st
 |---|---|---|---|
 | PLT-01 | A POC web app hosted on Vercel, as the owner likes it, before iOS and Android | VISION 3rd | Ruled |
 | PLT-02 | Today's edition runs in GitHub Codespaces; everything is runnable and testable from the repository through GitHub | LIVE, TODO | Built |
-| PLT-03 | Vercel serves the UI; the Python server and ephemeris run in a container elsewhere | open-points B1 | Open |
-| PLT-04 | Backend (Supabase?), decided later | VISION 2nd | Later |
+| PLT-03 | Vercel serves the UI; the Python server and ephemeris run in a container elsewhere | open-points B1, [DEPLOY.md](DEPLOY.md) | Built, not deployed: `vercel.json` forwards `/api/` to the container (`MC_API_ORIGIN`), `server/Dockerfile` builds the image, both stores run on PostgreSQL. The container host and database account are the owner's to create (B1) |
+| PLT-04 | Backend (Supabase?), decided later | VISION 2nd | Later. [DEPLOY.md](DEPLOY.md) uses Supabase for the database only |
 | PLT-05 | iOS and Android ports, after the POC; the UI refactor for mobile platforms "is to come" | VISION 1st, 3rd | Later |
 
 ### 6.12 Tiers and payments
@@ -339,7 +339,7 @@ in the plan and open-points §1-§2 are behind the repository.
 |---|---|---|
 | 1 | Changeable answers, saving, resume (server) | Built |
 | 2a-2c | Back / Next, phone conformance, renderer on phones | Built |
-| 3 | POC hosting: UI on Vercel, API in a container | Awaiting approval |
+| 3 | POC hosting: UI on Vercel, API in a container | Built, not deployed ([DEPLOY.md](DEPLOY.md)). The owner is setting up the Vercel project to test live builds and decide the launch from them (2026-12-26) |
 | 4 | Today screen, local date, daily sky facts | Awaiting approval |
 | 5 | Verified birth time: source and history | Awaiting approval |
 | 6 | Thematic groups and what each yields | Awaiting approval |
@@ -359,7 +359,28 @@ in the plan and open-points §1-§2 are behind the repository.
 | 19 | Wish, comet, wishing-well, shrine (joins the POC only if the owner wants it there) | Awaiting approval |
 | Later | Entitlements, tiers, payments; store wrapper | Later |
 
-Proposed build order (plan §2): 3, 4, 6, 7, 8, 9, 11a, 11b as the spine. Still to build outside the
+### State of `main` on 2026-12-26
+
+Three pull requests were merged that day:
+
+| Pull request | What it brought |
+|---|---|
+| #8 | The essence changes (groups 5 to 8: what each module stores and what is worked out when a vessel is opened), the polar lines, the hosting work (Vercel layout, container image, PostgreSQL stores, [DEPLOY.md](DEPLOY.md)), VISION statements up to the twenty-ninth, [CHANGELOG.md](../CHANGELOG.md) |
+| #10 | This document and the workflow chart |
+| #11 | The single-source audit ([audit/ssot-dry/review.md](audit/ssot-dry/review.md)), dead code removal and the faster answer path ([audit/dead-code-perf/review.md](audit/dead-code-perf/review.md)) |
+
+Where #8 and #11 changed the same code, #8's behaviour was kept and #11's single sources, removals
+and speed-up were applied on top of it.
+
+What a live build needs that the repository cannot supply: a container host for the server and a
+PostgreSQL database (B1 in [section 10](#10-open-decisions-awaiting-the-owner)), and the
+`MC_API_ORIGIN` setting in the Vercel project. Without the container, the Vercel build serves the
+pages and every `/api/` request fails.
+
+CI on `main` fails at one step, and did before these merges: three tests that run the locally built
+Astrolog (`visualizer/astrofait/tests/test_chart_sphere.py`, class `RealAstrolog`).
+
+Proposed build order (plan §2): 4, 6, 7, 8, 9, 11a, 11b as the spine. Still to build outside the
 plan: the Hod analyser (TODO §6).
 
 ## 9. Success metrics

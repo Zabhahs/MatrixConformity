@@ -17,7 +17,7 @@ from consistency import check as ccheck
 from consistency import scales as cscales
 from consistency.registry import SPLIT_PART_B, Registry, is_split
 
-from . import key
+from . import key, signals
 
 VERSION = "1"
 INSTRUMENT = "RAADS-R"
@@ -147,19 +147,16 @@ def score(data, registry=None, derive=True, now=None, retake_count=0, source="in
         if r.get("at"):
             ats.append(ccheck.parse_time(r["at"]))
 
-    values, missing = {}, {}
+    missing = {}
     for sub, its in key.SUBSCALES.items():
         gap = [str(i) for i in its if str(i) not in items]
         if gap:
             missing[sub] = gap
-        else:
-            values["raadsr." + sub] = sum(items[str(i)]["score"] for i in its)
-    if len(items) == key.ITEM_COUNT:
-        values["raadsr.total"] = sum(e["score"] for e in items.values())
-    values = {k: values[k] for k in key.KEYS if k in values}
-
-    thresholds = {k: {"score": values[k], "cut": key.CUT[k], "at_or_above_cut": values[k] >= key.CUT[k]}
-                  for k in values}
+    values = key.values({int(i): e["score"] for i, e in items.items()})
+    # raadsr.autistic_overlap, which Borderline's coordinate reads, is a key of the take (raadsr.signals;
+    # docs/VISION.md, sixteenth statement). The cut flags that were in extra.thresholds are a banding of the
+    # scale's own value and are not stored (nineteenth statement).
+    values.update(signals.readings(values))
 
     observed_at = max(ats).isoformat(timespec="seconds") if ats else (now or _now())
     tables = _clarity_tables()
@@ -183,7 +180,7 @@ def score(data, registry=None, derive=True, now=None, retake_count=0, source="in
         "confidence": confidence, "retake_count": int(retake_count), "rater": "self", "source": source,
         "items_answered": len(items), "items_total": key.ITEM_COUNT, "items_derived": len(derived),
     }
-    extra = {"thresholds": thresholds, "cover": cover, "items": items, "derived": derived,
+    extra = {"cover": cover, "items": items, "derived": derived,
              "missing": missing, "pending_part_b": _pending_part_b(filled, registry)}
     return {"observation": observation, "values": values, "extra": extra}
 

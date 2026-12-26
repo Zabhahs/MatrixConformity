@@ -395,6 +395,8 @@ observation's confidence is the word-weighted mean, capped by `cover`.
   subject's own words in both, × `cover`; retakes from the span; consistency from `A_txt`
   between the two halves of the span; confidence from benchmark calibration × recency.
 
+  *Amended 2026-12-13 by tree-council-4 (TC4-11, C4-7): how Hod's own fidelity is worked out stays as written: coverage from the subject's own words. The figure row that shows it also takes the Babylonian stand-in, a reading that is not the person's own words (C4-2).*
+
 Text evidence changes the *measure* of a vessel (fidelity, consistency), never another station's
 value. It reaches stations as values only through an adopted feed (Ayin, Peh, Mem, Qof) that
 the receiving module declares.

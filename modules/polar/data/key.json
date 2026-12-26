@@ -1,0 +1,3727 @@
+{
+ "version": "key-2",
+ "rule_version": "rule-1",
+ "pull_means": "kind \"signed\": pull = +1 if agreeing (a statement), option (a) (a forced choice) or the high end (a scale with both ends named) pulls toward pole_b, -1 if toward pole_a; the same d as fmap.json and the spec's keying_note. kind \"location\" (DRAW, FACE): pull is the item's place on the line (-1, -1/3, +1/3, +1), read by endorsement. Each item is on at most one of the 21 lines; left_out gives the reason for an item on none.",
+ "items": [
+  {
+   "exam": "aacs",
+   "item": "1",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "ideal self (\"where you think you should be\"): asks where you would like to be, not where you are; shown as an ideal ghost on MF"
+  },
+  {
+   "exam": "aacs",
+   "item": "2",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "aacs",
+   "item": "3",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "aacs",
+   "item": "4",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "aacs",
+   "item": "5",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "aacs",
+   "item": "6",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "sex_at_birth",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "routing / About-you field: filter and marker shape"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "sex_now",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "routing / About-you field: filter and marker shape"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "gender_identity",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "routing / About-you field: filter and marker shape"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "orientation",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "routing / About-you field: filter and marker shape"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "presentation",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "partner_presentation",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "a preference about a partner, not a place of the person on a line: filter"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "tmf_1",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "tmf_2",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "ideal self (\"Ideally, I would like to be\"): shown as an ideal ghost on MF"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "tmf_3",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "tmf_4",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "tmf_5",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "tmf_6",
+   "line": "MF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_1",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "answered by an observer: drawn as a hollow observer twin on MF"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_2",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "answered by an observer: drawn as a hollow observer twin on MF"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_3",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "answered by an observer: drawn as a hollow observer twin on MF"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_4",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "answered by an observer: drawn as a hollow observer twin on MF"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_5",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "answered by an observer: drawn as a hollow observer twin on MF"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_6",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "answered by an observer: drawn as a hollow observer twin on MF"
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s1_1",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s1_2",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s1_3",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s2_1",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s2_2",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s2_3",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s3_1",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s3_2",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s3_3",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s4_1",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s4_2",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_s4_3",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_face_pos_1",
+   "line": "FACE",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_face_pos_2",
+   "line": "FACE",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_face_neg_1",
+   "line": "FACE",
+   "kind": "location",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_anima_face_neg_2",
+   "line": "FACE",
+   "kind": "location",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s1_1",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s1_2",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s1_3",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s2_1",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s2_2",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s2_3",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": -0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s3_1",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s3_2",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s3_3",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 0.3333333333333333,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s4_1",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s4_2",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_s4_3",
+   "line": "DRAW",
+   "kind": "location",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_face_pos_1",
+   "line": "FACE",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_face_pos_2",
+   "line": "FACE",
+   "kind": "location",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_face_neg_1",
+   "line": "FACE",
+   "kind": "location",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "anima_animus",
+   "item": "aa_animus_face_neg_2",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "fixed opinions or cold thoughts held stubbornly: names no masculine side and no figure, so endorsing it says nothing about what a side of the person does when it comes forward (key review 2026-12-12)"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.1a",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.1b",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.2a",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.2b",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.3a",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.3b",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.4a",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.4b",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.5a",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.5b",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.6a",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.6b",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.7a",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.7b",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.8a",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.8b",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.9a",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "dcs.9b",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "icd11bp.1",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "icd11bp.2",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "icd11bp.3",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "icd11bp.4",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.1",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.2",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.3",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.4",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.5",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "going over an upset again and again (dwelling): no line for dwelling; not coming apart, not a mood swing"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.6",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "going on about an upset while the listener is overwhelmed: the same dwelling as bollas.5, told aloud; it does not say the relationship is stormy or clinging (key review 2026-12-12)"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.7",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.8",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.9",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.10",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.11",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.12",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.13",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.14",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.15",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.16",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.17",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "withdrawing from everyone after an emotional storm until recovered: a way of coping, not a place between steady and stormy relationships (bollas.18, going back to the same person, stays on BONDS) (key review 2026-12-12)"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "bollas.18",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.1",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.2",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.3",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.4",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.5",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.6",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.7",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.8",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.9",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.10",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.11",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqbs.12",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.1",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.2",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.3",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.4",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.5",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.6",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.7",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.8",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.9",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.10",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.11",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.12",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.13",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.14",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "pasqc.15",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "ptarousal.1",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "ptarousal.2",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "ptarousal.3",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "ptarousal.4",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "ptarousal.5",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "borderline_pas",
+   "item": "ptarousal.6",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "1",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "2",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "3",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "4",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "5",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "6",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "7",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "8",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "9",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "10",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "11",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "12",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "13",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "14",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "\"always a pretty happy person\": how happy, not how steady; a steadily low person answering False would be pulled toward \"moods and temper swing\"; no line holds happy against unhappy (key review 2026-12-12)"
+  },
+  {
+   "exam": "paibor",
+   "item": "15",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "16",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "17",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "18",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "19",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "20",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "21",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "22",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "23",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "paibor",
+   "item": "24",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "form",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test form: a field"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "D",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "A",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "I",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "BD",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "S",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "C",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "PA",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "PC",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "OA",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pas_wechsler",
+   "item": "DSy",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "test results entered from a report, read in PAS only against the Normal Level (a value made from all ten)"
+  },
+  {
+   "exam": "pasq",
+   "item": "1",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "2",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "3",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "both options want friends; they differ in breadth (many, slight) against depth (few, intimate): no line holds that"
+  },
+  {
+   "exam": "pasq",
+   "item": "4",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "schedule set by someone else / setting my own time: outside structure against autonomy, not rules against feeling"
+  },
+  {
+   "exam": "pasq",
+   "item": "5",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "6",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "7",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "8",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "9",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "10",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "11",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "start on time by schedule / when everyone is ready: punctuality against waiting for people, no line holds it"
+  },
+  {
+   "exam": "pasq",
+   "item": "12",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "learn by memorising / by understanding first: a learning style, not rules against feeling"
+  },
+  {
+   "exam": "pasq",
+   "item": "13",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "14",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "15",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "16",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "17",
+   "line": "OPEN",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "18",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "19",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "20",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "21",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "22",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "23",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence at school (\"not very smart\" / \"as smart as my classmates\"): same reason as the 10 H/L items"
+  },
+  {
+   "exam": "pasq",
+   "item": "24",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "25",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "not artistic by nature / artistic by nature: a talent, not rules against feeling"
+  },
+  {
+   "exam": "pasq",
+   "item": "26",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "liked school subjects (mathematics, science, grammar, drawing / history, social studies, literature, music): a taste in subjects, not what decides what you do; same reason as PASQ 12 and 25 (key review 2026-12-12)"
+  },
+  {
+   "exam": "pasq",
+   "item": "27",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "28",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "\"life of the party\" / \"proud of being just myself\": the options lie on two lines (sociable; true to self)"
+  },
+  {
+   "exam": "pasq",
+   "item": "29",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "30",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "31",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "32",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "33",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "34",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "35",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "36",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "37",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "38",
+   "line": "BONDS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "39",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "40",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "41",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "42",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "43",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "44",
+   "line": "OPEN",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "45",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "46",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "47",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "48",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "49",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "50",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "51",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "52",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "53",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "54",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "55",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "56",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "57",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "58",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "59",
+   "line": "CARE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "60",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "judge people as good or bad / depending on the situation: black-and-white thinking, no line holds it"
+  },
+  {
+   "exam": "pasq",
+   "item": "61",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "62",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "63",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "able / unable to get people to do what I wanted: leading and influence, no line holds it (only item)"
+  },
+  {
+   "exam": "pasq",
+   "item": "64",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
+  },
+  {
+   "exam": "pasq",
+   "item": "65",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "66",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "67",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "68",
+   "line": "MOOD",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "69",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasq",
+   "item": "70",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "liked because I acted as the group wanted / nervous in a new group: the options lie on two lines (fitting in; nerves)"
+  },
+  {
+   "exam": "pasqb",
+   "item": "primd1",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "routing: decides which PASQB variants are shown"
+  },
+  {
+   "exam": "pasqb",
+   "item": "primd2",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "routing: decides which PASQB variants are shown"
+  },
+  {
+   "exam": "pasqb",
+   "item": "primd3",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "routing: decides which PASQB variants are shown"
+  },
+  {
+   "exam": "pasqb",
+   "item": "E1",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "mentally tired by intellectual work: stamina, not depth against spread"
+  },
+  {
+   "exam": "pasqb",
+   "item": "I1",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "two kinds of independence"
+  },
+  {
+   "exam": "pasqb",
+   "item": "E2",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "I2",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "apathetic / idealistic lie on different lines"
+  },
+  {
+   "exam": "pasqb",
+   "item": "R3",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "F3",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "R4",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "a choice of seminar topic, not a way of being"
+  },
+  {
+   "exam": "pasqb",
+   "item": "F4",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "A5",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "two ways to make friends"
+  },
+  {
+   "exam": "pasqb",
+   "item": "U5",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "A6",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "U6",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "E7",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "dislike isolation / dislike exposure of the inner self: the options lie on two lines (company; privacy)"
+  },
+  {
+   "exam": "pasqb",
+   "item": "I7",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "loyalty to a system / to a group"
+  },
+  {
+   "exam": "pasqb",
+   "item": "E8",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "I8",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "detached-passive / active lie on different lines"
+  },
+  {
+   "exam": "pasqb",
+   "item": "R9",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "F9",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "R10",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "F10",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "resent control / work within it to keep emotions in check: the options lie on two lines"
+  },
+  {
+   "exam": "pasqb",
+   "item": "A11",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "trusts too easily / suspicious: too few such items in the battery for a trusting-wary line"
+  },
+  {
+   "exam": "pasqb",
+   "item": "U11",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "moody / anxious: two kinds of distress"
+  },
+  {
+   "exam": "pasqb",
+   "item": "A12",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "U12",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "E13",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "I13",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "productive under outside direction / with own control: structure against autonomy, not rules against feeling"
+  },
+  {
+   "exam": "pasqb",
+   "item": "E14",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "I14",
+   "line": "STRESS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "R15",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "F15",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "R16",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "F16",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "A17",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "what others expect of you"
+  },
+  {
+   "exam": "pasqb",
+   "item": "U17",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "A18",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "fickle / suspicious lie on different lines"
+  },
+  {
+   "exam": "pasqb",
+   "item": "U18",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "E19",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "I19",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "E20",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "I20",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "R21",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "rote learning / learning by understanding: a learning style, not here-and-now against ideas; same reason as PASQ 12 (key review 2026-12-12)"
+  },
+  {
+   "exam": "pasqb",
+   "item": "F21",
+   "line": "OPEN",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "R22",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "F22",
+   "line": "OPEN",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "A23",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "free-wheeling / disciplined socially: which line is unclear"
+  },
+  {
+   "exam": "pasqb",
+   "item": "U23",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "retreat / feel wronged lie on different lines"
+  },
+  {
+   "exam": "pasqb",
+   "item": "A24",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "U24",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "two kinds of suspicion"
+  },
+  {
+   "exam": "pasqb",
+   "item": "E25",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "moody / anxious: two kinds of distress"
+  },
+  {
+   "exam": "pasqb",
+   "item": "I25",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "E26",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "I26",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "R27",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "F27",
+   "line": "SELF",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "R28",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "F28",
+   "line": "OPEN",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "A29",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "skills / treatment of people questioned"
+  },
+  {
+   "exam": "pasqb",
+   "item": "U29",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "retreat / hostile lie on different lines"
+  },
+  {
+   "exam": "pasqb",
+   "item": "A30",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "U30",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "E31",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "I31",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "E32",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "I32",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "others' view of your performance"
+  },
+  {
+   "exam": "pasqb",
+   "item": "R33",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "devotion to moral or religious codes: no line holds it"
+  },
+  {
+   "exam": "pasqb",
+   "item": "F33",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "R34",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "F34",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "two ways feelings come out (steady / control then explosion)"
+  },
+  {
+   "exam": "pasqb",
+   "item": "A35",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "U35",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "pasqb",
+   "item": "A36",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "attitude to the idea of 'personality'"
+  },
+  {
+   "exam": "pasqb",
+   "item": "U36",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "1",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "2",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "3",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "4",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "5",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "6",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "7",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "8",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "9",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "10",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "11",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "12",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "13",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "14",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "15",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "16",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "17",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "18",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "19",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "20",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "21",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "22",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "23",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "24",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "25",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "26",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "27",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "28",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "29",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "30",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "qcae",
+   "item": "31",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.name",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.address",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.phone",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.date",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.age",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.gender",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.marital_status",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.children",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.drivers_license",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.education",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.prior_diagnoses",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "cover.speech_onset",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "RAADS-R cover field: a filter where kept, not a reading"
+  },
+  {
+   "exam": "raadsr",
+   "item": "1",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "2",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "3",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "4",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "5",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "6",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "7",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "8",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "9",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "10",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "11",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "12",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "13",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "14",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "15",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "16",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "17",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "18",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "19",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "20",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "21",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "22",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "23",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "24",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "25",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "26",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "27",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "28",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "29",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "30",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "31",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "32",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "33",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "34",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "senses that swing between sharp and dull: not a place between \"little bothers my senses\" and \"overwhelmed\""
+  },
+  {
+   "exam": "raadsr",
+   "item": "35",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "36",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "37",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "38",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "39",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "40",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "41",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "42",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "43",
+   "line": "OPEN",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "44",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "45",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "46",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "senses that swing between sharp and dull: not a place between \"little bothers my senses\" and \"overwhelmed\""
+  },
+  {
+   "exam": "raadsr",
+   "item": "47",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "48",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "49",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "50",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "51",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "52",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "interests unlike those of the people I know: says nothing about reshaping how I come across or staying the same in every group; no line holds unusual interests (key review 2026-12-12)"
+  },
+  {
+   "exam": "raadsr",
+   "item": "53",
+   "line": "FEEL",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "54",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "55",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "56",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "57",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "58",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "59",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "60",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "61",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "62",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "63",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "64",
+   "line": "EASE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "65",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "66",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "67",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "68",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "69",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "70",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "thoughts kept like filing cards (or another unique way): how memory is organised, not how narrow or wide attention is (key review 2026-12-12)"
+  },
+  {
+   "exam": "raadsr",
+   "item": "71",
+   "line": null,
+   "kind": null,
+   "pull": null,
+   "left_out": "senses that swing between sharp and dull: not a place between \"little bothers my senses\" and \"overwhelmed\""
+  },
+  {
+   "exam": "raadsr",
+   "item": "72",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "73",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "74",
+   "line": "SENSES",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "75",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "76",
+   "line": "READ",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "77",
+   "line": "PEOPLE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "78",
+   "line": "FOCUS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "79",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "raadsr",
+   "item": "80",
+   "line": "MANNER",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "soir",
+   "item": "1",
+   "line": "SEX",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "soir",
+   "item": "2",
+   "line": "SEX",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "soir",
+   "item": "3",
+   "line": "SEX",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "soir",
+   "item": "4",
+   "line": "SEX",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "soir",
+   "item": "5",
+   "line": "SEX",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "soir",
+   "item": "6",
+   "line": "SEX",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "soir",
+   "item": "7",
+   "line": "SEX",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "soir",
+   "item": "8",
+   "line": "SEX",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "soir",
+   "item": "9",
+   "line": "SEX",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_ES_1",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_ES_2",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_ES_3",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IS_1",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IS_2",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IS_3",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_EN_1",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_EN_2",
+   "line": "CHANGE",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_EN_3",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IN_1",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IN_2",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IN_3",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_ET_1",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_ET_2",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_ET_3",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IT_1",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IT_2",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IT_3",
+   "line": "MIND",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_EF_1",
+   "line": "READ",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_EF_2",
+   "line": "FITS",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_EF_3",
+   "line": "OPEN",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IF_1",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IF_2",
+   "line": "OPEN",
+   "kind": "signed",
+   "pull": -1,
+   "left_out": null
+  },
+  {
+   "exam": "type_modes",
+   "item": "aa_type_IF_3",
+   "line": "HEART",
+   "kind": "signed",
+   "pull": 1,
+   "left_out": null
+  }
+ ]
+}

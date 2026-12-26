@@ -42,10 +42,8 @@ def observer(ctx):
         tz = ctx.gv("subject.birth.tz")
         return ({"lat": lat, "lon": lon, "tz": tz if isinstance(tz, str) else None},
                 ["subject.birth.lat", "subject.birth.lon", "subject.birth.tz"])
-    lat, lon = ctx.gv("jyotish.extra.lat"), ctx.gv("jyotish.extra.lon")
-    if _num(lat) and _num(lon):
-        return ({"lat": lat, "lon": lon, "tz": _zone_of(ctx.gv("jyotish.extra.birth_local"))},
-                ["jyotish.extra.lat", "jyotish.extra.lon", "jyotish.extra.birth_local"])
+    # subject.birth.* is the one store of the birth place: the engines' copies of their input are provenance
+    # and do not pass the gather (docs/VISION.md, fifteenth statement)
     return None, []
 
 
@@ -83,9 +81,9 @@ def run(ctx):
     if clar is None:
         clar = 0.15
     s("sky.stars.count", int(round(600 + 5400 * clar)), rule=41, inputs=["clarity.form_resolution"])
-    bu = ctx.gv("jyotish.extra.birth_utc")
+    bu = ctx.gv("subject.birth.utc")
     s("sky.stars.seed", (zlib.crc32(str(bu).encode()) & 0x7fffffff) if bu else 0, rule=41,
-      inputs=["jyotish.extra.birth_utc"] if bu else [])
+      inputs=["subject.birth.utc"] if bu else [])
     tradition = lead(ctx, jy.any_jyotish(ctx) and "Asc" in pos, bool(jy.positions(ctx, jy.BABYLONIAN)))
     if tradition == "babylonian":
         return babylonian(ctx)
@@ -103,22 +101,22 @@ def run(ctx):
     asc, asck = pos["Asc"]
     s("sky.mode", "chart", rule=1, inputs=[asck])
     s("sky.frame.asc_lon", asc["lon"], rule=1, inputs=[asck])
-    tilt = ctx.gv("jyotish.extra.frame.ecliptic_tilt_deg")
+    tilt = ctx.gv("jyotish.frame.ecliptic_tilt")
     if tilt is not None:
-        s("sky.frame.culmination_alt", tilt, rule=3, inputs=["jyotish.extra.frame.ecliptic_tilt_deg"])
-        s("sky.frame.asc_azimuth", ctx.gv("jyotish.extra.frame.asc_azimuth_deg", 90), rule=3,
-          inputs=["jyotish.extra.frame.asc_azimuth_deg"])
+        s("sky.frame.culmination_alt", tilt, rule=3, inputs=["jyotish.frame.ecliptic_tilt"])
+        s("sky.frame.asc_azimuth", ctx.gv("jyotish.frame.asc_azimuth", 90), rule=3,
+          inputs=["jyotish.frame.asc_azimuth"])
         s("sky.frame.mirror_x", False, rule=3, inputs=[])
-    elif ctx.gv("jyotish.extra.lat") is not None:
-        lat = ctx.gv("jyotish.extra.lat")
-        s("sky.frame.culmination_alt", clamp(90 - abs(lat), 20, 80), rule=2, inputs=["jyotish.extra.lat"])
-        s("sky.frame.mirror_x", lat < 0, rule=2, inputs=["jyotish.extra.lat"])
+    elif _num(ctx.gv("subject.birth.lat")):
+        lat = ctx.gv("subject.birth.lat")
+        s("sky.frame.culmination_alt", clamp(90 - abs(lat), 20, 80), rule=2, inputs=["subject.birth.lat"])
+        s("sky.frame.mirror_x", lat < 0, rule=2, inputs=["subject.birth.lat"])
     fr = jy.Frame(asc["lon"], ctx.param("sky.frame.culmination_alt"), ctx.param("sky.frame.mirror_x"))
     s("sky.frame.N", list(round(x, 6) for x in fr.N), rule=4, inputs=["sky.frame.culmination_alt"])
     s("sky.below_horizon_dim", 0.35, rule=5)
 
     def beta(point):
-        b = ctx.gv("jyotish.extra.ecliptic_lat." + point)
+        b = (pos.get(point, ({}, None))[0] or {}).get("lat")  # the ecliptic latitude, in the position key
         return b if isinstance(b, (int, float)) else 0.0
 
     # 6 day birth
@@ -165,13 +163,13 @@ def run(ctx):
         nop[names.index(jn)] = max(nop[names.index(jn)], 0.25)
     s("sky.band.nakshatra_opacity", nop, rule=13, inputs=["jyotish.janma_nakshatra"] + [k for _, k in pos.values()])
     s("sky.yogatara.brightness", 1.0, rule=14)
-    ay = ctx.gv("jyotish.extra.ayanamsa_deg")
+    ay = ctx.gv("jyotish.ayanamsa_deg")
     if ay is not None:
-        s("sky.equinox_marker.lon", round((360 - ay) % 360, 4), rule=15, inputs=["jyotish.extra.ayanamsa_deg"])
+        s("sky.equinox_marker.lon", round((360 - ay) % 360, 4), rule=15, inputs=["jyotish.ayanamsa_deg"])
 
     # 16-23 grahas
     sun = pos.get("Sun", (None, None))[0]
-    mc = ctx.gv("jyotish.extra.frame.mc_lon")
+    mc = ctx.gv("jyotish.frame.mc")
     for g in jy.GRAHAS:
         pt = jy.graha_point(g)
         if pt not in pos:
@@ -183,7 +181,7 @@ def run(ctx):
         s(base + "lon", lon, rule=16, inputs=[k])
         s(base + "theta", round(fr.theta(lon), 4), rule=16 if g not in ("Rahu", "Ketu") else 20, inputs=[k])
         b = beta(pt)
-        s(base + "beta", b, rule=16, inputs=["jyotish.extra.ecliptic_lat." + pt] if b else [])
+        s(base + "beta", b, rule=16, inputs=[k] if b else [])
         s(base + "position", fr.position(lon, b), rule=4, inputs=[k])
         s(base + "disc_colour", tg["disc"], rule=16, inputs=[k])
         s(base + "glow_colour", tg["light"], rule=16, inputs=[k])
@@ -272,26 +270,26 @@ def run(ctx):
                 break
     for lvl, (h, rule, key) in halos.items():
         s("sky.dasha.%s_halo" % lvl, h, rule=rule if h["visible"] else 30, inputs=[key])
-    win = ctx.gv("jyotish.extra.current.pratyantardasha_window")
+    win = ctx.gv("jyotish.pratyantardasha_window")
     if isinstance(win, list) and len(win) == 2 and asof:
         p = jy.progress({"start": win[0], "end": win[1]}, asof)
         s("sky.dasha.pd_blend", round(smoothstep(0.85, 1.0, p), 4), rule=31,
-          inputs=["jyotish.extra.current.pratyantardasha_window"])
-        pds = ctx.gv("jyotish.extra.pratyantardashas_in_current_ad") or []
+          inputs=["jyotish.pratyantardasha_window"])
+        pds = ctx.gv("jyotish.periods.pratyantardasha") or []
         cur = jy.segment(pds, asof)
         if cur and cur in pds and pds.index(cur) + 1 < len(pds):
             s("sky.dasha.pd_next_lord", pds[pds.index(cur) + 1].get("lord"), rule=31,
-              inputs=["jyotish.extra.pratyantardashas_in_current_ad"])
-    ads = ctx.gv("jyotish.extra.antardashas_in_current_md")
+              inputs=["jyotish.periods.pratyantardasha"])
+    ads = ctx.gv("jyotish.periods.antardasha")
     if isinstance(ads, list) and asof:
         cur = jy.segment(ads, asof)
         if cur:
             s("sky.dasha.ad_blend", round(smoothstep(0.95, 1.0, jy.progress(cur, asof)), 4), rule=32,
-              inputs=["jyotish.extra.antardashas_in_current_md"])
+              inputs=["jyotish.periods.antardasha"])
             i = ads.index(cur)
             if i + 1 < len(ads):
                 s("sky.dasha.ad_next_lord", ads[i + 1].get("lord"), rule=32,
-                  inputs=["jyotish.extra.antardashas_in_current_md"])
+                  inputs=["jyotish.periods.antardasha"])
 
     # 33-40 Saturn
     ph = ctx.gv("jyotish.sade_sati_phase")
@@ -324,18 +322,18 @@ def run(ctx):
         s("sky.saturn.ghost.visible", False, rule=38, inputs=["jyotish.sade_sati_phase", "jyotish.dhaiya"])
     s("sky.saturn.veil", veil, rule=rule, inputs=sk)
     s("sky.saturn.sign_darkness", dark, rule=rule, inputs=sk)
-    segs = ctx.gv("jyotish.extra.saturn_transits")
+    segs = ctx.gv("jyotish.saturn.transits")
     seg = jy.segment(segs, asof) if isinstance(segs, list) else None
     if seg and mi is not None:
         pp = jy.progress(seg, asof)
-        s("sky.saturn.phase_progress", round(pp, 4), rule=40, inputs=["jyotish.extra.saturn_transits"])
+        s("sky.saturn.phase_progress", round(pp, 4), rule=40, inputs=["jyotish.saturn.transits"])
         off = {"rising (12th)": -1, "peak (1st)": 0, "setting (2nd)": 1, "dhaiya (4th)": 3, "dhaiya (8th)": 7}.get(seg.get("phase"))
         if off is not None:
             s("sky.saturn.ghost.lon", round((30 * ((mi + off) % 12) + 30 * pp) % 360, 4), rule=40,
-              inputs=["jyotish.extra.saturn_transits", "jyotish.moon_sign"])
+              inputs=["jyotish.saturn.transits", "jyotish.moon_sign"])
     if ph == "setting (2nd)":
         s("sky.saturn.albedo_lift", round(lv[ph]["albedo_lift_max"] * ctx.param("sky.saturn.phase_progress", 0.0), 4),
-          rule=36, inputs=sk + ["jyotish.extra.saturn_transits"])
+          rule=36, inputs=sk + ["jyotish.saturn.transits"])
     if veil > 0:
         s("sky.background.zenith_colour", _mix(ctx.param("sky.background.zenith_colour"), "#15151c", veil), rule=39,
           inputs=["sky.saturn.veil"])
@@ -346,11 +344,11 @@ def run(ctx):
 
 def babylonian(ctx):
     """sky.mode = babylonian (skybox.md, "The Babylonian sky"; rules 43-53): the seven bodies of the
-    Babylonian reading on a frame from babylonian.extra.frame, the band in the 12 Babylonian signs."""
+    Babylonian reading on a frame from babylonian.frame.*, the band in the 12 Babylonian signs."""
     t = ctx.maps[NS]["tables"]
     s = ctx.set
     B = jy.BABYLONIAN
-    X = "babylonian.extra."
+    X = "babylonian."
     pos = jy.positions(ctx, B)
     n = t["neutral"]
     s("sky.mode", "babylonian", rule=43, inputs=[k for _, k in pos.values()])
@@ -366,11 +364,10 @@ def babylonian(ctx):
         s("sky.stars.seed", zlib.crc32(str(ru).encode()) & 0x7fffffff, rule=43, inputs=[X + "reading_utc"])
 
     # 44-46 frame
-    known = ctx.gv(X + "frame.frame_known")
-    ramc, eps, lat = ctx.gv(X + "frame.ramc_deg"), ctx.gv(X + "frame.obliquity_deg", 23.4393), ctx.gv(X + "frame.lat")
-    ay = ctx.gv(X + "zodiac.ayanamsa_deg", 0.0)
-    fk = [X + "frame.frame_known", X + "frame.ramc_deg", X + "frame.obliquity_deg", X + "frame.lat",
-          X + "zodiac.ayanamsa_deg"]
+    known = ctx.gv(X + "frame.known")
+    ramc, eps, lat = ctx.gv(X + "frame.ramc"), ctx.gv(X + "frame.obliquity", 23.4393), ctx.gv(X + "frame.lat")
+    ay = ctx.gv(X + "ayanamsa_deg", 0.0)
+    fk = [X + "frame.known", X + "frame.ramc", X + "frame.obliquity", X + "frame.lat", X + "ayanamsa_deg"]
     sun = pos.get("Sun")
     if known in ("full", "place") and lat is not None and (ramc is not None or sun):
         rule = 44 if known == "full" else 45
@@ -383,8 +380,8 @@ def babylonian(ctx):
         s("sky.frame.culmination_alt", hf["culmination_alt"], rule=rule, inputs=inputs)
         s("sky.frame.asc_azimuth", hf["asc_azimuth"], rule=rule, inputs=inputs)
         s("sky.frame.mirror_x", False, rule=rule, inputs=[])
-        s("sky.frame.frame_known", known, rule=rule, inputs=[X + "frame.frame_known"])
-        s("sky.frame.conventional", known != "full", rule=rule, inputs=[X + "frame.frame_known"])
+        s("sky.frame.frame_known", known, rule=rule, inputs=[X + "frame.known"])
+        s("sky.frame.conventional", known != "full", rule=rule, inputs=[X + "frame.known"])
         # place: the sky does not turn, so nothing is dimmed as below the noon horizon (Babylonian council)
         s("sky.below_horizon_dim", 0.35 if known == "full" else 1.0, rule=rule)
     else:
@@ -392,22 +389,23 @@ def babylonian(ctx):
         s("sky.frame.asc_lon", sun[0]["lon"] if sun else 0.0, rule=46, inputs=[sun[1]] if sun else [])
         s("sky.frame.culmination_alt", round(clamp(90 - lat0, 20, 80), 4), rule=46, inputs=[])
         s("sky.frame.mirror_x", False, rule=46, inputs=[])
-        s("sky.frame.frame_known", "date", rule=46, inputs=[X + "frame.frame_known"])
-        s("sky.frame.conventional", True, rule=46, inputs=[X + "frame.frame_known"])
+        s("sky.frame.frame_known", "date", rule=46, inputs=[X + "frame.known"])
+        s("sky.frame.conventional", True, rule=46, inputs=[X + "frame.known"])
         s("sky.below_horizon_dim", 1.0, rule=46)
     fr = jy.Frame(ctx.param("sky.frame.asc_lon"), ctx.param("sky.frame.culmination_alt"), False)
     s("sky.frame.N", list(round(x, 6) for x in fr.N), rule=4, inputs=["sky.frame.culmination_alt"])
     if ctx.param("sky.frame.frame_known") == "full" and sun:
         th = fr.theta(sun[0]["lon"])
         day = 0 < th < 180
-        s("sky.day_birth", day, rule=53, inputs=[sun[1], X + "frame.ramc_deg"])
+        s("sky.day_birth", day, rule=53, inputs=[sun[1], X + "frame.ramc"])
         s("sky.background.horizon_colour", "#1a2238" if day else "#10131b", rule=53, inputs=[sun[1]])
         s("sky.background.zenith_colour", "#0b1020" if day else "#06070b", rule=53, inputs=[sun[1]])
 
     # 50 band
     rows = t["babylonian_signs"]["rows"]
     op = [0.08] * 12
-    msign = ctx.gv(X + "positions.Moon.signs") or ([ctx.gv("babylonian.moon_sign")] if ctx.gv("babylonian.moon_sign") else [])
+    moon_signs = (pos.get("Moon", ({}, None))[0] or {}).get("signs")
+    msign = moon_signs or ([ctx.gv("babylonian.moon_sign")] if ctx.gv("babylonian.moon_sign") else [])
     unc = bool(ctx.gv("babylonian.moon_sign_uncertain"))
     for m in msign:
         if m in B.signs:
@@ -418,9 +416,9 @@ def babylonian(ctx):
     s("sky.band.sign_colour", [r["colour"] for r in rows], rule=50, inputs=[])
     s("sky.band.sign_variegation", [0.0] * 12, rule=50, inputs=[])
     s("sky.band.sign_opacity", op, rule=50, inputs=["babylonian.sun_sign", "babylonian.moon_sign",
-                                                     "babylonian.moon_sign_uncertain", X + "positions.Moon.signs"])
-    if ctx.gv(X + "zodiac.ayanamsa_deg") is not None:
-        s("sky.equinox_marker.lon", round((360 - ay) % 360, 4), rule=52, inputs=[X + "zodiac.ayanamsa_deg"])
+                                                     "babylonian.moon_sign_uncertain", X + "positions.Moon"])
+    if ctx.gv(X + "ayanamsa_deg") is not None:
+        s("sky.equinox_marker.lon", round((360 - ay) % 360, 4), rule=52, inputs=[X + "ayanamsa_deg"])
 
     # 47-49 bodies
     tb, tg = t["babylonian_bodies"], t["graha"]
@@ -430,11 +428,11 @@ def babylonian(ctx):
         p, k = pos[g]
         base = "sky.graha.%s." % g
         lon = p["lon"]
-        b = ctx.gv(X + "positions.%s.lat" % g)
+        b = p.get("lat")
         b = b if isinstance(b, (int, float)) else 0.0
         s(base + "lon", lon, rule=47, inputs=[k])
         s(base + "theta", round(fr.theta(lon), 4), rule=47, inputs=[k])
-        s(base + "beta", b, rule=47, inputs=[X + "positions.%s.lat" % g] if b else [])
+        s(base + "beta", b, rule=47, inputs=[k] if b else [])
         s(base + "position", fr.position(lon, b), rule=47, inputs=[k])
         s(base + "disc_colour", tb[g]["disc"], rule=47, inputs=[k])
         s(base + "glow_colour", tb[g]["light"], rule=47, inputs=[k])
@@ -451,23 +449,25 @@ def babylonian(ctx):
             if vis == "invisible":
                 s(base + "brightness", 0.35, rule=48, inputs=["babylonian.visibility." + g])
                 s(base + "glow_radius_deg", tg[g]["size_deg"], rule=48, inputs=["babylonian.visibility." + g])
-        uk = X + "positions.%s.sign_uncertain" % g
-        if ctx.gv(uk) or (g == "Moon" and unc):
-            rng = ctx.gv(X + "positions.%s.lon_range" % g)
-            ins = [uk, X + "positions.%s.lon_range" % g, X + "positions.%s.signs" % g]
+        # the position key holds the sign's uncertainty, the longitude range and the signs over the window
+        if p.get("sign_uncertain") or (g == "Moon" and unc):
+            rng = p.get("lon_range")
+            ins = [k]
             s(base + "uncertain", True, rule=49, inputs=ins)
             if isinstance(rng, list) and len(rng) == 2:
                 s(base + "uncertain_arc", {"start_lon": rng[0], "end_lon": rng[1],
-                                           "signs": list(ctx.gv(X + "positions.%s.signs" % g) or [])}, rule=49, inputs=ins)
+                                           "signs": list(p.get("signs") or [])}, rule=49, inputs=ins)
                 s(base + "uncertain_arc_deg", round((rng[1] - rng[0]) % 360, 4), rule=49, inputs=ins)
         else:
-            s(base + "uncertain", False, rule=49, inputs=[uk] if ctx.gv(uk) is not None else [])
+            s(base + "uncertain", False, rule=49, inputs=[k] if p.get("sign_uncertain") is not None else [])
 
     # 51 Moon phase
+    # the waxing is the gathered reading (babylonian.readings: worked out from the two positions when the vessel is
+    # opened, essence.md section 3.1); only the illumination of a take that stores none is drawn from the elongation
     ill, wax = ctx.gv(X + "moon.illuminated"), ctx.gv(X + "moon.waxing")
     if ill is None and "Moon" in pos and sun:
         e = (pos["Moon"][0]["lon"] - sun[0]["lon"]) % 360
-        ill, wax = (1 - math.cos(math.radians(e))) / 2, e < 180
+        ill = (1 - math.cos(math.radians(e))) / 2
     if ill is not None and "Moon" in pos:
         s("sky.moon.illumination", round(ill, 4), rule=51, inputs=[X + "moon.illuminated"])
         if wax is not None:

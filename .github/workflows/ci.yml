@@ -162,8 +162,23 @@ jobs:
           (cd modules/profile && python -m unittest discover -s uprofile/tests -t .)
           (cd server && python -m unittest discover -s tests -t .)
           python -c "import json,sys; n=sum(1 for l in open(sys.argv[1]) if json.loads(l)['stage']); print(n, 'log records')" "$RUNNER_TEMP/mc-log.jsonl"
-      - name: Docker image builds (server/Dockerfile, without the GeoNames download)
-        run: docker build -f server/Dockerfile --build-arg GEONAMES=0 -t matrixconformity:ci .
+      - name: Docker image builds (server/Dockerfile, without the GeoNames download) and serves on the host's PORT
+        run: |
+          docker build -f server/Dockerfile --build-arg GEONAMES=0 -t matrixconformity:ci .
+          docker run --rm matrixconformity:ci sh -c 'test -x "$MC_JYOTISH_DRV" && test -x "$MC_BABYLONIAN_DRV" && test -f "$(dirname "$MC_BABYLONIAN_DRV")/sefstars.txt" && test -x "$MC_ASTROLOG" && python -c "import psycopg"'
+          docker run -d --name mc-ci -p 9000:9000 -e PORT=9000 -e MC_GEOCODER=static -e MC_TIMEZONE=static \
+            -e MC_STATIC_PLACES=/app/server/tests/fixtures/places.json matrixconformity:ci
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:9000/healthz && break; sleep 1; done
+          curl -sf http://127.0.0.1:9000/healthz | grep -q '"ok": true'
+          docker rm -f mc-ci
+      - name: Static site for Vercel and GitHub Pages (tools/build_site.sh, vercel.json)
+        run: |
+          bash tools/build_site.sh "$RUNNER_TEMP/site"
+          test -f "$RUNNER_TEMP/site/ui/prototype/live.html"
+          test -f "$RUNNER_TEMP/site/modules/visualizer/renderer/embed.js"
+          test -f "$RUNNER_TEMP/site/modules/visualizer/shaders/firmament.glsl"
+          test ! -e "$RUNNER_TEMP/site/server" && test ! -e "$RUNNER_TEMP/site/docs"
+          python -c "import json; r = json.load(open('vercel.json'))['routes']; assert any(x.get('env') == ['MC_API_ORIGIN'] for x in r)"
       - name: Data stores from the command line (query, backup, bundle round trip)
         working-directory: modules/profile
         run: |
@@ -183,9 +198,16 @@ jobs:
           sudo systemctl start postgresql.service
           for i in $(seq 1 30); do pg_isready -h 127.0.0.1 -p 5432 && break; sleep 1; done
           sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres'"
-          pip install "psycopg[binary]" -r server/requirements.txt
+          pip install -r server/requirements-pg.txt
           (cd modules/profile && python -m unittest uprofile.tests.test_durable -v)
-          (cd server && python -m unittest tests.test_storage -v)
+          (cd server && python -m unittest tests.test_storage tests.test_pg_hosting -v)
+      - name: Every store test on PostgreSQL (UPROFILE_TEST_PG_ALL, the profile suite and the server suite)
+        env:
+          UPROFILE_TEST_PG: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+          UPROFILE_TEST_PG_ALL: "1"
+        run: |
+          (cd modules/profile && python -m unittest discover -s uprofile/tests -t .)
+          (cd server && python -m unittest discover -s tests -t .)
       - name: Codespaces setup (.devcontainer/post-create.sh), the real Jyotish and Babylonian drivers and the headless Astrolog
         run: |
           mkdir -p "$RUNNER_TEMP/cs-data"

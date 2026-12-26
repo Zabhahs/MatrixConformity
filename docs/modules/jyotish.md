@@ -176,3 +176,35 @@ The engine writes these under the `profile` key of its JSON output, taken from t
 | `jyotish.pratyantardasha` | `current.pratyantardasha` |
 | `jyotish.sade_sati_phase` | `saturn_status_now` when it is `rising (12th)`, `peak (1st)` or `setting (2nd)`, otherwise `none` |
 | `jyotish.dhaiya` | `saturn_status_now` when it is `dhaiya (4th)` or `dhaiya (8th)`, otherwise `none` |
+| `jyotish.frame.ramc`, `jyotish.frame.mc`, `jyotish.frame.obliquity`, `jyotish.frame.asc_azimuth`, `jyotish.frame.ecliptic_tilt` | `frame.ramc_deg`, `.mc_lon`, `.obliquity_deg`, `.asc_azimuth_deg`, `.ecliptic_tilt_deg` |
+| `jyotish.ayanamsa_deg` | `ayanamsa_deg` |
+| `jyotish.periods.mahadasha`, `jyotish.periods.antardasha`, `jyotish.periods.pratyantardasha` | `mahadashas`, `antardashas_in_current_md`, `pratyantardashas_in_current_ad` |
+| `jyotish.pratyantardasha_window` | `current.pratyantardasha_window` |
+| `jyotish.saturn.transits`, `jyotish.saturn.sade_sati_cycles` | `saturn_transits`, `sade_sati_cycles` |
+
+Since 2026-12-12 every reading of the chart is a key (docs/VISION.md, fifteenth statement): the rows above
+from `jyotish.frame.ramc` down, and the ecliptic latitude as the `lat` field of each `jyotish.positions.<point>`
+(was `ecliptic_lat`). One function maps the engine document to keys (`profile_keys` in
+modules/jyotish/jyotish.py); the
+ingest stores them and keeps in `extra` only the birth input the engine ran on (`birth_local`, `birth_utc`,
+`lat`, `lon`: `subject.birth.*` is their one store). The gather reads a take stored before this forward
+(`modules/descent/legacy.py`); nothing in the gather is named `extra`. The MC's altitude and azimuth, the
+nonagesimal and the dasha balance at birth are not stored (nineteenth statement: made from the values above,
+read by nothing).
+
+**What a new take stores (2026-12-13, docs/design/essence.md, Build plan group 2).** The sky's first readings:
+the positions (the seven planets, Rahu mean and true, the ascendant), `jyotish.frame.ramc`, `mc` and `obliquity`,
+`jyotish.ayanamsa_deg`, the three period lists and Saturn's transits. Its observation records `readings_version`
+(the version of modules/jyotish/readings.py) and `birth_observation`, a pointer to the `subject.birth`
+observation the engine ran on. Not stored, worked out by `work_out` in modules/jyotish/readings.py when the vessel is opened:
+`jyotish.lagna`, `moon_sign`, `janma_nakshatra`, `jyotish.positions.KetuMean`, `jyotish.frame.asc_azimuth` and
+`ecliptic_tilt` (from the birth latitude, read through the pointer), and `jyotish.saturn.sade_sati_cycles`. The
+six dated readings (`jyotish.mahadasha`, `antardasha`, `pratyantardasha`, `sade_sati_phase`, `dhaiya`,
+`pratyantardasha_window`) are worked out too and a new take no longer stores them (X17 of docs/OPEN-ITEMS.md,
+decided by delegation): they come out for the take's own date, equal to what the engine gave, or for a later date
+when the profile is read as of it. The export's values no longer list them for an earlier take or for the take's
+own date; its readings block gives the value on the export's date, and an export read back gives them equal.
+Undo: "chart readings stay in the export". A take that points to the birth observation keeps no copy of the
+birth input in `extra` (`BIRTH_INPUT` in modules/jyotish/jyotish.py: `birth_local`, `birth_utc`, `lat`, `lon`; X18, undo "chart takes
+keep the birth copy"). A take without a pointer keeps the copy, and its frame angles are worked out from it.
+A take stored before this keeps every value it stored, and opens as before.

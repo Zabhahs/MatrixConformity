@@ -57,6 +57,14 @@ class ModuleListAndGraph(unittest.TestCase):
         next(n for n in t["graph"]["nodes"] if n["id"] == "aacs")["station"] = "hod"
         self.assertTrue(any(x.startswith("namespace aacs: graph node at hod") for x in audit.integrity(t)))
 
+    def test_a_pooled_namespace_sits_at_the_inlet_station_and_has_no_node(self):
+        """T1: `polar` is made at the Yesod gather, held by no vessel, so it needs no node; it must sit at the inlet station."""
+        self.assertIn("polar", TREE["ruling"]["pooled_namespaces"])
+        self.assertEqual(audit.route_for_key(TREE, "polar.read")[:2], ("yesod", [10]))
+        t = copy.deepcopy(TREE)
+        t["ruling"]["namespace_stations"]["polar"] = "hod"
+        self.assertTrue(any(x.startswith("pooled namespace polar") for x in audit.integrity(t)))
+
 
 class Worlds(unittest.TestCase):
     def test_worlds_out_of_order_fail(self):

@@ -55,6 +55,8 @@ All three members ratify it unchanged ([`../council/resolution.md`](../council/r
 uncounted. The design is already encoded in `ruling.namespace_stations`, `ruling.routes` and
 `ruling.design_edges`, and it is checked by `audit.py`.
 
+*Amended 2026-12-13 by tree-council-4 (TC4-11, C4-7), decided by delegation (statement 21): "Hod intake + journal" becomes "Hod the Babylonian reading, intake + journal". "Yesod Anima / Animus + gather" becomes "Yesod Anima / Animus, AACS + gather" (TC4-5). "Chokhmah Jyotish" stands, and is now exact.*
+
 ### 2. The path letters: kept as derived
 
 No traditional per-line source could be read (table above). The derivation uses the classes of

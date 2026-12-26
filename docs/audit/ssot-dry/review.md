@@ -112,3 +112,20 @@ and Da'at did not count it against Borderline.
 - SQLite and PostgreSQL: one migration set rendered per dialect.
 - `soir/norms.py` `mean_frac` has no caller.
 - `server/Dockerfile` builds Astrolog only, not the Jyotish or Babylonian drivers.
+
+## After the merge with pull request #8 (2026-12-26)
+
+Pull request #8 rewrote several of the files this audit touched. Where the two met, #8's behaviour
+was kept and the audit's changes were applied on top. What that changed in the lists above:
+
+- **Superseded by #8.** The Borderline feed copies (`params.json` `soir_default_scale`, `raadsr`,
+  the two QCAE ranges, `feeds.soir_span`) are gone: each signal is now read from its home module
+  (`pas.signals`, `qcae.signals`, `raadsr.signals`).
+- **Applied again on #8's code.** `mcobs.now_iso` in the Anima/Animus, QCAE and Borderline scorers;
+  `exam_module` in `uprofile/ingest.py` and `resolver/fidelity.py`; the chart readings read from
+  `shared_weight.modules`; `LORD_YEARS`, `LORD_ORDER`, `SADE_SATI`, `DHAIYA`, `YEAR_DAYS` and
+  `to_date` in `insights/profile.py` read from `descent.asof`; `ProfileStore.values`; the block
+  names in `pipeline.py` read from their scorers; `REPO` and `TIME_RE` in `app.py`.
+- **Open again.** The Vimshottari table, year length and Saturn phase names are written in both
+  `jyotish/jyotish.py` (the engine) and `jyotish/readings.py` (#8's as-of reader). `readings.py` is
+  also loaded as a plain file when the engine runs as a script, so it cannot import the engine.

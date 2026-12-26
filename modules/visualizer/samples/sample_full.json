@@ -1336,65 +1336,15 @@
         "borderline.states.cptsd": 0.15,
         "borderline.states.depressive": 0.3,
         "borderline.states.dissociative": 0.1,
-        "borderline.states.autistic_overlap": 0.2,
         "borderline.feeds.pas.contact.state": "on",
-        "borderline.feeds.pas.contact.value": {
-          "ei": "c",
-          "rf": "c",
-          "au": "c"
-        },
         "borderline.feeds.pas.compensation.state": "on",
-        "borderline.feeds.pas.compensation.value": {
-          "ei": "c",
-          "rf": "u",
-          "au": "c"
-        },
         "borderline.feeds.pas.digit_symbol.state": "on",
-        "borderline.feeds.pas.digit_symbol.value": "m",
         "borderline.feeds.pas.regression.state": "on",
-        "borderline.feeds.pas.regression.value": 0.2,
-        "borderline.feeds.soir.behavior.state": "on",
-        "borderline.feeds.soir.behavior.value": 3.33,
-        "borderline.feeds.soir.desire_behavior_gap.state": "on",
-        "borderline.feeds.soir.desire_behavior_gap.value": -1.0,
         "borderline.feeds.raadsr.social_relatedness.state": "on",
-        "borderline.feeds.raadsr.social_relatedness.value": 24,
         "borderline.feeds.raadsr.sensory_motor.state": "on",
-        "borderline.feeds.raadsr.sensory_motor.value": 14,
         "borderline.feeds.qcae.contagion_vs_perspective.state": "on",
-        "borderline.feeds.qcae.contagion_vs_perspective.value": {
-          "emotion_contagion": 11,
-          "perspective_taking": 30
-        },
-        "borderline.feeds.anima_animus.projection.state": "on",
-        "borderline.feeds.anima_animus.projection.value": {
-          "operative": "anima",
-          "anima.face": "positive",
-          "animus.face": "positive"
-        },
-        "borderline.feeds.anima_animus.stage.state": "on",
-        "borderline.feeds.anima_animus.stage.value": {
-          "anima": [
-            0.15,
-            0.45,
-            0.3,
-            0.1
-          ],
-          "animus": [
-            0.3,
-            0.4,
-            0.2,
-            0.1
-          ]
-        },
         "borderline.feeds.jyotish.dasha.state": "on",
-        "borderline.feeds.jyotish.dasha.value": {
-          "mahadasha": "Saturn",
-          "antardasha": "Mars",
-          "pratyantardasha": "Saturn"
-        },
-        "borderline.feeds.jyotish.sade_sati.state": "on",
-        "borderline.feeds.jyotish.sade_sati.value": "setting (2nd)"
+        "borderline.feeds.jyotish.sade_sati.state": "on"
       }
     },
     "subject": {
@@ -1409,7 +1359,13 @@
       },
       "values": {
         "subject.sex_at_birth": "male",
-        "subject.gender_identity": "man"
+        "subject.gender_identity": "man",
+        "subject.birth.date": "1990-01-01",
+        "subject.birth.time": "12:00",
+        "subject.birth.tz": "America/Los_Angeles",
+        "subject.birth.lat": 47.6,
+        "subject.birth.lon": -122.3,
+        "subject.birth.utc": "1990-01-01T20:00Z"
       }
     },
     "journal": {
