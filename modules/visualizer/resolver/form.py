@@ -7,7 +7,6 @@ direct rules, implemented below. Scoring, merging, convergence and slots follow 
 import re
 
 from . import engine as E
-from . import jy
 from .binder import Binder
 from .expr import clamp
 from .norm import normalise

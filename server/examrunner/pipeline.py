@@ -56,11 +56,19 @@ class ProfileStore:
     def __init__(self, path):
         self.path = path
         self.lock = threading.RLock()
+        self._synced = None  # the store file last migrated and synced: done once per file, not per open
+
+    def _ident(self):
+        try:
+            return (os.stat(self.path).st_ino,)
+        except (OSError, ValueError):
+            return ()  # no file yet, or a database URL
 
     @contextlib.contextmanager
     def open(self):
         with self.lock:
-            s = Store(self.path)
+            s = Store(self.path, sync=self._ident() != self._synced)
+            self._synced = self._ident()
             try:
                 yield s
             finally:
@@ -587,5 +595,3 @@ class Pipeline:
             "values": {}})
         return True
 
-    def clear_jyotish(self, subject, reason):
-        return self.clear_chart(subject, "jyotish", reason)

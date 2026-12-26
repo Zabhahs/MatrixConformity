@@ -26,7 +26,6 @@ from datetime import date, datetime, timezone
 
 from .adapter import begin_write
 from .db import now_iso
-from .registry import RegistryError
 
 # A main observation's record of the dated values its block's merged `values` override (export.py writes
 # it): {key: [{"role": "take", "value"} | {"role": "key", "observation", "value"}]}.

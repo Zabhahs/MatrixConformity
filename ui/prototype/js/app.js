@@ -12,7 +12,6 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function val(k) { for (var m in M) { var v = M[m].values; if (v && k in v) return v[k]; } return undefined; }
-  function fmt(x, n) { return typeof x === "number" ? x.toFixed(n == null ? 2 : n) : esc(x); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function day(s) { return new Date(s + "T00:00:00Z").getTime(); }
   function iso(t) { return new Date(t).toISOString().slice(0, 10); }

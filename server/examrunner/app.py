@@ -26,7 +26,7 @@ from .config import Config
 from .db import DB, dumps, loads
 from .oidc import OIDC, AuthError
 from .pipeline import BIRTH_KEY_FIELDS, EARLIER_GROUPS, Pipeline, ProfileStore
-from .runner import TIME_RE, NotFound, Runner, RunnerError, catalogue, now_iso
+from .runner import TIME_RE, Runner, RunnerError, catalogue, now_iso
 
 MAX_BODY = 256 * 1024
 DEMOGRAPHIC_FIELDS = ("sex_at_birth", "gender_identity")

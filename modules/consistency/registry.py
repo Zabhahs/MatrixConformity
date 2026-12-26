@@ -5,7 +5,6 @@ whether it can be compared, and, for every non-canonical member, what `ask_once`
 (derivation rule and its effect on the instrument's scoring and published norms).
 """
 import json
-import os
 
 from raadsr import key as raadsr_key
 

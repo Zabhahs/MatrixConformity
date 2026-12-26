@@ -15,7 +15,6 @@ ENUMS = {
 }
 EROS_STEPS = (1, 3)
 COMP_STEPS = (2, 4)
-OPPOSITE = {"anima": "animus", "animus": "anima"}
 
 
 class InputError(ValueError):

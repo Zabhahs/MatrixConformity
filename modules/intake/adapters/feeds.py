@@ -16,7 +16,6 @@ with thr:in-reply-to are left out. The files are read with an XML pull parser in
 item is cleared once read.
 """
 import os
-import re
 import xml.etree.ElementTree as ET
 from datetime import datetime
 

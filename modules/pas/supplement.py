@@ -177,10 +177,6 @@ def wanted(inp):
     return any(inp.get(b) is not None for b in BLOCKS) or bool(inp.get("prior"))
 
 
-def _is_pasqc(meta):
-    return isinstance(meta, dict) and meta.get("block") == "pasqc"
-
-
 def _after(entry, prior):
     """The PAS values the profile will show once `entry` (the new take, or None) is stored: the new
     take's values (or the current take's), plus the current key observations the take does not cover."""

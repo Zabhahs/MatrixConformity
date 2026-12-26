@@ -238,7 +238,6 @@ def features(v, a, d):
             "smooth": clamp(1 - 0.8 * a * (0.5 + 0.5 * max(0, -v)))}
 
 
-DEM_VAR = re.compile(r"[A-Za-z_][A-Za-z_0-9.]*")
 
 
 def demeanour_expr(when):

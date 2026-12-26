@@ -5,7 +5,7 @@ import mcobs
 
 from . import routing, scoring
 from .config import Config
-from .scoring import FIGURES, MODES, OBS, TMF
+from .scoring import FIGURES, MODES, OBS
 
 NS = "anima_animus."
 OTHER_MODULES = ("aacs",)  # exams scored by another module (modules/aacs), skipped in the exam form

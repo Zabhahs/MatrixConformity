@@ -219,7 +219,6 @@ WORD_FUNCS = {"lookup", "agree", "raads", "polarity_dir", "pas_basic", "pas_clus
 # Time: dates, spans and dasha lengths are shown exactly.
 TIME_FUNCS = {"dur", "date", "minutes", "lord_years", "bab_date", "bab_eclipse"}
 SLOT = re.compile(r"\{([^{}]+)\}")
-USER_FIELDS = ("title", "says", "do", "timing")
 
 
 def user_strings(r):
