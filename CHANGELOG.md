@@ -218,6 +218,14 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
 
 ## Not yet on main
 
+### 2026-12-26 · track 4, item 2: the CI repair
+GitHub's check passed for the first time since the step "Headless Astrolog" was added on 2026-12-10 (commit 0f4929d): run 52019369718 on commit 863c2b8, every one of its 28 steps, 17 minutes 22 seconds. No version, key, stored value or format moves.
+- The cause: SwissEnsurePath in modules/astrofait/calc.cpp writes the folder of the Astrolog binary three times into a buffer of 256 characters with no check of the length. A folder path of 75 characters runs; 76 aborts (measured). GitHub's checkout folder is 87 characters long; this machine's is 63, so the tests passed here. The step had never passed on GitHub: it failed from the commit that added it, and every later step was skipped each time.
+- The fix (three lines, same file): a directory that does not fit is left out of the search path. At GitHub's length that is the `source` entry, which does not exist beside the built binary. No test was changed. Under AddressSanitizer at an 87-character path both chart runs are clean and the 42 tests of the suite pass, the exact comparison with the stored sample chart included.
+- `.github/workflows/ci.yml`: the pinned requirements (`server/requirements.txt`, `server/requirements-pg.txt`) are installed once at the start; every suite runs side by side through `tools/run_checks.py` (1,397 tests in 247.1 s on GitHub's four processors); the logging step and the server suite on PostgreSQL run through it too (1,137 tests in 234.8 s; 253 tests in 323.5 s). The command-line checks of each step are as before.
+- What the later steps turned up, running for the first time: no failure. One gap: the 5 browser tests of the server suite skip on GitHub because the playwright package is not installed there (they run on a development machine).
+- Not checked: other unbounded writes of the same kind in the Astrolog source (a very long environment variable or a binary path near 255 characters could still overflow).
+
 ### 2026-12-26 · the audit record, the split test runner, the PRD and the workflow chart
 
 - `docs/audit/efficiency/review.md`: every finding of the efficiency audit (VISION 30th) with what

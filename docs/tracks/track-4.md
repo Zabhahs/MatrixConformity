@@ -1,0 +1,93 @@
+# Track 4: engineering
+
+The owner's order of 2026-12-26: "initiate & oversee fable sessions to address incomplete features"
+and, of the speed of the checks and the calculations, "Full optimization and efficiency audit - i
+want it done NEARLY INSTANTLY. THAT IS THE GOAL. DO THAT WITHOUT COMPROMISING QUALITY".
+
+This file says, item by item, what is done, what is not, and every decision taken. The branch is
+claude/track-4-engineering. The figures are in `CHANGELOG.md` under "Not yet on main".
+
+## Item 1: the cache review
+
+State: the server half is done and merged into the branch. The half under `modules/` is still being
+reviewed.
+
+Done (server half; reviewer: an independent Opus session that did not build step 1):
+
+- The per-call profile memory, the frozen question list and the one snapshot per call were read,
+  with every caller, and tried: a write between two answers, by the same app, a second app and a
+  second process; two accounts in two threads, 40 answers each; a write inside one request. No
+  stale value and no other person's value was served.
+- Mutations in a scratch copy. A memory that is never cleared, kept at module level, shared by
+  threads or not keyed by account: each is caught by an existing test. Three were caught by no
+  test, and each now has one: the question list handed out shared, one person's wording written
+  into the shared question, and a store never set up again after its file was deleted.
+- Fault fixed: the "no such person" shortcut built a file address without escaping the path. With a
+  store in a folder named `a%41` beside one named `aA` it read the other store and the person came
+  back with no profile. Unlikely in production; real.
+- Fault fixed: a store named by a `sqlite:///` address was not set up again after its file was
+  deleted (from pull request #11).
+- Work done twice: the shortcut and pull request #11's "sync once per file" did the same job. The
+  shortcut is removed. An answer of a person with a profile went from about 7.0 ms to about 5.1 ms;
+  an answer of a person with no profile yet from about 3.1 ms to about 4.4 ms (medians of two runs
+  on a shared machine). Pull request #11's guard and step 1's remembered registry digest overlap
+  only inside the server; the command line and the tests still gain from the digest, so both stay.
+- The nine rows of `docs/audit/efficiency/review.md` that read "Not confirmed" are settled from the
+  code and written into the record.
+
+Found, not built (each is the owner's or the overseer's to decide):
+
+- An older backup put back into the live store file while the server runs. Since pull request #11
+  the server does not migrate that file again, and every profile read fails until a restart. Choices:
+  (a) leave it, since the documents say to stop the server before a restore; (b) check the schema
+  version at each open, one small query per use. Recommended: (a). Meanwhile: a restart cures it.
+  Undo: none needed, nothing was built.
+- Two tabs answering one session. If the other tab's answer lands between the save and the choice
+  of the next question, the reply can offer a question that was just answered. Both answers are
+  stored correctly and the next request is right. Choices: leave it, or read the answers a second
+  time on every answer (step 1 removed that read for speed). Recommended: leave it.
+- The same unescaped file address remains in server/examrunner/adapter.py (two places) and
+  server/examrunner/geo.py (one place). It affects command-line queries, restore and the place
+  database on unusual folder names. It is older than step 1.
+
+Decisions taken by delegation (VISION 21st statement):
+
+- Removed the "no such person" shortcut in place of repairing it. Why: the owner asked for speed
+  without loss of quality, the shortcut had a fault and had become a net cost for a person with a
+  profile, which is most answers. It changes no output and nothing stored. Undo word: "put the
+  shortcut back" (revert commit 9cfbabd).
+
+## Item 2: the CI repair
+
+State: done. GitHub's check is green: run 52019369718, commit 863c2b8, 28 steps, 17 minutes 22
+seconds.
+
+- Cause, fix and figures: the block "track 4, item 2" in `CHANGELOG.md`.
+- Who checked: a Sonnet session found the cause and reproduced it here at an 87-character path
+  (the same three failures as on GitHub; 75 characters run, 76 abort). The lead applied the fix.
+  GitHub's own run is the independent check.
+- Decision taken by delegation: fix the Astrolog source (three lines) and not only the Python that
+  calls it. Why: the brief says fix the cause; the source fix also covers the binary run by hand
+  and by `render.sh`. Undo word: "revert the Astrolog path fix" (revert commit 863c2b8; CI then
+  fails again).
+- Not done: the 5 browser tests skip on GitHub (no playwright package there). They are taken up
+  with the browser checks of item 3.
+- Not checked: other unbounded writes in the Astrolog source.
+
+## Item 3: speed step 2
+
+State: started. The shared test people for the two slowest test files are being built.
+
+## Item 4: the runner's weak points
+
+State: not started. The overseer added: put the profile suite on PostgreSQL into the runner.
+
+## Item 5: phase 18 (docs and housekeeping)
+
+State: waits for the other tracks.
+
+## Notes for every item
+
+- The comparison with the old build ends with 12 differences on `main` itself (the overseer's
+  message of 2026-12-26; cause: commit 04a02c9). The gate for this track is "exactly these 12 and
+  no other". `tools/compare/allowed.json` is not touched.
