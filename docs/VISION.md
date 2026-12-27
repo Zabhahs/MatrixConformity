@@ -439,3 +439,10 @@ On seeing the workflow drawn as the Tree of Life:
 And, a moment later:
 
 > &resume subagent sections
+
+## 2026-12-27 (thirty-sixth statement)
+
+After the report that the build obeys the routes its councils ruled, but that there is no descent
+sphere by sphere, nothing is filtered at each sphere, and the side pillars carry nothing downward:
+
+> keter needs to be altered then. workshop a truly occult flow of the data we collect through the sefira and access resources as needed.
