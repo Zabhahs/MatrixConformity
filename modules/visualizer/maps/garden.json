@@ -3,11 +3,11 @@
  "meters": {"plants": "total", "level": "total"},
  "frame": "Positions are [x, z] on the ground, in renderer world units, with the plinth (radius 1.6) at [0, 0].",
  "rings": {
-  "daily": [{"radius": 2.3, "spots": 14}, {"radius": 3.0, "spots": 18}, {"radius": 3.7, "spots": 24}, {"radius": 4.4, "spots": 28}],
-  "specialty": [{"radius": 5.3, "spots": 36}],
-  "creature": [{"radius": 4.85, "spots": 12}]
+  "daily": [{"radius": 6.7, "spots": 14}, {"radius": 7.5, "spots": 18}, {"radius": 8.3, "spots": 24}, {"radius": 9.1, "spots": 28}],
+  "specialty": [{"radius": 10.0, "spots": 36}],
+  "creature": [{"radius": 7.1, "spots": 12}]
  },
- "density": {"daily": 84, "each_specialty": 12, "grow_step": 0.25, "size_max": 2.0},
+ "density": {"daily": 84, "each_specialty": 12, "grow_step": 0.1, "size_max": 1.4},
  "plants": [
   {"kind": "thoughtgrass", "what": "A tuft of five flat blades that lean together and curl at the tips, pale sage."},
   {"kind": "bellmoss", "what": "A low cushion of moss with three tiny closed bells on wire-thin stems."},

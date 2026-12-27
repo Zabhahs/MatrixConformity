@@ -20,6 +20,7 @@ import {
   terrainField, terrainMesh, plinthMesh, mistCards, hashStr, rng, noise3, TriBuilder,
   STROKE_LAYOUT, StrokeBuilder, domeStrokes, glyphStrokes, bodySphere, BODY_PAINTERS, W_GLYPH, W_ORB, perpTo,
 } from "./geometry.js";
+import { gardenOf } from "./garden.js";
 
 export const STAGES = ["membrane", "struggle", "melt", "shake_off", "figure", "manifest"];
 const METAL_ORDER = ["lead", "tin", "iron", "gold", "copper", "quicksilver", "silver"];
@@ -1700,6 +1701,8 @@ export class SoulRenderer {
     this.meshes.plinth.draw();
     this.prog.depth.set({ u_model: bodyModel });
     if (S.bodyW > 0.2) this.meshes.body.draw();
+    const garden = F < 0.5 ? gardenOf(this, t, eye) : null;       // scene.garden (garden.js); from the full view it is too small to see
+    if (garden) { this.prog.depth.set({ u_model: M4.ident() }); garden.shadow(); }
 
     // ---- the dome of the firmament: its strokes' halos MAX-blended into the HDR scene (they meet
     // without seams and never pile up), then their cores premultiplied over; the cores' coverage goes
@@ -1887,6 +1890,7 @@ export class SoulRenderer {
     this.meshes.terrain.draw();
     W0.set({ u_albedoTint: [0.72, 0.72, 0.72], u_ridgeFrom: 1e6, u_ridgeDark: 1, u_haze: landHaze }).tex({ u_tex: this.worldTex, u_shadowMap: this.shadow.depth }, this.def);
     this.meshes.plinth.draw();
+    if (garden) garden.draw(W0, this.def, this.shadow.depth, aNight);
     // the dome of the firmament, seen from outside: after the land, depth tested, so the land hides its
     // far side and its near side passes in front of the land
     if (!domeInside) drawDome();
