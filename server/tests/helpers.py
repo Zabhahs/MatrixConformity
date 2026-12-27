@@ -1,6 +1,9 @@
-"""Test helpers: locally generated signing keys, a fake network, an app on a temporary directory."""
+"""Test helpers: locally generated signing keys, a fake network, an app on a temporary directory, people built once."""
+import itertools
 import json
 import os
+import pickle
+import shutil
 import tempfile
 import time
 import urllib.parse
@@ -11,6 +14,7 @@ from cryptography.hazmat.primitives.asymmetric import ec, rsa
 
 import examrunner  # noqa: F401  (sets sys.path)
 from examrunner.config import Config, Provider
+from uprofile.tests import kept
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SERVER = os.path.dirname(HERE)
@@ -28,10 +32,20 @@ GOOGLE_JWKS = "https://keys.test/google"
 APPLE_JWKS = "https://keys.test/apple"
 
 
+def _rsa_pem(folder):
+    k = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    with open(os.path.join(folder, "pem"), "wb") as f:
+        f.write(k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+
+
 class Keys:
+    """An RSA key pair, one of eight kept ones in turn: no two of the last eight made are the same key."""
+    _turn = itertools.cycle(range(8))
+
     def __init__(self, kid="k1"):
         self.kid = kid
-        self.private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        with open(os.path.join(kept.folder("rsa-%d" % next(self._turn), _rsa_pem), "pem"), "rb") as f:
+            self.private = serialization.load_pem_private_key(f.read(), None, unsafe_skip_rsa_key_validation=True)
         jwk = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(self.private.public_key()))
         self.jwk = dict(jwk, kid=kid, use="sig", alg="RS256")
 
@@ -145,3 +159,37 @@ def tempdir(test):
     d = tempfile.TemporaryDirectory()
     test.addCleanup(d.cleanup)
     return d.name
+
+
+# what a test case remembers of the people it built, beside the stores (test_passage.AppCase, test_readings_table)
+KEPT_ATTRS = ("token", "people", "clock", "combined_docs", "engine_values", "scorer_docs", "pas_entries")
+
+
+def once(test, name, build):
+    """build() answers through test.app (test: a case, or a class in its setUpClass). The first test process that asks for
+    `name` runs it; every caller, that one too, then goes on with its own copy of the stores it left, a new App on them,
+    what the test remembered (KEPT_ATTRS) and what build returned. `name` says one build in one state: a build under
+    another patch needs another name. What build changes elsewhere (a list of the test's own) is not kept: return it.
+    On PostgreSQL there is no file to copy: build() runs each time."""
+    if PG_ALL:
+        return build()
+    from examrunner.app import App
+    tmp = os.path.dirname(test.app.cfg.db_path)
+
+    def make(folder):
+        made = build()
+        test.app.db.close()  # the last connection: SQLite folds its -wal file into the store
+        shutil.copytree(tmp, os.path.join(folder, "app"))
+        with open(os.path.join(folder, "state"), "wb") as f:
+            pickle.dump(({a: getattr(test, a) for a in KEPT_ATTRS if hasattr(test, a)}, made), f)
+    at = kept.folder(name, make)
+    test.app.db.close()
+    shutil.rmtree(tmp)
+    shutil.copytree(os.path.join(at, "app"), tmp)
+    with open(os.path.join(at, "state"), "rb") as f:
+        state, made = pickle.load(f)
+    for a, v in state.items():
+        setattr(test, a, v)
+    test.app = App(test.app.cfg, http=FakeHTTP())
+    (test.addClassCleanup if isinstance(test, type) else test.addCleanup)(test.app.db.close)
+    return made

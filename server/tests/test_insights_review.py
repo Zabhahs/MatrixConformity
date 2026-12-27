@@ -5,6 +5,7 @@ the values the review found, and that a marked self-harm item is raised in the a
 Run from server/: python -m unittest discover -s tests -t . -v"""
 import unittest
 
+from tests import helpers as H
 from tests import test_pipeline
 from tests.test_pipeline import ALL
 from examrunner import outputs
@@ -29,7 +30,7 @@ class Review(unittest.TestCase):
         st, b = self.call("PUT", "/api/me/birth", {"date": "1990-01-01", "time": "12:00", "time_uncertainty_min": 15,
                                                    "place": {"query": "Seattle"}})
         self.assertEqual(st, 200, b)
-        self.run_session(ALL, high)
+        H.once(self, "review", lambda: self.run_session(ALL, high))
         st, ex = self.call("GET", "/api/me/export")
         ex_first = ex
         snap = ex["profile"]

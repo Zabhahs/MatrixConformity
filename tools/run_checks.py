@@ -90,6 +90,8 @@ def spawn(work, mode, suite, names=()):
     tmp = tempfile.mkdtemp(dir=work)
     out = os.path.join(tmp, "result.json")
     env = dict(os.environ, TMPDIR=tmp)
+    # what the test processes build once and copy (uprofile/tests/kept.py) outlives a unit, and this run
+    env.setdefault("MC_TEST_KEPT", os.path.join(tempfile.gettempdir(), "mc-kept-%d" % os.getuid()))
     if PG_URL:  # --pg: only the server-pg suite sees the PostgreSQL server
         if suite == "server-pg":  # UPROFILE_TEST_PG_TLS, when set, stays for this suite
             env.update(UPROFILE_TEST_PG=PG_URL, UPROFILE_TEST_PG_ALL="1")
