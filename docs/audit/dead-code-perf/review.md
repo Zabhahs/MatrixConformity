@@ -31,9 +31,12 @@ Not changed, with the reason:
 
 - Gather, insights, write-up and scene resolve take 6, 9, 6 and 40 ms for the full sample. About
   11 ms of that is re-reading rule, lexicon and template JSON on each call. Caching it would stop
-  an edit to those files reaching a running server, which is a behaviour change.
-- `Registry.__init__` (2 ms per open) and `axes.json` (0.7 ms per open) are still read per open. The
-  registry is mutated by auto-registration, so sharing one needs more care than it is worth here.
+  an edit to those files reaching a running server, which is a behaviour change. Since then
+  (2026-12-26, efficiency step 1) these files are read once per change of the file: each is kept
+  with its modification time and size, so an edit still reaches a running server on the next call.
+- `Registry.__init__` (2 ms per open) is still run per open. The registry is mutated by
+  auto-registration, so sharing one needs more care than it is worth here. `axes.json` is, since
+  efficiency step 1, read once per change of the file.
 - `resolver/engine.py` `_json_safe` is 22 ms of a scene resolve; it shapes the `explain` output.
 
 ## Dead code removed

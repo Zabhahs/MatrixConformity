@@ -220,11 +220,12 @@ def _sync_digest(data, ns_station, routes, tree_paths=None, item_mod=None, dropp
         return _digest_of(data, ns_station, routes, tree_paths, item_mod, dropped)
     inputs = (data, ns_station, routes, tree_paths, item_mod)
     key = (SYNC_VERSION,) + tuple(id(x) for x in inputs) + (tuple(dropped) if dropped is not None else None,)
-    if key not in _DIGESTS:
+    got = _DIGESTS.get(key)  # one read: another thread may clear the entries at any time
+    if got is None:
         if len(_DIGESTS) > 16:
             _DIGESTS.clear()
-        _DIGESTS[key] = (inputs, _digest_of(data, ns_station, routes, tree_paths, item_mod, dropped))
-    return _DIGESTS[key][1]
+        got = _DIGESTS[key] = (inputs, _digest_of(data, ns_station, routes, tree_paths, item_mod, dropped))
+    return got[1]
 
 
 def _digest_of(data, ns_station, routes, tree_paths, item_mod, dropped):
@@ -430,11 +431,12 @@ def _axis_of(row):
     """The Axis of a stored row, made once for the same row values (every open of a store builds all of them). Nothing
     writes an attribute of an Axis or changes its `levels` list after it is made, so the object is shared."""
     key = tuple(row)
-    if key not in _AXES:
+    got = _AXES.get(key)  # one read: another thread may clear the entries at any time
+    if got is None:
         if len(_AXES) > 5000:
             _AXES.clear()
-        _AXES[key] = Axis(row)
-    return _AXES[key]
+        got = _AXES[key] = Axis(row)
+    return got
 
 
 class Registry:
