@@ -110,7 +110,7 @@ window.Cards = (function () {
       poly(g, tones[f[0]], f.slice(2).split(" ").map(function (p) { p = p.split(","); return [x + (p[0] / 24 - .5) * size, y + (p[1] / 24 - .5) * size]; }));
     });
   }
-  function paintLand(c, q, young) {  // the block's figure before the light, in the question's land
+  function paintLand(c, q, young, bare) {  // the block's figure before the light, in the question's land; bare: without the figure
     var W = c.width = Math.round((c.clientWidth || 300) / 2.5), H = c.height = Math.round((c.clientHeight || 110) / 2.5);
     var g = c.getContext("2d"), d = dice(q.exam + "." + q.item), suit = suitOf(q), pal = young ? DAWN : suit, band = Math.ceil(H / 4), tall = H >= 32, i, k;
     for (i = 0; i < 3; i++) { g.fillStyle = pal[i]; g.fillRect(0, i * band, W, H); }
@@ -119,7 +119,7 @@ window.Cards = (function () {
     if (tall) for (i = 0; i < 16; i++) poly(g, mix(pal[1], pal[2], i % 2 ? .3 : .75), [[lx, ly], [lx + r * 1.7 * Math.cos(i * .3927), ly + r * 1.7 * Math.sin(i * .3927)], [lx + r * Math.cos(i * .3927 + .3), ly + r * Math.sin(i * .3927 + .3)]]);
     disc(g, lx, ly, r, 12, pal[2], 0); disc(g, lx, ly, r * .8, 10, mix(pal[3], pal[2], .25), .4);
     for (k = 0; k < 3; k++) {
-      if (k === 2 && tall) figure(g, suit, lx, ly, H * .62);
+      if (k === 2 && tall && !bare) figure(g, suit, lx, ly, H * .62);
       var col = mix(pal[1], pal[4], .35 + k * .32), amp = H * (.26 - k * .07), base = H * (.72 + k * .12), px = -6, py = base - d() * amp;
       while (px < W) {
         var nx = px + 9 + d() * 13, ny = base - d() * amp;
@@ -450,5 +450,5 @@ window.Cards = (function () {
     return { focus: function () { container.querySelector(".tc-text").focus({ preventScroll: true }); } };
   }
 
-  return { mount: mount, mountPlain: mountPlain, mountInstruction: mountInstruction, faceOf: function (q) { var r = rowOf(q); return { format: r.format, face: r.face }; }, FACES: FACES, paintLand: paintLand, paintSigil: paintSigil };
+  return { mount: mount, mountPlain: mountPlain, mountInstruction: mountInstruction, faceOf: function (q) { var r = rowOf(q); return { format: r.format, face: r.face }; }, FACES: FACES, paintLand: paintLand, paintMark: paintMark };
 })();

@@ -1006,6 +1006,7 @@ body.hand-play .main { overflow-x: clip; }
 .pile i::after, .hand-spread .down::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; aspect-ratio: 1; transform: translateY(-50%); background: conic-gradient(#ffe27a 12.5%, #c8922a 0 25%, #ffe27a 0 37.5%, #c8922a 0 50%, #ffe27a 0 62.5%, #c8922a 0 75%, #ffe27a 0 87.5%, #c8922a 0); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
 .pile .face::before, .pile .face::after { display: none; }
 .pile canvas { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: cover; image-rendering: pixelated; }
+.pile canvas + canvas { inset: auto; left: 50%; top: 50%; width: 32px; height: 32px; transform: translate(-50%, -50%); }
 .hand-mid { display: grid; justify-items: center; padding: 0 0 12px; text-align: center; }
 .hand-count { margin: 0; font: 600 1rem/1.3 var(--font); }
 .hand-acts { display: flex; gap: 4px; min-height: var(--tap); }

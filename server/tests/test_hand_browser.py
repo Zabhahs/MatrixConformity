@@ -24,7 +24,7 @@ FORMATS = ("pasq_ab", "qcae4", "agree5", "raadsr4", "polarity7", "freq9")
 
 def cards():
     """An instruction card and seven questions, one per format, the last with a second part."""
-    qs = questions()
+    qs, _ = questions()
     dealt = [next(x["question"] for x in qs if x["format"] == f and not x["question"].get("part_b")) for f in FORMATS]
     dealt.append(next(x["question"] for x in qs if x["question"].get("part_b")))
     first = dict({k: dealt[0][k] for k in ("exam", "exam_title", "block", "block_title", "instructions")}, kind="instruction")

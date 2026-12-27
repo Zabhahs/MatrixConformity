@@ -24,7 +24,8 @@ function out(check, ok, detail) { console.log(JSON.stringify({ check, ok: !!ok, 
   const page = await ctx.newPage();
   const errs = [], requests = [], responses = [], screens = {};
   page.on("pageerror", (e) => errs.push("pageerror: " + e.message));
-  page.on("console", (m) => { if (m.type() === "error") errs.push("console: " + m.text()); });
+  // the browser logs every refused request; the page asks once whether the server has hands of cards, and 401 or 404 is the answer
+  page.on("console", (m) => { if (m.type() === "error" && !m.location().url.endsWith("/api/me/hand")) errs.push("console: " + m.text() + " " + m.location().url); });
   page.on("request", (r) => requests.push(r.url()));
   page.on("response", (r) => responses.push({ url: r.url(), status: r.status() }));
   const text = () => page.evaluate(() => document.querySelector("main").innerText);
@@ -83,7 +84,7 @@ function out(check, ok, detail) { console.log(JSON.stringify({ check, ok: !!ok, 
 
   // 4. one SOI-R exam (nine questions) to Finish
   await step("exam", async () => {
-    await page.goto(BASE + "/ui/prototype/live.html?runner=1#/exams");  // a guest reaches the runner only by the testing flag
+    await goto("exams", "h-exams");
     await page.waitForSelector('#examList input[value="soir"]', { state: "attached", timeout: 10000 });
     await page.check('#examList input[value="soir"]');
     await page.click("#examStart");

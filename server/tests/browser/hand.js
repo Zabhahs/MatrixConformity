@@ -27,7 +27,7 @@ const RESULT = {
 };
 
 class Fake {
-  constructor(o) { Object.assign(this, { presentation: "cards", result: RESULT, canDeal: true, course: true, absent: false, answers: [], finishes: [], deals: 0, courses: 0, scenes: [], settings: [], hands: {}, refuse: null, providers: ["guest"] }, o); }
+  constructor(o) { Object.assign(this, { presentation: "cards", result: RESULT, canDeal: true, course: true, absent: false, asked: 0, answers: [], finishes: [], deals: 0, courses: 0, scenes: [], settings: [], hands: {}, refuse: null, providers: ["guest"] }, o); }
   hand(n) {
     if (!this.hands[n]) this.hands[n] = { local_date: "2026-12-26", session_id: SID, number: n, cap: 3, status: "open", presentation: this.presentation, dealt_at: "2026-12-26T09:00:02Z", done_at: null, cards: JSON.parse(JSON.stringify(CARDS)), result: null, can_deal_next: false };
     const h = this.hands[n], q = h.cards.filter((c) => c.kind === "question");
@@ -40,9 +40,10 @@ class Fake {
     Object.values(this.hands).forEach((h) => h.cards.forEach((c) => { if (c.kind === "question" && c.exam === exam && c.item === item) c.saved = { answer: b.skip ? null : b.answer, skipped: !!b.skip }; }));
     return { status: 200, body: { saved: { exam, item, answer: b.answer, before_16: b.before_16 || null, skipped: !!b.skip, revision: 1 } } };
   }
-  answer(method, url, body) {
+  answer(method, url, body, signedIn) {
     const p = url.pathname, now = Math.max(1, ...Object.keys(this.hands).map(Number));
     let m;
+    if (!signedIn && p === "/api/me/hand") { this.asked++; return this.absent ? { status: 404, body: { error: "not found" } } : { status: 401, body: { error: "sign in first" } }; }
     if (this.expired) return { status: 401, body: { error: "sign in" } };
     if (p === "/api/me") return { status: 200, body: this.account };
     if (p === "/api/me/scene") { this.scenes.push(url.search); return { status: 404, body: { error: "no profile" } }; }
@@ -70,14 +71,15 @@ class Fake {
 
 let user, browser;
 const errors = [];
-async function open(fake, opts, where) {
+async function open(fake, opts, where, init) {
   const ctx = await browser.newContext(opts), page = await ctx.newPage();
   fake.account = Object.assign({}, user.account, { providers: fake.providers, birth_data: true, demographics: true });
   await ctx.addInitScript(([t, a]) => { localStorage.setItem("mc-live-token", t); localStorage.setItem("mc-live-me", JSON.stringify(a)); }, [user.token, fake.account]);
+  if (init) await ctx.addInitScript(init);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.route((u) => u.pathname === "/api/me" || /^\/api\/me\/(hand|course|settings|today|scene)/.test(u.pathname) || u.pathname.startsWith("/api/exam-sessions/" + SID), async (route) => {
     if (fake.offline) return route.abort();  // an intercepted request does not feel the browser going offline
-    const r = route.request(), a = fake.answer(r.method(), new URL(r.url()), r.postData() ? r.postDataJSON() : null);
+    const r = route.request(), a = fake.answer(r.method(), new URL(r.url()), r.postData() ? r.postDataJSON() : null, r.headers().authorization);
     await route.fulfill({ status: a.status, contentType: "application/json", body: JSON.stringify(a.body) }).catch(() => {});
   });
   const cdp = await ctx.newCDPSession(page);
@@ -89,7 +91,9 @@ async function open(fake, opts, where) {
 const shot = async (page, name) => { if (SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: path.join(SHOTS, name + ".png") }); } };
 const count = (page) => page.textContent("#handCount");
 const at = (page, n) => page.waitForFunction((t) => (document.querySelector("#handCount") || {}).textContent === t && !document.querySelector("#handCard .gone"), typeof n === "number" ? "Card " + n + " of 7" : n, { timeout: 5000 }).then(() => page.waitForTimeout(280));
-const done = (page) => page.waitForSelector("#handSoul", { timeout: 6000 });
+// focus is never left on a card that has gone: it is on the new card's question, or on the heading of the laid hand
+const focusOn = async (page, sel) => { const f = await page.evaluate((s) => document.activeElement === document.querySelector(s) || document.activeElement.outerHTML.slice(0, 200), sel); if (f !== true) throw new Error("focus is not on " + sel + " but on " + f); };
+const done = (page) => page.waitForSelector("#handSoul", { timeout: 6000 }).then(() => focusOn(page, "#h-hand"));
 const tap = (page, sel) => page.locator(sel).tap();
 const begin = async (page) => { await at(page, "Before card 1 of 7"); await (page.viewportSize().width < 700 ? tap(page, ".tc-begin") : page.click(".tc-begin")); await at(page, 1); };
 const lit = (page) => page.evaluate(() => { const b = document.querySelector('#handCard [aria-checked="true"]'); return b && b.textContent; });
@@ -129,7 +133,7 @@ async function plainPick(page, k, n) {
   if (QS[k].part_b) { await page.click('#handCard [data-group="b"] [role="radio"] >> nth=0'); await page.click("#handCard .tp-keep"); }
 }
 async function through(page, act, from, to) {
-  for (let k = from || 0; k < (to || LAST); k++) { await at(page, k + 1); await (act === plainPick ? plainPick(page, k, PICK[k]) : card(page, k, PICK[k], act)); }
+  for (let k = from || 0; k < (to || LAST); k++) { await at(page, k + 1); await focusOn(page, "#handCard h2"); await (act === plainPick ? plainPick(page, k, PICK[k]) : card(page, k, PICK[k], act)); }
 }
 const fits = (page) => page.evaluate(() => {
   const W = innerWidth, bad = [];
@@ -290,14 +294,29 @@ checks.end_of_hand = async () => {
   return bad;
 };
 checks.paths = async () => {
-  const bad = [], f = new Fake({ absent: true }), page = await open(f, phone(360, 740));
-  await page.waitForFunction(() => /not available on this server yet/.test(document.querySelector("#hand").textContent));
-  await shot(page, "360-not-yet");
-  const on = (p) => p.evaluate(() => ({ route: document.body.getAttribute("data-route"), links: [].filter.call(document.querySelectorAll('a[href="#/exams"]'), (a) => a.closest(".rail, .tabbar, .hand-settings") && !a.classList.contains("live-hidden")).length }));
-  for (const r of ["#/exams", "#/run/s-old"]) { await page.evaluate((r) => { location.hash = r; }, r); await page.waitForTimeout(150); const s = await on(page); if (s.route !== "hand" || s.links) bad.push([r, s]); }
-  for (const [fake, where] of [[new Fake({ absent: true, providers: ["owner"] }), "#/exams"], [new Fake({ absent: true }), "?runner=1#/exams"]]) {
-    const p = await open(fake, DESK, where); await p.waitForSelector("#examList input", { state: "attached" }); const s = await on(p);
-    if (s.route !== "exams" || !s.links) bad.push([where, s]);
+  const bad = [], phoneSize = phone(360, 740), LINKS = { exams: 'a[href="#/exams"]', hand: 'a[href="#/hand"]' };
+  // the screen, every screen drawn since the page loaded, and how many ways to each there are in the navigation and the settings
+  const on = (p) => p.evaluate((L) => { const n = (sel) => [].filter.call(document.querySelectorAll(sel), (a) => a.closest(".rail, .tabbar, .hand-settings") && !a.closest(".live-hidden")).length; return { route: document.body.getAttribute("data-route"), drawn: window.drawn.join(), exams: n(L.exams), hand: n(L.hand) }; }, LINKS);
+  const watch = () => { window.drawn = []; new MutationObserver(() => { const r = document.body && document.body.getAttribute("data-route"); if (r && window.drawn[window.drawn.length - 1] !== r) window.drawn.push(r); }).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-route"] }); };
+  // no routes for hands: a guest reaches the exams, opens one, and is not offered a hand
+  const f = new Fake({ absent: true }), page = await open(f, phoneSize, "#/home", watch);
+  await page.waitForSelector("#examList input", { state: "attached" }); await shot(page, "360-no-hands");
+  let s = await on(page); if (s.drawn !== "exams" || s.exams !== 2 || s.hand) bad.push(["no hands", s]);
+  await page.evaluate(() => { location.hash = "#/hand"; }); await page.waitForTimeout(150); s = await on(page); if (s.route !== "exams") bad.push(["no hands, #/hand", s]);
+  await page.locator('#examList input[value="aacs"]').check(); await tap(page, "#examStart");
+  await page.waitForFunction(() => /Question 1 of /.test((document.querySelector("#runCap") || {}).textContent || ""));
+  s = await on(page); if (s.route !== "run" || f.asked !== 1) bad.push(["no hands, an exam", s, f.asked]);
+  await shot(page, "360-aacs");
+  // offline, what the device last learned holds
+  f.offline = true; await page.evaluate(() => { location.hash = "#/exams"; }); await page.reload(); await page.waitForFunction(() => document.body.getAttribute("data-route") === "exams").catch(() => bad.push("offline: the exams are gone"));
+  // hands: the same guest's way to the exams leads to the hand, and nothing else is drawn first
+  const g = new Fake({ course: false }), p2 = await open(g, phoneSize, "#/exams", watch); await at(p2, "Before card 1 of 7");
+  s = await on(p2); if (s.drawn !== "hand" || s.exams || s.hand !== 2 || g.asked !== 1 || g.courses !== 1) bad.push(["hands", s, g.asked]);
+  await p2.evaluate(() => { location.hash = "#/run/s-old"; }); await p2.waitForTimeout(150); s = await on(p2); if (s.route !== "hand") bad.push(["hands, #/run", s]);
+  // the runner stays for testing: owner access, or the address
+  for (const [fake, where] of [[new Fake({ providers: ["owner"] }), "#/exams"], [new Fake(), "?runner=1#/exams"]]) {
+    const p = await open(fake, DESK, where, watch); await p.waitForSelector("#examList input", { state: "attached" }); s = await on(p);
+    if (s.route !== "exams" || s.exams !== 2 || s.hand !== 2) bad.push([where, s]);
   }
   return bad;
 };

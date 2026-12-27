@@ -72,7 +72,6 @@ window.Hand = (function () {
         return A.api("POST", "/api/me/course", {}).then(function (c) { if (tok === asked) { if (c.ok) fetchHand(n, at, true); else trouble(c); } });
       }
       if (r.status === 404 && n) return fetchHand(null, null, started);
-      if (r.status === 404) return say("The cards are not here yet", "Hands of cards are not available on this server yet.");
       var was = r.network && A.loadJSON(cacheKey(), null);
       if (was && (!n || was.hand.number === n)) { use(was.hand); return enter(at); }
       trouble(r);
@@ -126,11 +125,15 @@ window.Hand = (function () {
     $("#handSkip").addEventListener("click", skip);
   }
   function layers(n, top) { var s = ""; for (var i = Math.min(n, 4); i > 0; i--) s += '<i style="--i:' + (i - 1) + '"' + (i === 1 && top ? ' class="' + top + '"' : "") + "></i>"; return s; }
+  function paintFace(box, c) {  // a card seen small: its land, and its block's emblem over it
+    box.innerHTML += "<canvas></canvas><canvas></canvas>";
+    var cs = box.querySelectorAll("canvas"); window.Cards.paintLand(cs[0], c, false, true); window.Cards.paintMark(cs[1], c);
+  }
   function paintPiles() {
     var cards = H.hand.cards, past = cards.slice(0, step).filter(isQuestion), left = cards.slice(step + 1).filter(isQuestion).length;
     var last = past[past.length - 1], down = last && !last.saved;
     $("#handBack .pile").innerHTML = layers(past.length || (step ? 1 : 0), last && !down ? "face" : "");
-    if (last && !down) { var c = document.createElement("canvas"); $("#handBack .pile .face").appendChild(c); window.Cards.paintLand(c, last); }
+    if (last && !down) paintFace($("#handBack .pile .face"), last);
     $("#handOn .pile").innerHTML = layers(left);
     $("#handBack").disabled = !step;
     $("#handOn").disabled = !handled(cards[step]);
@@ -198,11 +201,10 @@ window.Hand = (function () {
     var qs = questions(), n = qs.length;
     $("#hand").innerHTML = '<ol class="hand-spread" aria-label="The cards of this hand">' + qs.map(function (c, i) {
       var what = c.saved ? (c.saved.skipped ? "skipped" : "answered") : "set aside", x = n > 1 ? i / (n - 1) * 2 - 1 : 0;
-      return '<li class="' + (what === "answered" ? "" : "down") + '" style="--x:' + x.toFixed(3) + ";--i:" + i + '"><span class="sr-only">Card ' + (i + 1) + ": " + what + "</span>" + (what === "answered" ? "<canvas></canvas><canvas></canvas>" : "") + "</li>";
+      return '<li class="' + (what === "answered" ? "" : "down") + '" style="--x:' + x.toFixed(3) + ";--i:" + i + '"><span class="sr-only">Card ' + (i + 1) + ": " + what + "</span></li>";
     }).join("") + '</ol><div class="glass pad hand-end"><p class="hand-tally">' + tally(qs) + '</p><div id="handResult" aria-live="polite"></div></div>';
     document.querySelectorAll(".hand-spread li").forEach(function (li, i) {
-      var cs = li.querySelectorAll("canvas"); if (!cs.length) return;
-      window.Cards.paintLand(cs[0], qs[i]); window.Cards.paintSigil(cs[1], qs[i]);
+      if (!li.classList.contains("down")) paintFace(li, qs[i]);
     });
     window.scrollTo(0, 0);
     if (H.hand.status === "done") result(); else finish();

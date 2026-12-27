@@ -6,11 +6,12 @@
      Controls  draws one question and its answer formats, and reads the answer back (js/live/controls.js);
      Outbox    keeps every answer on this device first and sends it, in order, with retry (localStorage);
      the runner  Back / Next, the path through the session, the cursor, resume, the save state and Finish.
-   A person answers through the hand (js/live/hand.js), which uses the outbox; the runner is for testing (runnerOpen). */
+   A person answers through the hand (js/live/hand.js), which uses the outbox; the runner is then for testing (runnerOpen).
+   On a server without the hand's routes everyone uses the runner, and the hand is not offered (handsAsk). */
 (function () {
   "use strict";
   var API = (window.MC_API_BASE || "").replace(/\/$/, "");
-  var TOKEN_KEY = "mc-live-token", ME_KEY = "mc-live-me", RETURN_KEY = "mc-live-return", DEV_KEY = "mc-live-dev", TITLES_KEY = "mc-live-titles";
+  var TOKEN_KEY = "mc-live-token", ME_KEY = "mc-live-me", RETURN_KEY = "mc-live-return", DEV_KEY = "mc-live-dev", TITLES_KEY = "mc-live-titles", HANDS_KEY = "mc-live-hands";
   var Controls = window.Controls;
   var token = null, me = null, soulCtl = null, placePick = null, foldPick = null;
 
@@ -47,7 +48,7 @@
   function req(method, path, body, opts) {
     opts = opts || {};
     var h = { "Content-Type": "application/json" };
-    if (token) h.Authorization = "Bearer " + token;
+    if (token && !opts.anon) h.Authorization = "Bearer " + token;
     var ctl = window.AbortController && opts.timeout ? new AbortController() : null, timer = 0;
     var init = { method: method, headers: h, body: body == null ? undefined : JSON.stringify(body) };
     if (ctl) { init.signal = ctl.signal; timer = setTimeout(function () { ctl.abort(); }, opts.timeout); }
@@ -76,10 +77,12 @@
   var renders = {}, lastRoute = null;
   function routeParts() { return location.hash.replace(/^#\/?/, "").split("/"); }
   function route() {
+    if (token && hands == null) { handsAsk.then(route); return; }  // which screens there are is known before one is drawn
     var parts = routeParts(), name = parts[0] || (token ? "home" : "signin");
     if (name === "home") name = me && (!me.birth_data || !me.demographics) ? "birth" : "exams";
     if (!token && name !== "signin") { if (name !== "signin" && location.hash.length > 2) store(RETURN_KEY, location.hash); name = "signin"; }
     if (!runnerOpen() && (name === "exams" || name === "run")) name = "hand";
+    if (name === "hand" && !hands) name = "exams";
     var changed = name !== lastRoute; lastRoute = name;
     document.body.setAttribute("data-route", name);
     $$(".screen").forEach(function (s) { s.classList.toggle("active", s.getAttribute("data-route") === name); });
@@ -1010,7 +1013,7 @@
   document.addEventListener("focusout", function () { setTimeout(kbCheck, 50); });
 
   // ---- outputs -----------------------------------------------------------------------------------
-  function emptyProfile(el) { el.innerHTML = '<div class="glass pad"><p>Nothing to show yet. Add <a href="#/birth">birth data</a> or answer <a href="#/hand">a hand of cards</a> first.</p></div>'; }
+  function emptyProfile(el) { el.innerHTML = '<div class="glass pad"><p>Nothing to show yet. Add <a href="#/birth">birth data</a> or ' + (hands ? 'answer <a href="#/hand">a hand of cards</a>' : 'take <a href="#/exams">an exam</a>') + " first.</p></div>"; }
   renders.insights = function () {
     var el = $("#insightList"); busy(el, 6);
     api("GET", "/api/me/insights").then(function (r) {
@@ -1219,7 +1222,7 @@
     var obsP = deviceObserver(), previous = soulPrevious; soulPrevious = null;
     api("GET", "/api/me/scene" + (previous ? "?previous=" + encodeURIComponent(previous) : "")).then(function (r) {
       if (tok !== soulTok) return;
-      if (r.status === 404) { $("#soulMsg").textContent = "Nothing to show yet: add birth data or answer a hand of cards first."; return; }
+      if (r.status === 404) { $("#soulMsg").textContent = "Nothing to show yet: add birth data or " + (hands ? "answer a hand of cards" : "take an exam") + " first."; return; }
       if (!r.ok) { $("#soulMsg").textContent = errText(r); return; }
       if (soulCtl) { soulCtl.setScene(r.data); $("#soulMsg").textContent = ""; showScene(r.data); return; }
       // a device place that arrives quickly is used from the first frame; a later one is applied when it comes
@@ -1291,13 +1294,27 @@
   };
 
   // ==== the hand (js/live/hand.js): what it uses of this page, and who may open the whole-instrument runner ====
-  // the runner is the owner's test tool: owner access, the development login, or live.html?runner=1
+  // where there are hands the runner is the owner's test tool: owner access, the development login, or live.html?runner=1
   var soulPrevious = null;
   function runnerOpen() {
-    var open = /[?&]runner=1(&|$)/.test(location.search) || ((me && me.providers) || []).some(function (p) { return p === "owner" || p === "dev"; });
-    $$("[data-runner]").forEach(function (e) { e.classList.toggle("live-hidden", !open); });
+    var open = !hands || /[?&]runner=1(&|$)/.test(location.search) || ((me && me.providers) || []).some(function (p) { return p === "owner" || p === "dev"; });
+    showNav(hands, open);
     return open;
   }
+  function showNav(has, open) {
+    [["[data-hands]", has], ["[data-no-hands]", !has], ["[data-runner]", has && open]].forEach(function (x) {
+      $$(x[0]).forEach(function (e) { e.classList.toggle("live-hidden", !x[1]); });
+    });
+  }
+  // Does this server have the hand's routes? Asked once for each page load, without the sign-in: a missing route answers
+  // 404 and a present one 401, and asking deals no hand. With no answer, what this device last learned holds.
+  var hands = null, handsWere = load(HANDS_KEY);
+  if (handsWere) showNav(handsWere === "yes", false);
+  var handsAsk = req("GET", "/api/me/hand", null, { anon: true, timeout: 5000 }).then(function (r) {
+    hands = r.network ? handsWere === "yes" : r.status !== 404;
+    if (!r.network) store(HANDS_KEY, hands ? "yes" : "no");
+    runnerOpen();
+  });
   renders.hand = window.Hand.init({
     api: api, errText: errText, esc: esc, busy: busy, idle: idle, store: store, loadJSON: loadJSON, subject: subject, toast: toast, finePointer: finePointer, reducedMotion: reducedMotion,
     send: function (sid, op) { enqueue(subject(), sid, op); },

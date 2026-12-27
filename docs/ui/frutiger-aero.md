@@ -308,8 +308,8 @@ otherwise, never a pictogram borrowed from an operating system.
 
 Exactly one navigation is visible at any width. Both the static prototype and the live app use
 the same markup: the rail (`.rail`) and a tab bar (`.tabbar`, five `.tab` links with an icon and a
-label: Begin, Exams, Soul, Insights, Profile in the prototype; Birth, Exams, Insights, Soul,
-Profile in the live app).
+label: Begin, Exams, Soul, Insights, Profile in the prototype; Birth, Cards, Insights, Soul,
+Profile in the live app, with Exams in place of Cards on a server without hands of cards).
 
 | Width | Navigation | Layout |
 |---|---|---|
@@ -498,7 +498,7 @@ leaf orb with a reflection, "saved as a new observation", links to the soul and 
 #### 4.5.1 The cards
 
 A question can be shown as a tarot card or as a plain list. Both save the same value for the same
-answer. A person meets the cards in the hand (4.5.2).
+answer. A person meets the cards in the hand (4.5.2), on a server that has hands of cards.
 
 **The look.** A tall card with cut corners and a gold hairline inside, close to the shape of a tarot
 card. In the light theme it is pearl with dark words. In the dark theme it is deep blue with light
@@ -611,8 +611,13 @@ is there while the day has one left. No score is shown.
 cards, or as a plain list of answers. The keyboard shortcuts can be turned off: B back, F forward,
 S set aside, and 1 to 9 in a plain list.
 
-**The whole-instrument runner** is no longer on a person's path. `#/exams` and `#/run` lead to the
-hand. The runner stays for testing: with owner access or the development login, "Exams (testing)" is
+**A server without hands.** The page asks the server once, as it loads, whether it has hands of cards:
+`handsAsk` in `ui/prototype/js/live.js`. When `GET /api/me/hand` answers 404 there are none. Then
+everyone reaches the exams and the runner, "Exams" is in the navigation, and the hand is not shown.
+Without a connection, the last answer this device had holds.
+
+**The whole-instrument runner** is not on a person's path where there are hands. `#/exams` and `#/run`
+then lead to the hand. The runner stays for testing: with owner access or the development login, "Exams (testing)" is
 in the side navigation and on the Profile screen. With any other sign-in, add `?runner=1` to the
 address, as in `live.html?runner=1#/exams`.
 
