@@ -207,6 +207,22 @@ class AsOfView(unittest.TestCase):
         self.assertEqual(b["history"][0]["extra"]["responses"]["1"], 3)
         self.assertEqual(b["history"][0]["values"]["qcae.perspective_taking"], 30)  # worked out from its answers
 
+    def test_a_change_to_an_opened_document_does_not_reach_the_snapshot(self):
+        def wreck(x):
+            for v in list(x.values() if isinstance(x, dict) else x):
+                if isinstance(v, (dict, list)):
+                    wreck(v)
+            x.clear()
+        snap = load(os.path.join(SAMPLES, "sample_full.json"))
+        before = json.dumps(snap)
+        wreck(passage.open_snapshot(snap))
+        self.assertEqual(json.dumps(snap), before)
+        for module, block in snap["modules"].items():
+            e = passage.essence_of(module, block)
+            wreck(e.take)
+            wreck(e.extra)
+        self.assertEqual(json.dumps(snap), before)
+
     def test_open_snapshot_has_the_snapshot_shape(self):
         doc = passage.open_snapshot(load(os.path.join(SAMPLES, "sample_full.json")), None, ["qcae", "pas"])
         self.assertEqual(set(doc["modules"]), {"qcae", "pas"})

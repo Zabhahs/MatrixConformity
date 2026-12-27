@@ -23,12 +23,25 @@ MC_DEV_LOGIN=1 python3 -m examrunner serve          # http://127.0.0.1:8750; fir
 # offline, on the test fixture's places:
 python3 -m examrunner.geonames_import build --src tests/fixtures/geonames --db geonames-fixture.sqlite
 MC_DEV_LOGIN=1 MC_GEONAMES_DB=geonames-fixture.sqlite python3 -m examrunner serve
-python3 -m unittest discover -s tests -t . -v       # what CI runs
+python3 -m unittest discover -s tests -t . -v       # the server suite in one process
+python3 ../tools/run_checks.py                      # what CI runs: every suite, side by side (see below)
 python3 -m examrunner backup                        # online copy of both stores (§12)
 python3 -m examrunner query --current               # read the stores with SQL (§12)
 ```
 
 Alpha QA from GitHub, in a Codespace: `docs/ALPHA-QA.md`.
+
+**The checks.** `tools/run_checks.py` runs every test suite of the repository side by side, one worker
+per processor: the server suite one process per test (per class where a class sets something up once),
+each module suite one process per class. `python3 tools/run_checks.py server` runs one suite;
+`--pg URL` adds the server suite and the profile store's suite on a PostgreSQL server
+(`tools/local_pg.sh start DIR` gives one). Three things to know:
+
+- A folder of test files that the runner's list does not cover stops the run with its name. Add
+  the folder to the list at the top of the file.
+- Tests in separate processes cannot see what an earlier test left behind. A fault that shows only
+  that way needs the one-process command above, or `--serial`. Run one of them before a release.
+- Do not start two runs at once on one checkout: the intake tests make a tmp folder inside it.
 
 ## 1. Stack, and why
 

@@ -1,9 +1,12 @@
 """Rule files against the module documents and the symbol lexicon."""
+import json
+import os
+import tempfile
 import unittest
 
 from insights import engine, expr, keys, profile
 
-from .helpers import fired, rules
+from .helpers import CROSS, SAMPLE_BAB, SAMPLE_FULL, fired, rules
 
 
 class TestRuleFiles(unittest.TestCase):
@@ -15,6 +18,22 @@ class TestRuleFiles(unittest.TestCase):
 
     def test_validate_reports_no_problems(self):
         self.assertEqual(keys.validate(self.rules, self.tables, self.thresholds, self.lexicon), [])
+
+    def test_a_rewritten_file_is_read_again(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "rules.json")
+            for n in (1, 2):  # the same size, another time
+                with open(p, "w", encoding="utf-8") as f:
+                    json.dump([{"id": "R%d" % n}], f)
+                os.utime(p, (n, n))
+                self.assertEqual([r["id"] for r in engine.load_rules(d)[0]], ["R%d" % n])
+
+    def test_a_run_changes_no_rule(self):
+        """The rule files are read once and shared: a run must leave them as they are on disk."""
+        before = json.dumps(engine.load_rules())
+        for path in (SAMPLE_FULL, SAMPLE_BAB, CROSS):
+            engine.run(profile.load(path))
+        self.assertEqual(json.dumps(engine.load_rules()), before)
 
     def test_at_least_sixty_rules_with_unique_ids(self):
         ids = [r["id"] for r in self.rules]
