@@ -1206,10 +1206,13 @@ sample scenes are as before.
 - Each day adds one plant. There are five everyday kinds.
 - Every third day also adds a rosebush. Every fifth and every seventh day add their own plant.
 - Six small creatures arrive over the year, one of each kind: days 5, 7, 30, 91, 180 and 365.
-- A plant keeps its place for good. The place comes from your account and the day's number.
+- The place comes from your account and the day's number. A plant keeps it while the map's numbers and
+  kinds are unchanged. Changing them re-places plants in gardens already grown.
+- Every place is on the ground the camera's opening shot shows, right and left of the soul. The first
+  days take the clearest places.
 - Each kind has its own cap: 84 everyday plants and 12 of each special kind, 120 in all. Past its
   cap, a new day of that kind goes into an older plant of it, oldest first, and that plant grows.
-  Rosebushes start merging at day 39 and everyday plants at day 85. A plant stops growing at 1.4 times
+  Rosebushes start merging at day 39 and everyday plants at day 85. A plant stops growing at 1.24 times
   its first size.
 - `GET /api/me/scene?as_of=` still carries today's garden.
 
@@ -1222,6 +1225,7 @@ What the renderer receives:
 | `creatures` | `kind`, `position`, `day`, `date` |
 | `newest` | the plant of the latest day: `id`, `day`, `date`, `grew` |
 
-`position` is `[x, z]` on the ground, with the plinth at the centre. `day` is the day the plant
+`position` is `[x, z]` on the ground, with the plinth at the centre, as the opening shot sees it: `x`
+to the right, `-z` away from the camera. The renderer turns the garden to face that shot. `day` is the day the plant
 first appeared and `last_day` the latest day that added to it. `merged` counts the days in it.
 `grew` is true when the latest day went into an older plant.

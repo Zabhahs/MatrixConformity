@@ -15,8 +15,8 @@ const TAU = PI * 2;
 // ---------------------------------------------------------------- colours: one cell of 8x8 texels each
 
 const COLOURS = {
-  sage: [176, 198, 142], moss: [84, 128, 58], stem: [92, 112, 62], bell: [226, 204, 232],
-  jade: [70, 158, 128], bead: [255, 238, 170], fern: [40, 104, 62], fernTip: [104, 168, 74],
+  sage: [176, 198, 142], moss: [112, 160, 66], stem: [92, 112, 62], bell: [226, 204, 232],
+  jade: [96, 206, 160], bead: [255, 238, 170], fern: [40, 104, 62], fernTip: [104, 168, 74],
   straw: [170, 158, 104], puff: [226, 226, 218], bush: [38, 78, 46], coral: [244, 84, 66],
   reed: [116, 136, 70], amber: [255, 168, 56], cup: [106, 88, 214], cupIn: [176, 160, 250],
   dust: [196, 176, 142], ember: [255, 186, 96], stone: [128, 130, 126], hide: [98, 80, 62],
@@ -91,10 +91,10 @@ const PLANTS = {
   // a low cushion, three closed bells on wire stems
   bellmoss: (m) => {
     m.paint("moss", (b) => ball(b, [0, 0.04, 0], [0.42, 0.24, 0.42], 1, 0.35));
-    [[0.4, 0.82], [2.6, 0.66], [4.6, 0.96]].forEach(([a, h]) => {
+    [[0.4, 0.86], [2.6, 0.7], [4.6, 1.02]].forEach(([a, h]) => {
       const top = polar(a, 0.3, h), tip = polar(a, 0.42, h - 0.06);
-      m.paint("stem", (b) => { b.limb(polar(a, 0.1, 0.1), top, 0.013); b.limb(top, tip, 0.012); });
-      m.paint("bell", (b) => { b.cone(add(tip, [0, -0.17, 0]), add(tip, [0, 0.03, 0]), 0.115, 5); b.cone(add(tip, [0, -0.17, 0]), add(tip, [0, -0.27, 0]), 0.115, 5); });
+      m.paint("stem", (b) => { b.limb(polar(a, 0.1, 0.1), top, 0.02); b.limb(top, tip, 0.018); });
+      m.paint("bell", (b) => { b.cone(add(tip, [0, -0.24, 0]), add(tip, [0, 0.05, 0]), 0.17, 5); b.cone(add(tip, [0, -0.24, 0]), add(tip, [0, -0.38, 0]), 0.17, 5); });
     });
   },
   // a rosette of round scoops round one bead of light
@@ -102,14 +102,14 @@ const PLANTS = {
     m.paint("jade", (b) => {
       for (let i = 0; i < 7; i++) {
         const a = i * TAU / 7, out = polar(a, 1, 0), side = polar(a + PI / 2, 1, 0);
-        const c = add(scale(out, 0.42), [0, 0.13, 0]);
+        const c = add(scale(out, 0.4), [0, 0.3, 0]);
         const rim = [];
-        for (let k = 0; k < 6; k++) rim.push(add(add(c, scale(out, 0.19 * cos(k * TAU / 6))), add(scale(side, 0.17 * sin(k * TAU / 6)), [0, 0.13 + 0.1 * cos(k * TAU / 6), 0])));
+        for (let k = 0; k < 6; k++) rim.push(add(add(c, scale(out, 0.19 * cos(k * TAU / 6))), add(scale(side, 0.17 * sin(k * TAU / 6)), [0, 0.08 + 0.2 * cos(k * TAU / 6), 0])));
         for (let k = 0; k < 6; k++) leaf(b, c, rim[k], rim[(k + 1) % 6]);
         blade(b, [[0, 0.02, 0], rim[3]], side, () => 0.035);
       }
     });
-    m.part(null, true).paint("bead", (b) => ball(b, [0, 0.3, 0], [0.09, 0.11, 0.09]));
+    m.part(null, true).paint("bead", (b) => ball(b, [0, 0.36, 0], [0.14, 0.16, 0.14]));
   },
   // one upright stem, flat paired rungs shortening to the top, each pair turned from the last
   ladderfern: (m) => {
@@ -205,17 +205,21 @@ const CREATURES = {
         .paint("beak", (b) => b.cone([0.38, 1.12, 0], [0.74, 1.04, 0], 0.028, 4));
     },
   },
-  // sits; its long flat ears fold down like paper, and lift again
+  // sits upright on a long hooked tail; its wide flat ears stand out sideways, fold down like paper, and lift again
   foldear: {
     build(m) {
-      m.paint("russet", (b) => { ball(b, [-0.05, 0.24, 0], [0.24, 0.27, 0.2], 1); ball(b, [0.12, 0.56, 0], [0.17, 0.14, 0.14]); });
-      m.paint("cream", (b) => { ball(b, [0.12, 0.22, 0], [0.12, 0.17, 0.12]); ball(b, [0.26, 0.52, 0], [0.06, 0.05, 0.06]); });
+      m.paint("russet", (b) => {
+        b.cone([-0.04, 0, 0], [0.04, 0.72, 0], 0.22, 6);
+        ball(b, [0.06, 0.7, 0], [0.13, 0.11, 0.12]);
+        b.cone([0.14, 0.69, 0], [0.36, 0.63, 0], 0.07, 4);
+        [[-0.1, 0.06], [-0.42, 0.06], [-0.66, 0.2], [-0.68, 0.46], [-0.5, 0.56]].forEach(([x, y], i, P) => { if (i) b.limb([...P[i - 1], 0], [x, y, 0], 0.06 - i * 0.008); });
+      });
       for (const s of [1, -1]) {
-        const lower = (p, t) => turnX(p, s * (0.2 + 1.9 * pulse(t, 14, 8)), 0.64, s * 0.07);
-        m.part(lower).paint("russet", (b) => leaf(b, [0.16, 0.64, s * 0.07], [0.02, 0.64, s * 0.07], [0, 0.94, s * 0.1], [0.18, 0.94, s * 0.1]));
+        const inner = (p, t) => turnX(p, s * (1.25 * pulse(t, 14, 8) - 0.12), 0.74, s * 0.08);
+        m.part(inner).paint("russet", (b) => leaf(b, [0.15, 0.74, s * 0.08], [-0.03, 0.74, s * 0.08], [-0.1, 0.8, s * 0.38], [0.16, 0.8, s * 0.38]));
         // the outer half creases a little further than the inner
-        m.part((p, t) => { turnX(p, s * (0.15 + 0.7 * pulse(t, 14, 8)), 0.94, s * 0.1); lower(p, t); })
-          .paint("cream", (b) => leaf(b, [0.18, 0.94, s * 0.1], [0, 0.94, s * 0.1], [0.08, 1.24, s * 0.1]));
+        m.part((p, t) => { turnX(p, s * 0.7 * pulse(t, 14, 8), 0.8, s * 0.38); inner(p, t); })
+          .paint("cream", (b) => leaf(b, [0.16, 0.8, s * 0.38], [-0.1, 0.8, s * 0.38], [-0.02, 0.78, s * 0.74]));
       }
     },
   },
@@ -239,14 +243,20 @@ const CREATURES = {
 
 // ---------------------------------------------------------------- the garden
 
+const PLANT_SIZE = 0.8;                   // a bed round the soul's feet, not a hedge
+const NIGHT_LIFT = 0.3;                   // the kinds' own colours, just out of the dark
 const MARK = [1.0, 0.72, 0.28];           // the newest plant's glow and motes
 const MARK_MOTES = 8;
 
 export class Garden {
-  // garden: scene.garden; height(x, z): the land
-  constructor(gl, garden, height) {
+  // garden: scene.garden; height(x, z): the land; az: where the opening shot stands (radians about +y).
+  // The garden's positions are as that shot sees them; here they turn with it.
+  constructor(gl, garden, height, az) {
     this.gl = gl;
     this.source = garden;
+    this.az = az;
+    const turned = (o) => ({ ...o, position: [cos(az) * o.position[0] + sin(az) * o.position[1], cos(az) * o.position[1] - sin(az) * o.position[0]] });
+    garden = { ...garden, plants: garden.plants.map(turned), creatures: garden.creatures.map(turned) };
     this.tex = palette(gl);
     this.mesh = { plants: new Mesh(gl, true), creatures: new Mesh(gl, true), glow: new Mesh(gl, true), mark: new Mesh(gl, true) };
     this.ranges = [];
@@ -261,7 +271,7 @@ export class Garden {
       this.mesh[k].upload(this.g[k]);
     }
     const n = garden.newest && garden.plants.find((p) => p.id === garden.newest.id);
-    this.newest = n ? { at: [n.position[0], height(...n.position), n.position[1]], size: n.size } : null;
+    this.newest = n ? { at: [n.position[0], height(...n.position), n.position[1]], size: n.size * PLANT_SIZE } : null;
     this.time = null;
   }
 
@@ -275,6 +285,7 @@ export class Garden {
   }
 
   _plant(all, { id, day, kind, position: [x, z], size }, height) {
+    size *= PLANT_SIZE;
     const model = new Model(), R = rng(hashStr(id + "|" + day)), y0 = height(x, z) - 0.02;
     const yaw = R() * TAU, c = cos(yaw), s = sin(yaw), ph = R() * TAU, hz = 0.75 + R() * 0.3;
     PLANTS[kind](model);
@@ -361,20 +372,26 @@ export class Garden {
   // into the shadow map: the depth program is in use, u_model the identity
   shadow() { this.mesh.plants.draw(); this.mesh.creatures.draw(); }
 
-  // W: the PASS_WORLD program with the world's uniforms set; shadowMap; night: 0 day .. 1 night
-  draw(W, def, shadowMap, night) {
-    const gl = this.gl;
-    W.set({ u_model: M4.ident(), u_albedoTint: [0.8, 0.8, 0.8], u_ridgeFrom: 1e6, u_ridgeDark: 1 }).tex({ u_tex: this.tex, u_shadowMap: shadowMap }, def);
+  // W: the PASS_WORLD program with the world's uniforms set; shadowMap; night: 0 day .. 1 night; snap: the
+  // world's vertex snap, finer here: at a low clarity's snap a plant is smaller than a cell or two and falls apart
+  draw(W, def, shadowMap, night, snap) {
+    W.set({ u_snapPx: 1, u_model: M4.ident(), u_albedoTint: [0.8, 0.8, 0.8], u_ridgeFrom: 1e6, u_ridgeDark: 1 }).tex({ u_tex: this.tex, u_shadowMap: shadowMap }, def);
+    W.set({ u_emissive: NIGHT_LIFT * night });
     this.mesh.plants.draw();
     this.mesh.creatures.draw();
     W.set({ u_emissive: 0.5 + 1.6 * night });
     this.mesh.glow.draw();
     W.set({ u_emissive: 0 });
-    if (!this.newest) return;
+    if (this.newest) this._drawMark(W, night);
+    W.set({ u_snapPx: snap });
+  }
+
+  _drawMark(W, night) {
+    const gl = this.gl;
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
     gl.depthMask(false);
-    W.set({ u_mote: 1, u_albedoTint: scale(MARK, 0.075 - 0.045 * night) });
+    W.set({ u_mote: 1, u_albedoTint: scale(MARK, 0.085 - 0.05 * night) });
     this.mesh.mark.draw();
     W.set({ u_mote: 0 });
     gl.depthMask(true);
@@ -391,10 +408,10 @@ export class Garden {
 // the scene changes and kept on the renderer.
 export function gardenOf(renderer, t, eye) {
   const source = renderer.scene.garden || null;
-  if (renderer.garden && (renderer.garden.source !== source || renderer.garden.height !== renderer.terrainH)) { renderer.garden.dispose(); renderer.garden = null; }
+  if (renderer.garden && (renderer.garden.source !== source || renderer.garden.az !== renderer.openAz || renderer.garden.height !== renderer.terrainH)) { renderer.garden.dispose(); renderer.garden = null; }
   if (!source) return null;
   if (!renderer.garden) {
-    renderer.garden = new Garden(renderer.gl, source, renderer.terrainH);
+    renderer.garden = new Garden(renderer.gl, source, renderer.terrainH, renderer.openAz);
     renderer.garden.height = renderer.terrainH;
   }
   renderer.garden.update(t, eye);
