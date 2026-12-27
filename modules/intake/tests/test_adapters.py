@@ -1,9 +1,14 @@
 import json
 import os
 import shutil
+import tempfile
+import time
 import unittest
+from datetime import datetime, timezone
 
 from intake import adapters
+from intake.adapters import entries as E, journal as journal_read
+from intake.core import Clock, iso_local, iso_utc
 from intake.jsonstream import iter_arrays
 from intake.tests.helpers import TMP, fresh, fx, log, rows, run, run_json, speakers
 
@@ -288,6 +293,44 @@ class KeepAndEvernote(unittest.TestCase):
         self.assertEqual(day["attachments"], ["image/png"])
         self.assertEqual(day["meta"]["tags"], ["home"])
         self.assertEqual(len(log(s, "e", "Me")), 2)
+
+
+
+class Robust(unittest.TestCase):
+    def quick(self, f, *args):
+        t = time.time()
+        out = f(*args)
+        self.assertLess(time.time() - t, 3.0)
+        return out
+
+    def test_years_before_1000_are_four_digits(self):
+        d = datetime(1, 2, 3, 4, 5, 6, tzinfo=timezone.utc)
+        self.assertEqual(iso_utc(d), "0001-02-03T04:05:06Z")
+        self.assertEqual(iso_local(d), "0001-02-03T04:05:06+00:00")
+        self.assertEqual(iso_utc(d.replace(microsecond=7000)), "0001-02-03T04:05:06.007Z")
+
+    def test_unclosed_tags_and_many_images_are_linear(self):
+        out = self.quick(E.html_to_text, "<b>" * 20000 + "text" + "</i>" * 20000)
+        self.assertEqual(out["text"], "text")
+        out = self.quick(E.html_to_text, "".join('<img src="%d">' % i for i in range(60000)) + '<img src="1">')
+        self.assertEqual(len(out["attachments"]), 60000)
+        self.assertEqual(out["attachments"][:2], ["0", "1"])
+
+    def test_a_heading_with_a_long_run_of_spaces(self):
+        title, rest = self.quick(journal_read._take_heading, ["# a" + " " * 3000 + "x ##", "body"])
+        self.assertEqual((title[0], title[-1], rest), ("a", "x", ["body"]))
+        self.assertEqual(journal_read._take_heading(["## A walk ##"]), ("A walk", []))
+
+    def test_enex_of_unclosed_declarations(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        path = os.path.join(d, "a.enex")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("<en-export><note><title>t</title><content><![CDATA[<?xml version='1.0'?><!DOCTYPE en-note "
+                    "SYSTEM 'x.dtd'><en-note>kept</en-note>" + "<!" * 100000 + "]]></content></note></en-export>")
+        rec, = self.quick(list, adapters.ADAPTERS["enex"](path, Clock("UTC"), None))
+        self.assertTrue(rec["text"].startswith("kept"), rec["text"][:80])
+        self.assertNotIn("DOCTYPE", rec["text"])
 
 
 if __name__ == "__main__":

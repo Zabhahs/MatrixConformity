@@ -723,7 +723,7 @@ moved with everything else. The code is `server/examrunner/journal.py`.
 | Route | Does |
 |---|---|
 | `POST /api/me/journal` | keeps one entry: `{text, title?, at?, op_id?}`. `at` is when it was written. Sending the same `op_id` twice keeps one entry |
-| `GET /api/me/journal[?q=words][&offset=n]` | 50 entries, newest first; with `q`, only those holding every word, each word matched from its start |
+| `GET /api/me/journal[?q=words][&offset=n]` | 50 entries, newest first; with `q`, only those holding every word, each word matched from its start, without case or Latin accents, the same on SQLite and PostgreSQL. The first 500,000 bytes of an entry's distinct words are searched |
 | `DELETE /api/me/journal?id=n` | removes one entry |
 | `POST /api/me/journal/import` | brings notes in: `{files: [{name, data, modified?}]}` (data is base64; a ZIP is unpacked), or from a Shortcut `{text, title?, date?}` or `{entries: [...]}`. The same note sent twice is kept once. The answer says how many were added, how many were already there, and what was left out and why |
 | `GET`, `POST`, `DELETE /api/me/journal/tokens` | list, make and revoke (`?id=n`) import tokens |

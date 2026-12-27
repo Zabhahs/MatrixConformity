@@ -36,16 +36,13 @@ def record(conversation, identity, utc, local, tz, text="", *, kind="message", d
 def iso_utc(dt):
     """2023-10-02T13:15:22Z (milliseconds kept only when present)."""
     dt = dt.astimezone(UTC)
-    if dt.microsecond:
-        return dt.strftime("%Y-%m-%dT%H:%M:%S.") + "%03dZ" % (dt.microsecond // 1000)
-    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    # isoformat, not strftime: a year before 1000 stays four digits
+    return dt.replace(tzinfo=None).isoformat(timespec="milliseconds" if dt.microsecond else "seconds") + "Z"
 
 
 def iso_local(dt):
     """Local wall time with its UTC offset, e.g. 2023-10-02T09:15:22-04:00."""
-    s = dt.strftime("%Y-%m-%dT%H:%M:%S")
-    if dt.microsecond:
-        s += ".%03d" % (dt.microsecond // 1000)
+    s = dt.replace(tzinfo=None).isoformat(timespec="milliseconds" if dt.microsecond else "seconds")
     off = dt.utcoffset() or timedelta(0)
     return s + fmt_offset(off)
 

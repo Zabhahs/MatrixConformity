@@ -11,6 +11,7 @@ import json
 import os
 import secrets
 import tempfile
+import time
 import types
 import zipfile
 
@@ -20,7 +21,7 @@ from intake.core import Clock, epoch_seconds, iso_utc
 from intake.readings import entry_of, journal_counts
 from intake.store import EntryStore
 
-from .runner import now_iso
+from .runner import NotFound, RunnerError, now_iso
 
 # the kinds that are the writer's journal (the profile's counts); explanations and reflections answer a prompt
 COUNTED = ("written", "import")
@@ -29,7 +30,7 @@ PAGE = 50
 IMPORT_PATH = "/api/me/journal/import"
 MAX_IMPORT = 32 * 1024 * 1024       # the import's request body; every other route keeps app.MAX_BODY
 MAX_UNZIPPED = 256 * 1024 * 1024    # what one ZIP may unpack to
-MARKDOWN_OR_PLAIN = adapters.MD_EXT | {".txt", ".text", ""}
+PLAIN = {".txt", ".text", ""}    # taken as an entry even without a date (detect already takes Markdown)
 
 
 def zone_of(account):
@@ -46,6 +47,19 @@ def _clean(s):
     return str(s).replace("\x00", "").encode("utf-8", "replace").decode("utf-8")
 
 
+def _when(clock, at):
+    """(utc, local, tz, meta, inferred) of the date the app or a Shortcut gave; now when it gave none that can be."""
+    try:
+        date = E.parse_any_date(at) if at else None
+        if date and date[0].tzinfo is None:
+            return E.when(clock, date[0], date[1], "journal")
+        if date:    # an instant: shown in the account's zone, not the sender's offset
+            return clock.epoch(date[0].timestamp()) + ({}, False)
+    except (ValueError, OverflowError):    # 30 February, an offset of 99 hours, past the year 9999
+        pass
+    return clock.epoch(int(time.time())) + ({}, False)
+
+
 def add_entry(db, account_id, text, kind="written", ref=None, exercise_id=None, *, title=None, at=None,
               record=None, source="app"):
     """Store a journal entry of the account and return it as a dict.
@@ -55,17 +69,12 @@ def add_entry(db, account_id, text, kind="written", ref=None, exercise_id=None, 
     replaced. at: when it was written (ISO-8601; now when missing). record: an intake adapter's record, which
     gives its own time and meta. The returned dict's "added" is False when the ref was already there."""
     if record is None:
-        clock = _clock(db, account_id)
-        date = E.parse_any_date(at) if at else None
-        date = date or (dt.datetime.now(dt.timezone.utc).replace(microsecond=0), False)
-        if date[0].tzinfo is not None:    # an instant: shown in the account's zone, not the sender's offset
-            (utc, local, tz), meta, inferred = clock.epoch(date[0].timestamp()), {}, False
-        else:
-            utc, local, tz, meta, inferred = E.when(clock, date[0], date[1], "journal")
+        utc, local, tz, meta, inferred = _when(_clock(db, account_id), at)
     else:
         utc, local, tz = record["utc"], record["local"], record["tz"]
         meta, inferred = record["meta"], record["time_inferred"]
         title = title or meta.get("title")
+    ref, exercise_id = (None if v is None else _clean(v) for v in (ref, exercise_id))
     row = {"kind": kind, "ref": ref, "exercise_id": exercise_id, "title": _clean(title) if title else None,
            "text": _clean(text), "ts_utc": iso_utc(utc), "local": local, "tz": tz, "time_inferred": int(inferred),
            "source": source, "meta": _clean(json.dumps(meta, ensure_ascii=False, sort_keys=True)) if meta else None}
@@ -74,7 +83,7 @@ def add_entry(db, account_id, text, kind="written", ref=None, exercise_id=None, 
 
 
 def _public(row):
-    out = {k: v for k, v in row.items() if k != "account_id"}
+    out = {k: v for k, v in row.items() if k not in ("account_id", "words")}
     out["meta"] = json.loads(out["meta"]) if out["meta"] else {}
     out["time_inferred"] = bool(out["time_inferred"])
     return out
@@ -118,23 +127,39 @@ def _ref(title, text, ts):
 
 
 def _unzip(data, into, skipped):
-    """The ZIP's files the adapters can read, unpacked under `into`."""
+    """The ZIP's files the adapters can read, unpacked under `into`; every other file is named in `skipped`."""
     size = 0
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         for n, info in enumerate(z.infolist()):
+            if info.is_dir():
+                continue
             base = info.filename.rsplit("/", 1)[-1]
-            if info.is_dir() or base.startswith(".") or os.path.splitext(base)[1].lower() not in adapters.DATA_EXT:
+            ext = os.path.splitext(base)[1].lower()
+            why = None
+            if ext == ".zip":
+                why = "a ZIP inside a ZIP is not opened"
+            elif base.startswith(".") or ext not in adapters.DATA_EXT:
+                why = "not a journal format"
+            elif size + info.file_size > MAX_UNZIPPED:
+                why = "the ZIP unpacks to more than %d MB" % (MAX_UNZIPPED >> 20)
+            else:
+                try:    # one bad member does not lose the rest
+                    body = z.read(info)
+                    os.makedirs(os.path.join(into, str(n)))    # the member's own folder: no path of the ZIP's is used
+                    path = os.path.join(into, str(n), base)
+                    with open(path, "wb") as f:
+                        f.write(body)
+                except Exception as e:
+                    why = "could not be read (%s)" % type(e).__name__
+            if why:
+                skipped.append({"file": _clean(base)[-200:], "why": why})
                 continue
             size += info.file_size
-            if size > MAX_UNZIPPED:
-                skipped.append({"file": base, "why": "the ZIP unpacks to more than %d MB" % (MAX_UNZIPPED >> 20)})
-                return
-            os.makedirs(os.path.join(into, str(n)))    # the member's own folder: no path of the ZIP's is used
-            path = os.path.join(into, str(n), base)
-            with open(path, "wb") as f:
-                f.write(z.read(info))
-            stamp = dt.datetime(*info.date_time, tzinfo=dt.timezone.utc).timestamp()
-            os.utime(path, (stamp, stamp))
+            try:
+                stamp = dt.datetime(*info.date_time, tzinfo=dt.timezone.utc).timestamp()
+                os.utime(path, (stamp, stamp))
+            except (ValueError, OverflowError, OSError):    # a ZIP date of zero: the file is still read
+                pass
 
 
 def _read_file(path, in_zip, clock, skipped):
@@ -145,22 +170,39 @@ def _read_file(path, in_zip, clock, skipped):
     try:
         # inside a ZIP only Markdown is taken without a date: a Takeout holds lists and pages that are not entries
         adapter = adapters.detect(path, opts, from_dir=in_zip and ext not in adapters.MD_EXT)
-        if adapter is None and not in_zip and ext in MARKDOWN_OR_PLAIN:
+        if adapter is None and not in_zip and ext in PLAIN:
             adapter = "journal"
         if adapter not in adapters.ENTRY_ADAPTERS:
             skipped.append({"file": name, "why": "not a journal format"})
             return None, []
-        return adapter, list(adapters.ADAPTERS[adapter](path, clock, opts))
+        records = list(adapters.ADAPTERS[adapter](path, clock, opts))
     except Exception as e:      # one unreadable file does not stop the rest
         skipped.append({"file": name, "why": "could not be read (%s)" % type(e).__name__})
         return None, []
+    left = getattr(opts, "journal_skipped", {})    # what the adapter itself left out: binned notes, drafts
+    for why in left:
+        skipped.append({"file": name, "why": "in the bin" if why == "trashed" else why.replace("_", " ")})
+    if not records and not left:
+        skipped.append({"file": name, "why": "no text"})
+    return adapter, records
+
+
+def _add(out, what, db, account_id, *args, **kw):
+    """add_entry for one note of a batch: a note that cannot be stored is named and the rest still go in."""
+    try:
+        e = add_entry(db, account_id, *args, **kw)
+    except Exception as err:
+        out["skipped"].append({"file": what, "why": "could not be stored (%s)" % type(err).__name__})
+    else:
+        out["added" if e["added"] else "already"] += 1
 
 
 def import_files(db, account_id, files):
     """files: [{"name", "data" (base64), "modified" (ms, optional)}] -> {"added", "already", "skipped"}."""
     clock, out = _clock(db, account_id), {"added": 0, "already": 0, "skipped": []}
     for f in files:
-        name = os.path.basename(str(f.get("name") or "").replace("\\", "/"))[-200:] if isinstance(f, dict) else ""
+        name = _clean(f.get("name") or "").replace("\\", "/") if isinstance(f, dict) else ""
+        name = os.path.basename(name)[-200:]
         try:
             data = base64.b64decode(f.get("data"), validate=True) if name else None
         except (ValueError, TypeError):
@@ -178,22 +220,25 @@ def import_files(db, account_id, files):
                     paths = [os.path.join(d, name)]
                     with open(paths[0], "wb") as fh:
                         fh.write(data)
-                    if isinstance(f.get("modified"), (int, float)):
-                        os.utime(paths[0], (f["modified"] / 1000, f["modified"] / 1000))
-            except (zipfile.BadZipFile, OSError, ValueError, RuntimeError, NotImplementedError) as e:
+            except Exception as e:
                 out["skipped"].append({"file": name, "why": "could not be opened (%s)" % type(e).__name__})
                 continue
+            if not in_zip and isinstance(f.get("modified"), (int, float)):
+                try:
+                    os.utime(paths[0], (f["modified"] / 1000, f["modified"] / 1000))
+                except (ValueError, OverflowError, OSError):    # no such time: the file keeps the time it has
+                    pass
             for path in paths:
                 adapter, records = _read_file(path, in_zip, clock, out["skipped"])
                 for r in records:
                     title = r["meta"].get("title")
                     if not r["text"] and not title:
+                        out["skipped"].append({"file": os.path.basename(path), "why": "no text"})
                         continue
                     # a date that is only the file's own time is not part of what the entry is
                     ts = None if r["meta"].get("date_from") == "mtime" else iso_utc(r["utc"])
-                    e = add_entry(db, account_id, r["text"], "import", _ref(title, r["text"], ts), record=r,
-                                  source=adapter)
-                    out["added" if e["added"] else "already"] += 1
+                    _add(out, os.path.basename(path), db, account_id, r["text"], "import",
+                         _ref(title, r["text"], ts), record=r, source=adapter)
     return out
 
 
@@ -207,23 +252,25 @@ def import_notes(db, account_id, notes):
             out["skipped"].append({"file": "note %d" % n, "why": "no text"})
             continue
         date = str(note.get("date") or "").strip() or None
-        e = add_entry(db, account_id, text, "import", _ref(title, text, date), title=title, at=date, source="shortcut")
-        out["added" if e["added"] else "already"] += 1
+        _add(out, "note %d" % n, db, account_id, text, "import", _ref(title, text, date), title=title, at=date,
+             source="shortcut")
     return out
 
 
 # ---- routes: (app, request) -> (status, body) -----------------------------------------------------
-def _int(req, name, default, error):
+def _int(req, name, default):
     try:
-        return max(0, int(req.query.get(name, default)))
+        n = int(req.query.get(name, default))
+        if n < 2 ** 63:    # the databases' integers
+            return max(0, n)
     except (ValueError, TypeError):
-        raise error(400, "%s: a number" % name)
+        pass
+    raise RunnerError("%s: a number" % name)
 
 
 def get_journal(app, req):
     """GET /api/me/journal[?q=words][&offset=n]"""
-    from .app import HTTPError
-    offset = _int(req, "offset", 0, HTTPError)
+    offset = _int(req, "offset", 0)
     q = (req.query.get("q") or "").strip()
     if q:
         rows = search(app.db, req.account["id"], q, PAGE + 1, offset)
@@ -234,12 +281,11 @@ def get_journal(app, req):
 
 def post_journal(app, req):
     """POST /api/me/journal {text, title?, at?, op_id?}: op_id makes a repeated send harmless."""
-    from .app import HTTPError
     text = str(req.body.get("text") or "").strip()
     if not text:
-        raise HTTPError(400, "text is required")
+        raise RunnerError("text is required")
     title = str(req.body.get("title") or "").strip() or None
-    op = str(req.body.get("op_id") or "")[:100] or None
+    op = _clean(req.body.get("op_id") or "")[:100] or None
     e = add_entry(app.db, req.account["id"], text, ref=op, title=title, at=str(req.body.get("at") or "") or None)
     _write_counts(app, req.account)    # on a repeat too: the first try may have stopped before this
     return (201 if e.pop("added") else 200), e
@@ -247,9 +293,8 @@ def post_journal(app, req):
 
 def delete_journal(app, req):
     """DELETE /api/me/journal?id=n"""
-    from .app import HTTPError
-    if not EntryStore(app.db).delete(req.account["id"], _int(req, "id", None, HTTPError)):
-        raise HTTPError(404, "no such entry")
+    if not EntryStore(app.db).delete(req.account["id"], _int(req, "id", None)):
+        raise NotFound("no such entry")
     _write_counts(app, req.account)
     return 200, {"ok": True}
 
@@ -258,7 +303,7 @@ def post_import(app, req):
     """POST /api/me/journal/import, with the sign-in or an import token: {files: [...]}, {entries: [...]} or one
     note {text, title?, date?}. The one route an import token opens, and the one place an account is read
     other than through authenticate()."""
-    from .app import HTTPError, _hash
+    from .app import _hash
     auth = req.headers.get("Authorization") or ""
     account = app.db.one("SELECT a.* FROM journal_token t JOIN account a ON a.id = t.account_id "
                          "WHERE t.token_hash = ? AND t.revoked_at IS NULL", (_hash(auth[7:].strip()),)) \
@@ -268,7 +313,7 @@ def post_import(app, req):
     if notes is None and "text" in req.body:
         notes = [req.body]
     if not isinstance(files if notes is None else notes, list):
-        raise HTTPError(400, "give files, entries or text")
+        raise RunnerError("give files, entries or text")
     out = (import_files(app.db, req.account["id"], files) if notes is None
            else import_notes(app.db, req.account["id"], notes))
     if out["added"] or out["already"]:
@@ -277,28 +322,26 @@ def post_import(app, req):
 
 
 def get_tokens(app, req):
-    rows = app.db.q("SELECT id, label, created_at, revoked_at FROM journal_token WHERE account_id = ? ORDER BY id",
+    rows = app.db.q("SELECT id, created_at, revoked_at FROM journal_token WHERE account_id = ? ORDER BY id",
                     (req.account["id"],))
     return 200, {"tokens": [dict(r) for r in rows]}
 
 
 def post_token(app, req):
-    """POST /api/me/journal/tokens {label?}: the token is in this answer only; its hash is stored."""
+    """POST /api/me/journal/tokens: the token is in this answer only; its hash is stored."""
     from .app import _hash
     token = secrets.token_urlsafe(32)
-    label = _clean(req.body.get("label") or "")[:100] or None
-    app.db.x("INSERT INTO journal_token(account_id, token_hash, label, created_at) VALUES (?,?,?,?)",
-             (req.account["id"], _hash(token), label, now_iso()))
+    app.db.x("INSERT INTO journal_token(account_id, token_hash, created_at) VALUES (?,?,?)",
+             (req.account["id"], _hash(token), now_iso()))
     return 201, {"token": token}
 
 
 def delete_token(app, req):
     """DELETE /api/me/journal/tokens?id=n: revoke."""
-    from .app import HTTPError
     cur = app.db.x("UPDATE journal_token SET revoked_at = ? WHERE id = ? AND account_id = ? AND revoked_at IS NULL",
-                   (now_iso(), _int(req, "id", None, HTTPError), req.account["id"]))
+                   (now_iso(), _int(req, "id", None), req.account["id"]))
     if not cur.rowcount:
-        raise HTTPError(404, "no such token")
+        raise NotFound("no such token")
     return 200, {"ok": True}
 
 

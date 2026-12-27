@@ -148,7 +148,8 @@ scorer input files or CLI ingest):
   came in from the Pittsburgh codebooks (`docs/research/pai-bor/source.md`), with
   `borderline.paibor.total` and the four subscale sums.
 - [ ] `borderline.states.*` beyond `autistic_overlap`: GAD-7, PHQ-9, DES-B and B-PNI are not runner exams.
-- [ ] `journal.*`, `intake.*`: the server has no upload for them.
+- [ ] `journal.*`, `intake.*`: the app's journal writes `journal.entries_count`, `journal.words` and `journal.span_days`. The
+  other journal keys and `intake.*` have no upload through the server.
 
 No key-name mismatches were found. The review fixed one pipeline fault (a PASQ take stored after a
 Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds (§3).

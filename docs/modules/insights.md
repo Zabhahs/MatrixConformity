@@ -713,7 +713,7 @@ they are skipped.
 | `borderline.ampd.*` | LPFS-BF 2.0 and PID-5-BF are scorer inputs, not runner exams. Since 2026-12-12 `empathy` and `intimacy` are no longer filled from the QCAE signature (VISION statement 17), so in-app no AMPD key comes. | BL-AMPD-ANTAGONISM |
 | `borderline.cptsd.*`, `borderline.states.ptsd`, `.cptsd` | ITQ is a scorer input, not a runner exam. | BL-CPTSD-ALL |
 | `borderline.states.anxiety`, `.depressive`, `.dissociative`, `.narcissistic` | GAD-7, PHQ-9, DES-B and B-PNI are scorer inputs, not runner exams. | BL-STATE-DEPRESSIVE |
-| `journal.*`, `intake.*` | Written by `python3 -m intake` and the profile store's CLI ingest; the server has no upload for them. | JOURNAL-VOLUME, JOURNAL-RHYTHM, JOURNAL-SPARSE, JOURNAL-SHORT-SPAN, INTAKE-VOLUME, INTAKE-SAMPLE, WRITING-BOTH, X-JOURNAL-BEFORE-SADE-SATI |
+| `journal.*`, `intake.*` | `journal.entries_count`, `journal.words` and `journal.span_days` are written by the app's journal. The other keys are written by `python3 -m intake` and the profile store's CLI ingest; the server has no upload for chat intake. | JOURNAL-VOLUME, JOURNAL-RHYTHM, JOURNAL-SPARSE, JOURNAL-SHORT-SPAN, INTAKE-VOLUME, INTAKE-SAMPLE, WRITING-BOTH, X-JOURNAL-BEFORE-SADE-SATI |
 | `qcae.perspective_taking_stability` | Scored by the QCAE scorer from the `ptarousal` block of `borderline_pas`, and a key of the take since 2026-12-12 (VISION statement 15). Produced whenever the six PT-arousal items are answered. | QCAE-PT-UNDER-AROUSAL |
 
 **Self-harm flag.** `borderline.flags.self_harm_positive` is raised in the analysis by

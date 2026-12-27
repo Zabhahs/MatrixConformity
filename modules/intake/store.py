@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sqlite3
+import unicodedata
 
 from . import adapters
 from .core import Clock, epoch_seconds, iso_utc, short_hash, slug, text_hash
@@ -264,8 +265,30 @@ def write_logs(store, source):
 # ------------------------------------------------------------------ the in-app journal
 ENTRY_COLS = ("kind", "ref", "exercise_id", "title", "text", "ts_utc", "local", "tz", "time_inferred", "source", "meta")
 # must read as the index of server/examrunner/migrations/0010_journal.sql does, or PostgreSQL does not use it
-# shortcut: PostgreSQL searches the first 300000 characters of an entry (a tsvector holds 1 MB)
-PG_VECTOR = "to_tsvector('simple', coalesce(e.title, '') || ' ' || left(e.text, 300000))"
+PG_VECTOR = "array_to_tsvector(string_to_array(e.words, ' '))"
+# shortcut: the distinct words of an entry are indexed up to this many bytes (a tsvector holds 1 MB), and a word up
+# to 255 characters; raise the first only as far as that
+MAX_WORDS, MAX_WORD = 500_000, 255
+
+
+def search_words(s):
+    """The words of `s` as both databases index and search them: letters, marks and numbers, without case or Latin
+    accents. Neither database's own tokeniser gets to decide: they disagree on addresses, dates, paths and Hindi."""
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not "\u0300" <= c <= "\u036f").casefold()
+    breaks = {ord(c): " " for c in set(s)
+              if unicodedata.category(c)[0] not in "LNM" and unicodedata.category(c) != "Co"}
+    return [w[:MAX_WORD] for w in s.translate(breaks).split()]
+
+
+def index_words(title, text):
+    """The `words` column: each word of the title and the text once."""
+    out, size = [], 0
+    for w in dict.fromkeys(search_words((title or "") + " " + text)):
+        size += len(w.encode("utf-8")) + 1
+        if size > MAX_WORDS:
+            break
+        out.append(w)
+    return " ".join(out)
 
 
 class EntryStore:
@@ -278,26 +301,26 @@ class EntryStore:
     def put(self, account_id, row, created_at):
         """Store one entry (ENTRY_COLS) -> (the stored entry, whether it was added). A row whose (kind, ref) the
         account already holds adds nothing; an explanation replaces that entry's text instead."""
+        cols = ENTRY_COLS + ("words",)
+        row = dict(row, words=index_words(row["title"], row["text"]))
+        values = [row[c] for c in cols]
         with self.db.lock, self.db.conn.transaction():
             run = self.db.conn.execute
-            old = None
-            if row["ref"] is not None:
-                old = run("SELECT * FROM journal_entry WHERE account_id = ? AND kind = ? AND ref = ?",
-                          (account_id, row["kind"], row["ref"])).fetchone()
-            if old is None:
-                run("INSERT INTO journal_entry(account_id, created_at, %s) VALUES (%s)"
-                    % (", ".join(ENTRY_COLS), ", ".join("?" * (len(ENTRY_COLS) + 2))),
-                    [account_id, created_at] + [row[c] for c in ENTRY_COLS])
-            elif row["kind"] == "explanation":
-                run("UPDATE journal_entry SET %s WHERE id = ?" % ", ".join(c + " = ?" for c in ENTRY_COLS),
-                    [row[c] for c in ENTRY_COLS] + [old["id"]])
-            if row["ref"] is not None:
-                new = run("SELECT * FROM journal_entry WHERE account_id = ? AND kind = ? AND ref = ?",
-                          (account_id, row["kind"], row["ref"])).fetchone()
+            # the insert comes first: another process storing the same ref makes it add nothing, not fail
+            cur = run("INSERT INTO journal_entry(account_id, created_at, %s) VALUES (%s) "
+                      "ON CONFLICT (account_id, kind, ref) DO NOTHING"
+                      % (", ".join(cols), ", ".join("?" * (len(cols) + 2))), [account_id, created_at] + values)
+            added = cur.rowcount == 1
+            if added:
+                new = run("SELECT * FROM journal_entry WHERE id = ?", (cur.lastrowid,)).fetchone()
             else:
-                new = run("SELECT * FROM journal_entry WHERE account_id = ? ORDER BY id DESC LIMIT 1",
-                          (account_id,)).fetchone()
-            return dict(new), old is None
+                key = (account_id, row["kind"], row["ref"])
+                where = " WHERE account_id = ? AND kind = ? AND ref = ?"
+                if row["kind"] == "explanation":
+                    run("UPDATE journal_entry SET %s%s" % (", ".join(c + " = ?" for c in cols), where),
+                        values + list(key))
+                new = run("SELECT * FROM journal_entry" + where, key).fetchone()
+            return dict(new), added
 
     def entries(self, account_id, limit=None, offset=0):
         """Newest first."""
@@ -308,12 +331,12 @@ class EntryStore:
 
     def search(self, account_id, query, limit, offset=0):
         """Entries holding every word of `query` (each as the start of a word), newest first."""
-        words = re.findall(r"\w+", query)
+        words = search_words(query)
         if not words:
             return []
         if self.db.dialect == "postgres":
-            sql = "SELECT e.* FROM journal_entry e WHERE e.account_id = ? AND %s @@ to_tsquery('simple', ?)" % PG_VECTOR
-            match = " & ".join(w + ":*" for w in words)
+            sql = "SELECT e.* FROM journal_entry e WHERE e.account_id = ? AND %s @@ ?::tsquery" % PG_VECTOR
+            match = " & ".join("'%s':*" % w for w in words)
         else:
             sql = ("SELECT e.* FROM journal_fts f JOIN journal_entry e ON e.id = f.rowid "
                    "WHERE e.account_id = ? AND journal_fts MATCH ?")

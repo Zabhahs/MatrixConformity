@@ -243,7 +243,8 @@ class PGCursor:
         def run(raw):
             self.cur = raw.cursor()
             self.cur.execute(text, params or None)
-            self.lastrowid = self.cur.fetchone()[0] if want_id else None
+            row = self.cur.fetchone() if want_id else None    # no row: ON CONFLICT DO NOTHING
+            self.lastrowid = row[0] if row else None
         self.conn.run(run)
         return self
 

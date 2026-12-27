@@ -201,9 +201,10 @@ def _take_heading(lines):
     for i, l in enumerate(lines):
         if not l.strip():
             continue
-        m = re.match(r"^#{1,6}\s+(.+?)\s*#*\s*$", l)
-        if m:
-            return m.group(1).strip(), lines[i + 1:]
+        m = re.match(r"^#{1,6}\s+(.*)$", l)
+        title = m.group(1).rstrip().rstrip("#").strip() if m else ""    # one pattern for both ends is cubic
+        if title:
+            return title, lines[i + 1:]
         return None, lines
     return None, lines
 

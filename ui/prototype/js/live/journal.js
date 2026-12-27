@@ -33,7 +33,12 @@
     if (res.status >= 500) return "Something went wrong on the server. Try again in a moment.";
     return res.data.error || "request failed (" + res.status + ")";
   }
-  function say(sel, text) { $(sel).textContent = text || ""; }
+  function say(sel, text) { var el = $(sel); if (el) el.textContent = text || ""; }
+  // signed out: the pages leave the screen. A sign-in that only ran out keeps "mc-live-me", and what is half written.
+  function forget() {
+    if (!root || subject === null || who()) return;
+    ++seq; clearTimeout(searchTimer); subject = null; entries = []; more = false; query = ""; root.innerHTML = "";
+  }
 
   // ---- outbox ------------------------------------------------------------------------------------
   function outbox() {
@@ -118,9 +123,10 @@
     });
   }
   function importFiles(files) {
-    var added = 0, already = 0, problems = [], note = "[data-import-note]";
+    var added = 0, already = 0, problems = [], note = "[data-import-note]", owner = subject;
     var chain = Array.prototype.reduce.call(files, function (p, file) {
       return p.then(function () {
+        if (subject !== owner) return;    // signed out or another account: nothing more is sent
         if (file.size > MAX_FILE) { problems.push(file.name + ": larger than 23 MB"); return; }
         say(note, "Bringing in " + file.name + " …");
         return readFile(file).then(function (f) {
@@ -133,6 +139,7 @@
       });
     }, Promise.resolve());
     chain.then(function () {
+      if (subject !== owner) return;
       say(note, added + " added, " + already + " already there." + (problems.length ? " Left out: " + problems.join("; ") + "." : ""));
       $("[data-files]").value = "";
       fetchList();
@@ -141,6 +148,7 @@
   function tokens() {
     return req("GET", "/api/me/journal/tokens").then(function (res) {
       if (!res.ok) { say("[data-token-note]", why(res)); return; }
+      if (!$("[data-tokens]")) return;
       $("[data-tokens]").innerHTML = res.data.tokens.filter(function (t) { return !t.revoked_at; }).map(function (t) {
         return '<p class="row between"><span>Token made ' + esc(t.created_at.slice(0, 10)) + "</span>" + button("revoke", t.id, "Revoke") + "</p>";
       }).join("");
@@ -185,6 +193,7 @@
     $("[data-shortcut]").addEventListener("toggle", function () { if (this.open) tokens(); });
     $("[data-new-token]").addEventListener("click", function () {
       req("POST", "/api/me/journal/tokens", {}).then(function (res) {
+        if (!$("[data-token-note]")) return;
         $("[data-token-note]").innerHTML = res.ok ? "Copy it now, it is not shown again: <code>" + esc(res.data.token) + "</code>" : esc(why(res));
         tokens();
       });
@@ -211,7 +220,8 @@
   window.MCJournal = {
     mount: function (element) {
       root = element; subject = null;
-      window.addEventListener("hashchange", function () { if (shown()) refresh(); });
+      window.addEventListener("hashchange", function () { forget(); if (shown()) refresh(); });
+      window.addEventListener("storage", forget);    // signed out in another tab
       window.addEventListener("online", function () { flush(); if (shown()) refresh(); });
       // on the journal now, or with pages from an earlier visit still waiting to go
       if (shown() || (who() && load("mc-journal-outbox:" + who()))) refresh();
