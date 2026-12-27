@@ -128,9 +128,20 @@ State: done, but for one point the overseer added on 2026-12-27 (below).
   Both are in the runner's text and in `docs/modules/server.md`.
 - Checked by: the lead, by running it (the new suites, a made-up unlisted folder, one full `--pg`
   run on a local PostgreSQL). No second reviewer read the runner's change.
-- Open: six entries of `tools/compare/allowed.json` for the change X31 are of the kind "ignore" on
-  wildcard paths in one task, so a real fault in Borderline's clarity numbers in that task would
-  pass. The overseer asked whether they can name the exact old and new values at small cost.
+- Done on the overseer's word of 2026-12-27: the six entries of `tools/compare/allowed.json` for
+  the change X31 were of the kind "ignore" on wildcard paths in one task, so a real fault in
+  Borderline's clarity numbers in that task would have passed. They now name the exact old and
+  new value of each of their 668 places. The format had no way to say that in one entry, so the
+  tool has one more kind of entry, changed_each in tools/compare/jsondiff.py (two lines of code,
+  one test). The other 148 entries are the same byte for byte; 154 in all, as before.
+  Proof: the comparison passes with 0 differences; with the resolver made to give 0.7 where 0.8
+  is right, the task fails with 6 differences, where under the old entries it passed.
+  Built by a Sonnet session; the lead ran the full comparison again on the merged tree.
+  What it costs: a later intended change to these numbers means making the six entries again
+  from the two result sets of a comparison run. The values are exact to the last digit and were
+  made on this machine only; another machine could differ in a last digit.
+  Undo word: "put the X31 ignore entries back" (revert the commit "The six X31 entries...").
+- GitHub's check on the item 4 commit e4ef9a3: success, 8 minutes 43 seconds.
 
 ## Item 5: phase 18 (docs and housekeeping)
 
