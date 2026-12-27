@@ -13,25 +13,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install jsonschema
-      - name: Intake tests
-        working-directory: modules
-        run: python -m unittest discover -s intake/tests -t . -v
-      - name: Homunculus guide lines
-        working-directory: modules
-        run: python -m unittest discover -s homunculus/tests -t . -v
+      - run: pip install jsonschema -r server/requirements.txt -r server/requirements-pg.txt
       - name: Homunculus conversation evaluation (recorded replies)
         working-directory: modules
         run: python -m homunculus eval
-      - name: Reflection exercises and their selection
-        working-directory: modules
-        run: python -m unittest discover -s reflection/tests -t . -v
-      - name: Consistency tests
-        working-directory: modules
-        run: python -m unittest discover -s consistency/tests -t . -v
-      - name: Insights tests
-        working-directory: modules
-        run: python -m unittest discover -s insights/tests -t . -v
       - name: Insights rule check
         working-directory: modules
         run: python -m insights check
@@ -54,82 +39,47 @@ jobs:
           for f in files: json.load(open(f))
           print(len(files), "JSON files parse")
           PY
-      - name: QCAE scorer tests
-        working-directory: modules
-        run: python -m unittest discover -s qcae/tests -t . -v
-      - name: SOI-R scorer tests
-        working-directory: modules
-        run: python -m unittest discover -s soir/tests -t . -v
-      - name: RAADS-R scorer tests
-        working-directory: modules
-        run: python -m unittest discover -s raadsr/tests -t . -v
-      - name: Tree audit tests
-        run: python -m unittest discover -s modules/structure/tests -v
       - name: Anima / Animus scorer tests
         working-directory: modules
         run: |
-          python -m unittest discover -s anima_animus/tests -t . -v
           python -m anima_animus score anima_animus/tests/fixtures/straight_man.json --profile --validate > /dev/null
       - name: AACS scorer tests
         working-directory: modules
         run: |
-          python -m unittest discover -s aacs/tests -t . -v
           python -m aacs score aacs/tests/fixtures/responses_example.json --snapshot > /dev/null
-      - name: PAS scorer tests
-        working-directory: modules
-        run: python -m unittest discover -s pas/tests -t . -v
       - name: Borderline scorer tests
         working-directory: modules
         run: |
-          python -m unittest discover -s borderline/tests -t . -v
           python -m borderline score --answers borderline/tests/fixtures/answers_full.json --profile visualizer/samples/sample_full.json --validate > /dev/null
-      - name: Jyotish engine tests (stub driver)
-        working-directory: modules
-        run: python -m unittest discover -s jyotish/tests -t . -v
-      - name: Babylonian engine tests (stub driver)
-        working-directory: modules
-        run: python -m unittest discover -s babylonian/tests -t . -v
-      - name: Armillary sphere generator tests
-        working-directory: modules/visualizer/astrofait
-        run: python -m unittest test_sphere -v
       - name: Exam definitions
         working-directory: modules
         run: |
           python -m exams validate
-          python -m unittest discover -s exams/tests -t . -v
       - name: Universal Profile store tests
         working-directory: modules/profile
         run: |
-          python -m unittest discover -s uprofile/tests -t . -v
           python -m uprofile --db "$RUNNER_TEMP/profile.sqlite" ingest ../visualizer/samples/sample_full.json
           python -m uprofile --db "$RUNNER_TEMP/profile.sqlite" export --subject A --as-of 2026-12-10 -o "$RUNNER_TEMP/profile_export.json"
           cd .. && python -m insights run --profile "$RUNNER_TEMP/profile_export.json" > /dev/null
       - name: Descent (relay, gather, provenance) tests
         working-directory: modules
         run: |
-          python -m unittest discover -s descent/tests -t . -v
           python -m descent gather --profile visualizer/samples/sample_full.json > /dev/null
       - name: Write-up engine
         working-directory: modules
         run: |
           python -m writeup check
-          python -m unittest discover -s writeup/tests -t . -v
           python -m writeup run --profile visualizer/samples/sample_full.json --format html > /dev/null
       - name: Headless Astrolog (AstroFAIT) and the per-subject chart sphere (scene.armillary)
         working-directory: modules
         run: |
           bash visualizer/astrofait/build.sh
-          python -m unittest discover -s visualizer/astrofait/tests -t . -v
           python -m visualizer.astrofait.glyphs --check
-      - name: Exam runner backend (end to end, dev login, offline geocoder, Jyotish stub, real chart sphere)
-        working-directory: server
-        run: |
-          pip install -r requirements.txt
-          python -m unittest discover -s tests -t . -v
+      - name: Every suite, side by side (tools/run_checks.py), the server suite with the real chart sphere
+        run: python tools/run_checks.py -v
       - name: Visualizer resolver (scene.json from a profile)
         working-directory: modules
         run: |
-          python -m unittest discover -s visualizer/resolver/tests -t . -v
           python -m visualizer.resolver resolve --profile visualizer/samples/sample_full.json --validate > /dev/null
           python -m visualizer.resolver resolve --profile visualizer/samples/sample_jyotish_only.json --validate > /dev/null
           python -m visualizer.resolver resolve --profile visualizer/samples/sample_babylonian_only.json --validate > /dev/null
@@ -145,7 +95,6 @@ jobs:
       - name: GeoNames place database (full cities1000 build, smoke search)
         working-directory: server
         run: |
-          pip install -r requirements.txt
           mkdir -p ~/.cache/geonames
           test -f ~/.cache/geonames/geonames.sqlite || python -m examrunner.geonames_import build --db ~/.cache/geonames/geonames.sqlite
           ls -l ~/.cache/geonames/geonames.sqlite
@@ -167,9 +116,7 @@ jobs:
           MC_LOG_LEVEL: DEBUG
           MC_LOG_FILE: ${{ runner.temp }}/mc-log.jsonl
         run: |
-          (cd modules && for s in consistency qcae soir raadsr anima_animus aacs pas borderline descent insights writeup visualizer/resolver visualizer/astrofait babylonian; do python -m unittest discover -s $s/tests -t . || exit 1; done)
-          (cd modules/profile && python -m unittest discover -s uprofile/tests -t .)
-          (cd server && python -m unittest discover -s tests -t .)
+          python tools/run_checks.py consistency qcae soir raadsr anima_animus aacs pas borderline descent insights writeup visualizer/resolver visualizer/astrofait babylonian profile server
           python -c "import json,sys; n=sum(1 for l in open(sys.argv[1]) if json.loads(l)['stage']); print(n, 'log records')" "$RUNNER_TEMP/mc-log.jsonl"
       - name: Docker image builds (server/Dockerfile, without the GeoNames download) and serves on the host's PORT
         run: |
@@ -207,7 +154,6 @@ jobs:
           sudo systemctl start postgresql.service
           for i in $(seq 1 30); do pg_isready -h 127.0.0.1 -p 5432 && break; sleep 1; done
           sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres'"
-          pip install -r server/requirements-pg.txt
           (cd modules/profile && python -m unittest uprofile.tests.test_durable -v)
           (cd server && python -m unittest tests.test_storage tests.test_pg_hosting -v)
       - name: Every store test on PostgreSQL (UPROFILE_TEST_PG_ALL, the profile suite and the server suite)
@@ -215,8 +161,7 @@ jobs:
           UPROFILE_TEST_PG: postgresql://postgres:postgres@127.0.0.1:5432/postgres
           UPROFILE_TEST_PG_ALL: "1"
         run: |
-          (cd modules/profile && python -m unittest discover -s uprofile/tests -t .)
-          (cd server && python -m unittest discover -s tests -t .)
+          python tools/run_checks.py server-pg profile-pg --pg "$UPROFILE_TEST_PG"
       - name: Codespaces setup (.devcontainer/post-create.sh), the real Jyotish and Babylonian drivers and the headless Astrolog
         run: |
           mkdir -p "$RUNNER_TEMP/cs-data"

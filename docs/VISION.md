@@ -461,3 +461,17 @@ Two seats of the fifth tree council asked whether Tiferet may make new readings 
 Borderline coordinate. The owner ruled:
 
 > tiferet new readings; yes with coordinate untouched
+
+## 2026-12-27 (thirty-ninth statement)
+
+On hearing that the Jungian seat of the fifth tree council had finished before the evidence paper
+existed and so had not used it:
+
+> why didnt it use the evidence paper - can we be smart here - your job is to make sure this model is linking these items semantically through platonic space
+
+## 2026-12-27 (fortieth statement)
+
+On the report that the evidence paper left the Jyotish and Babylonian readings standing beside the
+instruments as symbolic only, and most PAS pairings as theory only:
+
+> the jyotish and babylonian and PAS NEED TO GO THRU. ALL DATA GOES THRU THE TREE
