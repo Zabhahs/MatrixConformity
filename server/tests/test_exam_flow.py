@@ -420,7 +420,7 @@ class ProfileReadOnce(unittest.TestCase):
 
 
 class AnswerOnce(Base):
-    """One answer works out the path once; nothing of it is kept for the next answer."""
+    """One answer works out the path once and decodes each distinct stored text once; nothing of it is kept for the next answer."""
 
     def test_the_question_handed_on_is_the_one_a_fresh_read_gives(self):
         sid = self.new_session(["borderline_pas"])
@@ -457,6 +457,19 @@ class AnswerOnce(Base):
         with mock.patch.object(r, "_save_answer", closed_meanwhile):
             st, nxt = self.call("POST", "/api/exam-sessions/%s/answers" % sid, {"exam": "qcae", "item": "1", "answer": 1})
         self.assertEqual((st, nxt["done"], nxt["status"]), (200, True, "finishing"))
+
+    def test_stored_texts_are_decoded_once_in_a_call_and_not_kept(self):
+        sid = self.new_session(["qcae"])
+        for i, text in enumerate(("1", '"1"', "true", "1.0", "null", "1", '"1"'), 1):
+            self.app.db.x("INSERT INTO answer(session_id, exam, item, answer, before_16, skipped, answered_at, revision) "
+                          "VALUES (?, 'qcae', ?, ?, 'null', 0, ?, 1)", (sid, str(i), text, t(i)))
+        for _ in range(2):  # the second call decodes again
+            with mock.patch("examrunner.runner.loads", side_effect=loads) as dec:
+                got = self.app.runner.answers(sid)
+            self.assertEqual(sorted(c.args[0] for c in dec.call_args_list if c.args[0] is not None),
+                             sorted(("1", '"1"', "true", "1.0", "null")))
+        self.assertEqual([repr(got[("qcae", str(i))]["answer"]) for i in range(1, 8)],
+                         ["1", "'1'", "True", "1.0", "None", "1", "'1'"])
 
 
 class FrozenListShared(Base):

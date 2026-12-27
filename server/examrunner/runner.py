@@ -159,9 +159,15 @@ class Runner:
         return row
 
     def answers(self, sid):
-        out = {}
+        out, seen = {}, {}
+
+        def value(text):
+            """One decoding of each distinct text in this call: an answer or a before_16 is a word, a number or null."""
+            if text not in seen:
+                seen[text] = loads(text)
+            return seen[text]
         for r in self.db.q("SELECT * FROM answer WHERE session_id = ?", (sid,)):
-            out[(r["exam"], r["item"])] = {"answer": loads(r["answer"]), "before_16": loads(r["before_16"]),
+            out[(r["exam"], r["item"])] = {"answer": value(r["answer"]), "before_16": value(r["before_16"]),
                                           "skipped": bool(r["skipped"]), "via": r["via"], "at": r["answered_at"],
                                           "revision": r["revision"], "client_at": r["client_at"], "op_id": r["op_id"],
                                           "shown": loads(r["shown"])}
