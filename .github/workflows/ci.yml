@@ -72,6 +72,10 @@ jobs:
         run: |
           bash visualizer/astrofait/build.sh
           python -m visualizer.astrofait.glyphs --check
+      - name: Playwright and Chromium for the browser tests
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
       - name: Every suite, side by side (tools/run_checks.py), the server suite with the real chart sphere
         run: python tools/run_checks.py -v
       - name: Visualizer resolver (scene.json from a profile)
