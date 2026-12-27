@@ -280,8 +280,8 @@
       return '<div class="scale-wrap"><div class="scale ' + size + '" style="--n:' + n + '" role="radiogroup" aria-labelledby="h-run" aria-describedby="runCap" data-group="main">' +
         o.map(function (x, i) {
           var lab = x.label != null && x.label !== "" ? x.label : "";
-          var name = lab ? (i + 1) + ", " + lab : (i + 1) + " of " + n;
-          return radio("opt pt", x.value, same(cur, x.value), '<span class="pt-n" aria-hidden="true">' + (i + 1) + "</span>" +
+          var name = lab ? x.value + ", " + lab : o[0].value === 1 ? x.value + " of " + n : x.value + ", on a scale from " + o[0].value + " to " + o[n - 1].value;
+          return radio("opt pt", x.value, same(cur, x.value), '<span class="pt-n" aria-hidden="true">' + esc(x.value) + "</span>" +
             (lab ? '<span class="pt-l" aria-hidden="true">' + esc(lab) + "</span>" : ""), name);
         }).join("") + "</div>" +
         '<div class="scale-ends" aria-hidden="true"><span>' + esc(first || "") + "</span><span>" + esc(last || "") + "</span></div>" +
@@ -382,8 +382,9 @@
           if (it.part_b && b16 != null) out.before_16 = b16;
           return out;
         },
-        // the shortcut keys 1-9 pick the n-th option of the main group
-        pickNth: function (n) { var b = $$('[data-group="main"] [role="radio"]', root)[n]; if (b) { b.focus({ preventScroll: true }); choose(b, "key"); return true; } return false; }
+        // digit keys: on a numbered scale the point showing that number, in a list the n-th option of the main group
+        // shortcut: assumes a scale's values are consecutive integers (all are); match on the value if one is not
+        pickKey: function (d) { var b = $$('[data-group="main"] [role="radio"]', root)[d - (kind === "scale" ? it.response.options[0].value : 1)]; if (b) { b.focus({ preventScroll: true }); choose(b, "key"); return true; } return false; }
       };
     }
     return { render: render, kindOf: kindOf };
@@ -959,7 +960,7 @@
     }
   });
 
-  // ---- keys in the runner: 1-9 choose (fine pointers only), Up / Down within the options, Left / Right and Enter move ----
+  // ---- keys in the runner: digits choose (fine pointers only), Up / Down within the options, Left / Right and Enter move ----
   document.addEventListener("keydown", function (e) {
     if (lastRoute !== "run" || !R || (R.view !== "item" && R.view !== "review") || !$("#authSheet").hidden) return;
     var a = document.activeElement || {}, tag = a.tagName || "", inField = /INPUT|TEXTAREA|SELECT/.test(tag);
@@ -970,7 +971,7 @@
     if (e.key === "ArrowRight") { e.preventDefault(); if (R.view === "item") next(); return; }
     if (e.key === "Enter" && !/BUTTON|A/.test(tag)) { e.preventDefault(); R.view === "review" ? finish() : next(); return; }
     // the digit keys act only while focus is in the question (its heading or its options), never elsewhere on the page (2.1.4)
-    if (/^[1-9]$/.test(e.key) && finePointer() && R.view === "item" && ctl && a.closest && a.closest("#runCard") && ctl.pickNth(+e.key - 1)) e.preventDefault();
+    if (/^[0-9]$/.test(e.key) && finePointer() && R.view === "item" && ctl && a.closest && a.closest("#runCard") && ctl.pickKey(+e.key)) e.preventDefault();
   });
 
   // the phone keyboard: where the browser does not resize the page for it (iOS), the sticky bar would sit under it;

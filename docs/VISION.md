@@ -422,3 +422,42 @@ While pull request #14 was being prepared. First:
 Then:
 
 > nevermind just merge pr14
+
+## 2026-12-26 (thirty-fourth statement)
+
+After the PRD and the workflow chart were brought up to date:
+
+> do an alternate workflow showing the sefirot data flow in the tree of life format integrated with the rest of the workflow
+
+## 2026-12-27 (thirty-fifth statement)
+
+On seeing the workflow drawn as the Tree of Life:
+
+> I noticed the data is not traveling along diagonal lines nor vertically sphere to sphere all the way down. is this not out of compliance for the filtering of the light of god? how can we expect divine results with a system out of step?
+> resume
+
+And, a moment later:
+
+> &resume subagent sections
+
+## 2026-12-27 (thirty-sixth statement)
+
+After the report that the build obeys the routes its councils ruled, but that there is no descent
+sphere by sphere, nothing is filtered at each sphere, and the side pillars carry nothing downward:
+
+> keter needs to be altered then. workshop a truly occult flow of the data we collect through the sefira and access resources as needed.
+
+## 2026-12-27 (thirty-seventh statement)
+
+While the fifth tree council sat on the flow of data through the sefirot:
+
+> what are useful transformations to apply at each sphere to help generate the final profile at the end? there must be ways these dimensions of data interplay at each interaction point and continue traveling downstream.
+>
+> do your research given our occult background and write up a determination.
+
+## 2026-12-27 (thirty-eighth statement)
+
+Two seats of the fifth tree council asked whether Tiferet may make new readings beside the
+Borderline coordinate. The owner ruled:
+
+> tiferet new readings; yes with coordinate untouched
