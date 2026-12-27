@@ -1,0 +1,58 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "modules/reflection/mapping.schema.json",
+ "title": "Which exercise for whom (proposed, decision J-R1)",
+ "description": "Documented in docs/modules/reflection.md; read by modules/reflection/select.py.",
+ "type": "object",
+ "required": ["status", "about", "open_prompt", "rows"],
+ "properties": {
+  "status": {"enum": ["proposed", "approved"]},
+  "about": {"type": "string"},
+  "open_prompt": {
+   "type": "object",
+   "required": ["id", "first", "second", "basis", "why"],
+   "properties": {
+    "id": {"const": "open_prompt"},
+    "first": {"type": "string"},
+    "second": {"type": "string"},
+    "basis": {"type": "string"},
+    "why": {"type": "string", "minLength": 1}
+   },
+   "additionalProperties": false
+  },
+  "rows": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/row"}}
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "row": {
+   "type": "object",
+   "required": ["id", "when", "first", "second", "basis", "why"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^row-[0-9]+$"},
+    "when": {
+     "type": "object",
+     "description": "any: one signal is enough. all: every signal. none_of_the_above: the default.",
+     "properties": {
+      "any": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/signal"}},
+      "all": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/signal"}},
+      "none_of_the_above": {"const": true}
+     },
+     "minProperties": 1,
+     "maxProperties": 1,
+     "additionalProperties": false
+    },
+    "first": {"type": "string"},
+    "second": {"type": "string"},
+    "basis": {"enum": ["Published, close", "Published, close, and mixed", "Published, close, for the first. Judgement for the second.", "Published, whole treatment", "Judgement"]},
+    "why": {"type": "string", "minLength": 1}
+   },
+   "additionalProperties": false
+  },
+  "signal": {
+   "oneOf": [
+    {"type": "object", "required": ["insight"], "properties": {"insight": {"type": "string"}}, "additionalProperties": false},
+    {"type": "object", "required": ["profile"], "properties": {"profile": {"type": "string"}, "toward": {"type": "string"}}, "additionalProperties": false}
+   ]
+  }
+ }
+}
