@@ -16,6 +16,10 @@
 // They check the controller's timeOfDay() against the expected hour, view(), skyBodies(), the dome's
 // triangle budget, and regionAt() at a few points (the soul, the ground, a sign glyph, the Moon, the
 // Eye-moon, the far sky corner).
+// The garden-* shots lay a garden into sample_full (at local noon but for the night one), made by the
+// resolver's own build() (python3) for 1, 30 and 365 days, on a desktop and a phone-sized page. They
+// check the plant cap, the idle motion, that reduced motion stops it, and that a scene without a garden
+// draws none, and they print the frame time with and without the garden.
 //
 //   NODE_PATH=$(npm root -g) node modules/visualizer/renderer/headless_check.cjs [--gl=swiftshader|angle]
 //
@@ -24,6 +28,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "../../..");
@@ -62,6 +67,17 @@ const SHOTS0 = [
   ["sample_babylonian_place", "own", null, 3],
   ["sample_babylonian_place", "figure", 4.5, 3],
 ];
+const GARDEN_SEED = "sample-21";       // an account whose first plant stands on the side the opening shot looks at
+const PHONE = { width: 390, height: 844 };
+const GARDENS0 = [                  // [label, days, page size, clock]
+  ["garden-day-1", 1, null, NOON],
+  ["garden-day-30", 30, null, NOON],
+  ["garden-day-365", 365, null, NOON],
+  ["garden-day-365-night", 365, null, MIDNIGHT_MOON],
+  ["garden-day-1-phone", 1, PHONE, NOON],
+  ["garden-day-365-phone", 365, PHONE, NOON],
+];
+const GARDENS = GARDENS0.filter((g) => !process.env.ONLY || ("sample_full-" + g[0]).includes(process.env.ONLY));
 const SHOTS = process.env.ONLY ? SHOTS0.filter((s) => (s[0] + "-" + s[1]).includes(process.env.ONLY)) : SHOTS0;
 
 function serve() {
@@ -73,6 +89,82 @@ function serve() {
     fs.createReadStream(f).pipe(res);
   });
   return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok(server)));
+}
+
+// scene.garden for the first `days` days of 2026, one login a day, from resolver/garden.py
+function gardenFor(days) {
+  const code = `import json, sys, datetime as d
+from visualizer.resolver import garden
+n = int(sys.argv[1])
+dates = [(d.date(2026, 1, 1) + d.timedelta(i)).isoformat() for i in range(n)]
+cap = garden.load()["density"]
+print(json.dumps({"garden": garden.build({"seed": sys.argv[2], "days": dates, "streak": n}), "cap": cap["daily"] + 3 * cap["each_specialty"]}))`;
+  return JSON.parse(execFileSync("python3", ["-c", code, String(days), GARDEN_SEED], { cwd: path.join(ROOT, "modules") }));
+}
+
+async function gardenShot(browser, port, [label, days, phone, clock]) {
+  const { garden, cap } = gardenFor(days);
+  const page = await browser.newPage({ viewport: phone || { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  const mine = [];
+  page.on("pageerror", (err) => mine.push("pageerror: " + (err.stack || err.message)));
+  page.on("console", (m) => { if (m.type() === "error") mine.push("console.error: " + m.text()); });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const q = new URLSearchParams({ scene: "sample_full", clock, t: "3", paused: "1", lat: String(SEATTLE.lat), lon: String(SEATTLE.lon) });
+  if (phone) q.set("fit", "cover");
+  await page.goto(`http://127.0.0.1:${port}/modules/visualizer/renderer/index.html?${q}`);
+  await page.waitForFunction(() => window.__soulReady === true || document.getElementById("err").textContent, null, { timeout: 60000 });
+  const info = await page.evaluate(async ([g, days]) => {
+    const s = window.__soul, r = s.renderer, gl = r.gl, bare = s.scene();
+    const settle = async () => { const n = r.frameNo; s.time = 3; while (r.frameNo < n + 8) await new Promise(requestAnimationFrame); };
+    const ms = { bare: [], garden: [] }, px = new Uint8Array(4);
+    const time = (k) => {            // 5 frames, each finished before the next, after 2 to settle
+      for (let i = 0; i < 7; i++) {
+        const t0 = performance.now();
+        r.render(3 + i / 30, 1 / 30);
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        if (i > 1) ms[k].push(performance.now() - t0);
+      }
+    };
+    const median = (a) => a.sort((x, y) => x - y)[a.length >> 1];
+    await settle();
+    for (let i = 0; i < 5; i++) { r.setScene(bare); time("bare"); r.setScene({ ...bare, garden: g }); time("garden"); }     // in turns, so the machine's other work falls on both
+    const without = median(ms.bare), withIt = median(ms.garden);
+    const at = () => r.garden.g.plants.position.slice();
+    const same = (a, b) => a.every((v, i) => v === b[i]);
+    r.render(3, 1 / 30); const a = at();
+    r.render(4, 1 / 30); const b = at();
+    const t0 = performance.now(); for (let i = 0; i < 50; i++) r.garden.update(5 + i, [0, 0, 4]);
+    const cpu = (performance.now() - t0) / 50;
+    // reduced motion, as the app mounts it (this page's own mount is told whether to play): once is enough
+    let still = true;
+    if (days === 30) {
+      const canvas = document.body.appendChild(document.createElement("canvas"));
+      canvas.style.cssText = "position:fixed;left:0;top:0;width:320px;height:180px";
+      const { mountSoul } = await import(new URL("embed.js", location.href));
+      const calm = await mountSoul(canvas, { ...bare, garden: g }, {}), q = calm.renderer;
+      const later = async () => { const n = q.frameNo; while (q.frameNo < n + 4) await new Promise(requestAnimationFrame); return q.garden.g.plants.position.slice(); };
+      const c = await later(); still = calm.reducedMotion && same(c, await later());
+      calm.dispose(); canvas.remove();
+    }
+    const tris = Object.values(r.garden.mesh).reduce((n, m) => n + m.count / 3, 0);
+    const out = { without, withIt, cpu, tris, moves: !same(a, b), still, mark: !!r.garden.newest, glErr: gl.getError(), err: document.getElementById("err").textContent };
+    s.setScene(bare); await settle(); out.gone = r.garden === null;
+    s.setScene({ ...bare, garden: g }); await settle();
+    return out;
+  }, [garden, days]);
+  if (garden.plants.length > cap) mine.push(`${garden.plants.length} plants, over the cap of ${cap}`);
+  if (!info.moves) mine.push("the plants do not sway");
+  if (!info.still) mine.push("the garden moves under reduced motion");
+  if (!info.mark) mine.push("the newest plant has no mark");
+  if (!info.gone) mine.push("a scene without a garden still has one");
+  if (info.err) mine.push("page reported: " + info.err);
+  if (info.glErr !== 0) mine.push("gl.getError() = 0x" + info.glErr.toString(16));
+  await page.locator("#soul").screenshot({ path: path.join(OUT, `sample_full-${label}.png`) });
+  await page.close();
+  console.log(`sample_full ${label}: ${garden.plants.length} plants of at most ${cap}, ${garden.creatures.length} creatures, ${info.tris} tris, `
+    + `frame ${info.without.toFixed(1)} ms without, ${info.withIt.toFixed(1)} ms with (${info.cpu.toFixed(2)} ms of it moving the garden)`
+    + (mine.length ? "\n  " + mine.join("\n  ") : ", no console errors"));
+  return mine.map((m) => `sample_full/${label}: ${m}`);
 }
 
 (async () => {
@@ -237,6 +329,7 @@ function serve() {
       errors.push(...mine.map((m) => `${scene}/${label}: ${m}`));
       await page.close();
     }
+    for (const g of GARDENS) { errors.push(...await gardenShot(browser, port, g)); shots++; }
   } finally {
     await browser.close();
     server.close();

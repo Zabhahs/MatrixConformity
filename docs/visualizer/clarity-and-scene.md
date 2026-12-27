@@ -1190,7 +1190,7 @@ sample scenes are as before.
 - Six small creatures arrive over the year, one of each kind: days 5, 7, 30, 91, 180 and 365.
 - A plant keeps its place for good. The place comes from your account and the day's number.
 - The garden stops at 120 plants. After that each new day goes into an older plant, oldest
-  first, and that plant grows. It stops growing at twice its first size.
+  first, and that plant grows. It stops growing at 1.4 times its first size.
 
 What the renderer receives:
 
