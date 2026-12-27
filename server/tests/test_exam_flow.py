@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import threading
+import time
 import unittest
 from unittest import mock
 
@@ -468,6 +469,7 @@ class Lifecycle(Base):
         done = self.new_session(["soir"])
         self.answer_all(done)
         self.assertEqual(self.call("POST", "/api/exam-sessions/%s/finish" % done)[0], 200)
+        time.sleep(1.1)  # the clock keeps whole seconds: a's write must not fall in the second b was made in
         self.put(a, "qcae", "1", {"answer": 1, "client_at": t(1)})  # a is now the newest
         st, out = self.call("GET", "/api/exam-sessions", query={"status": "open"})
         self.assertEqual(st, 200, out)

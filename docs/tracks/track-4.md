@@ -97,6 +97,17 @@ seconds.
   calls it. Why: the brief says fix the cause; the source fix also covers the binary run by hand
   and by `render.sh`. Undo word: "revert the Astrolog path fix" (revert commit 863c2b8; CI then
   fails again).
+- A second red check, on the next push (run 52021538472, commit 7d662d7), at the step "Every store
+  test on PostgreSQL": `test_open_sessions_list` in server/tests/test_exam_flow.py gave the two open
+  sessions in the other order. Cause (reproduced with a set clock): the clock keeps whole seconds.
+  When a second boundary falls between the making of session a and session b, and the later write
+  to a lands in b's second, the two have the same time, and PostgreSQL then gives them in the other
+  order than SQLite. It is the same tie as decision D1, in the list of open sessions. Nothing in
+  the review commits caused it; the test was unsteady. Fixed in the test the way the suite already
+  does it: a 1.1 second wait before the write. The product's order of two open sessions touched in
+  the same second is not changed: it belongs with D1, for the owner. Choices there: leave it (the
+  list can show two sessions touched in the same second in either order); or break the tie by a
+  second column, which changes the order a person can see. Recommended: decide it with D1.
 - Not done: the 5 browser tests skip on GitHub (no playwright package there). They are taken up
   with the browser checks of item 3.
 - Not checked: other unbounded writes in the Astrolog source.
