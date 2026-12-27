@@ -218,6 +218,14 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
 
 ## Not yet on main
 
+### 2026-12-27 · track 4, item 4: the runner's weak points
+`tools/run_checks.py` and `.github/workflows/ci.yml` only. No version, key, stored value or format moves.
+- Three test folders were in no suite of the runner, so its "every suite" was not every suite: `modules/symbols/tests` (20 tests), `tools/explorer/tests` (8) and the armillary sphere file `modules/visualizer/astrofait/test_sphere.py` (14). They are suites now (`symbols`, `explorer`, `sphere`).
+- A folder of test files that no suite covers now stops the run with its name (tried with a made-up folder).
+- `--pg URL` now also runs the profile store's suite on PostgreSQL (`profile-pg`). On a local PostgreSQL 16, four processors: `server-pg 256 results, 2 skipped, 0 bad`, `profile-pg 135 results, 4 skipped, 0 bad`, `Ran 412 tests in 248.8s, 4 workers, 272 units, OK` (with the structure suite).
+- GitHub's check uses both: the sphere step is inside the runner's step, and the PostgreSQL step runs `server-pg` and `profile-pg` through the runner.
+- Written down, not built: two runs at once on one checkout collide (the intake tests make a tmp folder inside it); tests in separate processes cannot show a fault that needs what an earlier test left behind. Both are in the runner's own text and in `docs/modules/server.md`, with the one-process command to run before a release.
+
 ### 2026-12-26 · track 4, item 1: the cache review of efficiency step 1
 Two independent sessions that did not build step 1 read every cache and memory it added, with every caller, and tried each with scripts. No cache served a stale value, another person's value or a changed object in normal use. Three faults were found and fixed, one piece of work done twice was removed, and 14 tests were added. No version, key, stored value or format moves.
 - Counts: server tests 256 (253 and `ProfileStoreFile` with two tests in `server/tests/test_storage.py`, `FrozenListShared` in `server/tests/test_exam_flow.py`); uprofile 135 (129 and six); insights 122 (120 and two); pas 55 (53 and two); descent 127 (126 and one).

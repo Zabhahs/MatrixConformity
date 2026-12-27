@@ -118,7 +118,19 @@ State: started. The shared test people for the two slowest test files are being 
 
 ## Item 4: the runner's weak points
 
-State: not started. The overseer added: put the profile suite on PostgreSQL into the runner.
+State: done, but for one point the overseer added on 2026-12-27 (below).
+
+- Done: the runner covers three test folders it had missed (symbols, the explorer, the armillary
+  sphere file); a test folder in no suite stops the run with its name; `--pg` runs the profile
+  suite on PostgreSQL too; GitHub's check uses both. Figures: the block "track 4, item 4" in
+  `CHANGELOG.md`.
+- Written down, not built: two runs at once on one checkout; faults that separate processes hide.
+  Both are in the runner's text and in `docs/modules/server.md`.
+- Checked by: the lead, by running it (the new suites, a made-up unlisted folder, one full `--pg`
+  run on a local PostgreSQL). No second reviewer read the runner's change.
+- Open: six entries of `tools/compare/allowed.json` for the change X31 are of the kind "ignore" on
+  wildcard paths in one task, so a real fault in Borderline's clarity numbers in that task would
+  pass. The overseer asked whether they can name the exact old and new values at small cost.
 
 ## Item 5: phase 18 (docs and housekeeping)
 

@@ -7,19 +7,29 @@
     -j N            workers             -v       list every test id and outcome
     --json FILE     write ids, outcomes and seconds (its timings order the next run that names it)
     --serial        each suite as one process, one at a time (the baseline to compare with)
-    --pg URL        add the suite server-pg: the server suite again on PostgreSQL (tools/local_pg.sh start)
+    --pg URL        add the suites server-pg and profile-pg: the server suite and the profile store's suite
+                    again with every store on this PostgreSQL server (tools/local_pg.sh start)
 
-Each unit gets its own temporary folder (TMPDIR), removed afterwards. UPROFILE_TEST_PG* pass through."""
+Each unit gets its own temporary folder (TMPDIR), removed afterwards. UPROFILE_TEST_PG* pass through.
+A folder with test_*.py files that no suite below covers stops the run: add it to PKGS or SUITES.
+Separate processes can hide a fault that shows only through what an earlier test left behind: run
+--serial, or the ordinary one-process command of a suite, before a release.
+Never two runs at once on one checkout: modules/intake/tests/helpers.py makes a tmp folder inside it."""
 import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, tempfile, time, unittest
 
 # name: (directory to run in, start folder, top folder) as in `python3 -m unittest discover -s start -t top`
 PKGS = ("exams consistency insights anima_animus raadsr soir aacs borderline pas qcae descent writeup polar "
         "intake babylonian jyotish visualizer/resolver visualizer/astrofait").split()
-SUITES = {"server": ("server", "tests", "."), "server-pg": ("server", "tests", ".")}
+# a fourth entry names the test modules of a folder that discovery would not read as one suite
+SUITES = {"server": ("server", "tests", "."), "server-pg": ("server", "tests", "."),
+          "profile-pg": ("modules/profile", "uprofile/tests", "."),
+          "sphere": ("modules/visualizer/astrofait", ".", None, "test_sphere")}
 SUITES.update({p: ("modules", p + "/tests", ".") for p in PKGS})
 SUITES.update({"profile": ("modules/profile", "uprofile/tests", "."),
                "structure": (".", "modules/structure/tests", None),
-               "compare": (".", "tools/compare", None)})
+               "symbols": ("modules", "symbols/tests", None),
+               "compare": (".", "tools/compare", None),
+               "explorer": (".", "tools/explorer/tests", None)})
 ROOT = os.environ.get("MC_CHECKS_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -61,7 +71,7 @@ def child(mode, out, start, top, names):
     sys.path.insert(0, os.getcwd())
     sys.path.insert(0, os.path.abspath(top or start))
     load = unittest.defaultTestLoader
-    if mode == "run" and names:
+    if names:
         suite = load.loadTestsFromNames(names)
     else:
         suite = load.discover(start, top_level_dir=top)
@@ -86,12 +96,13 @@ def child(mode, out, start, top, names):
 
 
 def spawn(work, mode, suite, names=()):
-    cwd, start, top = SUITES[suite]
+    cwd, start, top = SUITES[suite][:3]
+    names = names or SUITES[suite][3:]
     tmp = tempfile.mkdtemp(dir=work)
     out = os.path.join(tmp, "result.json")
     env = dict(os.environ, TMPDIR=tmp)
-    if PG_URL:  # --pg: only the server-pg suite sees the PostgreSQL server
-        if suite == "server-pg":  # UPROFILE_TEST_PG_TLS, when set, stays for this suite
+    if PG_URL:  # --pg: only the -pg suites see the PostgreSQL server
+        if suite.endswith("-pg"):  # UPROFILE_TEST_PG_TLS, when set, stays for this suite
             env.update(UPROFILE_TEST_PG=PG_URL, UPROFILE_TEST_PG_ALL="1")
         else:
             env = {k: v for k, v in env.items() if not k.startswith("UPROFILE_TEST_PG")}
@@ -107,6 +118,19 @@ def spawn(work, mode, suite, names=()):
     return data, secs, p.stdout + p.stderr
 
 
+def unlisted():
+    """Folders under modules, server and tools that hold test_*.py files and are in no suite."""
+    known = {os.path.normpath(os.path.join(c[0], c[1])) for c in SUITES.values()}
+    out = []
+    for top in ("modules", "server", "tools"):
+        for d, dirs, files in os.walk(os.path.join(ROOT, top)):
+            dirs[:] = [x for x in dirs if x not in ("node_modules", "build", "__pycache__")]
+            rel = os.path.relpath(d, ROOT)
+            if rel not in known and any(f.startswith("test_") and f.endswith(".py") for f in files):
+                out.append(rel)
+    return sorted(out)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("suites", nargs="*")
@@ -119,9 +143,12 @@ def main():
     args = a.parse_args()
     global PG_URL
     PG_URL = args.pg
-    suites = args.suites or [s for s in SUITES if s != "server-pg"]
-    if PG_URL and "server-pg" not in suites:
-        suites = suites + ["server-pg"]
+    suites = args.suites or [s for s in SUITES if not s.endswith("-pg")]
+    if PG_URL:
+        suites = suites + [s for s in ("server-pg", "profile-pg") if s not in suites]
+    missing = unlisted()
+    if missing:
+        sys.exit("test folders that no suite covers (add them to PKGS or SUITES): " + ", ".join(missing))
     began = time.time()
     with tempfile.TemporaryDirectory(prefix="checks-") as work:
         if args.serial:
