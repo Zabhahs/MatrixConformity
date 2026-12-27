@@ -140,7 +140,7 @@ State: done, but for one point the overseer added on 2026-12-27 (below).
   What it costs: a later intended change to these numbers means making the six entries again
   from the two result sets of a comparison run. The values are exact to the last digit and were
   made on this machine only; another machine could differ in a last digit.
-  Undo word: "put the X31 ignore entries back" (revert the commit "The six X31 entries...").
+  Undo word: "put the X31 ignore entries back" (revert commit dc42f7d).
 - GitHub's check on the item 4 commit e4ef9a3: success, 8 minutes 43 seconds.
 
 ## Item 5: phase 18 (docs and housekeeping)
