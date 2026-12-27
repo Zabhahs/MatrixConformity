@@ -327,6 +327,8 @@ The daily loop, Homunculus, garden and shrine are not built.
 
 ![PRD and system workflow](prd-workflow.svg)
 
+The same workflow drawn as the Tree of Life: [prd-workflow-tree.svg](prd-workflow-tree.svg). It shows the data descending through the sefirot, from Keter to Malkhut.
+
 Detail: [ARCHITECTURE.md](ARCHITECTURE.md) and [system-map.html](system-map.html).
 
 ## 8. Phasing and current status
