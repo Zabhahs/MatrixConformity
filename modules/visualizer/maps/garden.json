@@ -5,7 +5,7 @@
  "rings": {
   "daily": [{"radius": 2.3, "spots": 14}, {"radius": 3.0, "spots": 18}, {"radius": 3.7, "spots": 24}, {"radius": 4.4, "spots": 28}],
   "specialty": [{"radius": 5.3, "spots": 36}],
-  "creature": [{"radius": 4.0, "spots": 12}]
+  "creature": [{"radius": 4.85, "spots": 12}]
  },
  "density": {"daily": 84, "each_specialty": 12, "grow_step": 0.25, "size_max": 2.0},
  "plants": [

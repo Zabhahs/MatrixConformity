@@ -33,10 +33,10 @@ def _spots(seed, name, rings):
     return out
 
 
-def _position(spot, *key):
+def _position(spot, *key, spread=0.3):
     radius, turn, n = spot
     a = 2 * math.pi * (turn + (_unit(*key, "a") - 0.5) * 0.6 / n)
-    r = radius + (_unit(*key, "r") - 0.5) * 0.3
+    r = radius + (_unit(*key, "r") - 0.5) * spread
     return [round(r * math.cos(a), 3), round(r * math.sin(a), 3)]
 
 
@@ -79,6 +79,6 @@ def build(garden, data=None):
     for j, c in enumerate(data["creatures"]):
         day = -(-c["from"] // c["every"]) * c["every"]  # the first multiple of `every` from `from` on
         if day <= days:
-            creatures.append({"kind": c["kind"], "position": _position(spots[j], seed, c["kind"]),
+            creatures.append({"kind": c["kind"], "position": _position(spots[j], seed, c["kind"], spread=0),
                               "day": day, "date": dates[day - 1]})
     return {"days": days, "plants": list(plants.values()), "creatures": creatures, "newest": newest}

@@ -1207,8 +1207,11 @@ sample scenes are as before.
 - Every third day also adds a rosebush. Every fifth and every seventh day add their own plant.
 - Six small creatures arrive over the year, one of each kind: days 5, 7, 30, 91, 180 and 365.
 - A plant keeps its place for good. The place comes from your account and the day's number.
-- The garden stops at 120 plants. After that each new day goes into an older plant, oldest
-  first, and that plant grows. It stops growing at twice its first size.
+- Each kind has its own cap: 84 everyday plants and 12 of each special kind, 120 in all. Past its
+  cap, a new day of that kind goes into an older plant of it, oldest first, and that plant grows.
+  Rosebushes start merging at day 39 and everyday plants at day 85. A plant stops growing at twice
+  its first size.
+- `GET /api/me/scene?as_of=` still carries today's garden.
 
 What the renderer receives:
 
