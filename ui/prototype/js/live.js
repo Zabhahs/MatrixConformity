@@ -3,13 +3,14 @@
    Screens get words only: no score reaches this page except inside the JSON export download.
 
    The test runner (docs/research/daily-practice/exam-flow.md §3) is in three parts that know nothing of one another's insides:
-     Controls  draws one question and its answer formats, and reads the answer back (replaceable presentation);
+     Controls  draws one question and its answer formats, and reads the answer back (js/live/controls.js);
      Outbox    keeps every answer on this device first and sends it, in order, with retry (localStorage);
      the runner  Back / Next, the path through the session, the cursor, resume, the save state and Finish. */
 (function () {
   "use strict";
   var API = (window.MC_API_BASE || "").replace(/\/$/, "");
   var TOKEN_KEY = "mc-live-token", ME_KEY = "mc-live-me", RETURN_KEY = "mc-live-return", DEV_KEY = "mc-live-dev", TITLES_KEY = "mc-live-titles";
+  var Controls = window.Controls;
   var token = null, me = null, soulCtl = null, placePick = null, foldPick = null;
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -399,149 +400,6 @@
       go("run/" + r.data.session_id);
     });
   });
-
-  // ==== Controls: one question and its answer formats ==============================================
-  // render(root, item, current, on) draws the item into root and returns {kind, read(), focusField(), hasField}.
-  // current: {answer, before_16, draft}. on.pick(value, via) when an option is chosen; on.change() on any edit;
-  // on.enter() for Enter in a single-line field. Nothing here knows about saving or navigation.
-  var Controls = (function () {
-    function kindOf(it) {
-      var r = it.response || {}, o = r.options || [];
-      if (!o.length) return "input";
-      // a scale with unlabelled points (1 … 7, ends named) is a row of numbered chips; fully labelled options are a list
-      if (r.type === "likert" && o.some(function (x) { return x.label == null || x.label === ""; })) return "scale";
-      return "list";
-    }
-    function same(a, b) { return a != null && b != null && String(a) === String(b); }
-    function val(v) { return esc(JSON.stringify(v)); }
-    function radio(cls, v, checked, inner, label) {
-      return '<button class="' + cls + '" type="button" role="radio" tabindex="-1" aria-checked="' + !!checked + '" data-v="' + val(v) + '"' +
-        (label ? ' aria-label="' + esc(label) + '"' : "") + ">" + inner + "</button>";
-    }
-    var CHECK = '<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    function listHtml(it, cur) {
-      var o = it.response.options;
-      return '<div class="options opt-list" role="radiogroup" aria-labelledby="h-run" aria-describedby="runCap" data-group="main">' +
-        o.map(function (x, i) {
-          var lab = x.label != null && x.label !== "" ? x.label : String(x.value);
-          return radio("opt", x.value, same(cur, x.value), (o.length <= 9 ? '<span class="key" aria-hidden="true">' + (i + 1) + "</span>" : "") +
-            "<span>" + esc(lab) + "</span>" + CHECK);
-        }).join("") + unknownHtml(it, cur) + "</div>";
-    }
-    function scaleHtml(it, cur) {
-      var o = it.response.options, n = o.length, size = n <= 5 ? "n-s" : n <= 7 ? "n-m" : "n-l";
-      var first = o[0].label, last = o[n - 1].label;
-      return '<div class="scale-wrap"><div class="scale ' + size + '" style="--n:' + n + '" role="radiogroup" aria-labelledby="h-run" aria-describedby="runCap" data-group="main">' +
-        o.map(function (x, i) {
-          var lab = x.label != null && x.label !== "" ? x.label : "";
-          var name = lab ? (i + 1) + ", " + lab : (i + 1) + " of " + n;
-          return radio("opt pt", x.value, same(cur, x.value), '<span class="pt-n" aria-hidden="true">' + (i + 1) + "</span>" +
-            (lab ? '<span class="pt-l" aria-hidden="true">' + esc(lab) + "</span>" : ""), name);
-        }).join("") + "</div>" +
-        '<div class="scale-ends" aria-hidden="true"><span>' + esc(first || "") + "</span><span>" + esc(last || "") + "</span></div>" +
-        (it.response.allow_unknown ? '<div class="options opt-list" role="radiogroup" aria-label="Or" data-group="main">' + unknownHtml(it, cur) + "</div>" : "") + "</div>";
-    }
-    function unknownHtml(it, cur) {
-      if (!it.response.allow_unknown || (it.response.options || []).some(function (x) { return x.value === "unknown"; })) return "";
-      return radio("opt opt-unknown", "unknown", cur === "unknown", "<span>I don't know</span>" + CHECK);
-    }
-    function partBHtml(it, b16) {
-      var pb = it.part_b, opts = (pb.options && pb.options.length ? pb.options : ["yes", "no"]).map(function (x) {
-        return typeof x === "object" ? x : { value: x, label: String(x).charAt(0).toUpperCase() + String(x).slice(1) };
-      });
-      return '<div class="field part-b"><span class="label" id="pbLabel">' + esc(pb.text || pb.label || "Was this also true before you were 16?") + "</span>" +
-        '<div class="options opt-list two" role="radiogroup" aria-labelledby="pbLabel" data-group="b">' +
-        opts.map(function (x) { return radio("opt", x.value, same(b16, x.value), "<span>" + esc(x.label || x.value) + "</span>" + CHECK); }).join("") + "</div></div>";
-    }
-    function inputHtml(it, cur, last) {
-      var r = it.response, t = r.type, v = cur.draft != null ? cur.draft : (cur.answer != null && cur.answer !== "unknown" ? cur.answer : "");
-      var common = ' class="input" id="ans" aria-labelledby="h-run" aria-describedby="runCap runErr" autocomplete="off" enterkeyhint="' + (last ? "done" : "next") + '"';
-      if (t === "integer" || t === "number" || t === "unanchored")
-        return '<input' + common + ' type="number" inputmode="' + (t === "integer" ? "numeric" : "decimal") + '"' + (r.min != null ? ' min="' + r.min + '"' : "") +
-          (r.max != null ? ' max="' + r.max + '"' : "") + (t === "integer" ? ' step="1"' : ' step="any"') + ' value="' + esc(v) + '">';
-      if (t === "date") return '<input' + common + ' type="date" value="' + esc(v) + '">';
-      if (t === "time") return '<input' + common + ' type="time" value="' + esc(v) + '">';
-      return '<textarea' + common + ' maxlength="4000" rows="3">' + esc(v) + "</textarea>";
-    }
-    function roving(group) {
-      var bs = $$('[role="radio"]', group), on = bs.filter(function (b) { return b.getAttribute("aria-checked") === "true"; })[0] || bs[0];
-      bs.forEach(function (b) { b.tabIndex = b === on ? 0 : -1; });
-    }
-    function render(root, it, cur, on, opt) {
-      var kind = kindOf(it), chosen = cur.answer != null ? cur.answer : (it.prefill != null ? it.prefill : null), b16 = cur.before_16;
-      root.innerHTML = (kind === "input" ? '<div class="field">' + inputHtml(it, cur, opt && opt.last) + "</div>" + (it.response.allow_unknown ? '<div class="options opt-list" role="radiogroup" aria-label="Or" data-group="main">' + unknownHtml(it, cur.answer) + "</div>" : "")
-        : kind === "scale" ? scaleHtml(it, chosen) : listHtml(it, chosen)) + (it.part_b ? partBHtml(it, b16) : "");
-      $$('[role="radiogroup"]', root).forEach(roving);
-      // in the main group(s), one choice across the scale and "I don't know"
-      function mark(groupName, btn) {
-        $$('[data-group="' + groupName + '"] [role="radio"]', root).forEach(function (x) { x.setAttribute("aria-checked", String(x === btn)); });
-        $$('[data-group="' + groupName + '"]', root).forEach(roving);
-      }
-      function choose(btn, via) {
-        var g = btn.closest("[data-group]").getAttribute("data-group"), v = JSON.parse(btn.getAttribute("data-v"));
-        mark(g, btn);
-        if (g === "main") {
-          chosen = v;
-          var inp = $("#ans", root); if (inp && v === "unknown") inp.value = "";
-          on.pick(v, via);
-        } else { b16 = v; on.pick(null, via); }
-        on.change();
-      }
-      $$('[role="radio"]', root).forEach(function (b) {
-        b.addEventListener("click", function () { choose(b, "tap"); });
-      });
-      // radio group keys: Up / Down move and select; Home / End (the APG pattern, roving tabindex)
-      $$('[role="radiogroup"]', root).forEach(function (grp) {
-        grp.addEventListener("keydown", function (e) {
-          if (["ArrowUp", "ArrowDown", "Home", "End"].indexOf(e.key) < 0) return;
-          var g = grp.getAttribute("data-group"), bs = $$('[data-group="' + g + '"] [role="radio"]', root), i = bs.indexOf(document.activeElement);
-          if (i < 0) return;
-          e.preventDefault(); e.stopPropagation();
-          var j = e.key === "Home" ? 0 : e.key === "End" ? bs.length - 1 : (i + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length;
-          bs[j].focus(); choose(bs[j], "arrow");
-        });
-      });
-      var inp = $("#ans", root);
-      if (inp) {
-        var grow = function () { if (inp.tagName === "TEXTAREA") { inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight + 2, window.innerHeight * 0.4) + "px"; } };
-        inp.addEventListener("input", function () {
-          if (inp.value !== "" && chosen === "unknown") { chosen = null; mark("main", null); }
-          grow(); on.change(inp.value);
-        });
-        inp.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" && inp.tagName !== "TEXTAREA" && !e.isComposing) { e.preventDefault(); on.enter(); }
-        });
-        setTimeout(grow, 0);
-      }
-      return {
-        kind: kind, hasField: !!inp,
-        focusField: function () { if (inp) inp.focus({ preventScroll: true }); },
-        // -> {ok, answer, before_16} | {ok: false, empty: true} | {ok: false, msg}
-        read: function () {
-          var out;
-          if (inp && chosen !== "unknown") {
-            var t = it.response.type, s = inp.value.trim();
-            if (s === "") return { ok: false, empty: true };
-            if (t === "integer" || t === "number" || t === "unanchored") {
-              var n = Number(s), r = it.response;
-              if (s === "" || isNaN(n)) return { ok: false, msg: "Enter a number." };
-              if (t === "integer" && Math.round(n) !== n) return { ok: false, msg: "Enter a whole number." };
-              if ((r.min != null && n < r.min) || (r.max != null && n > r.max)) return { ok: false, msg: "Enter a number from " + r.min + " to " + r.max + "." };
-              out = { ok: true, answer: n };
-            } else out = { ok: true, answer: s };
-          } else {
-            if (chosen == null) return { ok: false, empty: true };
-            out = { ok: true, answer: chosen };
-          }
-          if (it.part_b && b16 != null) out.before_16 = b16;
-          return out;
-        },
-        // the shortcut keys 1-9 pick the n-th option of the main group
-        pickNth: function (n) { var b = $$('[data-group="main"] [role="radio"]', root)[n]; if (b) { b.focus({ preventScroll: true }); choose(b, "key"); return true; } return false; }
-      };
-    }
-    return { render: render, kindOf: kindOf };
-  })();
 
   // ==== Outbox: every answer goes to this device first, then to the server in order ==================
   // localStorage "mc-outbox:<subject>:<session>" = [{op_id, exam, item, answer | skip, before_16?, client_at}]

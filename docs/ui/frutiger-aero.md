@@ -20,6 +20,8 @@ subject's own scene. Screenshots at 1440 × 900 and 390 × 844 are in
 | `ui/prototype/js/app.js` | Routing, exam runner, timeline scrubber, explain view, write-up, profile |
 | `ui/prototype/js/soul.js` | The soul viewport: `Soul.mount` runs the WebGL soul renderer (`modules/visualizer/renderer`) and, where WebGL2 is missing, its Canvas 2D view, behind one controller |
 | `ui/prototype/live.html`, `js/live.js` | The interface on the server API (sign-in, birth data, exams, insights, write-up, soul, profile) |
+| `ui/prototype/js/live/controls.js` | The item controls of the live edition: lists, scales and fields, one per response format |
+| `ui/prototype/js/live/cards.js` | The card faces of the live edition, the swipe, and the table of which face each format shows (section 4.5.1) |
 | `ui/prototype/js/data.js` | Content generated from the repository by `ui/prototype/build_data.py` |
 | `ui/prototype/fonts/` | Mukta (Ek Type), latin subset, four weights |
 
@@ -492,6 +494,61 @@ Both answers stay as given. The runner does not auto-advance while the panel is 
 **States.** Not started (first item), in progress (resume at the next unanswered item), answered
 items preselected on a retake, answer later (skipped items listed at the end), complete (a large
 leaf orb with a reflection, "saved as a new observation", links to the soul and back).
+
+#### 4.5.1 The cards
+
+A question can be shown as a tarot card or as a plain list. Both save the same value for the same
+answer. The faces are built and tested. They are not yet on a person's path: dealing seven cards,
+the discard pile and the end of a hand come next, and until then the live exam runner shows the
+plain controls.
+
+**The look.** A pearl card with cut corners, in an edge that runs from water to leaf, with a gold
+hairline inside. At the top is a small low-poly landscape in large pixels, with its own light in the
+sky. The colours belong to the block, so the cards of one block look like a suit. The shape of the
+land belongs to the question. The picture says nothing about the answer.
+
+**The faces.**
+
+| Face | What it looks like | How it is answered |
+|---|---|---|
+| Two halves | The statement, and below it two torn halves, one option on each | Swipe toward a half. The sides are mixed by session and question, and stay the same for that question |
+| Pole | A line with two marks each way, and the four labels under it, weaker and stronger on each side | Swipe left for less or disagree, right for more or agree. Drag further for the stronger label |
+| Pole with a crown | The same, with the midpoint's label in a crown at the top | The same, and swipe up for the midpoint |
+| Turning | The statement and "Is this true of you now?" The card turns over: the same land at dawn, and "And when you were younger than 16?" | Two swipes. Together they give one of the four RAADS-R answers. "Turn back" returns to the first side |
+| Dial | An arc of numbered points with a needle and the end labels | Tap a point, or slide along the arc |
+| Ladder | One rung for each option between two posts | Tap a rung |
+| Seal | A wax seal with the letter already held | Swipe right to keep it, left to choose again |
+| Instruction | The block's emblem, its title, instructions and time frame | Tap "Begin" |
+
+A question with a second part ("Was this true of you before you were 16?") turns over and asks it on
+the back.
+
+**The swipe.** A gold label at the top of the screen names the answer the card is at. The label shown
+when the finger lifts is the answer saved. Speed does not count. If the finger lifts before the first
+mark, the card springs back and nothing is saved. A swipe that starts within 24 px of a screen edge
+is left to the phone. The swipe is always an answer and never moves between questions.
+
+**Without a swipe.** Every label on a card can be tapped. On a keyboard the arrow keys choose and
+Enter saves. With reduced motion the cards do not spin or fly away.
+
+**The face table.** `FACES` at the top of `ui/prototype/js/live/cards.js` has one row for each response
+format. To change what a format shows, change the word after `face` in its row. The words are `halves`,
+`pole`, `turning`, `dial`, `ladder`, `seal` and `plain`. `ladder` works for any scale with options,
+and `plain` works for everything.
+
+| Response format | Where it is used | Face |
+|---|---|---|
+| `pasq_ab` | PASQ, PASQ Basic | two halves |
+| `qcae4`, `paibor4` | QCAE, perspective taking under arousal, PAI-BOR | pole |
+| `agree5`, `freq5`, `freq5_2y`, `stage5` | borderline and PAS blocks, type modes, anima and animus stages | pole with a crown |
+| `raadsr4` | RAADS-R | turning |
+| `polarity7`, `aacs11` | TMF, AACS | dial |
+| `agree9`, `freq9`, `soir_count9`, `soir_count5` | SOI-R | ladder |
+| the primitive letters, when PASQ has already given them | PASQ Basic | seal |
+| everything typed, and the "About you" choices | cover pages, Wechsler scores, routing | plain |
+
+**What is recorded.** With each answer the card reports the time spent on it and how many times the
+person turned round before letting go. The hand will store both.
 
 ### 4.6 Soul (`#/soul`)
 
