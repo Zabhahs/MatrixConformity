@@ -446,3 +446,11 @@ After the report that the build obeys the routes its councils ruled, but that th
 sphere by sphere, nothing is filtered at each sphere, and the side pillars carry nothing downward:
 
 > keter needs to be altered then. workshop a truly occult flow of the data we collect through the sefira and access resources as needed.
+
+## 2026-12-27 (thirty-seventh statement)
+
+While the fifth tree council sat on the flow of data through the sefirot:
+
+> what are useful transformations to apply at each sphere to help generate the final profile at the end? there must be ways these dimensions of data interplay at each interaction point and continue traveling downstream.
+>
+> do your research given our occult background and write up a determination.
