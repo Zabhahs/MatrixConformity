@@ -498,9 +498,7 @@ leaf orb with a reflection, "saved as a new observation", links to the soul and 
 #### 4.5.1 The cards
 
 A question can be shown as a tarot card or as a plain list. Both save the same value for the same
-answer. The faces are built and tested. They are not yet on a person's path: dealing seven cards,
-the discard pile and the end of a hand come next, and until then the live exam runner shows the
-plain controls.
+answer. A person meets the cards in the hand (4.5.2).
 
 **The look.** A pearl card with cut corners, in an edge that runs from water to leaf, with a gold
 hairline inside. At the top is a small low-poly landscape in large pixels, with its own light in the
@@ -548,7 +546,54 @@ and `plain` works for everything.
 | everything typed, and the "About you" choices | cover pages, Wechsler scores, routing | plain |
 
 **What is recorded.** With each answer the card reports the time spent on it and how many times the
-person turned round before letting go. The hand will store both.
+person turned round before letting go. The hand sends both with the answer.
+
+#### 4.5.2 The hand (`#/hand`)
+
+A hand is seven questions, one at a time, on a round glass table. "Cards" in the navigation opens it.
+The first visit begins the course. The server deals the hand and decides which cards are in it.
+
+**On the table.**
+
+| Thing | Where | What it does |
+|---|---|---|
+| The card | in the middle | Its swipe or tap is the answer. The next card is dealt when it has gone |
+| The discard pile, "Back" | on the left | Opens the card before, with its answer lit |
+| The deck, "Forward" | on the right | Goes on to the next card. It glows when it can be used. It never passes a card that is still open |
+| "Set aside" | under the card | Nothing is sent. The card comes back in a later hand |
+| "Skip" | under the card | The question is left without an answer |
+| The cross | top right | Leaves the table. The hand waits where it was |
+
+The table says "Card 3 of 7", the pile grows and the deck shrinks. On a phone the top bar and the tab
+bar are hidden while a hand is played, so the card has the room.
+
+**Back on the phone.** The phone's own back gesture goes one card back, as the pile does. This also
+holds when a hand is opened again in the middle.
+
+**Changing an answer.** A card reopened from the pile can be answered again. The new answer is sent,
+and the card stays until "Forward" is tapped.
+
+**Without a connection.** Every answer is kept on the device first and sent when it can be. The hand
+goes on without waiting. The hand closes once all its answers have reached the server.
+
+**The end of a hand.** The seven cards are laid in an arc. A card that was set aside or skipped lies
+face down. Under them, in words: how many cards were answered, the soul's stage before and after,
+the stations the cards fed, each group that closed with its reading, and any instrument now complete.
+Only what the server sends is drawn. "See the soul" opens the soul with what changed. "Another hand"
+is there while the day has one left. No score is shown.
+
+**Settings**, on the Profile screen under "Your cards". Questions can be shown as they are dealt, as
+cards, or as a plain list of answers. The keyboard shortcuts can be turned off: B back, F forward,
+S set aside, and 1 to 9 in a plain list.
+
+**The whole-instrument runner** is no longer on a person's path. `#/exams` and `#/run` lead to the
+hand. The runner stays for testing: with owner access or the development login, "Exams (testing)" is
+in the side navigation and on the Profile screen. With any other sign-in, add `?runner=1` to the
+address, as in `live.html?runner=1#/exams`.
+
+**Where it attaches.** `Hand.open` in `ui/prototype/js/live/hand.js` goes to today's hand from any
+screen. `Hand.loopEnd` in the same file is called once when a hand has closed. The journal moment and
+the Homunculus will start there.
 
 ### 4.6 Soul (`#/soul`)
 

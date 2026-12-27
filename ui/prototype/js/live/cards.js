@@ -378,5 +378,5 @@ window.Cards = (function () {
     return { focus: function () { container.querySelector(".tc-text").focus({ preventScroll: true }); } };
   }
 
-  return { mount: mount, mountPlain: mountPlain, mountInstruction: mountInstruction, faceOf: function (q) { var r = rowOf(q); return { format: r.format, face: r.face }; }, FACES: FACES };
+  return { mount: mount, mountPlain: mountPlain, mountInstruction: mountInstruction, faceOf: function (q) { var r = rowOf(q); return { format: r.format, face: r.face }; }, FACES: FACES, paintLand: paintLand, paintSigil: paintSigil };
 })();

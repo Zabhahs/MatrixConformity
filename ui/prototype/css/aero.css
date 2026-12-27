@@ -975,4 +975,67 @@ body.sheet-open { overflow: hidden; }
 :root[data-motion="reduced"] .tc { --spin: 0; } :root[data-motion="reduced"] .tc.gone.gone { transform: none; } :root[data-motion="reduced"] .tc[data-turned] { animation-name: tc-fade; animation-duration: 200ms !important; }
 @keyframes tc-fade { from { opacity: 0; } }
 @media (forced-colors: active) { .tc-page, .tc button { border: 1px solid CanvasText; } .tc button[aria-checked="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+/* ---- the hand on its table (js/live/hand.js): the card, the discard pile, the deck, the spread at the end ---- */
+.hand { position: relative; max-width: 760px; margin: 0 auto; }
+body.hand-play .hand { display: grid; grid-template-columns: 1fr minmax(0, 372px) 1fr; grid-template-areas: "back card deck" ". mid ."; column-gap: 20px; align-items: end; }
+body.hand-play .main { overflow-x: clip; }
+.hand-card { grid-area: card; min-width: 0; }
+.hand-mid { grid-area: mid; }
+.hand-pile.back { grid-area: back; justify-self: end; } .hand-pile.deck { grid-area: deck; justify-self: start; }
+.hand-top { grid-area: 1 / 1 / 3 / 4; align-self: end; height: 236px; margin: 0 -8px -16px; border-radius: 50% / 60% 60% 40% 40%; background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(180,243,238,.55) 34%, rgba(124,207,70,.30) 100%); border: 1px solid var(--glass-border); box-shadow: var(--shadow-2), var(--inset-hi), 0 0 0 1px var(--glass-edge); }
+:root[data-theme="dark"] .hand-top { background: linear-gradient(180deg, rgba(120,210,235,.35), rgba(8,60,80,.55) 40%, rgba(20,80,40,.45)); }
+.hand-card, .hand-pile, .hand-mid, .hand-leave { position: relative; z-index: 1; }
+.hand-leave { position: absolute; z-index: 3; right: 0; top: 4px; display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%; color: var(--ink-2); }
+.hand-leave svg { width: 20px; height: 20px; }
+.hand-pile { display: grid; justify-items: center; gap: 8px; min-width: 64px; margin-bottom: 26px; padding: 6px 4px; font: 600 .875rem/1 var(--font); color: var(--ink); background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+.hand-pile:disabled { cursor: default; color: var(--ink-3); } .hand-pile.back:disabled { visibility: hidden; } .hand-pile:disabled .pile { opacity: .6; }
+.pile { position: relative; display: block; width: 78px; height: 112px; }
+.pile i, .hand-spread li { --cut: 7px; background: linear-gradient(160deg, #fff 0, var(--sky-400) 12%, var(--sky-700) 45%, var(--aqua-600) 62%, var(--leaf-500) 92%); clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.pile i { position: absolute; inset: 0; transform: translate(calc(var(--i) * 3px), calc(var(--i) * -3px)); }
+.back .pile i { transform: translate(calc(var(--i) * -3px), calc(var(--i) * -2px)) rotate(calc(-4deg + var(--i) * 5deg)); }
+.deck:not(:disabled) .pile { filter: drop-shadow(0 0 8px var(--sun-400)); }
+/* the back of a card: a cut star in a gold line */
+.pile i::before, .hand-spread .down::before { content: ""; position: absolute; inset: 4px; background: #075b88 repeating-conic-gradient(from 22.5deg, #0a6f9c 0 45deg, #075b88 0 90deg); box-shadow: inset 0 0 0 2px #c8922a; }
+.pile i::after, .hand-spread .down::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; aspect-ratio: 1; transform: translateY(-50%); background: conic-gradient(#ffe27a 12.5%, #c8922a 0 25%, #ffe27a 0 37.5%, #c8922a 0 50%, #ffe27a 0 62.5%, #c8922a 0 75%, #ffe27a 0 87.5%, #c8922a 0); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.pile .face::before, .pile .face::after { display: none; }
+.pile canvas { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: cover; image-rendering: pixelated; }
+.hand-mid { display: grid; justify-items: center; padding: 0 0 12px; text-align: center; }
+.hand-count { margin: 0; font: 600 1rem/1.3 var(--font); }
+.hand-acts { display: flex; gap: 4px; min-height: var(--tap); }
+.hand-acts button { min-height: var(--tap); padding: 0 10px; font: 600 .9375rem/1 var(--font); color: var(--accent-strong); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; white-space: nowrap; background: none; border: 0; cursor: pointer; }
+.hand-sync { margin: 0; font: var(--t-small); color: var(--warn); } .hand-sync:empty { display: none; }
+.hand-pile:focus-visible, .hand-acts button:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
+.hand-card .from-deck { animation: deal-on 260ms var(--ease-glide); } .hand-card .from-pile { animation: deal-back 260ms var(--ease-glide); }
+@keyframes deal-on { from { transform: translate(60px, 60px) rotate(5deg); opacity: 0; } }
+@keyframes deal-back { from { transform: translate(-60px, 60px) rotate(-5deg); opacity: 0; } }
+.hand-card .laid { transition: transform 200ms var(--ease-glide), opacity 200ms; transform: translateY(60px) scale(.9); opacity: 0; }
+.hand-card.skipped::after { content: "Skipped"; position: absolute; left: 50%; top: 14px; transform: translateX(-50%); font: 600 1rem/1.3 var(--font); color: var(--ink-2); }
+.hand-card .tp { margin-top: 52px; margin-bottom: 20px; }
+.hand-play .hand-card .tc-said { max-width: calc(100% - 128px); }
+/* the end: the hand laid out in an arc */
+.hand-title { margin: 8px 0 0; text-align: center; }
+.hand-say, .hand-end { max-width: 560px; margin: 0 auto; }
+.hand-say { margin-top: 20px; }
+.hand-spread { position: relative; height: 176px; max-width: 520px; margin: 14px auto 0; padding: 0; list-style: none; }
+.hand-spread li { position: absolute; left: calc(50% - 37px + var(--x) * (50% - 46px)); top: calc(10px + var(--x) * var(--x) * 26px); width: 74px; height: 116px; transform: rotate(calc(var(--x) * 13deg)); animation: lay 420ms var(--ease-glide) calc(var(--i) * 70ms) backwards; }
+@keyframes lay { from { transform: translateY(90px); opacity: 0; } }
+.hand-spread canvas { position: absolute; left: 4px; top: 4px; width: 66px; height: 108px; object-fit: cover; image-rendering: pixelated; }
+.hand-spread canvas + canvas { left: 13px; top: 34px; width: 48px; height: 48px; }
+.hand-tally { font: 600 1rem/1.4 var(--font); }
+.hand-stage { font-size: 1.125rem; } .hand-read { margin: 16px 0; padding-top: 14px; border-top: 1px solid var(--line); } .hand-read h2 { margin-bottom: 4px; } .hand-read p { margin: 0 0 4px; }
+.hand-band { font: 600 1rem/1.4 var(--font); color: var(--accent-strong); }
+.hand-after { margin-top: 18px; } #handMsg { margin: 12px 0 0; } #handMsg:empty { display: none; }
+.hand-settings { margin-top: 16px; }
+/* a phone while a hand is played: the bars give their room to the table */
+@media (max-width: 699px), (max-height: 500px) {
+  body.hand-play .topbar, body.hand-play .has-tabbar .tabbar { display: none; }
+  body.hand-play .app.has-tabbar { grid-template-columns: minmax(0, 1fr); }
+  body.hand-play .has-tabbar .main { padding-top: var(--sa-t); padding-bottom: 0; }
+  body.hand-play .hand { min-height: calc(100dvh - var(--sa-t)); grid-template-columns: 76px minmax(0, 1fr) 76px; grid-template-rows: 1fr auto; grid-template-areas: "card card card" "back mid deck"; column-gap: 0; }
+  .hand-card { align-self: start; } .hand-card .tc-stage { padding-bottom: 8px; }
+  .hand-top { grid-area: 2 / 1 / 3 / 4; align-self: stretch; height: auto; margin: 0 -12px; border-radius: 50% 50% 0 0 / 22px 22px 0 0; border-bottom: 0; }
+  .hand-pile { justify-self: center !important; margin-bottom: max(8px, var(--sa-b)); } .pile { width: 40px; height: 52px; }
+  .hand-mid { align-self: center; padding: 8px 0 max(4px, var(--sa-b)); }
+}
+@media (forced-colors: active) { .pile i, .hand-spread li { border: 1px solid CanvasText; } }
 /* ==== end of the card hand ======================================================================================== */
