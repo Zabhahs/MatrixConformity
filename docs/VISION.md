@@ -428,3 +428,14 @@ Then:
 After the PRD and the workflow chart were brought up to date:
 
 > do an alternate workflow showing the sefirot data flow in the tree of life format integrated with the rest of the workflow
+
+## 2026-12-27 (thirty-fifth statement)
+
+On seeing the workflow drawn as the Tree of Life:
+
+> I noticed the data is not traveling along diagonal lines nor vertically sphere to sphere all the way down. is this not out of compliance for the filtering of the light of god? how can we expect divine results with a system out of step?
+> resume
+
+And, a moment later:
+
+> &resume subagent sections
