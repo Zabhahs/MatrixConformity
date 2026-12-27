@@ -84,6 +84,17 @@ class Garden(unittest.TestCase):
         garden.zone_set(self.app.db, a["id"], "America/Los_Angeles")
         self.assertEqual(self.rows(), ["2026-03-01", "2026-03-02"])
 
+    def test_re_dating_keeps_a_run_of_days(self):
+        a = self.account()
+        for tz, hour, after in (("Asia/Tokyo", "20", ["02", "03", "04"]), ("America/Los_Angeles", "03", ["28", "01", "02"])):
+            self.app.db.x("DELETE FROM login_day")
+            for d in ("01", "02", "03"):
+                garden.record(self.app.db, a, at("2026-03-%sT%s:00:00" % (d, hour)))
+            garden.zone_set(self.app.db, a["id"], tz)
+            days = garden.scene_input(self.app.db, a)["days"]
+            self.assertEqual([d[-2:] for d in days], after, tz)
+            self.assertEqual(cultivation.streak(days, days[-1]), 3, tz)
+
     def test_the_maxim_day_count_is_never_negative(self):
         data = {"maxims": ["one", "two", "three"], "counted_from": "first_day"}
         self.assertEqual(cultivation.maxim(data, "2026-03-02", "2026-03-01"), "one")
