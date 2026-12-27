@@ -502,10 +502,26 @@ answer. The faces are built and tested. They are not yet on a person's path: dea
 the discard pile and the end of a hand come next, and until then the live exam runner shows the
 plain controls.
 
-**The look.** A pearl card with cut corners, in an edge that runs from water to leaf, with a gold
-hairline inside. At the top is a small low-poly landscape in large pixels, with its own light in the
-sky. The colours belong to the block, so the cards of one block look like a suit. The shape of the
-land belongs to the question. The picture says nothing about the answer.
+**The look.** A tall card with cut corners and a gold hairline inside, close to the shape of a tarot
+card. In the light theme it is pearl with dark words. In the dark theme it is deep blue with light
+words, and the picture is dimmed. On the top edge is a gold plaque with a roman numeral, I to VII:
+the card's place in the hand. A card outside a hand has no numeral. On the bottom edge is a small
+eight-sided emblem.
+
+**The suits.** Each block of questions is a suit. It has its own colours and its own figure: a shell,
+a leaf, a moth, a beetle, a bell, a drop, a lantern, a key, a bridge, a boat, a kite, a crystal, an
+acorn, a tree, a fish, a feather, a tulip or a mushroom. The figures were drawn for this project from
+flat facets in large pixels. The figure stands in front of the light in the picture at the top, and
+again in the emblem. The card's edge takes the suit's colours. The shape of the land belongs to the
+question. The picture says nothing about the answer.
+
+The 18 blocks shown as cards have 18 suits, and a test checks that no two are alike. The suits
+are the table "SUITS in ui/prototype/js/live/cards.js", one row for each block. A new block borrows a
+suit until it gets its own row.
+
+Where a card is short of room, the picture shrinks to a strip without the figure. This happens on the
+ladder and on short phones. A card with a crown drops the picture on a short phone. The emblem always
+stays.
 
 **The faces.**
 
@@ -514,11 +530,11 @@ land belongs to the question. The picture says nothing about the answer.
 | Two halves | The statement, and below it two torn halves, one option on each | Swipe toward a half. The sides are mixed by session and question, and stay the same for that question |
 | Pole | A line with two marks each way, and the four labels under it, weaker and stronger on each side | Swipe left for less or disagree, right for more or agree. Drag further for the stronger label |
 | Pole with a crown | The same, with the midpoint's label in a crown at the top | The same, and swipe up for the midpoint |
-| Turning | The statement and "Is this true of you now?" The card turns over: the same land at dawn, and "And when you were younger than 16?" | Two swipes. Together they give one of the four RAADS-R answers. "Turn back" returns to the first side |
-| Dial | An arc of numbered points with a needle and the end labels | Tap a point, or slide along the arc |
+| Turning | The statement and "Is this true of you now?" The card turns over: the picture is now at dawn, and "And when you were younger than 16?" | Two swipes. Together they give one of the four RAADS-R answers. "Turn back" returns to the first side |
+| Dial | An arc of numbered points with a needle and the end labels. The middle point's label stands above the arc | Tap a point, or slide along the arc |
 | Ladder | One rung for each option between two posts | Tap a rung |
 | Seal | A wax seal with the letter already held | Swipe right to keep it, left to choose again |
-| Instruction | The block's emblem, its title, instructions and time frame | Tap "Begin" |
+| Instruction | The block's figure in a large cut star, its title, instructions and time frame | Tap "Begin" |
 
 A question with a second part ("Was this true of you before you were 16?") turns over and asks it on
 the back.
@@ -528,8 +544,13 @@ when the finger lifts is the answer saved. Speed does not count. If the finger l
 mark, the card springs back and nothing is saved. A swipe that starts within 24 px of a screen edge
 is left to the phone. The swipe is always an answer and never moves between questions.
 
+**A card taller than the screen.** This happens on a phone held sideways, or with very large text. A
+finger moving up or down then scrolls the page and saves nothing. The crown is tapped. Swiping up for
+the midpoint works only while every choice on the card is in view. The dial is the exception: a finger
+on its arc always moves the needle, so the page is scrolled from another part of the card.
+
 **Without a swipe.** Every label on a card can be tapped. On a keyboard the arrow keys choose and
-Enter saves. With reduced motion the cards do not spin or fly away.
+Enter saves. A screen reader meets the question first and then the choices. With reduced motion the cards do not spin or fly away.
 
 **The face table.** `FACES` at the top of `ui/prototype/js/live/cards.js` has one row for each response
 format. To change what a format shows, change the word after `face` in its row. The words are `halves`,
@@ -546,6 +567,10 @@ and `plain` works for everything.
 | `agree9`, `freq9`, `soir_count9`, `soir_count5` | SOI-R | ladder |
 | the primitive letters, when PASQ has already given them | PASQ Basic | seal |
 | everything typed, and the "About you" choices | cover pages, Wechsler scores, routing | plain |
+
+**The number keys in the live runner.** On a numbered scale a digit key picks the point that shows that
+number, 0 included. There is no single key for 10: use the arrow keys or a click. On a list of words
+the key is the small number beside the option.
 
 **What is recorded.** With each answer the card reports the time spent on it and how many times the
 person turned round before letting go. The hand will store both.

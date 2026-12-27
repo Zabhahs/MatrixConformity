@@ -1,8 +1,9 @@
 /* The card faces and the plain controls (ui/prototype/js/live/cards.js, controls.js) in headless Chromium, by touch.
 
    node cards.js <base_url> <questions.json>
-   questions.json: [{format, question}], one real question per response format in the shape Runner.present returns
-   (server/tests/test_cards_browser.py writes it). Each check prints one JSON line {check, ok, detail}.
+   questions.json: {formats: [{format, question}], blocks: [question]}, one real question per response format and one
+   per block, in the shape Runner.present returns (server/tests/test_cards_browser.py writes it).
+   Each check prints one JSON line {check, ok, detail}. The checks run side by side, each on its own page.
    MC_SHOTS=<dir> saves a screenshot of each face. */
 "use strict";
 const fs = require("fs");
@@ -10,7 +11,8 @@ const path = require("path");
 const { chromium } = require("playwright");
 
 const BASE = process.argv[2].replace(/\/$/, "");
-const QUESTIONS = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
+const { formats: QUESTIONS, blocks: BLOCKS } = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
+QUESTIONS.forEach((x, i) => { x.question.position = i % 7 + 1; });  // a hand numbers its cards 1 to 7
 const SHOTS = process.env.MC_SHOTS || "";
 const phone = (width, height, more) => Object.assign({ viewport: { width, height }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, more);
 const errors = [];
@@ -112,9 +114,11 @@ async function onPlain(page, q, n, partB) {
 
 (async () => {
   const browser = await chromium.launch();
-  const page = await open(browser, phone(360, 740));
-  const faces = {};
-  for (const x of QUESTIONS) x.row = await page.evaluate((q) => window.Cards.faceOf(q), x.question), faces[x.format] = x.row.face;
+  const first = await open(browser, phone(360, 740));
+  const faces = {}, parts = [];
+  const broke = (e) => { failed++; console.error(e); };  // the other checks still report
+  const part = (fn, opts) => parts.push((async () => { const p = await open(browser, opts || phone(360, 740)); await fn(p); await p.context().close(); })().catch(broke));
+  for (const x of QUESTIONS) x.row = await first.evaluate((q) => window.Cards.faceOf(q), x.question), faces[x.format] = x.row.face;
   const carded = QUESTIONS.filter((x) => x.row.face !== "plain");
   const swiped = carded.filter((x) => ["halves", "pole", "turning", "seal"].includes(x.row.face));
 
@@ -122,8 +126,9 @@ async function onPlain(page, q, n, partB) {
   out("face_table", QUESTIONS.filter((x) => x.row.format !== (x.row.face === "plain" && !x.row.format ? null : x.format)).map((x) => [x.format, x.row]), faces);
 
   // (1) card and plain list save the same value, for every choice of every format, by touch and by keys
-  const same = [], keys = [], saved = [];
-  for (const { format, question: q, row } of carded) {
+  const same = [], keys = [], saved = [], queue = carded.slice();
+  const answers = async (page) => { for (let x; (x = queue.shift());) {
+    const { format, question: q, row } = x;
     for (let n = 0; n < q.response.options.length; n++) {
       for (const partB of q.part_b ? ["Yes", "No"] : [null]) {
         const plain = value(await onPlain(page, q, n, partB) || {});
@@ -136,10 +141,13 @@ async function onPlain(page, q, n, partB) {
         saved.push({ format, answer: plain.answer, before_16: plain.before_16 });
       }
     }
-  }
-  out("same_value", same, saved);
-  out("keyboard", keys, { answers: saved.length });
+  } };
+  parts.push(Promise.all([1, 2].map(async () => { const p = await open(browser, phone(360, 740)); await answers(p); await p.context().close(); })).then(() => {
+    out("same_value", same, saved);
+    out("keyboard", keys, { answers: saved.length });
+  }).catch(broke));
 
+  part(async (page) => {
   // formats that are typed or not dealt mount the plain control through the same call
   const typed = [];
   for (const { format, question: q } of QUESTIONS.filter((x) => x.row.face === "plain")) {
@@ -156,7 +164,13 @@ async function onPlain(page, q, n, partB) {
     }
   }
   out("plain_formats", typed);
+  });
 
+  const dial = carded.find((x) => x.row.face === "dial").question, pole = carded.find((x) => x.format === "agree5").question;
+  const ab = carded.find((x) => x.row.face === "halves").question;
+  const middle = async (page, i) => { const b = await page.locator('#host [data-i="' + i + '"]').boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+
+  part(async (page) => {
   // (2) letting go before the first mark saves nothing, however fast the finger was; the card comes back and still answers
   const early = [];
   for (const { format, question: q } of swiped) {
@@ -172,16 +186,18 @@ async function onPlain(page, q, n, partB) {
       if (left.n || left.dx !== "0px" || left.lit || !left.front) early.push({ format, dx, dy, left });
     }
   }
-  const dial = carded.find((x) => x.row.face === "dial").question;
   await mount(page, "mount", dial);
-  let a = await page.locator("#host .tc-arc").boundingBox();
+  const a = await page.locator("#host .tc-arc").boundingBox();
   await page.touch("touchStart", a.x + a.width / 2, a.y + a.height * 0.14); await page.touch("touchMove", a.x + a.width / 2, a.y + a.height * 0.86); await page.touch("touchEnd");
   if ((await got(page)).length) early.push("the dial saved after the finger left the arc");
   out("early_release", early);
+  });
 
+  part(async (page) => {
   // a slide along the dial saves the point under the finger; a change of mind is counted
   const ways = [];
   await mount(page, "mount", dial);
+  const a = await page.locator("#host .tc-arc").boundingBox();
   await page.touch("touchStart", a.x + a.width * 0.08, a.y + a.height * 0.8);
   for (let d = 180; d >= 60; d -= 15) await page.touch("touchMove", a.x + a.width * (0.5 + 0.42 * Math.cos(d * Math.PI / 180)), a.y + a.width * (0.5 - 0.42 * Math.sin(d * Math.PI / 180)));
   await page.waitForTimeout(80);
@@ -189,7 +205,6 @@ async function onPlain(page, q, n, partB) {
   await page.touch("touchEnd");
   let g = await got(page);
   if (g.length !== 1 || String(g[0].answer) !== lit) ways.push({ dial: g, lit });
-  const pole = carded.find((x) => x.format === "agree5").question;
   await mount(page, "mount", pole);
   await swipe(page, 60, 0); await swipe(page, 40, 0); await swipe(page, -70, 0);
   g = await got(page);
@@ -213,7 +228,7 @@ async function onPlain(page, q, n, partB) {
   g = await got(page);
   if (g.length !== 1 || g[0].answer !== "never" || g[0].changes !== 1) ways.push({ turned_back: g });
   // the sides of the halves are fixed by the session and the item
-  const ab = carded.find((x) => x.row.face === "halves").question, sides = {};
+  const sides = {};
   for (const seed of ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s1"]) {
     await mount(page, "mount", ab, { seed });
     const l = await page.textContent("#host .half.left span");
@@ -240,7 +255,9 @@ async function onPlain(page, q, n, partB) {
   }
   if (lost) ways.push({ taps_lost_after_a_swipe: lost });
   out("ways_of_answering", ways);
+  });
 
+  part(async (page) => {
   // (3) a swipe that starts within 24 px of a screen edge belongs to the system
   const edge = [];
   for (const { format, question: q } of swiped) for (const [x, dx] of [[20, 200], [341, -200]]) {
@@ -251,18 +268,159 @@ async function onPlain(page, q, n, partB) {
     if (!(await got(page)).length && !(await page.locator("#host .tc[data-turned]").count())) edge.push({ format, x, note: "a swipe from inside the margin was ignored too" });
   }
   out("edge_swipe", edge);
+  });
 
   // (4) with reduced motion the cards do not spin or fly, and still save
-  const calm = await open(browser, phone(360, 740, { reducedMotion: "reduce" })), still = [];
+  part(async (calm) => {
+  const still = [];
   await mount(calm, "mount", pole);
-  await swipeTo(calm, 3); await calm.waitForTimeout(60);
+  await swipeTo(calm, 3); await settle(calm);
   const end = await calm.evaluate(() => getComputedStyle(document.querySelector("#host .tc")).transform);
   if (end !== "none" || (await got(calm)).length !== 1) still.push({ end });
   out("reduced_motion", still);
+  }, phone(360, 740, { reducedMotion: "reduce" }));
+
+  // the instruction card takes the hand's shape (daily-loop-api.md 4.2), which has no response
+  part(async (page) => {
+    const bad = [];
+    for (const block_title of [null, "The block's own title"]) {
+      const text = await page.evaluate((c) => { window.begun = 0; window.Cards.mountInstruction(document.querySelector("#host"), c, () => window.begun++); return document.querySelector("#host").innerText; },
+        { kind: "instruction", exam: "soir", exam_title: "SOI-R", block: "main", block_title, instructions: "Please respond honestly to the following statements." });
+      await tap(page, "#host .tc-begin");
+      if (!text.includes(block_title || "SOI-R") || !text.includes("Please respond honestly") || await page.evaluate(() => window.begun) !== 1) bad.push(text);
+    }
+    out("contract_instruction", bad);
+  });
+
+  // every choice is readable, chosen or not, in both themes: 4.5 to 1 against every colour of its background
+  part(async (page) => {
+    const bad = [], least = {};
+    for (const theme of ["light", "dark"]) {
+      await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+      for (const { format, question: q, row } of carded) {
+        const marks = await (async () => { await mount(page, "mount", q); return page.locator("#host [data-i]").count(); })();
+        for (let i = 0; i < marks; i++) {
+          await page.evaluate((i) => document.querySelectorAll("#host [data-i]").forEach((b) => b.setAttribute("aria-checked", String(+b.dataset.i === i))), i);
+          const low = await page.evaluate(() => {
+            const lum = (c) => c.slice(0, 3).map((v) => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+            const colours = (s) => (s.match(/rgba?\([^)]+\)/g) || []).map((c) => c.match(/[\d.]+/g).map(Number)).filter((c) => c[3] !== 0);
+            return [].map.call(document.querySelectorAll("#host [data-i]"), (b) => {
+              const words = b.querySelector("span"), box = b.classList.contains("pip") ? words : b, s = getComputedStyle(box);
+              const back = colours(s.backgroundImage).concat(colours(s.backgroundColor)), ink = lum(colours(getComputedStyle(words).color)[0]);
+              return { choice: words.textContent, on: b.getAttribute("aria-checked"), side: b.className, ratio: back.length ? Math.min(...back.map((c) => { const l = lum(c); return (Math.max(l, ink) + .05) / (Math.min(l, ink) + .05); })) : 0 };
+            }).sort((a, b) => a.ratio - b.ratio)[0];
+          });
+          least[theme + " " + row.face] = Math.min(least[theme + " " + row.face] || 99, +low.ratio.toFixed(1));
+          if (low.ratio < 4.5) bad.push({ theme, format, low });
+        }
+      }
+    }
+    out("chosen_contrast", bad, least);
+  });
+
+  // a crowned card taller than the screen scrolls under the finger and saves nothing; where it fits, up is the midpoint
+  part(async (page) => {
+    const bad = [];
+    for (const [w, h, text] of [[568, 320, "100%"], [740, 360, "100%"], [360, 740, "200%"]]) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.evaluate((t) => { document.documentElement.style.fontSize = t; }, text);
+      for (const from of [".tc-text", ".tc-pole"]) {
+        await mount(page, "mount", pole);
+        const b = await page.locator("#host " + from).boundingBox(), x = w / 2, y = Math.min(b.y + b.height / 2, h - 20);
+        await page.touch("touchStart", x, y);
+        for (let i = 1; i <= 10; i++) { await page.touch("touchMove", x, y - i * 14); await page.waitForTimeout(16); }
+        await page.touch("touchEnd"); await settle(page);
+        const s = await page.evaluate(() => ({ y: Math.round(window.scrollY), n: window.got.length, lit: document.querySelector("#host .tc").classList.contains("lit"), tall: document.querySelector("#host .tc").offsetHeight }));
+        if (s.tall <= h - 60 || s.y < 60 || s.n || s.lit) bad.push({ w, h, from, s });
+      }
+      await tap(page, "#host .crown");
+      if ((await got(page)).map((g) => g.answer).join() !== "3") bad.push({ w, h, crown_tap: await got(page) });
+      await mount(page, "mount", pole); await swipe(page, 0.22 * await page.evaluate(() => document.querySelector("#host .tc").offsetWidth), 0);  // sideways still answers
+      if ((await got(page)).map((g) => g.answer).join() !== "4") bad.push({ w, h, sideways: await got(page) });
+    }
+    await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+    for (const [w, h] of [[360, 740], [360, 640], [320, 568]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const { format, question: q } of carded.filter((x) => x.row.face === "pole" && x.question.response.options.length === 5)) {
+        await mount(page, "mount", q); await swipe(page, 0, -100);
+        if ((await got(page)).map((g) => g.answer).join() !== String(q.response.options[2].value) || await page.evaluate(() => window.scrollY)) bad.push({ w, h, format, up: await got(page) });
+      }
+    }
+    out("tall_card", bad);
+  });
+
+  // a digit key picks the number a numbered scale shows, and the option whose hint it is on a list
+  part(async (page) => {
+    const bad = [];
+    const press = (format, key) => page.evaluate(([q, key]) => {
+      let v = null;
+      const c = window.Controls.render(document.querySelector("#host"), q, {}, { pick: (x) => { v = x; }, change: () => {}, enter: () => {} });
+      return [c.pickKey(key), v];
+    }, [QUESTIONS.find((x) => x.format === format).question, key]);
+    for (const [format, key, want] of [["aacs11", "5", 5], ["aacs11", "0", 0], ["polarity7", "3", 3], ["polarity7", "0", null], ["polarity7", "8", null], ["agree9", "3", 3], ["presentation7", "7", 7],
+      ["freq5_2y", "1", 0], ["freq5_2y", "5", 4], ["freq5_2y", "0", null], ["freq5_2y", "6", null], ["soir_count9", "1", 1]]) {
+      const r = await press(format, key);
+      if (r[1] !== want || r[0] !== (want != null)) bad.push({ format, key, want, r });
+    }
+    // and in the live runner, by the real keyboard, to the server
+    const call = async (method, path, body, token) => (await fetch(BASE + path, { method, headers: Object.assign({ "Content-Type": "application/json" }, token && { Authorization: "Bearer " + token }), body: body && JSON.stringify(body) })).json();
+    const me = await call("POST", "/api/auth/dev", { subject: "cards-keys" }), sid = (await call("POST", "/api/exam-sessions", { exams: ["aacs"] }, me.token)).session_id;
+    await page.evaluate(([t, a]) => { localStorage.setItem("mc-live-token", t); localStorage.setItem("mc-live-me", JSON.stringify(a)); }, [me.token, me.account]);
+    await page.goto(BASE + "/ui/prototype/live.html#/run/" + sid); await page.reload();
+    for (const [n, key] of [[1, "5"], [2, "0"]]) {
+      await page.waitForFunction((n) => (document.querySelector("#runCap") || {}).textContent?.includes("Question " + n + " of"), n, { timeout: 15000 });
+      await settle(page); await page.keyboard.press(key);
+    }
+    let stored;
+    for (let i = 0; i < 50; i++) {
+      stored = (await call("GET", "/api/exam-sessions/" + sid + "/script", null, me.token)).items.slice(0, 2).map((x) => x.state && x.state.answer);
+      if (stored[1] != null) break;
+      await page.waitForTimeout(100);
+    }
+    if (JSON.stringify(stored) !== "[5,0]") bad.push({ stored });
+    out("number_keys", bad);
+  }, { viewport: { width: 1280, height: 800 } });
+
+  // the question comes before its choices for a screen reader; no dead strip at the foot; the dial's words are clear of its needle
+  part(async (page) => {
+    const bad = [];
+    for (const { format, question: q } of carded) {
+      await mount(page, "mount", q);
+      const r = await page.evaluate(() => {
+        const box = (s) => document.querySelector("#host " + s).getBoundingClientRect(), p = document.querySelector("#host .tc-page"), em = document.querySelector("#host .tc-dial em");
+        const shown = [].filter.call(p.children, (e) => !e.matches(".sr-only")), order = [].map.call(p.querySelectorAll("h2, [data-i]"), (e) => e.tagName);
+        return { first: order[0], strip: Math.round(p.getBoundingClientRect().bottom - Math.max(...shown.map((e) => e.getBoundingClientRect().bottom))),
+          crownAbove: !document.querySelector("#host .crown") || box(".crown").bottom <= box("h2").top, wordsClear: !em || em.getBoundingClientRect().bottom <= box(".tc-arc").top,
+          number: (document.querySelector("#host .tc-no") || {}).textContent };
+      });
+      if (r.first !== "H2" || r.strip > 20 || !r.crownAbove || !r.wordsClear || r.number !== ["", "I", "II", "III", "IV", "V", "VI", "VII"][q.position]) bad.push({ format, r });
+    }
+    out("layout", bad);
+  });
+
+  // each block of the definitions has its own colours and its own emblem, the same every time
+  part(async (page) => {
+    const bad = [], suits = {};
+    for (const q of BLOCKS) {
+      const look = async () => { await mount(page, "mount", q); return page.evaluate(() => { const c = document.querySelector("#host .tc"); return c && { colours: ["top", "mid", "low", "land"].map((k) => c.style.getPropertyValue("--suit-" + k)), mark: c.querySelector(".tc-mark").toDataURL() }; }); };
+      const a = await look();
+      if (!a) continue;  // a typed block shows no card
+      if (JSON.stringify(a) !== JSON.stringify(await look())) bad.push(q.block + " changes");
+      suits[q.exam + "/" + q.block] = a;
+    }
+    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)), names = Object.keys(suits);
+    names.forEach((a, i) => names.slice(i + 1).forEach((b) => {
+      const far = suits[a].colours.reduce((s, c, k) => s + Math.hypot(...rgb(c).map((v, j) => v - rgb(suits[b].colours[k])[j])), 0) / 4;
+      if (far < 30) bad.push([a, b, "colours too near", far]);
+      if (suits[a].mark === suits[b].mark) bad.push([a, b, "one emblem"]);
+    }));
+    if (names.length < 18) bad.push("only " + names.length + " blocks have a card");
+    out("suits", bad, names);
+  });
 
   // (5) nothing scrolls sideways or is cut off, at rest and in a drag
   const wide = [];
-  for (const [w, h] of [[360, 740], [360, 640], [320, 568]]) {
+  parts.push(Promise.all([[360, 740], [360, 640], [320, 568]].map(async ([w, h]) => {
     const p = await open(browser, phone(w, h));
     const at = w + (h === 640 ? "x640" : "");
     const fits = async (what) => {
@@ -270,13 +428,13 @@ async function onPlain(page, q, n, partB) {
         const W = window.innerWidth, bad = [];
         if (W !== screen.width || document.documentElement.scrollWidth > W || document.body.scrollWidth > W) bad.push("page " + document.documentElement.scrollWidth + "/" + W);
         window.scrollTo(50, 0); if (window.scrollX) bad.push("scrolls to " + window.scrollX); window.scrollTo(0, 0);
-        document.querySelectorAll("#host .tc-page, #host .tc button, #host .tc h2, #host .tc p:not(.sr-only), #host .tc-ends span, #host .tc-arc em").forEach((e) => {
+        document.querySelectorAll("#host .tc-page, #host .tc button, #host .tc h2, #host .tc p:not(.sr-only), #host .tc-ends span, #host .tc-dial em").forEach((e) => {
           if (e.scrollWidth > e.clientWidth + 1 || (e.matches(".tc-page, button") && e.scrollHeight > e.clientHeight + 2)) bad.push("cut: " + (e.className || e.tagName) + " " + e.textContent.slice(0, 40));
           if (parseFloat(getComputedStyle(e).fontSize) < 14) bad.push("small text: " + e.className);
         });
         const said = document.querySelector("#host .tc-said:not(:empty)"), s = said && said.getBoundingClientRect();
         if (s && (s.left < 0 || s.right > W || s.top < document.querySelector(".topbar").getBoundingClientRect().bottom - 1)) bad.push("the label is off the screen");
-        // a card with a crown is swiped up, so it cannot also be scrolled: all of it is on the screen
+        // a card with a crown is swiped up only when all its choices are on the screen: on a phone held upright they are
         const crowned = document.querySelector("#host .has-crown .tc-pole");
         if (crowned && crowned.getBoundingClientRect().bottom > window.innerHeight) bad.push("a crowned card runs " + Math.round(crowned.getBoundingClientRect().bottom - window.innerHeight) + " px past the screen");
         const opts = [].map.call(document.querySelectorAll("#host .tc:not([data-face=dial]) .tc-opt"), (e) => e.getBoundingClientRect());
@@ -304,8 +462,8 @@ async function onPlain(page, q, n, partB) {
       if (await p.evaluate(() => window.begun) !== 1) wide.push({ at, what: format, r: "the instruction card did not begin" });
     }
     await p.context().close();
-  }
-  out("fits", wide);
+  })).then(() => out("fits", wide)).catch(broke));
+  await Promise.all(parts);
   out("no_page_errors", errors);
   await browser.close();
   process.exit(failed ? 1 : 0);

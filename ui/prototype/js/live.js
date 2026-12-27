@@ -971,7 +971,7 @@
     }
   });
 
-  // ---- keys in the runner: 1-9 choose (fine pointers only), Up / Down within the options, Left / Right and Enter move ----
+  // ---- keys in the runner: 0-9 choose (fine pointers only), Up / Down within the options, Left / Right and Enter move ----
   document.addEventListener("keydown", function (e) {
     if (lastRoute !== "run" || !R || (R.view !== "item" && R.view !== "review") || !$("#authSheet").hidden) return;
     var a = document.activeElement || {}, tag = a.tagName || "", inField = /INPUT|TEXTAREA|SELECT/.test(tag);
@@ -982,7 +982,7 @@
     if (e.key === "ArrowRight") { e.preventDefault(); if (R.view === "item") next(); return; }
     if (e.key === "Enter" && !/BUTTON|A/.test(tag)) { e.preventDefault(); R.view === "review" ? finish() : next(); return; }
     // the digit keys act only while focus is in the question (its heading or its options), never elsewhere on the page (2.1.4)
-    if (/^[1-9]$/.test(e.key) && finePointer() && R.view === "item" && ctl && a.closest && a.closest("#runCard") && ctl.pickNth(+e.key - 1)) e.preventDefault();
+    if (/^[0-9]$/.test(e.key) && finePointer() && R.view === "item" && ctl && a.closest && a.closest("#runCard") && ctl.pickKey(e.key)) e.preventDefault();
   });
 
   // the phone keyboard: where the browser does not resize the page for it (iOS), the sticky bar would sit under it;

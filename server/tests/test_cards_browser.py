@@ -20,13 +20,13 @@ from exams.sequence import administration
 
 SCRIPT = os.path.join(H.HERE, "browser", "cards.js")
 CHECKS = ("face_table", "same_value", "keyboard", "plain_formats", "early_release", "ways_of_answering", "edge_swipe",
-          "reduced_motion", "fits", "no_page_errors")
+          "reduced_motion", "contract_instruction", "chosen_contrast", "tall_card", "number_keys", "layout", "suits", "fits", "no_page_errors")
 
 
 def questions():
-    """[{format, question, row}]: the longest question of each response format the definitions use."""
+    """([{format, question, row}], [question]): the longest question of each response format, and one of each block."""
     runner = Runner(None, profile_values=lambda account_id: {"pas.ei.primitive": "I"})
-    best = {}
+    best, blocks = {}, {}
 
     def keep(name, q):
         shown = runner.present("a", {k: v for k, v in q.items() if k != "fills"})
@@ -38,11 +38,12 @@ def questions():
         formats = {i["id"]: i["response_format"] for i in load(exam)["items"]}
         for q in administration([exam])["sequence"]:
             if q["asked"] and q["respondent"] == "subject":
+                blocks.setdefault((exam, q["block"]), runner.present("a", {k: v for k, v in q.items() if k != "fills"}))
                 keep("prefill" if q.get("prefill") and q["item"] == "primd1" else formats[q["item"]], q)
     for q in administration(["qcae", "raadsr"], {"qcae19-raadsr6": "ask_once"})["sequence"]:
         if (q.get("merged") or {}).get("part_b"):
             best["part_b"] = {"format": "qcae4", "question": runner.present("a", q), "row": q, "size": 0}
-    return list(best.values())
+    return list(best.values()), list(blocks.values())
 
 
 @unittest.skipIf(NODE is None, WHY or "")
@@ -54,10 +55,10 @@ class CardsBrowser(unittest.TestCase):
         cls.app.quiet = True
         cls.srv = serve(cls.app, "127.0.0.1", 0)
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
-        cls.questions = questions()
+        cls.questions, blocks = questions()
         path = os.path.join(cls.tmp.name, "questions.json")
         with open(path, "w", encoding="utf-8") as f:
-            json.dump([{"format": x["format"], "question": x["question"]} for x in cls.questions], f)
+            json.dump({"formats": [{"format": x["format"], "question": x["question"]} for x in cls.questions], "blocks": blocks}, f)
         r = subprocess.run([NODE, SCRIPT, "http://127.0.0.1:%d" % cls.srv.server_address[1], path],
                            capture_output=True, text=True, timeout=900, cwd=H.HERE)
         cls.out, cls.err = r.stdout, r.stderr

@@ -45,48 +45,106 @@ window.Cards = (function () {
 
   var EDGE = 24;      // px from a screen edge where a swipe is the system's, not the card's
   var SLOP = 8;       // px a finger may wander and still be a tap
-  var esc = window.Controls.esc, uid = 0;
+  var NUMERALS = ["", "I", "II", "III", "IV", "V", "VI", "VII"];  // the card's position in the hand
+  var esc = window.Controls.esc, pointName = window.Controls.pointName, uid = 0;
 
   // ---- the art: a small land and its light, drawn at low resolution and enlarged without smoothing ----
-  // Seeded by the block (its colours, the suit) and the item (its shape); it says nothing about the answer.
+  // The block gives the colours and the figure (its suit), the item the shape of the land; it says nothing about the answer.
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); return (h ^ h >>> 13) >>> 0; }
   function dice(seed) { var a = hash(seed); return function () { a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var SUITS = [  // sky from top to horizon, light, ridges from far to near
-    [["#0f78b8", "#43b5ec", "#bae5fb"], "#fff3c4", ["#5fb7c9", "#3b8a1e", "#2d6a17"]],
-    [["#08696a", "#12b2ad", "#b4f3ee"], "#ffffff", ["#5aa6c4", "#0b78b2", "#0a405f"]],
-    [["#075b88", "#4aa9b8", "#ffe9ad"], "#ffc94a", ["#7fb08a", "#4d8a3a", "#2b5d2a"]],
-    [["#0a405f", "#1797d6", "#d4f5b4"], "#fff3c4", ["#36a49d", "#0b7875", "#0a4a55"]]
-  ];
-  var YOUNG = [["#5b4a86", "#d9798a", "#ffd9a0"], "#ffe27a", ["#a7688f", "#6b4a80", "#3a2f5c"]];  // the same land at first light
+  // One row for each block: sky at the top, sky, horizon, light, near land, and the block's figure in FIGURES.
+  var SUITS = {
+    "aacs/self":                   ["#08696a", "#12b2ad", "#b4f3ee", "#ffffff", "#0a405f", "shell"],
+    "anima_animus/polarity_self":  ["#0f78b8", "#43b5ec", "#bae5fb", "#fff3c4", "#2d6a17", "leaf"],
+    "anima_animus/anima_stage":    ["#7a3b78", "#d9798a", "#ffd9c9", "#fff0c0", "#5c2a58", "moth"],
+    "anima_animus/animus_stage":   ["#a4481c", "#f0953f", "#ffe6ae", "#fff7d8", "#6b2f14", "beetle"],
+    "borderline_pas/dcs":          ["#1c2a6b", "#4a64c4", "#c3d0fb", "#ffe9a8", "#141d4a", "bell"],
+    "borderline_pas/icd11bp":      ["#3d5266", "#7f9bb0", "#d5e3ea", "#ffffff", "#25384a", "drop"],
+    "borderline_pas/bollas":       ["#6a1636", "#b8476a", "#f7c6cf", "#ffe0a0", "#420e25", "lantern"],
+    "borderline_pas/pasqbs":       ["#6a6a12", "#b9b436", "#f3efb0", "#ffffff", "#3f4a10", "key"],
+    "borderline_pas/pasqc":        ["#0b6b3c", "#2fae6d", "#c2f3d3", "#fff3c4", "#0a4028", "bridge"],
+    "borderline_pas/ptarousal":    ["#c24a36", "#ff9b7c", "#ffe0cf", "#fff3c4", "#0b5a66", "boat"],
+    "paibor/paibor":               ["#4b2e91", "#8b6ee0", "#dccffb", "#fff3c4", "#2e1c5e", "kite"],
+    "pasq/pasq":                   ["#2a86a8", "#8fd3e6", "#eafaff", "#ffd36b", "#35527f", "crystal"],
+    "pasqb/primitive_poles":       ["#6b4a2f", "#b48a5e", "#f0dcc0", "#fff3c4", "#3d2615", "acorn"],
+    "pasqb/basic":                 ["#4d8f12", "#9ed63f", "#eaffc4", "#ffffff", "#1f5a3c", "tree"],
+    "qcae/qcae":                   ["#06304f", "#1d6f9c", "#8fd0dc", "#b4fff0", "#02182b", "fish"],
+    "raadsr/items":                ["#2f7f86", "#8cc4b5", "#f7e7bd", "#ffc94a", "#a2481f", "feather"],
+    "soir/soir":                   ["#a01d6b", "#e8589f", "#ffd0e6", "#ffe27a", "#3b1d5c", "tulip"],
+    "type_modes/type_modes":       ["#1f3d3a", "#3fa98a", "#c9ffdf", "#ffffff", "#3a2f6b", "mushroom"]
+  };
+  var DAWN = ["#5b4a86", "#d9798a", "#ffd9a0", "#ffe27a", "#3a2f5c"];  // the same land at first light
+  // The figures, cut from flat facets on a 24 x 24 grid: "tone:x,y x,y ..." (0 the paper, 1 dark, 2, 3 light).
+  var FIGURES = {
+    shell: "2:12,21 1,12 5,5|3:12,21 5,5 12,2|2:12,21 12,2 19,5|1:12,21 19,5 23,12|1:8,20 16,20 14,23 10,23",
+    leaf: "3:12,1 4,9 5,16 12,20|1:12,1 20,9 19,16 12,20|2:11,8 13,8 13,23 11,23",
+    moth: "3:11,9 1,3 4,13|2:11,9 4,13 11,15|2:13,9 23,3 20,13|1:13,9 20,13 13,15|2:11,14 5,16 8,22|1:13,14 19,16 16,22|1:11,6 13,6 13,19 12,21 11,19",
+    beetle: "1:5,12 1,9 1,11 5,14|1:5,16 1,19 2,21 6,18|1:19,12 23,9 23,11 19,14|1:19,16 23,19 22,21 18,18|2:12,8 5,11 5,18 12,23|1:12,8 19,11 19,18 12,23|3:12,8 5,11 8,5 16,5 19,11|1:9,5 10,2 14,2 15,5",
+    bell: "2:11,1 13,1 13,4 11,4|3:12,3 7,8 5,18 12,18|1:12,3 17,8 19,18 12,18|2:3,18 21,18 21,20 3,20|1:10,20 14,20 12,23",
+    drop: "3:12,1 5,12 5,17 12,14|1:12,1 19,12 19,17 12,14|2:5,17 9,22 15,22 19,17 12,14",
+    lantern: "1:9,4 11,1 13,1 15,4|1:8,4 16,4 18,8 6,8|3:7,8 12,8 12,19 7,19|2:12,8 17,8 17,19 12,19|0:12,10 15,14 12,17 9,14|1:5,19 19,19 17,22 7,22",
+    key: "3:12,1 6,5 6,9 12,13|1:12,1 18,5 18,9 12,13|0:12,4 9,7 12,10 15,7|2:11,12 13,12 13,23 11,23|1:13,15 18,15 18,17 13,17|1:13,19 17,19 17,21 13,21",
+    bridge: "2:1,8 12,4 12,9 1,12|1:12,4 23,8 23,12 12,9|3:1,12 6,11 6,21 1,21|1:18,11 23,12 23,21 18,21|3:6,11 12,9 8,13 6,17|1:18,11 12,9 16,13 18,17|2:0,21 24,21 24,23 0,23",
+    boat: "3:11,2 11,15 3,15|1:13,5 13,15 20,15|2:2,17 12,17 12,22 6,22|1:12,17 22,17 18,22 12,22",
+    kite: "3:12,1 5,8 12,8|1:12,1 19,8 12,8|1:5,8 12,8 12,18|2:19,8 12,8 12,18|2:12,18 15,20 12,23 9,21",
+    crystal: "3:9,2 6,7 8,22 12,22 12,6|2:9,2 14,3 18,8 12,6|1:12,6 18,8 17,22 12,22|2:3,12 1,15 4,22 8,22 6,14|3:20,11 23,15 21,22 17,22 18,14",
+    acorn: "2:11,1 13,2 13,5 11,5|3:5,10 12,10 12,23 6,17|2:19,10 12,10 12,23 18,17|1:3,10 7,5 17,5 21,10",
+    tree: "2:10,20 14,20 14,23 10,23|3:12,11 2,20 12,20|1:12,11 22,20 12,20|3:12,6 4,15 12,15|1:12,6 20,15 12,15|3:12,1 6,9 12,9|1:12,1 18,9 12,9",
+    fish: "2:16,12 23,6 21,12 23,18|3:1,12 8,6 15,8 17,12|1:1,12 8,18 15,16 17,12|0:5,9 7,9 7,11 5,11",
+    feather: "3:19,1 8,8 5,17 12,13|1:19,1 20,9 14,16 5,17 12,13|2:3,23 5,15 7,16 4,23",
+    tulip: "2:11,13 13,13 13,23 11,23|3:11,22 3,14 5,20|1:13,22 21,14 19,20|3:6,3 12,8 12,14 7,11|1:18,3 12,8 12,14 17,11|2:12,1 9,7 12,13 15,7",
+    mushroom: "2:9,12 15,12 16,22 8,22|3:12,2 4,6 2,12 12,12|1:12,2 20,6 22,12 12,12|0:7,6 10,5 10,8 7,9|0:15,6 17,7 16,9 14,8"
+  };
   function poly(g, fill, pts) { g.fillStyle = fill; g.beginPath(); pts.forEach(function (p) { g.lineTo(p[0], p[1]); }); g.closePath(); g.fill(); }
   function shade(hex, k) { return "rgb(" + [1, 3, 5].map(function (i) { return Math.min(255, Math.round(parseInt(hex.substr(i, 2), 16) * k)); }).join(",") + ")"; }
   function disc(g, x, y, r, n, fill, turn) { for (var i = 0; i < n; i++) { var a = turn + i / n * 6.2832, b = turn + (i + 1) / n * 6.2832; poly(g, shade(fill, i % 2 ? .93 : 1), [[x, y], [x + r * Math.cos(a), y + r * Math.sin(a)], [x + r * Math.cos(b), y + r * Math.sin(b)]]); } }
-  function suitOf(q) { return SUITS[hash(q.exam + "/" + q.block) % SUITS.length]; }
-  function paintLand(c, q, young) {
-    var g = c.getContext("2d"), W = c.width = 128, H = c.height = 48, d = dice(q.exam + "." + q.item), pal = young ? YOUNG : suitOf(q);
-    pal[0].forEach(function (col, i) { g.fillStyle = col; g.fillRect(0, i * 12, W, H); });
-    for (var y = 0; y < 36; y++) for (var x = y % 2; x < W; x += 2) if (y % 12 > 8 && y < 24) { g.fillStyle = pal[0][(y / 12 | 0) + 1]; g.fillRect(x, y, 1, 1); }  // ordered dither between the bands
-    var lx = 24 + d() * 80; disc(g, lx, 17, 13, 9, shade(pal[0][2], 1), 0); disc(g, lx, 17, 8, 7, pal[1], .4);
-    pal[2].forEach(function (col, k) {
-      var base = 27 + k * 6, amp = 13 - k * 3, px = -6, py = base - d() * amp;
+  function suitOf(q) {
+    var key = q.exam + "/" + q.block, all = Object.keys(SUITS);
+    return SUITS[key] || SUITS[all[hash(key) % all.length]];  // shortcut: a new block shares a suit until it has its own row
+  }
+  function mix(a, b, k) { return "#" + [1, 3, 5].map(function (i) { return Math.round(parseInt(a.substr(i, 2), 16) * (1 - k) + parseInt(b.substr(i, 2), 16) * k).toString(16).padStart(2, "0"); }).join(""); }
+  function colours(p) { return "--suit-top:" + p[0] + ";--suit-mid:" + p[1] + ";--suit-low:" + p[2] + ";--suit-land:" + p[4]; }
+  function figure(g, suit, x, y, size) {  // the block's figure, centred on x, y
+    var tones = [suit[2], suit[4], suit[0], mix(suit[0], suit[1], .75)];
+    FIGURES[suit[5]].split("|").forEach(function (f) {
+      poly(g, tones[f[0]], f.slice(2).split(" ").map(function (p) { p = p.split(","); return [x + (p[0] / 24 - .5) * size, y + (p[1] / 24 - .5) * size]; }));
+    });
+  }
+  function paintLand(c, q, young) {  // the block's figure before the light, in the question's land
+    var W = c.width = Math.round((c.clientWidth || 300) / 2.5), H = c.height = Math.round((c.clientHeight || 110) / 2.5);
+    var g = c.getContext("2d"), d = dice(q.exam + "." + q.item), suit = suitOf(q), pal = young ? DAWN : suit, band = Math.ceil(H / 4), tall = H >= 32, i, k;
+    for (i = 0; i < 3; i++) { g.fillStyle = pal[i]; g.fillRect(0, i * band, W, H); }
+    for (var y = 0; y < 2 * band; y++) for (var x = y % 2; x < W; x += 2) if (y % band > band * .7) { g.fillStyle = pal[(y / band | 0) + 1]; g.fillRect(x, y, 1, 1); }  // ordered dither between the bands
+    var lx = tall ? W / 2 : W * (.2 + d() * .6), ly = H * .44, r = H * .4;
+    if (tall) for (i = 0; i < 16; i++) poly(g, mix(pal[1], pal[2], i % 2 ? .3 : .75), [[lx, ly], [lx + r * 1.7 * Math.cos(i * .3927), ly + r * 1.7 * Math.sin(i * .3927)], [lx + r * Math.cos(i * .3927 + .3), ly + r * Math.sin(i * .3927 + .3)]]);
+    disc(g, lx, ly, r, 12, pal[2], 0); disc(g, lx, ly, r * .8, 10, mix(pal[3], pal[2], .25), .4);
+    for (k = 0; k < 3; k++) {
+      if (k === 2 && tall) figure(g, suit, lx, ly, H * .62);
+      var col = mix(pal[1], pal[4], .35 + k * .32), amp = H * (.26 - k * .07), base = H * (.72 + k * .12), px = -6, py = base - d() * amp;
       while (px < W) {
         var nx = px + 9 + d() * 13, ny = base - d() * amp;
         poly(g, shade(col, 1.12), [[px, H], [px, py], [nx, ny]]);
         poly(g, shade(col, .9), [[px, H], [nx, ny], [nx, H]]);
         px = nx; py = ny;
       }
-    });
+    }
   }
-  function paintSigil(c, q) {  // the block's emblem: a cut star, its points and cut set by the block
-    var g = c.getContext("2d"), S = c.width = c.height = 72, d = dice(q.exam + "/" + q.block), n = 5 + Math.floor(d() * 5), inner = 11 + d() * 8, pal = suitOf(q), m = S / 2;
+  function paintMark(c, q) {  // the small emblem on the card's lower edge
+    var g = c.getContext("2d"), S = c.width = c.height = 32, suit = suitOf(q);
+    disc(g, S / 2, S / 2, 16, 8, "#c8922a", .3927); disc(g, S / 2, S / 2, 14, 8, suit[2], .3927);
+    figure(g, suit, S / 2, S / 2, 20);
+  }
+  function paintSigil(c, q) {  // the block's emblem in full: its figure in a cut star, whose points and cut the block sets
+    var g = c.getContext("2d"), S = c.width = c.height = 72, d = dice(q.exam + "/" + q.block), n = 7 + Math.floor(d() * 6), inner = 19 + d() * 4, suit = suitOf(q), m = S / 2;
     function at(r, a) { return [m + r * Math.sin(a), m - r * Math.cos(a)]; }
-    disc(g, m, m, 35, 24, pal[0][2], 0); disc(g, m, m, 31, 24, pal[0][0], 0);
+    disc(g, m, m, 35, 24, suit[2], 0); disc(g, m, m, 33, 24, suit[0], 0);
     for (var i = 0; i < n; i++) {
       var a = i / n * 6.2832, h = 3.1416 / n;
-      poly(g, shade(pal[0][1], 1.15), [[m, m], at(28, a), at(inner, a + h)]);
-      poly(g, shade(pal[2][1], .85), [[m, m], at(28, a), at(inner, a - h)]);
-      poly(g, pal[1], [at(inner * .8, a), at(inner * .45, a + h), [m, m], at(inner * .45, a - h)]);
+      poly(g, suit[3], [[m, m], at(32, a), at(inner, a + h)]);
+      poly(g, suit[1], [[m, m], at(32, a), at(inner, a - h)]);
     }
+    disc(g, m, m, 19, 12, suit[2], 0);
+    figure(g, suit, m, m, 27);
   }
 
   // ---- the faces: each returns a step {text, art, choices, left, right, up, choose, html, ...} ----
@@ -127,11 +185,11 @@ window.Cards = (function () {
       for (var i = 0; i < half; i++) { st.left.push(half - 1 - i); st.right.push(n - half + i); }
       st.face = "pole"; st.cur = indexOfValue(o, k.current.answer);
       st.choose = function (i) { return k.answer(o[i].value); };
-      st.top = st.up == null ? "" : '<div class="tc-crown">' + radio("crown", st.up, '<svg viewBox="0 0 36 14" aria-hidden="true"><path d="M0 2l9 6 9-8 9 8 9-6-4 12H4z"/><path d="M18 0l9 8-9 6z" opacity=".5"/></svg><span>' + esc(name(o[st.up])) + "</span>") + "</div>";
+      var crown = st.up == null ? "" : '<div class="tc-crown">' + radio("crown", st.up, '<svg viewBox="0 0 36 14" aria-hidden="true"><path d="M0 2l9 6 9-8 9 8 9-6-4 12H4z"/><path d="M18 0l9 8-9 6z" opacity=".5"/></svg><span>' + esc(name(o[st.up])) + "</span>") + "</div>";
       st.html = function () {
         function col(ids, side) { return '<div class="tc-col ' + side + '">' + ids.map(function (c, m) { return radio("stone", c, arrows(m + 1, side) + "<span>" + esc(name(o[c])) + "</span>"); }).join("") + "</div>"; }
         function notch(m, sign) { return '<i style="left:' + (50 + sign * markAt(m, half) * 125) + '%"></i>'; }
-        return '<div class="tc-gauge" aria-hidden="true">' + st.left.map(function (c, m) { return notch(m, -1) + notch(m, 1); }).join("") + "<b></b></div>" +
+        return crown + '<div class="tc-gauge" aria-hidden="true">' + st.left.map(function (c, m) { return notch(m, -1) + notch(m, 1); }).join("") + "<b></b></div>" +
           '<div class="tc-pole">' + col(st.left, "left") + col(st.right, "right") + "</div>";
       };
       return st;
@@ -156,24 +214,24 @@ window.Cards = (function () {
       st.angle = function (i) { return Math.PI * (1 - i / (n - 1)); };
       st.choose = function (i) { return k.answer(o[i].value); };
       st.html = function () {
-        return '<div class="tc-dial"><div class="tc-arc' + (n > 7 ? " many" : "") + '" role="radiogroup">' +
+        return '<div class="tc-dial">' + (mid ? '<em aria-hidden="true">' + esc(mid) + "</em>" : "") + '<div class="tc-arc' + (n > 7 ? " many" : "") + '" role="radiogroup">' +
           '<svg viewBox="0 0 100 58" aria-hidden="true"><path class="ring" d="M8 50A42 42 0 0 1 92 50"/><path class="ring in" d="M17 50A33 33 0 0 1 83 50"/><path class="needle" d="M50 47l-28 3 28 3 5-3z"/><path class="needle dark" d="M50 50H22l28 3 5-3z"/></svg>' +
           o.map(function (x, i) {
             var a = st.angle(i);
-            return radio("pip", i, "<span>" + esc(x.value) + "</span>", x.value + (x.label ? ", " + x.label : " of " + o[n - 1].value))
+            return radio("pip", i, "<span>" + esc(x.value) + "</span>", pointName(x, o))
               .replace("<button", '<button style="left:' + (50 + 42 * Math.cos(a)).toFixed(2) + "%;top:" + ((50 - 42 * Math.sin(a)) / 58 * 100).toFixed(2) + '%"');
-          }).join("") + (mid ? '<em aria-hidden="true">' + esc(mid) + "</em>" : "") + "</div>" +
+          }).join("") + "</div>" +
           '<div class="tc-ends" aria-hidden="true"><span>' + esc(o[0].label) + "</span><span>" + esc(o[n - 1].label) + "</span></div></div>";
       };
       return st;
     },
     ladder: function (q, k) {
-      var o = q.response.options, bare = o.some(function (x) { return !x.label; }), end = o[o.length - 1].value;  // unlabelled points carry their number
-      if (q.response.allow_unknown && indexOfValue(o, "unknown") == null) o = o.concat({ value: "unknown", label: "I don't know" });
+      var o = q.response.options, bare = o.some(function (x) { return !x.label; });  // unlabelled points carry their number
+      o = o.concat(window.Controls.unknownOption(q.response) || []);
       return { face: "ladder", choices: o, cur: indexOfValue(o, k.current.answer), choose: function (i) { return k.answer(o[i].value); },
         html: function () {
           return '<div class="tc-ladder" role="radiogroup">' + o.map(function (x, i) {
-            return radio("rung", i, (bare && x.value !== "unknown" ? "<b>" + esc(x.value) + "</b>" : "") + "<span>" + esc(x.label) + "</span>", bare && x.value !== "unknown" ? x.value + (x.label ? ", " + x.label : " of " + end) : null);
+            return radio("rung", i, (bare && x.value !== "unknown" ? "<b>" + esc(x.value) + "</b>" : "") + "<span>" + esc(x.label) + "</span>", bare && x.value !== "unknown" ? pointName(x, q.response.options) : null);
           }).join("") + "</div>";
         } };
     },
@@ -227,7 +285,8 @@ window.Cards = (function () {
 
     function show(st, turned) {
       var id = "tc" + (++uid), swipe = !!st.left, when = timeLine(q.response), lit = null, start = null, dragged = false, n = st.choices.length;
-      stage.innerHTML = '<div class="tc-said" aria-hidden="true"></div><div class="tc" data-face="' + st.face + '"' + (turned ? " data-turned" : "") + (st.young ? " data-young" : "") + '><div class="tc-in"><div class="tc-page">' +
+      stage.innerHTML = '<div class="tc-said" aria-hidden="true"></div><div class="tc" data-face="' + st.face + '"' + (turned ? " data-turned" : "") + (st.young ? " data-young" : "") + ' style="' + colours(st.young ? DAWN : suitOf(q)) + '">' +
+        (NUMERALS[q.position] ? '<b class="tc-no" aria-hidden="true">' + NUMERALS[q.position] + "</b>" : "") + '<canvas class="tc-mark" aria-hidden="true"></canvas><div class="tc-in"><div class="tc-page">' +
         (st.top || "") + '<canvas class="tc-art" aria-hidden="true"></canvas>' +
         (when ? '<p class="tc-time">' + esc(when) + "</p>" : "") +
         '<h2 class="tc-text' + (q.text.length > 110 ? " long" : "") + '" id="' + id + '" tabindex="-1">' + esc(q.text) + (st.ask ? ' <span class="tc-ask">' + esc(st.ask) + "</span>" : "") + "</h2>" + st.html(st) +
@@ -237,8 +296,8 @@ window.Cards = (function () {
       var group = card.querySelector('[role="radiogroup"]') || card.querySelector(".tc-page");  // a pole's choices lie apart: the page groups them
       group.setAttribute("role", "radiogroup"); group.setAttribute("aria-labelledby", id); group.setAttribute("aria-describedby", id + "k");
       view = { heading: card.querySelector(".tc-text") };
-      paintLand(card.querySelector("canvas"), q, st.young);
       if (st.up != null) card.classList.add("has-crown");
+      paintMark(card.querySelector(".tc-mark"), q); paintLand(card.querySelector(".tc-art"), q, st.young);
       turns.fresh();
       light(st.cur);
 
@@ -268,7 +327,7 @@ window.Cards = (function () {
       // the mark a finger at (x, y) from its start is past: the whole rule of the swipe; speed plays no part
       function past(x, y) {
         var w = card.offsetWidth, side = x < 0 ? st.left : st.right, at = null;
-        if (st.up != null && -y > Math.abs(x)) return -y >= 0.2 * w ? st.up : null;
+        if (start.up && -y > Math.abs(x)) return -y >= 0.2 * w ? st.up : null;
         side.forEach(function (c, m) { if (Math.abs(x) >= markAt(m, side.length) * w) at = c; });
         return at;
       }
@@ -280,12 +339,19 @@ window.Cards = (function () {
       function follow(e) {
         if (arc) return move(pipAt(e));
         var x = e.clientX - start.x, y = e.clientY - start.y;
-        move(past(x, y)); shift(x, st.up != null ? Math.max(-24, Math.min(0, y / 3)) : 0);
+        move(past(x, y)); shift(x, start.up ? Math.max(-24, Math.min(0, y / 3)) : 0);
+      }
+      // a card with a crown is swiped up only while every choice is in view; when it is not, up and down scroll the page
+      function inView() {
+        return radios.every(function (b) {
+          var r = b.getBoundingClientRect(), x = r.left + r.width / 2;
+          return card.contains(document.elementFromPoint(x, r.top + 3)) && card.contains(document.elementFromPoint(x, r.bottom - 3));
+        });
       }
       card.addEventListener("pointerdown", function (e) {
         if (over || !e.isPrimary || e.button) return;
         dragged = false;
-        start = { x: e.clientX, y: e.clientY, id: e.pointerId, own: (swipe || (arc && arc.contains(e.target))) && e.clientX >= EDGE && e.clientX <= window.innerWidth - EDGE };
+        start = { x: e.clientX, y: e.clientY, id: e.pointerId, up: st.up != null && inView(), own: (swipe || (arc && arc.contains(e.target))) && e.clientX >= EDGE && e.clientX <= window.innerWidth - EDGE };
         if (arc && start.own) { dragged = true; card.setPointerCapture(e.pointerId); follow(e); }
       });
       card.addEventListener("pointermove", function (e) {
@@ -296,8 +362,14 @@ window.Cards = (function () {
         }
         if (dragged && start.own) follow(e);
       });
-      // the browser must not read the same finger as a fling: it would swallow the next tap
-      card.addEventListener("touchmove", function (e) { if (start && dragged && start.own && e.cancelable) e.preventDefault(); }, { passive: false });
+      // a swipe is the card's: the browser must not read the same finger as a fling, which would swallow the next tap.
+      // A finger that sets off up or down is the page's, and the browser ends the drag (pointercancel).
+      card.addEventListener("touchmove", function (e) {
+        if (!start || !dragged || !start.own || !e.cancelable) return;
+        var t = e.touches[0];
+        if (arc || start.up || Math.abs(t.clientX - start.x) > Math.abs(t.clientY - start.y)) start.ours = true;
+        if (start.ours) e.preventDefault();
+      }, { passive: false });
       card.addEventListener("pointerup", function (e) { end(e, true); });
       card.addEventListener("pointercancel", function (e) { end(e, false); });
       function end(e, let_go) {
@@ -368,8 +440,8 @@ window.Cards = (function () {
 
   // ==== the card that opens a block: its emblem, its instructions, its time frame ====
   function mountInstruction(container, q, onBegin) {
-    var id = "tc" + (++uid), say = q.instructions || "", tf = q.response.time_frame || "", when = !say ? timeLine(q.response) : say.indexOf(tf) < 0 ? tf : "";
-    container.innerHTML = '<div class="tc-stage"><div class="tc" data-face="instruction"><div class="tc-in"><div class="tc-page">' +
+    var id = "tc" + (++uid), say = q.instructions || "", r = q.response || {}, tf = r.time_frame || "", when = !say ? timeLine(r) : say.indexOf(tf) < 0 ? tf : "";
+    container.innerHTML = '<div class="tc-stage"><div class="tc" data-face="instruction" style="' + colours(suitOf(q)) + '"><div class="tc-in"><div class="tc-page">' +
       '<canvas class="tc-sigil" aria-hidden="true"></canvas><h2 class="tc-text" id="' + id + '" tabindex="-1">' + esc(q.block_title || q.exam_title) + "</h2>" +
       (say ? '<p class="tc-say">' + esc(say) + "</p>" : "") + (when ? '<p class="tc-time">' + esc(when) + "</p>" : "") +
       '<button type="button" class="tc-begin" aria-describedby="' + id + '">Begin</button></div></div></div></div>';

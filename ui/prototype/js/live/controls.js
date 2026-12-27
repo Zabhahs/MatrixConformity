@@ -1,6 +1,6 @@
 /* MatrixConformity, live mode: the controls of the plain list, one question and its answer formats
    (js/live.js draws the runner with them; js/live/cards.js mounts them as the plain form of a card).
-   Controls.render(root, item, current, on, opt) draws the item into root and returns {kind, read(), focusField(), hasField, pickNth(n)}.
+   Controls.render(root, item, current, on, opt) draws the item into root and returns {kind, read(), focusField(), hasField, pickKey(key)}.
    item: a question as the server's Runner.present returns it. current: {answer, before_16, draft}.
    on.pick(value, via) when an option is chosen; on.change() on any edit; on.enter() for Enter in a single-line field.
    opt.last: the last question; opt.ids: the ids of the page's question, caption and error elements.
@@ -40,17 +40,20 @@ window.Controls = (function () {
     return '<div class="scale-wrap"><div class="scale ' + size + '" style="--n:' + n + '" role="radiogroup" aria-labelledby="' + ids.q + '" aria-describedby="' + ids.cap + '" data-group="main">' +
       o.map(function (x) {
         var lab = x.label != null && x.label !== "" ? x.label : "";
-        // the number shown is the stored value: the AACS runs 0 to 10 and its instructions name the numbers
-        var name = lab ? x.value + ", " + lab : x.value + " of " + o[n - 1].value;
         return radio("opt pt", x.value, same(cur, x.value), '<span class="pt-n" aria-hidden="true">' + esc(x.value) + "</span>" +
-          (lab ? '<span class="pt-l" aria-hidden="true">' + esc(lab) + "</span>" : ""), name);
+          (lab ? '<span class="pt-l" aria-hidden="true">' + esc(lab) + "</span>" : ""), pointName(x, o));
       }).join("") + "</div>" +
       '<div class="scale-ends" aria-hidden="true"><span>' + esc(first || "") + "</span><span>" + esc(last || "") + "</span></div>" +
       (it.response.allow_unknown ? '<div class="options opt-list" role="radiogroup" aria-label="Or" data-group="main">' + unknownHtml(it, cur) + "</div>" : "") + "</div>";
   }
+  // the number shown and named is the stored value: the AACS runs 0 to 10 and its instructions name the numbers
+  function pointName(x, options) { return x.value + (x.label ? ", " + x.label : " of " + options[options.length - 1].value); }
+  function unknownOption(r) {  // the "I don't know" a question allows and its own options do not already hold, or null
+    return r.allow_unknown && !(r.options || []).some(function (x) { return x.value === "unknown"; }) ? { value: "unknown", label: "I don't know" } : null;
+  }
   function unknownHtml(it, cur) {
-    if (!it.response.allow_unknown || (it.response.options || []).some(function (x) { return x.value === "unknown"; })) return "";
-    return radio("opt opt-unknown", "unknown", cur === "unknown", "<span>I don't know</span>" + CHECK);
+    var x = unknownOption(it.response);
+    return x ? radio("opt opt-unknown", x.value, cur === x.value, "<span>" + esc(x.label) + "</span>" + CHECK) : "";
   }
   function partBText(pb) { return pb.text || pb.label || "Was this also true before you were 16?"; }
   function partBOptions(pb) {
@@ -147,9 +150,13 @@ window.Controls = (function () {
         if (it.part_b && b16 != null) out.before_16 = b16;
         return out;
       },
-      // the shortcut keys 1-9 pick the n-th option of the main group
-      pickNth: function (n) { var b = $$('[data-group="main"] [role="radio"]', root)[n]; if (b) { b.focus({ preventScroll: true }); choose(b, "key"); return true; } return false; }
+      // a digit key: on a numbered scale the point that shows that number, on a list the option with that key hint
+      pickKey: function (key) {
+        var b = $$('[data-group="main"] [role="radio"]', root).filter(function (x, i) { return kind === "scale" ? x.getAttribute("data-v") === key : String(i + 1) === key; })[0];
+        if (b) { b.focus({ preventScroll: true }); choose(b, "key"); }
+        return !!b;
+      }
     };
   }
-  return { render: render, kindOf: kindOf, partBText: partBText, partBOptions: partBOptions, esc: esc };
+  return { render: render, kindOf: kindOf, partBText: partBText, partBOptions: partBOptions, pointName: pointName, unknownOption: unknownOption, esc: esc };
 })();
