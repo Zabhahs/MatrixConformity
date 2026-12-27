@@ -54,7 +54,8 @@
       <a class="navlink" href="#/signin">Sign in</a>
       <a class="navlink" href="#/birth">About you</a>
       <div class="caption group">Measure</div>
-      <a class="navlink" href="#/exams">Exams</a>
+      <a class="navlink" href="#/hand">Cards</a>
+      <a class="navlink live-hidden" href="#/exams" data-runner>Exams (testing)</a>
       <div class="caption group">See</div>
       <a class="navlink" href="#/insights">Insights</a>
       <a class="navlink" href="#/writeup">Write-up</a>
@@ -66,7 +67,7 @@
 
   <nav class="tabbar glass" aria-label="Sections">
     <a class="tab" href="#/birth"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Birth</span></a>
-    <a class="tab" href="#/exams"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 9l1.6 1.6L13 7.7M8.5 15h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Exams</span></a>
+    <a class="tab" href="#/hand"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 5.2l8.2 1.5a1.6 1.6 0 0 1 1.3 1.9l-1.9 10a1.6 1.6 0 0 1-1.9 1.3l-6.4-1.2M4.6 5.6l6-1.5a1.5 1.5 0 0 1 1.8 1.1l2.4 10.2a1.5 1.5 0 0 1-1.1 1.8l-6 1.5a1.5 1.5 0 0 1-1.8-1.1L3.5 7.4a1.5 1.5 0 0 1 1.1-1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Cards</span></a>
     <a class="tab" href="#/insights"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Insights</span></a>
     <a class="tab" href="#/soul"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3.5h4M10.5 3.5v5.2L5.6 17a2.4 2.4 0 0 0 2.1 3.5h8.6a2.4 2.4 0 0 0 2.1-3.5l-4.9-8.3V3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14.5h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Soul</span></a>
     <a class="tab" href="#/profile"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Profile</span></a>
@@ -134,12 +135,19 @@
           <div class="field"><label class="check-row"><input type="checkbox" id="bNoPlace"> I don't know the place</label></div>
           <div class="stack" id="bFold"></div>
           <div class="row" style="margin-top:12px"><button class="btn leaf" type="submit" id="bSave">Save</button>
-            <a class="btn ghost" href="#/exams">Skip for now</a></div>
+            <a class="btn ghost" href="#/hand">Skip for now</a></div>
           <p class="small err" id="birthErr" role="alert"></p>
           <p class="small ok" id="birthOk" role="status"></p>
         </form>
         <div class="glass pad"><h2 style="margin-top:0">Stored</h2><dl class="kv" id="birthKv"><dt>Nothing yet</dt><dd></dd></dl></div>
       </div>
+    </section>
+
+    <!-- the hand of cards: js/live/hand.js draws it -->
+    <section class="screen hand-screen" data-route="hand" aria-labelledby="h-hand">
+      <h1 id="h-hand" class="sr-only">Today's cards</h1>
+      <div id="hand" class="hand"></div>
+      <p class="sr-only" role="status" id="handLive"></p>
     </section>
 
     <section class="screen" data-route="exams" aria-labelledby="h-exams">
@@ -217,6 +225,13 @@
         <div class="row"><a class="btn pearl small" href="#/writeup">Write-up</a>
           <button class="btn leaf small" type="button" id="btnExport">Export everything (JSON)</button></div></div>
       <div class="glass pad"><ul class="list" id="profileList"></ul></div>
+      <!-- how the hand is shown: js/live/hand.js -->
+      <div class="glass pad hand-settings"><h2>Your cards</h2>
+        <div class="field"><label for="handShow">How questions are shown</label>
+          <select class="input" id="handShow"><option value="">As they are dealt</option><option value="cards">Cards</option><option value="list">Plain cards: a list of answers</option></select></div>
+        <label class="check-row"><input type="checkbox" id="handKeys"><span>Keyboard shortcuts<br><span class="small dim">B goes back, F goes forward, S sets a card aside. In a list, 1 to 9 choose an answer.</span></span></label>
+        <p class="small muted" id="handSet" role="status"></p>
+        <a class="btn ghost small live-hidden" href="#/exams" data-runner>Exams (testing)</a></div>
     </section>
   </main>
 </div>
@@ -250,6 +265,7 @@
 <!-- the item controls and the card faces; before live.js, which draws its runner with the controls -->
 <script src="js/live/controls.js"></script>
 <script src="js/live/cards.js"></script>
+<script src="js/live/hand.js"></script>
 <script src="js/live.js"></script>
 </body>
 </html>

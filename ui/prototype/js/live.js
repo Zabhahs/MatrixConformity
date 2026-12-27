@@ -5,7 +5,8 @@
    The test runner (docs/research/daily-practice/exam-flow.md §3) is in three parts that know nothing of one another's insides:
      Controls  draws one question and its answer formats, and reads the answer back (js/live/controls.js);
      Outbox    keeps every answer on this device first and sends it, in order, with retry (localStorage);
-     the runner  Back / Next, the path through the session, the cursor, resume, the save state and Finish. */
+     the runner  Back / Next, the path through the session, the cursor, resume, the save state and Finish.
+   A person answers through the hand (js/live/hand.js), which uses the outbox; the runner is for testing (runnerOpen). */
 (function () {
   "use strict";
   var API = (window.MC_API_BASE || "").replace(/\/$/, "");
@@ -78,6 +79,7 @@
     var parts = routeParts(), name = parts[0] || (token ? "home" : "signin");
     if (name === "home") name = me && (!me.birth_data || !me.demographics) ? "birth" : "exams";
     if (!token && name !== "signin") { if (name !== "signin" && location.hash.length > 2) store(RETURN_KEY, location.hash); name = "signin"; }
+    if (!runnerOpen() && (name === "exams" || name === "run")) name = "hand";
     var changed = name !== lastRoute; lastRoute = name;
     document.body.setAttribute("data-route", name);
     $$(".screen").forEach(function (s) { s.classList.toggle("active", s.getAttribute("data-route") === name); });
@@ -87,6 +89,7 @@
     });
     if (name !== "soul") disposeSoul();
     if (name !== "run") leaveRun();
+    if (name !== "hand") window.Hand.leave();
     if (changed) {  // a new screen: to the top, its heading focused and named in the title (the runner moves focus to its own heading when it has drawn)
       window.scrollTo(0, 0);
       var h = $('.screen[data-route="' + name + '"] h1');
@@ -119,7 +122,7 @@
     if (!token) return;
     token = null; store(TOKEN_KEY, null); showWho();
     sync.paused = true; syncState();
-    if (R && lastRoute === "run") { openAuthSheet(); return; }
+    if ((R && lastRoute === "run") || lastRoute === "hand") { openAuthSheet(); return; }
     toast("Your sign-in has ended. Please sign in again.");
     if (location.hash.length > 2) store(RETURN_KEY, location.hash);
     go("signin");
@@ -182,10 +185,10 @@
 
   // the sheet over a question when the sign-in ends during a test
   wireSignin($("#authSheet"), "s-", function (out) {
-    var same = R && out.account && out.account.subject_id === R.subject;
+    var same = out.account && out.account.subject_id === (lastRoute === "hand" ? subject() : R && R.subject);
     closeAuthSheet();
     signedIn(out, same);
-    if (same) { flushAll(); refreshScript(); } else { R = null; }
+    if (same) { flushAll(); refreshScript(); if (lastRoute === "hand") route(); } else { R = null; }
   });
   function openAuthSheet() {
     var sh = $("#authSheet");
@@ -195,7 +198,7 @@
     $("#h-sheet").focus({ preventScroll: true });
   }
   function closeAuthSheet() { $("#authSheet").hidden = true; document.body.classList.remove("sheet-open"); }
-  $("#sheetLater").addEventListener("click", function () { closeAuthSheet(); focusQuestion(); });
+  $("#sheetLater").addEventListener("click", function () { closeAuthSheet(); if (lastRoute === "hand") window.Hand.focus(); else focusQuestion(); });
 
   // ---- birth data --------------------------------------------------------------------------------
   var CHART_LEVEL = { date: "date only", date_place: "date and place", full: "date, time and place" };
@@ -402,7 +405,7 @@
   });
 
   // ==== Outbox: every answer goes to this device first, then to the server in order ==================
-  // localStorage "mc-outbox:<subject>:<session>" = [{op_id, exam, item, answer | skip, before_16?, client_at}]
+  // localStorage "mc-outbox:<subject>:<session>" = [{op_id, exam, item, answer | skip, before_16?, meta?, client_at}]
   var BACKOFF = [1, 2, 4, 8, 16, 30];
   var sync = { inflight: {}, stopped: {}, timer: 0, attempt: 0, paused: false, lastNet: false, since: 0, shown: "saved", recheck: 0 };
   function obKey(subj, sid) { return "mc-outbox:" + subj + ":" + sid; }
@@ -425,6 +428,7 @@
     var b = { op_id: op.op_id, client_at: op.client_at };
     if (op.skip) b.skip = true; else b.answer = op.answer;
     if (op.before_16 != null) b.before_16 = op.before_16;
+    if (op.meta) b.meta = op.meta;
     return b;
   }
   function sessPath(sid) { return "/api/exam-sessions/" + encodeURIComponent(sid); }
@@ -508,6 +512,7 @@
   function gone(subj, sid) { sync.stopped[sid] = "gone"; syncState(); if (R && R.sid === sid) showGone(); }
   function closed(subj, sid) {  // 409: the session is not open any more; its queue can never be sent
     obSave(subj, sid, []); sync.stopped[sid] = "closed"; syncState();
+    window.Hand.drained(sid);
     if (R && R.sid === sid) api("GET", sessPath(sid)).then(function (r) { if (r.ok) showFollowUps(r.data); });
   }
   // the outbox flushed with keepalive as the page goes away (sendBeacon cannot carry the Authorization header);
@@ -532,7 +537,8 @@
   };
   var SAVE_TEXT = { saved: "Saved", saving: "Saving…", offline: "Offline · will sync", auth: "Sign in to keep saving" };
   function syncState() {
-    var subj = R ? R.subject : subject(), n = R ? pendingCount(subj, R.sid) : pendingCount(subj);
+    var run = lastRoute === "hand" ? null : R;
+    var subj = run ? run.subject : subject(), n = run ? pendingCount(subj, run.sid) : pendingCount(subj);
     var s = sync.paused ? "auth" : !n ? "saved" : (navigator.onLine === false || sync.lastNet) ? "offline" : "saving";
     clearTimeout(sync.recheck);
     if (s === "saving") {
@@ -548,7 +554,7 @@
       var live = $("#saveLive");
       if (live && (s === "offline" || s === "auth" || (s === "saved" && (sync.shown === "offline" || sync.shown === "auth")))) live.textContent = SAVE_TEXT[s];
     }
-    sync.shown = s;
+    sync.shown = s; window.Hand.synced(s);
     if (R && R.view === "review") updateFinish();
   }
   window.addEventListener("online", function () { sync.attempt = 0; sync.lastNet = false; clearTimeout(sync.timer); flushAll(); syncState(); });
@@ -599,6 +605,7 @@
     if (data.superseded && before !== JSON.stringify(R.st[key]) && R.view === "item" && R.cursor === key) showItem(key, { keepFocus: true });
   }
   function notSaved(sid, op, msg) {
+    window.Hand.refused(sid, op, msg);
     if (!R || R.sid !== sid) return;
     var key = op.exam + "." + op.item;
     R.errors[key] = "Not saved: " + (msg || "the server did not accept this answer");
@@ -611,7 +618,7 @@
     R.summary = s; if (s.updated_at) R.updated_at = s.updated_at;
     if (s.status && s.status !== "open") closed(R.subject, sid);
   }
-  function onDrained(sid) { if (R && R.sid === sid && R.view === "review") updateFinish(); }
+  function onDrained(sid) { window.Hand.drained(sid); if (R && R.sid === sid && R.view === "review") updateFinish(); }
 
   // the device copy of the session (the script with the states as this device knows them), so a reload offline resumes
   function scheduleCache() { clearTimeout(cacheT); cacheT = setTimeout(saveCache, 300); }
@@ -1003,7 +1010,7 @@
   document.addEventListener("focusout", function () { setTimeout(kbCheck, 50); });
 
   // ---- outputs -----------------------------------------------------------------------------------
-  function emptyProfile(el) { el.innerHTML = '<div class="glass pad"><p>Nothing to show yet. Add <a href="#/birth">birth data</a> or take <a href="#/exams">an exam</a> first.</p></div>'; }
+  function emptyProfile(el) { el.innerHTML = '<div class="glass pad"><p>Nothing to show yet. Add <a href="#/birth">birth data</a> or answer <a href="#/hand">a hand of cards</a> first.</p></div>'; }
   renders.insights = function () {
     var el = $("#insightList"); busy(el, 6);
     api("GET", "/api/me/insights").then(function (r) {
@@ -1209,10 +1216,10 @@
   renders.soul = function () {
     var tok = ++soulTok;
     $("#soulMsg").textContent = soulCtl ? "" : "Resolving your scene…";
-    var obsP = deviceObserver();
-    api("GET", "/api/me/scene").then(function (r) {
+    var obsP = deviceObserver(), previous = soulPrevious; soulPrevious = null;
+    api("GET", "/api/me/scene" + (previous ? "?previous=" + encodeURIComponent(previous) : "")).then(function (r) {
       if (tok !== soulTok) return;
-      if (r.status === 404) { $("#soulMsg").textContent = "Nothing to show yet: add birth data or take an exam first."; return; }
+      if (r.status === 404) { $("#soulMsg").textContent = "Nothing to show yet: add birth data or answer a hand of cards first."; return; }
       if (!r.ok) { $("#soulMsg").textContent = errText(r); return; }
       if (soulCtl) { soulCtl.setScene(r.data); $("#soulMsg").textContent = ""; showScene(r.data); return; }
       // a device place that arrives quickly is used from the first frame; a later one is applied when it comes
@@ -1272,6 +1279,7 @@
   });
 
   renders.profile = function () {
+    window.Hand.settings();
     api("GET", "/api/me/profile").then(function (r) {
       var mods = (r.data && r.data.modules) || {}, names = Object.keys(mods).sort();
       $("#profileList").innerHTML = names.length ? names.map(function (m) {
@@ -1281,6 +1289,22 @@
       }).join("") : "<li>Nothing stored yet.</li>";
     });
   };
+
+  // ==== the hand (js/live/hand.js): what it uses of this page, and who may open the whole-instrument runner ====
+  // the runner is the owner's test tool: owner access, the development login, or live.html?runner=1
+  var soulPrevious = null;
+  function runnerOpen() {
+    var open = /[?&]runner=1(&|$)/.test(location.search) || ((me && me.providers) || []).some(function (p) { return p === "owner" || p === "dev"; });
+    $$("[data-runner]").forEach(function (e) { e.classList.toggle("live-hidden", !open); });
+    return open;
+  }
+  renders.hand = window.Hand.init({
+    api: api, errText: errText, esc: esc, busy: busy, idle: idle, store: store, loadJSON: loadJSON, subject: subject, toast: toast, finePointer: finePointer, reducedMotion: reducedMotion,
+    send: function (sid, op) { enqueue(subject(), sid, op); },
+    unsent: function (sid) { return obLoad(subject(), sid); },
+    flush: function (sid) { delete sync.stopped[sid]; flushAll(); },
+    soul: function (previous) { soulPrevious = previous || null; go("soul"); }
+  });
 
   // ---- start -------------------------------------------------------------------------------------
   var m = /[#&]token=([^&]+)/.exec(location.hash);

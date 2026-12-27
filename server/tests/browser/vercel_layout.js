@@ -83,7 +83,7 @@ function out(check, ok, detail) { console.log(JSON.stringify({ check, ok: !!ok, 
 
   // 4. one SOI-R exam (nine questions) to Finish
   await step("exam", async () => {
-    await goto("exams", "h-exams");
+    await page.goto(BASE + "/ui/prototype/live.html?runner=1#/exams");  // a guest reaches the runner only by the testing flag
     await page.waitForSelector('#examList input[value="soir"]', { state: "attached", timeout: 10000 });
     await page.check('#examList input[value="soir"]');
     await page.click("#examStart");

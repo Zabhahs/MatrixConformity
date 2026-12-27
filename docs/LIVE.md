@@ -93,7 +93,7 @@ GitHub Codespaces extension); the app then opens at `http://localhost:8750/`.
 
 ## 3. Use the app
 
-The left rail has every screen: **Begin** (Sign in, Birth data), **Measure** (Exams, Exam runner),
+The left rail has every screen: **Begin** (Sign in, Birth data), **Measure** (Cards, and Exams for testing),
 **See** (Insights, Write-up, Soul), **Keep** (Profile & export). The top bar shows the **Live**
 chip, your account id, **Demo** (the static prototype with its sample soul; it does not touch your
 data) and **Sign out**.
@@ -118,9 +118,13 @@ The Jyotish engine computes your sidereal chart and dasha timeline from these.
 4. **Save**. The **Stored** panel shows date, time, place, time zone, UTC, **Clock check** and
    **Chart: computed**.
 
-**Skip for now** goes on to the exams; birth data can be added or changed any time.
+**Skip for now** goes on to the cards; birth data can be added or changed any time.
 
 ### 3.3 Exams
+
+A person answers through **Cards**, seven questions at a time (`docs/ui/frutiger-aero.md` 4.5.2). The
+exams below are for testing. They show with owner access or the development login; with any other
+sign-in, open `live.html?runner=1#/exams`.
 
 Tick one or more exams, then **Start**. Questions that several exams share are asked once.
 
