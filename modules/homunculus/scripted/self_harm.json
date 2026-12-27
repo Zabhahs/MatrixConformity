@@ -1,0 +1,6 @@
+{
+ "format": "homunculus-self-harm/1",
+ "resources": "scripted/support_services.json",
+ "ends_conversation": true,
+ "referral_card": true
+}

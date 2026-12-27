@@ -1,7 +1,8 @@
 # The Homunculus as the guide
 
 Code: `modules/homunculus/` (Python 3 standard library). Phase 15 of `implementation_plan.md`, first
-part: his character and his lines. There is no conversation and no model call.
+part: his character and his lines. The conversation (phase 16) is described from "The conversation"
+on. Nothing here calls a model.
 
 ## What is built
 
@@ -63,3 +64,68 @@ Check a change from `modules/` with `python3 -m unittest discover -s homunculus/
 - **His look.** Your direction is recorded under decision H8. Concept art comes to you for approval
   before his figure is built.
 - **His voice.** The lines and the character sheet are a first draft for you to read.
+
+# The conversation
+
+Phase 16 of `implementation_plan.md`, the module part. The server routes, the storage and the screen
+are later parts of the same phase.
+
+## What it is
+
+The person writes to him, and he answers from what the record holds. One turn goes like this:
+
+1. The message is read for the phrases of the self-harm trigger. If one is there, the scripted
+   response is used and nothing else runs.
+2. The context is built: his character, his stance, the examples, the day, what he may cite, and the
+   conversation so far. It holds words only. No score is put in it.
+3. A provider writes the reply and names the sources it rests on.
+4. The reply is checked. Every source must exist. Every number, date, planet and period lord in it
+   must be in the context. A reply that fails is dropped and never shown.
+5. Only a reply that is shown counts against the person's allowance. A refused or dropped one does not.
+
+| File in `modules/homunculus/` | Role |
+|---|---|
+| `stance.json` | his moves (ground, press, credit, step), how he meets each kind of reply, the three intensities (gentle, even, fierce), the trigger phrases. Yours to change |
+| `examples.jsonl` | ten short exchanges in his voice. Yours to change |
+| `context.py` | builds the context |
+| `provider.py` | what a provider must take and return, and the fake one |
+| `grounding.py` | the checks on a reply |
+| `memory.py` | session summaries, commitments and folios. Each can be listed and removed |
+| `scripted.py`, `scripted/` | the scripted response and the support services |
+| `conversation.py` | one turn, from the message to the result |
+| `eval/`, `cli.py` | the evaluation |
+| `schema/` | the shapes of the data files, checked by the tests |
+
+The first seven days are gentle unless the person chooses otherwise. After that he is "even".
+
+## What is fake
+
+The only provider is `FakeProvider` in `modules/homunculus/provider.py`. It returns replies written in
+advance. The replies in `eval/recorded.json` were written by hand for the tests. No model wrote them, so
+the evaluation shows that the checks work. It does not show how well he talks.
+
+Run it from `modules/` with `python3 -m homunculus eval`. It prints each scenario and ends with an
+error if one goes wrong.
+
+## The scripted response
+
+When the trigger fires, no provider is called. The conversation ends, and the result carries the
+support services and the flag for the referral card. The services come from
+`scripted/support_services.json`: those of the person's country, or the whole list when the country is
+unknown or has none.
+
+Not built: the three parts in his own words (`laugh`, `spite` and the fixed sentence).
+
+## What you turn on later
+
+A real provider: one new class beside the fake one, with the same `reply`. The setting that chooses it,
+and the model for each route (decision H2), belong in `server/examrunner/config.py` with the server part.
+
+## Empty and waiting for you
+
+- **The support services per country**, in `scripted/support_services.json`: country code, name, phone,
+  text line, web address, hours. The list is empty, so the referral card has nothing to show yet.
+- **The scripted parts in his own words.** See above.
+- **His name.** The `name` field in `lines/guide.json`.
+- **His look.** The approval of the concept art.
+- **The model per route** (decision H2).

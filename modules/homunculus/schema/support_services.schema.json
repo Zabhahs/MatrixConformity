@@ -1,0 +1,76 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "modules/homunculus/schema/support_services.schema.json",
+ "title": "Support services per country (homunculus-support-services/1)",
+ "description": "The entries are the owner's to supply. Read by scripted.py in modules/homunculus.",
+ "type": "object",
+ "required": [
+  "format",
+  "status",
+  "services"
+ ],
+ "properties": {
+  "format": {
+   "const": "homunculus-support-services/1"
+  },
+  "status": {
+   "enum": [
+    "owner_to_supply",
+    "supplied"
+   ]
+  },
+  "services": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "country",
+     "name"
+    ],
+    "properties": {
+     "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 code."
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "phone": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string",
+      "description": "The number or short code for text messages, and the word to send if one is needed."
+     },
+     "url": {
+      "type": "string"
+     },
+     "hours": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "anyOf": [
+     {
+      "required": [
+       "phone"
+      ]
+     },
+     {
+      "required": [
+       "text"
+      ]
+     },
+     {
+      "required": [
+       "url"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "additionalProperties": false
+}
