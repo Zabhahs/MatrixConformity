@@ -236,6 +236,16 @@ GitHub's check passed for the first time since the step "Headless Astrolog" was 
 - What the later steps turned up, running for the first time: no failure. One gap: the 5 browser tests of the server suite skip on GitHub because the playwright package is not installed there (they run on a development machine).
 - Not checked: other unbounded writes of the same kind in the Astrolog source (a very long environment variable or a binary path near 255 characters could still overflow).
 
+### 2026-12-26 · the comparison passes again: two changes from the single-source audit allowed (X31, X32)
+
+- `tools/compare/allowed.json`: 12 new entries (154 in all). The comparison with the old build had ended
+  "FAIL: 734 outputs compared, 12 with differences" since pull request #11. X31 (6 entries, decided by
+  delegation): PAI-BOR counts as Borderline's exam in Da'at's agreement (commit 04a02c9), so Borderline's
+  consistency component of clarity is 0.8 where it was 0.5 for a person with a PAI-BOR score and no
+  divergences. X32 (6 entries): a scene number at the end of a scale is written 1.0 where it was 1
+  (commit 934775c), the same number. Nothing stored changes. Recorded in `docs/OPEN-ITEMS.md` and
+  `docs/audit/owner-delegation/resolutions.json` (153 points; undo words in each).
+
 ### 2026-12-26 · the audit record, the split test runner, the PRD and the workflow chart
 
 - `docs/audit/efficiency/review.md`: every finding of the efficiency audit (VISION 30th) with what
