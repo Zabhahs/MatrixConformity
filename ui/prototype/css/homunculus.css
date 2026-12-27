@@ -1,0 +1,31 @@
+/* The Homunculus's corner (js/live/homunculus.js). Uses aero.css's tokens when they are there. */
+.hg { position: fixed; z-index: 28; right: max(8px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.hg[hidden], .hg [hidden] { display: none; }
+.hg > * { pointer-events: auto; }
+.hg-fig { width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+.hg-fig canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.hg-fig:focus-visible, .hg-btn:focus-visible, .hg-chip:focus-visible { outline: 3px solid var(--accent, #086a9f); outline-offset: 2px; }
+.hg-fig.hg-nofig { width: auto; height: auto; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--glass-fill-solid, #f4fbff);
+  color: var(--ink, #0c2a3d); border: 1px solid var(--line-strong, #8aa); font: inherit; }
+.hg-panel { box-sizing: border-box; width: min(300px, calc(100vw - 16px)); max-height: 46vh; overflow-y: auto; padding: 14px;
+  border-radius: 18px 18px 4px 18px; background: var(--glass-fill-solid, #f4fbff); color: var(--ink, #0c2a3d);
+  border: 1px solid var(--line-strong, rgba(11, 64, 95, .28)); box-shadow: var(--shadow-2, 0 8px 24px rgba(0, 0, 0, .25)); }
+.hg-line { margin: 0 0 10px; }
+.hg-row, .hg-chips, .hg-things { display: flex; flex-wrap: wrap; gap: 8px; }
+.hg-chips:not(:empty), .hg-things { margin-bottom: 10px; }
+.hg-btn, .hg-chip { min-height: 44px; padding: 0 12px; border-radius: 999px; font: 600 .875rem/1.2 var(--font, sans-serif);
+  color: var(--ink, #0c2a3d); background: transparent; border: 1px solid var(--line-strong, rgba(11, 64, 95, .28)); cursor: pointer; }
+.hg-chip { border-color: var(--accent, #086a9f); }
+span.hg-chip { display: inline-flex; align-items: center; min-height: 28px; cursor: default; }
+.hg-close { margin-left: auto; }
+/* during a hand: small, silent, and clear of the runner's bar */
+.hg-quiet .hg-fig { width: 56px; height: 56px; }
+.hg-quiet { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 599px) {
+  body:not([data-route="signin"]):not([data-route="run"]) .hg:not(.hg-quiet) {
+    bottom: calc(var(--tab-h, 64px) + env(safe-area-inset-bottom, 0px) + 8px); }
+  /* room at the end of a page, so its last controls scroll clear of the flask */
+  body:not([data-route="signin"]):not([data-route="run"]):has(.hg:not([hidden])) .main {
+    padding-bottom: calc(var(--tab-h, 64px) + env(safe-area-inset-bottom, 0px) + 128px); }
+}

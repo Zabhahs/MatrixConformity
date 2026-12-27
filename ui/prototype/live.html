@@ -10,6 +10,7 @@
 <link rel="preload" href="fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/mukta-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/aero.css">
+<link rel="stylesheet" href="css/homunculus.css">
 <style>
   /* live mode: a few additions to aero.css */
   .live-hidden { display: none !important; }
@@ -252,9 +253,12 @@
     <button class="btn ghost" type="button" id="sheetLater">Not now</button>
   </div>
 </div>
+<div id="homunculus"></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 <script src="js/soul.js"></script>
 <script src="js/live.js"></script>
 <script src="js/live/journal.js"></script>
+<script src="js/live/homunculus.js"></script>
+<script>window.MCHomunculus.mount(document.getElementById("homunculus"));</script>
 </body>
 </html>

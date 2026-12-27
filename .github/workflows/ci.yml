@@ -17,6 +17,9 @@ jobs:
       - name: Intake tests
         working-directory: modules
         run: python -m unittest discover -s intake/tests -t . -v
+      - name: Homunculus guide lines
+        working-directory: modules
+        run: python -m unittest discover -s homunculus/tests -t . -v
       - name: Consistency tests
         working-directory: modules
         run: python -m unittest discover -s consistency/tests -t . -v

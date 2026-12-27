@@ -22,6 +22,7 @@ from uprofile.ingest import IngestError
 
 from . import birthtime
 from . import geo as geo_mod
+from . import homunculus
 from . import journal
 from . import outputs
 from . import owner
@@ -120,6 +121,7 @@ class App:
             ("GET", r"/api/me/writeup", self.writeup, True),
             ("GET", r"/api/me/export", self.export, True),
             ("GET", r"/api/me/scene", self.scene, True),
+            ("GET", r"/api/me/homunculus/today", lambda req: (200, homunculus.guide_today(self, req)), True),
         ] + journal.routes(self)
 
     # ---- accounts ----------------------------------------------------------------------------
