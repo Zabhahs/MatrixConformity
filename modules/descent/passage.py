@@ -748,7 +748,7 @@ def open_snapshot(snapshot, as_of=None, modules=None):
     "history", "extra"}}}, for the readers that take a snapshot (the coordinate at a finish, M2; the query
     tool). modules: the namespaces to keep (all when None)."""
     from .gather import as_of_view
-    view = as_of_view(snapshot, as_of)
+    view = as_of_view(snapshot, as_of, modules)
     out = {}
     for m, b in view["blocks"].items():
         if modules is not None and m not in modules:

@@ -183,11 +183,12 @@ def _block_values(block):
     return dict(vals)
 
 
-def as_of_view(snapshot, as_of=None):
+def as_of_view(snapshot, as_of=None, modules=None):
     """Normalise a snapshot and keep what was observed on or before as_of (gather step 1).
 
     -> {"as_of", "snapshot_as_of", "snapshot_id", "subject_id", "notes",
-        "blocks": {module: {"observation", "values", "key_meta", "history", "extra"}}}"""
+        "blocks": {module: {"observation", "values", "key_meta", "history", "extra"}}}
+    modules: open these only (all when None). A block does not depend on another being opened: takes are read from the snapshot."""
     if isinstance(snapshot, dict) and snapshot.get(PREPARED):
         if as_of is None or to_date(as_of) == snapshot["as_of"]:
             return snapshot
@@ -208,7 +209,7 @@ def as_of_view(snapshot, as_of=None):
                            % (data.get("snapshot_id"), snap_as_of, want, want))
     notes, blocks, dated_notes = [], {}, []
     for mod, block in (data.get("modules") or {}).items():
-        if not isinstance(block, dict):
+        if not isinstance(block, dict) or (modules is not None and mod not in modules):
             continue
         # each take keeps its own side block and answers (essence.md section 6): an earlier take carries them
         # when the snapshot gives them; the block's own belong to its latest take

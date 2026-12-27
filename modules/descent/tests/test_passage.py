@@ -230,6 +230,20 @@ class AsOfView(unittest.TestCase):
             self.assertEqual(set(b), {"observation", "values", "key_meta", "history", "extra"})
         self.assertIn("qcae.contagion_vs_perspective", doc["modules"]["qcae"]["values"])
 
+    def test_a_module_opened_alone_is_as_in_the_whole_view(self):
+        """Only the modules asked for are opened, and each still reads the others' answers (here the AACS, for MF)."""
+        made = {"as_of": "2026-12-10", "modules": {
+            "anima_animus": {"observation": {"observation_id": "aa-1", "observed_at": "2026-06-03", "readings_version": "1"},
+                             "values": {}, "answers": {"anima_animus": {"tmf_%d" % k: 1 + k for k in range(1, 7)}}},
+            "aacs": {"observation": {"observation_id": "ac-1", "observed_at": "2026-06-02", "readings_version": "1"},
+                     "values": {}, "answers": {"AACS": {str(k): 2 + k for k in range(1, 7)}}}}}
+        for snap in (made, load(os.path.join(SAMPLES, "sample_full.json"))):
+            whole = passage.open_snapshot(snap)["modules"]
+            for m in whole:
+                with mock.patch.object(passage, "open_take", side_effect=passage.open_take) as opened:
+                    self.assertEqual(passage.open_snapshot(snap, None, {m})["modules"], {m: whole[m]})
+                self.assertEqual({c.args[0] for c in opened.call_args_list}, {m})
+
 
 class OneOpening(unittest.TestCase):
     def test_each_take_is_opened_once_per_descent(self):
