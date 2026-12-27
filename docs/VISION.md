@@ -454,3 +454,10 @@ While the fifth tree council sat on the flow of data through the sefirot:
 > what are useful transformations to apply at each sphere to help generate the final profile at the end? there must be ways these dimensions of data interplay at each interaction point and continue traveling downstream.
 >
 > do your research given our occult background and write up a determination.
+
+## 2026-12-27 (thirty-eighth statement)
+
+Two seats of the fifth tree council asked whether Tiferet may make new readings beside the
+Borderline coordinate. The owner ruled:
+
+> tiferet new readings; yes with coordinate untouched
