@@ -1319,14 +1319,18 @@ checks.big = async (browser) => {
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
-  for (const name of Object.keys(checks)) {
-    if (ONLY.length && ONLY.indexOf(name) < 0) continue;
+  const run = async (name) => {
     const t0 = Date.now();
     let res;
     try { res = await checks[name](browser); } catch (e) { res = { ok: false, detail: String((e && e.stack) || e).split("\n").slice(0, 4).join(" ") }; }
     if (!res.ok) failed++;
     console.log(JSON.stringify({ check: name, ok: !!res.ok, ms: Date.now() - t0, detail: res.detail }));
-  }
+  };
+  const names = Object.keys(checks).filter((n) => !ONLY.length || ONLY.indexOf(n) >= 0);
+  // side by side, one per processor: each check opens its own browser context. "big" times frames, so it runs alone.
+  const queue = names.filter((n) => n !== "big");
+  await Promise.all(os.cpus().map(async () => { while (queue.length) await run(queue.shift()); }));
+  if (names.indexOf("big") >= 0) await run("big");
   await browser.close();
   process.exit(failed ? 1 : 0);
 })();

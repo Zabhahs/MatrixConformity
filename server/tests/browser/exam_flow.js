@@ -66,10 +66,15 @@ function watch(page, errors) {
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
   page.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource|ERR_INTERNET_DISCONNECTED|net::/.test(m.text())) errors.push("console: " + m.text()); });
 }
+// the screen's surfacing motion (--d-move) has finished; on a busy machine it starts late, so a fixed time is not enough
+async function surfaced(page) {
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.animationName !== "surface" || a.playState === "finished"));
+}
 async function openRun(page, sid) {
   await page.goto(UI + "#/run/" + sid);
   await page.waitForFunction(() => /Question \d+ of \d+/.test((document.querySelector("#runCap") || {}).textContent || ""), null, { timeout: 15000 });
-  await page.waitForTimeout(450);  // the screen's surfacing motion (--d-move) has settled
+  await page.waitForTimeout(450);
+  await surfaced(page);
 }
 async function cap(page) { return page.textContent("#runCap"); }
 async function waitQ(page, n) {
@@ -392,14 +397,14 @@ checks.shell = async (b) => {
 (async () => {
   const browser = await chromium.launch();
   let failed = 0;
-  for (const name of Object.keys(checks)) {
-    if (ONLY.length && ONLY.indexOf(name) < 0) continue;
+  // side by side: each check signs in its own account and opens its own browser context
+  await Promise.all(Object.keys(checks).filter((n) => !ONLY.length || ONLY.indexOf(n) >= 0).map(async (name) => {
     const t0 = Date.now();
     let res;
     try { res = await checks[name](browser); } catch (e) { res = { ok: false, detail: String(e && e.stack || e).split("\n").slice(0, 4).join(" ") }; }
     if (!res.ok) failed++;
     console.log(JSON.stringify({ check: name, ok: !!res.ok, ms: Date.now() - t0, detail: res.detail }));
-  }
+  }));
   await browser.close();
   process.exit(failed ? 1 : 0);
 })();
