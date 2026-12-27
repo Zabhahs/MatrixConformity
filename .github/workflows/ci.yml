@@ -20,6 +20,9 @@ jobs:
       - name: Homunculus guide lines
         working-directory: modules
         run: python -m unittest discover -s homunculus/tests -t . -v
+      - name: Homunculus conversation evaluation (recorded replies)
+        working-directory: modules
+        run: python -m homunculus eval
       - name: Reflection exercises and their selection
         working-directory: modules
         run: python -m unittest discover -s reflection/tests -t . -v

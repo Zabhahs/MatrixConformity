@@ -19,9 +19,10 @@ on. Nothing here calls a model.
 
 His clock is UTC until the account's time zone exists, so he may be "asleep" in the person's afternoon.
 
-The page tells the route which steps of the loop it saw done and the last hand's seconds. Nothing stores
-what was seen last, so the route leaves `new_insights` out: after the soul is seen he says nothing about
-what is new, is not pressed to the glass, and makes no invitation for a new insight.
+The page tells the route which steps of the loop it saw done and the last hand's seconds. It also tells the
+server when the insights or the soul screen is opened, and the server keeps the ids of the insights of that
+moment. An insight that is not among them is new. Until the page has said so once, what is new is not known:
+he says nothing about it, is not pressed to the glass, and makes no invitation for a new insight.
 
 He does not open his panel by himself: his figure is roused until he is tapped. The one exception is his
 reaction at the end of a hand.
@@ -40,8 +41,9 @@ reaction at the end of a hand.
 
 - During a hand he says nothing.
 - For the first seven days he uses the gentler lines (`"week": "first"`).
-- An invitation has one of three reasons, in this order: a new insight; the flask has no name yet
-  (days eight to fourteen); one card took long and the journal is not yet written. With no reason
+- An invitation has one of four reasons, in this order: a new insight; the flask has no name yet
+  (days eight to fourteen); one card took long and the journal is not yet written; no reminder has been chosen yet, on or
+  off (phase 17). With no reason
   there is no invitation.
 - "Took long" means at least twice the hand's median time; "quick" means every card under three
   seconds. Both are proposed values, at the top of `modules/homunculus/lines.py`.
@@ -77,8 +79,8 @@ Check a change from `modules/` with `python3 -m unittest discover -s homunculus/
 
 # The conversation
 
-Phase 16 of `implementation_plan.md`, the module part. The server routes, the storage and the screen
-are later parts of the same phase.
+Phase 16 of `implementation_plan.md`. This part is the module; the server and the screen are described
+under "The server and the screen" at the end.
 
 ## What it is
 
@@ -129,7 +131,7 @@ Not built: the three parts in his own words (`laugh`, `spite` and the fixed sent
 ## What you turn on later
 
 A real provider: one new class beside the fake one, with the same `reply`. The setting that chooses it,
-and the model for each route (decision H2), belong in `server/examrunner/config.py` with the server part.
+and the model for each route (decision H2), are in `server/examrunner/config.py` (below).
 
 ## Empty and waiting for you
 
@@ -139,3 +141,50 @@ and the model for each route (decision H2), belong in `server/examrunner/config.
 - **His name.** The `name` field in `lines/guide.json`.
 - **His look.** The approval of the concept art.
 - **The model per route** (decision H2).
+
+## The server and the screen
+
+The code is `server/examrunner/homunculus.py`, the tables are in
+`server/examrunner/migrations/0011_homunculus.sql`, and the screen is `ui/prototype/js/live/homunculus.js`.
+The routes are listed in `docs/modules/server.md` §16.
+
+**One turn.** The server looks up the day, the draught and what he may cite, runs the turn, and stores the
+person's message with his reply. A turn that shows no reply stores no message, and the text stays in the box.
+
+**The draught.** He has 6 replies a day. Each entry the person writes in the journal that day adds 2, and
+each extra hand adds 1 (`PER_ENTRY` and `PER_EXTRA_HAND` in `server/examrunner/homunculus.py`). The hands are
+not built yet, so they add nothing today. Only a reply that is shown uses one up. The draught is checked before
+the provider is called. Deleting a conversation gives nothing back. On the screen the draught is the liquid in
+his flask, without a number. When it is out, the box becomes a one-line journal box, and a line kept there tops
+it up.
+
+**What he brings.** The insights as the screens get them, the ruling planet, the commitments that are due, and
+the 20 newest folios. Journal text comes in only when `MC_HOMUNCULUS_JOURNAL` is on; it is off by default. When
+it is on, up to 5 entries are found by the message's three longest words. The sky is not brought yet.
+
+**Folios.** When a new conversation starts, the one before it ends, and the provider is asked for a summary of
+it and for what the person said they would do. Both pass the same checks as a reply. The person can open and
+remove each one on his shelf. Deleting a conversation removes what was kept from it.
+
+**The stream.** A reply is checked whole before any of it is sent, so the stream is of checked text: the words
+arrive one by one, but they are all known when the first one leaves.
+
+**His name.** The person writes it when he asks. An empty name takes it back.
+
+**Cost.** Every call to a provider is a row in `usage_ledger` with its tokens and its cost in millionths of a
+dollar. The fake provider's price is zero.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `MC_HOMUNCULUS_REPLY` | `fake:fake` | provider and model for his replies, as `provider:model` |
+| `MC_HOMUNCULUS_SUMMARY` | `fake:fake` | the same for the summaries |
+| `MC_HOMUNCULUS_PRICES` | none | dollars per million tokens, in and out: `model=3/15,other=0.5/2`. The server does not start with a model that has no price, or a provider it does not know |
+| `MC_HOMUNCULUS_DRAUGHT` | `6` | his replies a day before the top-ups |
+| `MC_HOMUNCULUS_JOURNAL` | off | bring journal entries into his context |
+
+**Turning on a real provider.** Write its class, add it to `PROVIDERS` in `server/examrunner/homunculus.py`, and
+set the first three settings.
+
+**Trying it now.** The fake provider answers only the messages in
+`server/examrunner/fixtures/homunculus_replies.json`, spelled exactly as there, for example "Hello.". Those
+replies are fixtures written by hand. Any other message gets no answer and costs nothing from the draught.

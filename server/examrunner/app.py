@@ -26,6 +26,8 @@ from . import homunculus
 from . import journal
 from . import outputs
 from . import owner
+from . import push
+from . import reflection
 from .config import Config
 from . import REPO
 from .db import DB, dumps, loads
@@ -121,8 +123,7 @@ class App:
             ("GET", r"/api/me/writeup", self.writeup, True),
             ("GET", r"/api/me/export", self.export, True),
             ("GET", r"/api/me/scene", self.scene, True),
-            ("GET", r"/api/me/homunculus/today", lambda req: (200, homunculus.guide_today(self, req)), True),
-        ] + journal.routes(self)
+        ] + journal.routes(self) + reflection.routes(self) + push.routes(self) + homunculus.routes(self)
 
     # ---- accounts ----------------------------------------------------------------------------
     def _account_for(self, provider, sub, email=None):
@@ -697,7 +698,8 @@ class App:
                      "account": self._me(aid), "birth": birth,
                      "profile": self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=True),
                      "profile_loose": loose, "readings": outputs.readings_block(g, loose), "insights": ins,
-                     "writeup": outputs.writeup_doc(g, ins), "exam_sessions": sessions, **journal.export(self.db, aid)}
+                     "writeup": outputs.writeup_doc(g, ins), "exam_sessions": sessions, **journal.export(self.db, aid),
+                     **push.export(self.db, aid), **homunculus.export(self, req.account)}
 
     def scene(self, req):
         """The soul viewport's scene: the visualizer resolver on the schema-valid snapshot, with the
@@ -749,8 +751,8 @@ class App:
                 rec = {"method": method, "route": route or "unmatched", "status": status,
                        "query_keys": sorted(query) if query else None,
                        "in": mclog.summarise(req.body) if req is not None and req.body else None,
-                       "out": mclog.summarise(body) if isinstance(body, dict) and "_text" not in body else
-                       ({"type": "text", "len": len(body["_text"])} if isinstance(body, dict) else None),
+                       "out": mclog.summarise(body) if isinstance(body, dict) and "_text" not in body and "_stream" not in body else
+                       ({"type": "text", "len": len(body.get("_text") or "")} if isinstance(body, dict) else None),
                        "subject": acc["subject_uid"] if acc else None,
                        "duration_ms": round((time.perf_counter() - t0) * 1000, 2)}
                 if status >= 400 and isinstance(body, dict):
@@ -881,6 +883,20 @@ def make_handler(app):
                 self.send_header("Cache-Control", "no-store")
                 self._cors()
                 self.end_headers()
+                return
+            if "_stream" in body:  # an iterable of strings, one chunk each
+                self.protocol_version = "HTTP/1.1"
+                self.send_response(status)
+                self.send_header("Content-Type", body["_type"])
+                self.send_header("Transfer-Encoding", "chunked")
+                self.send_header("Connection", "close")
+                self.send_header("Cache-Control", "no-store")
+                self._cors()
+                self.end_headers()
+                for piece in body["_stream"]:
+                    data = piece.encode("utf-8")
+                    self.wfile.write(b"%x\r\n%s\r\n" % (len(data), data))
+                self.wfile.write(b"0\r\n\r\n")
                 return
             if "_text" in body:
                 data, ctype = body["_text"].encode("utf-8"), body["_type"]

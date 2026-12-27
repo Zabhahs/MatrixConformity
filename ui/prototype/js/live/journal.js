@@ -288,6 +288,8 @@
   }
   function refresh() {
     if (!open()) return;
+    var shared = load("mc-shared-text"), box = $("#jnText");  // text shared into the app (sw.js, install.js)
+    if (shared && box) { box.value = box.value ? box.value + "\n" + shared : shared; localStorage.removeItem("mc-shared-text"); box.focus(); }
     fetchList(); fetchExercise(); flush();
     if (window.MCReflect) window.MCReflect.load($("[data-prompts]"));    // on the first load reflect.js asks itself
   }

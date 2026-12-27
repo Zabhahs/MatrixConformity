@@ -1,6 +1,9 @@
 """python -m examrunner [serve]     run the API and the UI (run from server/; settings from the environment,
                                   docs/modules/server.md)
 python -m examrunner owner-hash  read a passphrase and print the MC_OWNER_PASS_HASH value for it
+python -m examrunner remind [--dry-run]
+                                  send the reminders that are due now (run it every few minutes, at most
+                                  hourly apart); --dry-run only prints who would be reminded
 python -m examrunner backup [--dest DIR]
                                   online copy of both SQLite stores (SQLite backup API) into DIR
                                   (default: <data dir>/backups/<UTC time>/), with a manifest and checksums
@@ -126,6 +129,31 @@ def bundle_cmd(cmd, argv):
     return 0
 
 
+def remind_cmd(argv):
+    import datetime as dt
+    from . import push
+    from .db import DB
+    ap = argparse.ArgumentParser(prog="examrunner remind")
+    ap.add_argument("--dry-run", action="store_true", help="print who would be reminded; send and write nothing")
+    a = ap.parse_args(argv)
+    cfg = Config.from_env()
+    db = DB(cfg.db_path)
+    try:
+        if a.dry_run:
+            due = push.due(db, dt.datetime.now(dt.timezone.utc))
+            for account, day in due:
+                print("%s  %s %s %s" % (account["subject_uid"], day, account["at_time"], push.zone_of(account)))
+            print("%d due" % len(due))
+        else:
+            send_with = push.sender(cfg)
+            done = push.remind(db, send_with)
+            print("%d reminded, %d messages %s" % (len(done), sum(len(s) for _, s in done),
+                                                   "sent" if send_with.delivers else "recorded, none sent"))
+    finally:
+        db.close()
+    return 0
+
+
 def query_cmd(argv):
     from uprofile import adapter, db, query
     from .db import open_db
@@ -153,6 +181,8 @@ def main(argv=None):
     cmd = argv[0] if argv else "serve"
     if cmd == "owner-hash":
         return owner_hash()
+    if cmd == "remind":
+        return remind_cmd(argv[1:])
     if cmd == "backup":
         return backup(argv[1:])
     if cmd == "restore":

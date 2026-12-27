@@ -29,7 +29,7 @@
       "new_insight": {"type": "boolean"},
       "insight": {"type": "string", "description": "The id of the new insight."},
       "idle": {"enum": ["asleep", "reading", "pressed_to_glass", "turning_page", "at_rest"]},
-      "reason": {"enum": ["new_insight", "unnamed", "lingered"]}
+      "reason": {"enum": ["new_insight", "unnamed", "lingered", "reminder"]}
      },
      "additionalProperties": false
     },

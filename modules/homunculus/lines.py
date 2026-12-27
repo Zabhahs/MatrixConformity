@@ -15,6 +15,7 @@ THE DAY (the one input, a plain dict; every caller maps its own payload onto thi
                                  out is unknown: then he says nothing about what is new after the soul is seen
   words                   dict   profile keys whose value is a name, {"jyotish.mahadasha": "Saturn"}; optional
   name                    str    the name the person gave him; optional
+  reminder_unset          bool   the person has not yet chosen a reminder, on or off; optional
 
 Anything else in the dict, or in an insight, is not read: scores beside the words never reach a line.
 """
@@ -104,6 +105,8 @@ def _invitation(ctx, day):
         reasons.append("unnamed")
     if ctx["hand"] == "lingered" and ctx["state"] == "after_reveal":
         reasons.append("lingered")
+    if day.get("reminder_unset"):
+        reasons.append("reminder")
     for reason in reasons:
         line = _pick("invitation", dict(ctx, reason=reason), day)
         if line:

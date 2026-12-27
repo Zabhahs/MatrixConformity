@@ -19,7 +19,8 @@ BIRTH_ADDED = (("geonameid", "INTEGER"), ("utc", "TEXT"), ("utc_offset", "TEXT")
                ("time_check", "TEXT"))
 # every table, parents before children (the export / import bundle walks them in this order)
 TABLES = ("account", "identity", "auth_session", "login_state", "birth", "exam_session", "answer",
-          "journal_entry", "journal_token")
+          "journal_entry", "journal_token", "reminder", "push_subscription",
+          "conversation", "conversation_message", "conversation_memory", "usage_ledger")
 
 
 def open_db(target, **kw):

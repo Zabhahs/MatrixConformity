@@ -12,6 +12,21 @@ def _flag(name, default=False):
     return default if v is None else v.strip().lower() in ("1", "true", "yes", "on")
 
 
+def _route(text):
+    """provider:model"""
+    provider, _, model = text.partition(":")
+    return provider, model
+
+
+def _prices(text):
+    """model=in/out,model=in/out, dollars per million tokens; the fake's is zero."""
+    out = {"fake": (0.0, 0.0)}
+    for part in filter(None, text.split(",")):
+        model, _, price = part.strip().rpartition("=")
+        out[model] = tuple(float(p) for p in price.split("/", 1))
+    return out
+
+
 def _read_key(env, file_env):
     if os.environ.get(env):
         return os.environ[env].replace("\\n", "\n")
@@ -78,6 +93,15 @@ class Config:
     owner_pass_hash: str = None
     owner_rate: tuple = (5, 900)       # owner access: attempts per window (seconds), per client and x4 overall
     trust_proxy: bool = False          # read the client address from X-Forwarded-For (behind a proxy)
+    # the Homunculus's conversation (docs/modules/homunculus.md): route -> (provider, model), the provider a name of
+    # homunculus.PROVIDERS; model -> dollars per million tokens (in, out); his replies a day before the top-ups
+    homunculus_routes: dict = field(default_factory=lambda: {"reply": ("fake", "fake"), "summary": ("fake", "fake")})
+    homunculus_prices: dict = field(default_factory=lambda: {"fake": (0.0, 0.0)})
+    homunculus_draught: int = 6
+    homunculus_journal: bool = False   # bring journal entries into his context, by a message's key words
+    vapid_public_key: str = None       # Web Push: the pages subscribe with it (docs/modules/reminders.md)
+    vapid_private_key: str = None
+    vapid_subject: str = None          # a mailto: or https: address the push service may write to
 
     @classmethod
     def from_env(cls):
@@ -121,6 +145,13 @@ class Config:
             owner_pass_hash=os.environ.get("MC_OWNER_PASS_HASH") or None,
             owner_rate=(int(os.environ.get("MC_OWNER_RATE", "5")), int(os.environ.get("MC_OWNER_RATE_WINDOW", "900"))),
             trust_proxy=_flag("MC_TRUST_PROXY"),
+            homunculus_routes={r: _route(os.environ.get("MC_HOMUNCULUS_" + r.upper()) or "fake:fake") for r in ("reply", "summary")},
+            homunculus_prices=_prices(os.environ.get("MC_HOMUNCULUS_PRICES", "")),
+            homunculus_draught=int(os.environ.get("MC_HOMUNCULUS_DRAUGHT", "6")),
+            homunculus_journal=_flag("MC_HOMUNCULUS_JOURNAL"),
+            vapid_public_key=os.environ.get("MC_VAPID_PUBLIC_KEY") or None,
+            vapid_private_key=os.environ.get("MC_VAPID_PRIVATE_KEY") or None,
+            vapid_subject=os.environ.get("MC_VAPID_SUBJECT") or None,
         )
         c.public_url = os.environ.get("MC_PUBLIC_URL", "http://%s:%d" % (c.host, c.port)).rstrip("/")
         if c.serve_static and not c.ui_url:  # the UI is served here: redirect sign-ins back to it

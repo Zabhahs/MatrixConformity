@@ -42,7 +42,7 @@ def every_day():
                         for n in range(6):
                             date = (datetime.date(2026, 12, 26) + datetime.timedelta(n)).isoformat()
                             yield day(state, days_since_first_login=since, seconds_on_card=hand, local_hour=hour,
-                                      new_insights=new, date=date, name="Ash" if n % 2 else "")
+                                      new_insights=new, date=date, name="Ash" if n % 2 else "", reminder_unset=n == 5)
 
 
 def spoken(out):

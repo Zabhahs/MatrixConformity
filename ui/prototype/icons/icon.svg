@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- a glass orb inside a ring, under a small sun; all inside the maskable safe circle -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2a40"/><stop offset="1" stop-color="#031726"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.4" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#b4f3ee"/><stop offset="0.45" stop-color="#43b5ec"/><stop offset="1" stop-color="#075b88"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="256" cy="264" r="112" fill="url(#orb)"/>
+  <ellipse cx="256" cy="264" rx="178" ry="62" fill="none" stroke="#a9e57b" stroke-width="16" transform="rotate(-22 256 264)"/>
+  <ellipse cx="220" cy="214" rx="42" ry="24" fill="#ffffff" opacity="0.55" transform="rotate(-32 220 214)"/>
+  <circle cx="358" cy="136" r="26" fill="#ffc94a"/>
+</svg>

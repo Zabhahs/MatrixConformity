@@ -753,3 +753,58 @@ tokens with it.
 
 **In the app.** The Journal screen (`ui/prototype/js/live/journal.js`) keeps a new entry on the device first and
 sends it when it can, so an entry written without a connection is not lost. Bringing in files needs a connection.
+
+## 14. Reflection
+
+`GET /api/me/reflection/today` and `POST /api/me/reflection` (`server/examrunner/reflection.py`): today's guided
+exercise, and keeping a completed one as a journal entry of kind `reflection`. The shapes and what the screen does
+are in `docs/modules/reflection.md`, "The route and the screen".
+
+The journal screen also shows the open conflicting-answer prompts at its top (`ui/prototype/js/live/reflect.js`).
+It reads `GET /api/me/prompts` and shows nothing while the server has no such route. Each answer goes to
+`POST /api/exam-sessions/{sid}/explanations` through the journal's outbox.
+
+## 15. Install and reminders
+
+The page installs as an app, and one reminder a day can be sent at a time the person chooses. How the app, the
+worker and the reminders work: `docs/modules/reminders.md`. The code is `server/examrunner/push.py`; the tables
+are `reminder` and `push_subscription` (migration 12).
+
+| Route | Does |
+|---|---|
+| `GET /api/me/reminder` | `{at, on, tz, vapid_public_key, subscriptions}`; counts as a visit |
+| `PUT /api/me/reminder` | `{at?: "HH:MM", on?: true}`; answers as the GET does |
+| `GET /api/me/reminder.ics` | a calendar file with a daily event at that time |
+| `POST /api/me/push-subscriptions` | `{endpoint, keys: {p256dh, auth}, channel?}` (a browser's `PushSubscription.toJSON()`), or `{channel: "apns" or "fcm", endpoint}` |
+| `DELETE /api/me/push-subscriptions` | `{endpoint}` |
+
+A subscription belongs to the account that last subscribed that device. `GET /api/me/export` carries the setting
+and the subscriptions, without their keys, under `reminder`; both are deleted with the account row.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `MC_VAPID_PUBLIC_KEY` | unset | the Web Push public key the page subscribes with; unset: the page offers the calendar file |
+| `MC_VAPID_PRIVATE_KEY`, `MC_VAPID_SUBJECT` | unset | read for the Web Push sender, which is not written yet |
+
+## 16. The Homunculus
+
+His lines and the conversation with him. How it works, and the settings: `docs/modules/homunculus.md`. The code is
+`server/examrunner/homunculus.py`; the tables are `conversation`, `conversation_message`, `conversation_memory` and
+`usage_ledger` (migration 11), with two columns on `account`: `homunculus_name` and `insights_seen`.
+
+| Route | Does |
+|---|---|
+| `GET /api/me/homunculus/today[?done=hand,reveal][&seconds=4.2,9,3]` | his lines for this point of the day |
+| `POST /api/me/homunculus/messages` | one turn: `{text, conversation_id?, stream?}`. Without `conversation_id` a new conversation starts. The answer is `{status, counted, text, sources, conversation_id, draught}`; `text` and `sources` only when there is a reply. 429 with `status: "out"` when the draught is out, 409 when the conversation has ended, 404 when it is not the account's |
+| `GET /api/me/homunculus/conversations` | the 50 newest conversations with their messages, the folios (`memory`), the draught `{size, left}` and his name |
+| `DELETE /api/me/homunculus/conversations?id=n` | removes a conversation and what was kept from it |
+| `DELETE /api/me/homunculus/memory?id=n` | removes one folio |
+| `PUT /api/me/homunculus/name` | `{name}`, up to 40 characters; empty takes it back |
+| `POST /api/me/homunculus/insights-seen` | the insights of this moment have been seen |
+
+**Streaming.** With `stream: true` the answer to a message is chunked JSON lines (`application/x-ndjson`): one
+`{"text"}` for each word of the reply, then one `{"done"}` holding the whole answer. A handler asks for this by
+returning `{"_stream": <strings>, "_type": <content type>}` as its body.
+
+**Export and deletion.** `GET /api/me/export` gives his name, every conversation and the folios under `homunculus`.
+The usage ledger is not in it. When an account row is deleted, the database deletes all of it.

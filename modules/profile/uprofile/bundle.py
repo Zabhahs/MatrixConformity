@@ -58,6 +58,8 @@ RUNNER_TABLES = (
     ("login_state", ("state",)), ("birth", ("account_id",)), ("exam_session", ("id",)),
     ("answer", ("session_id", "exam", "item")),
     ("journal_entry", ("id",)), ("journal_token", ("id",)),
+    ("reminder", ("account_id",)), ("push_subscription", ("id",)),
+    ("conversation", ("id",)), ("conversation_message", ("id",)), ("conversation_memory", ("id",)), ("usage_ledger", ("id",)),
 )
 STORES = {
     "profile": {"tables": PROFILE_TABLES, "migrations": db.MIGRATIONS, "version_table": db.VERSION_TABLE,

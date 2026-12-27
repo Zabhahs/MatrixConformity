@@ -61,6 +61,7 @@
   {"id": "invitation.lingered.first.2", "slot": "invitation", "when": {"week": "first", "reason": "lingered"}, "text": "One card held you longer than the rest. If there is a line in it, the journal is open."},
   {"id": "invitation.lingered.later.1", "slot": "invitation", "when": {"week": "later", "reason": "lingered"}, "text": "The {hand.longest_card} card got more of you than the others did. Give the journal one line of why."},
   {"id": "invitation.lingered.later.2", "slot": "invitation", "when": {"week": "later", "reason": "lingered"}, "text": "One card got more of you than the others did. Give the journal one line of why."},
-  {"id": "invitation.unnamed.1", "slot": "invitation", "when": {"reason": "unnamed"}, "text": "A week in, and the label on my flask is still blank. It is yours to fill."}
+  {"id": "invitation.unnamed.1", "slot": "invitation", "when": {"reason": "unnamed"}, "text": "A week in, and the label on my flask is still blank. It is yours to fill."},
+  {"id": "invitation.reminder.1", "slot": "invitation", "when": {"reason": "reminder"}, "text": "Tomorrow has a sky too. I can nudge you when it is up, if you would rather not lean on memory."}
  ]
 }
