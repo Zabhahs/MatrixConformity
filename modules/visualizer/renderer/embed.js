@@ -16,6 +16,12 @@
 //   soul.setObserver({ lat: 47.6, lon: -122.3 });
 //   soul.timeOfDay();         // { sunAltitude, day, golden, night }: the real Sun and the palette weights
 //   soul.regionAt(ev.clientX, ev.clientY);   // 'form' | 'metal' | 'familiar' | 'sky' | 'armillary' | 'moon' | 'earth' | 'base' | null
+//   soul.tap(ev.clientX, ev.clientY);        // a tap: { region, state }. The soul rises when it is tapped, and returns
+//                             // when it or the space round it is tapped again; the region is returned either way, for
+//                             // the page to open its sheet ('sefirah:<id>' | 'path:<a>-<b>' | 'anima' | 'animus' | ...)
+//   soul.setMode("tree");     // rise, arms out, the circle and the spheres; "rest" returns; (mode, true) without moving
+//   soul.treeState();         // "idle" | "rising" | "open" | "returning"; opts.onTree(state) is told of each change
+//   soul.setReducedMotion(b); // true: the rise is a cross-fade
 //   soul.setView("full");     // ease out (style.armillary.full_view_seconds) to the whole globe; "dome" eases back
 //   soul.view();              // "dome" | "full"
 //   soul.skyBodies();         // { moon: {altitude, azimuth, illumination, waxing, visible, ...},
@@ -49,6 +55,7 @@ export async function mountSoul(canvas, sceneOrUrl, opts = {}) {
   const scene = typeof sceneOrUrl === "string" ? await fetchScene(sceneOrUrl) : sceneOrUrl;
   let renderer = await createRenderer(canvas, { ...opts, scene });
   if (opts.emergence !== undefined) renderer.emergence = opts.emergence;
+  if (opts.onTree) renderer.tree.onState = opts.onTree;
   let api = null;
   const loseExt = renderer.gl.getExtension("WEBGL_lose_context");   // kept: a lost context cannot be asked for it
   // a restored context has lost every buffer, texture and program: a new renderer on the same canvas
@@ -60,6 +67,9 @@ export async function mountSoul(canvas, sceneOrUrl, opts = {}) {
     if (old.observerOverride) next.setObserver(old.observerOverride);
     for (const [body, surface] of Object.entries(old.surfaceOverride || {})) next.setBodySurface(body, surface);
     next.setView(old.view(), true);
+    next.tree.reducedMotion = old.tree.reducedMotion;
+    next.tree.setMode(old.tree.mode, true);
+    next.tree.onState = old.tree.onState;
     renderer = next;
     return next;
   };
@@ -80,7 +90,16 @@ export async function mountSoul(canvas, sceneOrUrl, opts = {}) {
     setObserver(o) { renderer.setObserver(o); poke(); },
     timeOfDay() { return renderer.timeOfDay(); },
     regionAt(clientX, clientY) { return renderer.regionAt(clientX, clientY); },
-    setView(v, immediate) { renderer.setView(v, !!immediate); poke(immediate ? 0 : 400); },
+    tap(clientX, clientY) {
+      const region = renderer.regionAt(clientX, clientY), up = renderer.tree.mode === "tree";
+      if (region && !up && (region === "form" || region === "metal")) this.setMode("tree");
+      else if (region && up && !/^(sefirah:|path:|anima$|animus$|both$)/.test(region)) this.setMode("rest");
+      return { region, state: renderer.tree.state };
+    },
+    setMode(mode, immediate) { renderer.tree.setMode(mode, !!immediate); poke(); },
+    treeState() { return renderer.tree.state; },
+    setReducedMotion(b) { renderer.tree.reducedMotion = !!b; },
+    setView(v, immediate) { if (v === "full") renderer.tree.setMode("rest"); renderer.setView(v, !!immediate); poke(immediate ? 0 : 400); },
     view() { return renderer.view(); },
     skyBodies() { return renderer.skyBodies(); },
     setBodySurface(body, surface) { renderer.setBodySurface(body, surface); poke(); },

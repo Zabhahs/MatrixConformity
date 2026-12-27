@@ -228,6 +228,11 @@ export class Mesh {
     gl.drawArrays(gl.TRIANGLES, 0, this.count);
     gl.bindVertexArray(null);
   }
+
+  dispose() {
+    this.bufs.forEach((b) => this.gl.deleteBuffer(b));
+    this.gl.deleteVertexArray(this.vao);
+  }
 }
 
 // ---- small matrix library (column-major Float32Array(16))

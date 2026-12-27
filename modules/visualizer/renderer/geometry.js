@@ -129,7 +129,9 @@ function symmetryOrder(sym) {
 }
 
 // A star-shaped radial function for a form-library entry: dir -> radius (soul radius ~1).
-export function formShape(id, entry = {}, vesselProfile) {
+// armless leaves out a figure's hanging arms (the raised pose draws them with armMesh); the function's
+// `arm` is the right arm at rest, { shoulder, hand }, or null for a form that has none.
+export function formShape(id, entry = {}, vesselProfile, armless = false) {
   const seed = hashStr(id || "form");
   const R = rng(seed);
   const prim = entry.primitive || "blob";
@@ -141,16 +143,19 @@ export function formShape(id, entry = {}, vesselProfile) {
     lobes.push({ d: norm([R() * 2 - 1, R() * 2 - 1, R() * 2 - 1]), a: 0.08 + R() * 0.16, w: 0.5 + R() * 0.6 });
   }
 
-  let sdf = null;
+  let sdf = null, arm = null;
   if (prim === "assembly") {
     const robe = 0.42 + R() * 0.22, shoulder = 0.28 + R() * 0.1, armOut = 0.38 + R() * 0.12;
     const crowned = attrs.some((a) => /crown|halo/.test(a));
+    arm = { shoulder: [shoulder, 0.42, 0], hand: [armOut, -0.18, 0.12] };
     sdf = (p) => {
       let d = sdSphere(p, [0, 0.74, 0], 0.19);
       d = smin(d, sdEllipsoid(p, [0, 0.22, 0], [shoulder + 0.04, 0.36, 0.2]), 0.14);
       d = smin(d, sdCone(p, 0.1, 0.26, -1.0, robe), 0.16);
-      d = smin(d, sdCapsule(p, [shoulder, 0.42, 0], [armOut, -0.18, 0.12], 0.075), 0.08);
-      d = smin(d, sdCapsule(p, [-shoulder, 0.42, 0], [-armOut, -0.18, 0.12], 0.075), 0.08);
+      if (!armless) {
+        d = smin(d, sdCapsule(p, arm.shoulder, arm.hand, 0.075), 0.08);
+        d = smin(d, sdCapsule(p, [-shoulder, 0.42, 0], [-armOut, -0.18, 0.12], 0.075), 0.08);
+      }
       if (crowned) d = smin(d, sdCone(p, 1.0, 0.16, 0.86, 0.2), 0.05);
       return d;
     };
@@ -174,7 +179,7 @@ export function formShape(id, entry = {}, vesselProfile) {
 
   const poly = prim === "solid" ? POLY[entry.solid] || POLY.cube : null;
 
-  return function radius(d) {
+  const radius = (d) => {
     let r;
     if (sdf) {
       // march in from outside along the ray, then bisect: the outermost crossing
@@ -212,6 +217,126 @@ export function formShape(id, entry = {}, vesselProfile) {
     }
     return r;
   };
+  radius.arm = arm;
+  return radius;
+}
+
+// ---------------------------------------------------------------- the raised pose (tree.js)
+
+// Both arms as low-poly sleeved limbs, k = 0 hanging at rest .. 1 stretched out level with the
+// shoulders and a little above, palms open. `arm` is the right arm at rest (formShape().arm); the left
+// mirrors it. The endpoints swing on an arc about the shoulder, so the hand never cuts through the body.
+export function armMesh(arm, k) {
+  const b = new TriBuilder();
+  const s = arm.shoulder, d0 = sub(arm.hand, s);
+  const a0 = Math.atan2(d0[1], d0[0]), a = a0 + (0.24 - a0) * k;
+  const L = Math.hypot(d0[0], d0[1]) * (1 - k) + 1.08 * k, z = d0[2] * (1 - k) + 0.1 * k;
+  const at = (f, lift) => [s[0] + Math.cos(a) * L * f, s[1] + Math.sin(a) * L * f + lift, s[2] + z * f];
+  // shoulder, elbow (hanging a little below the line), wrist, fingertips
+  const pts = [[s[0] - 0.12, s[1] + 0.02, s[2]], at(0.12, 0), at(0.5, -0.1 * k), at(0.84, -0.01 * k), at(1.02, 0.07 * k)];
+  const radii = [0.1, 0.11, 0.095, 0.065, 0.03];
+  const sleeve = 0.05 + 0.16 * k;                          // the sleeve falls from the wrist as the arm rises
+  for (const m of [1, -1]) {
+    const M = (p) => [p[0] * m, p[1], p[2]];
+    tube(b, pts.map(M), radii, 6);
+    const e = at(0.36, -0.08 * k), w = at(0.8, -0.02 * k), h = [w[0] - 0.12 * k, w[1] - sleeve * 1.5, w[2]];
+    const e2 = [e[0], e[1] - 0.06, e[2]];
+    for (const dz of [0.05, -0.05]) {
+      const E = M([e[0], e[1], e[2] + dz]), W = M([w[0], w[1], w[2] + dz]), H = M([h[0], h[1], h[2]]), E2 = M(e2);
+      b.quad(E, W, H, E2, { edge: 0.6 });
+    }
+  }
+  return b.build();
+}
+
+// a tapered tube of n sides through the points, smooth across its sides
+function tube(b, pts, radii, n) {
+  const rings = pts.map((p, i) => {
+    const y = norm(sub(pts[Math.min(i + 1, pts.length - 1)], pts[Math.max(i - 1, 0)]));
+    const x = norm(cross(Math.abs(y[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], y)), z = cross(x, y);
+    return Array.from({ length: n }, (_, j) => {
+      const t = (j / n) * Math.PI * 2, nn = add(scale(x, Math.cos(t)), scale(z, Math.sin(t)));
+      return { p: add(p, scale(nn, radii[i])), n: nn };
+    });
+  });
+  for (let i = 0; i + 1 < rings.length; i++) for (let j = 0; j < n; j++) {
+    const A = rings[i][j], B = rings[i][(j + 1) % n], C = rings[i + 1][(j + 1) % n], D = rings[i + 1][j];
+    b.tri(A.p, C.p, B.p, { normals: [A.n, C.n, B.n] });
+    b.tri(A.p, D.p, C.p, { normals: [A.n, D.n, C.n] });
+  }
+}
+
+// A flat ring in the plane z = 0 facing +z, inner radius r0, outer r1; `gap` (0-1) leaves it dashed.
+export function annulus(r0, r1, n = 20, gap = 0) {
+  const b = new TriBuilder(), z = [0, 0, 1];
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * Math.PI * 2, a1 = ((i + 1 - gap) / n) * Math.PI * 2;
+    const p = (a, r) => [Math.cos(a) * r, Math.sin(a) * r, 0];
+    b.quad(p(a0, r0), p(a0, r1), p(a1, r1), p(a1, r0), { edge: 0, normals: [z, z, z] });
+  }
+  return b.build();
+}
+
+// Short rays round a disc in the plane z = 0.
+export function rays(r0, r1, n = 8) {
+  const b = new TriBuilder(), z = [0, 0, 1];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2, w = 0.11, r = i % 2 ? r0 + (r1 - r0) * 0.6 : r1;
+    b.tri([Math.cos(a - w) * r0, Math.sin(a - w) * r0, 0], [Math.cos(a) * r, Math.sin(a) * r, 0], [Math.cos(a + w) * r0, Math.sin(a + w) * r0, 0], { edge: 0, normals: [z, z, z] });
+  }
+  return b.build();
+}
+
+// Strips in the plane z = 0: segs = [[a, b, width], ...], a and b [x, y].
+export function strips(segs, b = new TriBuilder()) {
+  const z = [0, 0, 1];
+  for (const [p, q, w] of segs) {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (l < 1e-6) continue;
+    const ux = ((q[0] - p[0]) / l) * w * 0.5, uy = ((q[1] - p[1]) / l) * w * 0.5;
+    // half a width past each end, so the corners of a polyline meet
+    b.quad([p[0] - ux - uy, p[1] - uy + ux, 0], [p[0] - ux + uy, p[1] - uy - ux, 0], [q[0] + ux + uy, q[1] + uy - ux, 0], [q[0] + ux - uy, q[1] + uy + ux, 0],
+      { edge: 0, normals: [z, z, z] });
+  }
+  return b;
+}
+
+// The alchemical circle, as flat groups in the plane z = 0 (the caller lays them on the ground), unit
+// radius. `marks`, front first: seven { glyph: polylines or null, today, lit }. `frontUp` stretches the
+// glyphs in depth against the camera's low angle and keeps them upright to the viewer.
+//   -> { nigredo, albedo, citrinitas, rubedo, glyphs: [7], days: [7] }
+export function circleMeshes(marks, frontUp = 2) {
+  const at = (i, r) => { const a = -Math.PI / 2 - (i / 7) * Math.PI * 2; return [Math.cos(a) * r, Math.sin(a) * r]; };
+  const loop = (pts, w) => pts.map((p, i) => [p, pts[(i + 1) % pts.length], w]);
+  const ringSegs = (r, w, n = 48) => loop(Array.from({ length: n }, (_, i) => [Math.cos((i / n) * 2 * Math.PI) * r, Math.sin((i / n) * 2 * Math.PI) * r]), w);
+  const star = Array.from({ length: 7 }, (_, i) => at((i * 3) % 7, 0.49));
+  const out = {
+    nigredo: annulus(0, 1.0, 48),
+    albedo: strips([...ringSegs(0.985, 0.03), ...ringSegs(0.52, 0.024)]).build(),
+    citrinitas: strips(loop(star, 0.024)).build(),
+    // the red work: the innermost ring, about the soul
+    rubedo: strips(ringSegs(0.25, 0.026, 24)).build(),
+    glyphs: [], days: [],
+  };
+  marks.forEach((m, i) => {
+    const c = at(i, m.today ? 0.685 : 0.75), h = m.today ? 0.22 : 0.2;
+    const P = (q) => [c[0] + q[0] * h, c[1] + q[1] * h * frontUp * 0.6];
+    const segs = [];
+    for (const line of m.glyph || []) {
+      if (line.length === 1 || line.every((v) => v[0] === line[0][0] && v[1] === line[0][1])) {
+        const p = P(line[0]); segs.push([[p[0] - 0.012, p[1]], [p[0] + 0.012, p[1]], 0.035]);
+      } else for (let j = 0; j + 1 < line.length; j++) segs.push([P(line[j]), P(line[j + 1]), m.today ? 0.03 : 0.024]);
+    }
+    out.glyphs.push(strips(segs).build());
+    // the day's mark on the rim: a lozenge, filled when the day is lit, an outline when not
+    const d = at(i, m.today ? 0.92 : 0.985), s = m.today ? 0.062 : 0.045;
+    const loz = (r) => [[0, r * 1.4], [r, 0], [0, -r * 1.4], [-r, 0]].map((v) => [d[0] + v[0], d[1] + v[1]]), L = loz(s);
+    const b = strips(loop(L, 0.018));
+    if (m.lit) { b.tri([...L[0], 0], [...L[1], 0], [...L[2], 0]); b.tri([...L[0], 0], [...L[2], 0], [...L[3], 0]); }
+    if (m.today) strips(loop(loz(s * 1.7), 0.014), b);
+    out.days.push(b.build());
+  });
+  return out;
 }
 
 // The amorphous blob: an animated, lumpy sphere.

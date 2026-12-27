@@ -172,7 +172,7 @@
 
     <section class="screen" data-route="soul" aria-labelledby="h-soul">
       <div class="screen-head"><div><p class="caption">See</p><h1 id="h-soul">Soul</h1>
-        <p>Your profile as a living image. Tap any part to see which dimension made it.</p></div>
+        <p>Your profile as a living image. Tap the soul and it rises; tap any part to see what made it.</p></div>
         <div class="row"><button class="btn pearl small" type="button" id="btnStill">Still</button>
           <button class="btn pearl small" type="button" id="btnLoop">Loop</button></div></div>
       <div class="soul-layout">
@@ -182,13 +182,14 @@
               <canvas id="liveSoul" role="img" aria-label="Soul image" aria-describedby="wordsKv"></canvas>
               <div class="probe" id="probe"></div>
               <div class="hud tl"><span class="void-chip" id="hudDate" hidden></span><span class="void-chip opt-s" id="hudDasha" hidden></span></div>
-              <div class="hud tr"><button class="void-chip" type="button" id="soulPause" aria-pressed="false" aria-label="Pause animation">Pause</button></div>
+              <div class="hud tr"><button class="void-chip" type="button" id="treeBack" hidden>Let it rest</button><button class="void-chip" type="button" id="soulPause" aria-pressed="false" aria-label="Pause animation">Pause</button></div>
               <div class="hud bl"><span class="void-chip" id="soulStage" hidden></span><span class="void-chip" id="hudSky" hidden></span></div>
               <div class="hud br"><span class="void-chip opt-s" id="hudFamiliar" hidden></span>
                 <button class="void-chip" type="button" id="soulArmillary" aria-pressed="false" aria-label="Armillary: whole sphere" title="Show the whole armillary sphere" disabled>Armillary</button></div>
             </div>
           </div>
           <p class="small muted" id="soulMsg" role="status"></p>
+          <p class="small muted" id="treeSay" role="status"></p>
           <div class="glass pad emergence live-hidden" id="emergence">
             <div><span class="caption">Emergence</span> <strong class="num" style="font-size:1.6rem" id="fidStage"></strong></div>
             <ol class="stages" id="stages" aria-label="Emergence stages" style="margin-top:18px"></ol>
@@ -199,6 +200,7 @@
           <div class="glass pad in-words live-hidden" id="inWords" role="region" aria-labelledby="h-words">
             <h2 id="h-words" style="margin-bottom:8px">In words</h2>
             <dl class="kv" id="wordsKv"></dl>
+            <div id="treeWords"></div>
           </div>
           <div class="glass glass--card pad explain live-hidden" id="explain" role="region" aria-label="Explain this">
             <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin-bottom:6px">Explain this</h2>
@@ -245,8 +247,16 @@
     <button class="btn ghost" type="button" id="sheetLater">Not now</button>
   </div>
 </div>
+<!-- the Tree of Life: a sphere, a path or the anima / animus opened (js/live/tree-sheet.js) -->
+<div class="sheet-wrap" id="treeSheet" hidden>
+  <div class="sheet glass tree-sheet" role="dialog" aria-modal="true" aria-labelledby="h-tree">
+    <div class="tree-sheet-head"><h2 id="h-tree" tabindex="-1"></h2><button class="btn pearl small" type="button" id="treeSheetClose">Close</button></div>
+    <div id="treeSheetBody"></div>
+  </div>
+</div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 <script src="js/soul.js"></script>
+<script src="js/live/tree-sheet.js"></script>
 <script src="js/live.js"></script>
 </body>
 </html>

@@ -866,3 +866,18 @@ body.sheet-open { overflow: hidden; }
 @media (max-width: 600px) { .bars .b { grid-template-columns: 1fr 1fr 72px; } }
 .ingredients { grid-template-columns: auto 1fr 78px; }
 @media (forced-colors: active) { .pips i { border: 1px solid CanvasText; } .pips i.on { background: CanvasText; } }
+
+/* the Tree of Life on the soul screen (js/live/tree-sheet.js) */
+.tree-sheet { width: min(620px, 100%); max-height: 76dvh; padding-top: 0; background: var(--glass-fill-solid); overflow-wrap: anywhere; }
+.tree-sheet-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 0 -20px; padding: 16px 20px 10px; background: var(--glass-fill-solid); }
+.tree-sheet-head h2 { margin: 0; outline: none; }
+.tree-sheet section { margin-top: 18px; }
+.tree-sheet h4 { margin: 12px 0 4px; }
+.tree-sheet .ins-card + .ins-card { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--field-border); }
+.tank.risen .hud.bl { display: none; }   /* the circle's front, today's mark, lies under these chips; In words has both */
+#treeWords h3 { margin: 18px 0 8px; }
+.tree-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.tree-list button { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 12px; text-align: left;
+  font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--field-border); border-radius: var(--r-lg); cursor: pointer; }
+.tree-list button span { color: var(--ink-2); font: var(--t-small, inherit); text-align: right; }

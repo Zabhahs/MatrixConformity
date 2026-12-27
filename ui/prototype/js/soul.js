@@ -988,7 +988,7 @@
       snapTimer = setTimeout(keepStill, 20000);
     }
     if (opts.emergence !== undefined) mopts.emergence = opts.emergence;
-    ["observer", "clock", "rendererBase", "shaderBase", "view", "maxFps", "visible"].forEach(function (k) { if (opts[k] != null) mopts[k] = opts[k]; });
+    ["observer", "clock", "rendererBase", "shaderBase", "view", "maxFps", "visible", "onTree"].forEach(function (k) { if (opts[k] != null) mopts[k] = opts[k]; });
     return embedRenderer(canvas, scene, mopts).then(function (c) {
       ctl = c;
       snapTimer = setTimeout(keepStill, 2500);
@@ -1002,7 +1002,7 @@
         stage: function () { return c.stage(); },
         play: function () { c.play(); }, pause: function () { c.pause(); },
         get playing() { return c.playing; },
-        setReduced: function (b) { b = !!b; if (b && !reduced) c.pause(); reduced = b; },
+        setReduced: function (b) { b = !!b; if (b && !reduced) c.pause(); reduced = b; if (c.setReducedMotion) c.setReducedMotion(b); },
         // the host's own visibility (a hidden tab, a collapsed panel): the loop stops while false
         setVisible: function (b) { if (typeof c.setVisible === "function") c.setVisible(b); },
         get contextLost() { return !!c.contextLost; },
@@ -1011,6 +1011,9 @@
         // fn("lost" | "restored" | "failed", error), for an app that falls back or recovers itself
         onContext: function (fn) { listeners.push(fn); },
         regionAt: function (x, y) { return typeof c.regionAt === "function" ? safeRegion(c.regionAt, x, y) : null; },
+        tap: function (x, y) { return c.tap(x, y); },
+        setMode: function (m, immediate) { c.setMode(m, immediate); },
+        treeState: function () { return c.treeState(); },
         timeOfDay: function () {
           if (typeof c.timeOfDay === "function") return c.timeOfDay();
           return timeOfDay(observer || get(scene, "sky.observer", null), opts.clock ? opts.clock() : new Date());
@@ -1051,6 +1054,7 @@
       get playing() { return !v.isPaused(); },
       setReduced: function (b) { v.setReduced(!!b); },
       regionAt: function (x, y) { return safeRegion(v.regionAt, x, y); },
+      tap: function (x, y) { return { region: safeRegion(v.regionAt, x, y), state: "idle" }; },   // no rise in 2D
       timeOfDay: function () { return v.timeOfDay(); },
       setObserver: function (o) { v.setObserver(o); },
       setView: function (x) { v.setView(x); },
@@ -1066,11 +1070,13 @@
   //   renderer fails after taking a WebGL context), setScene, setEmergence (0-6 or null for the
   //   scene's own point), emergence, stage, play, pause, playing, setReduced, regionAt(clientX,
   //   clientY) -> 'form' | 'metal' | 'familiar' | 'sky' | 'armillary' | 'moon' | 'eye_moon' | 'base' |
-  //   'shift' (2D only) | null, timeOfDay, setObserver, setView("dome" | "full") and view() (the
+  //   'sefirah:<id>' | 'path:<a>-<b>' | 'anima' | 'animus' | 'both' | 'shift' (2D only) | null,
+  //   tap(clientX, clientY) -> { region, state }: the same, and a tap on the soul raises it or lets it
+  //   rest, setMode("tree" | "rest") and treeState() (WebGL only), timeOfDay, setObserver, setView("dome" | "full") and view() (the
   //   armillary overhead, or the whole globe), still() -> Promise of a PNG data URL, dispose.
   // opts: emergence, paused, reduced, play (start playing although reduced), observer {lat, lon}, clock,
   // hero (2D layout), view ("dome" or "full"; the welcome porthole passes "dome"), rendererBase, maxFps,
-  // onContextLost(ctl), onContextRestored(ctl).
+  // onContextLost(ctl), onContextRestored(ctl), onTree(state) (the rise: idle, rising, open, returning).
   // Reduced motion mounts both views paused, on a still frame; play() starts them. The WebGL view stops
   // drawing while off screen or in a hidden tab, and setVisible(false) holds it off for the host. A lost
   // context shows the last frame with a Redraw button; ctl.onContext(fn) hears lost / restored / failed.

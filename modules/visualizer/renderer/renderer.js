@@ -20,6 +20,7 @@ import {
   terrainField, terrainMesh, plinthMesh, mistCards, hashStr, rng, noise3, TriBuilder,
   STROKE_LAYOUT, StrokeBuilder, domeStrokes, glyphStrokes, bodySphere, BODY_PAINTERS, W_GLYPH, W_ORB, perpTo,
 } from "./geometry.js";
+import { SoulTree, TREE_LINES } from "./tree.js";
 
 export const STAGES = ["membrane", "struggle", "melt", "shake_off", "figure", "manifest"];
 const METAL_ORDER = ["lead", "tin", "iron", "gold", "copper", "quicksilver", "silver"];
@@ -601,6 +602,7 @@ export class SoulRenderer {
       domeGlyphs: new Mesh(gl, true, STROKE_LAYOUT), skyBody: new Mesh(gl), motes: new Mesh(gl, true),
     };
     this.meshes.skyBody.upload(bodySphere(3));
+    this.tree = new SoulTree(gl, opts);     // the rise, the circle and the spheres (tree.js)
     this.targets = null;
     this.res = null;
   }
@@ -652,6 +654,7 @@ export class SoulRenderer {
     if (!attempts.some((a) => a.id === primary)) attempts.unshift({ id: primary, weight: 0.4 });
     this.forms = attempts.slice(0, 6).map((a) => ({ id: a.id, weight: a.weight || 0.1, fn: formShape(a.id, lib[a.id] || {}, profile) }));
     this.primary = primary;
+    this.formsOpen = this.forms.map((f) => formShape(f.id, lib[f.id] || {}, profile, true));   // arms left out: the raised pose
     this.formCache = new Map();
 
     // textures
@@ -691,6 +694,7 @@ export class SoulRenderer {
     this._sky();
     this._metals();
     this._armillary();
+    this.tree.setScene(scene);
     this.sun = null;
   }
 
@@ -1360,13 +1364,18 @@ export class SoulRenderer {
     return out;
   }
 
-  _bodyRadii(level, e, t) {
+  // raised 0..1: the hanging arms drawn in, as armMesh takes them over
+  _bodyRadii(level, e, t, raised = 0) {
     const { dirs } = icosphere(level);
-    const key = level;
-    if (!this.formCache.has(key)) {
-      this.formCache.set(key, this.forms.map((f) => Float32Array.from(dirs.map((d) => f.fn(d)))));
+    const sample = (key, fns) => {
+      if (!this.formCache.has(key)) this.formCache.set(key, fns.map((fn) => Float32Array.from(dirs.map((d) => fn(d)))));
+      return this.formCache.get(key);
+    };
+    let shapes = sample(level, this.forms.map((f) => f.fn));
+    if (raised > 0) {
+      const open = sample("open" + level, this.formsOpen);
+      shapes = shapes.map((s, i) => s.map((r, k) => lerp(r, open[i][k], raised)));
     }
-    const shapes = this.formCache.get(key);
     // attempts: before the figure settles the soul tries its forms in turn; then the primary holds
     const settle = smooth(3.6, 4.6, e);
     const n = this.forms.length;
@@ -1404,6 +1413,15 @@ export class SoulRenderer {
     return b.build();
   }
 
+  // the right arm at rest that the raised pose starts from: the figure's own, or, for a form without
+  // arms, one drawn in at its side
+  _arm() {
+    const f = this.forms[0].fn;
+    if (f.arm) return f.arm;
+    const d = norm([1, 0.3, 0]), r = Math.min(f(d), 1) * 0.8;
+    return { shoulder: scale(d, r), hand: [d[0] * r, d[1] * r - 0.3, 0.12] };
+  }
+
   // ------------------------------------------------------------------ picking
 
   // What lies under a point of the page (client coordinates): 'familiar', 'form' (the soul's
@@ -1411,6 +1429,9 @@ export class SoulRenderer {
   // dome's rings, ticks, orbs and glyphs, where they show), 'moon' and 'eye_moon' (the sky bodies),
   // 'base' (ground, plinth and hills: anything below the land's horizon), 'sky', or null when the
   // point is off the picture or nothing has been drawn yet. Uses the last frame's geometry.
+  // The familiar reads 'anima', 'animus' or 'both' when scene.tree.figure names it. With the soul
+  // risen: 'sefirah:<id>' (the nearest sphere within a fingertip) and 'path:<a>-<b>', and the soul
+  // itself reads as the figure when its form is that figure.
   regionAt(clientX, clientY) {
     try {
       return this._regionAt(clientX, clientY);
@@ -1437,11 +1458,18 @@ export class SoulRenderer {
     };
     const pxPerUnitAt = (w) => H / (2 * Math.tan(v.fovy / 2) * w);
 
+    const fig = this.tree.figure, cssPx = (W / dw) * (canvas.width / rect.width);
+    const sphere = this.tree.sphereAt(project, px, py, cssPx);
+    if (sphere) return sphere;
     // the familiar, then the soul: inside its silhouette is the form, the rim band is the metal
-    if (this.famModel && this.famG && hitMesh(this.famG.position, this.famModel, project, px, py, 1)) return "familiar";
+    if (this.famModel && this.famG && hitMesh(this.famG.position, this.famModel, project, px, py, 1)) return fig && fig.familiar ? fig.name : "familiar";
+    const path = this.tree.pathAt(project, px, py, cssPx, segDist);
+    if (path) return path;
     const soulG = v.membraneW > v.bodyW && this.membraneG ? this.membraneG : this.bodyG;
-    const soulM = soulG === this.membraneG ? M4.ident() : v.bodyModel;
-    if (soulG) {
+    const soulM = soulG === this.membraneG ? v.membraneModel : v.bodyModel;
+    if (soulG && v.risen) {
+      if (hitMesh(soulG.position, soulM, project, px, py, 1) || (this.armG && hitMesh(this.armG.position, v.bodyModel, project, px, py, 1))) return fig && fig.form ? fig.name : "form";
+    } else if (soulG) {
       if (hitMesh(soulG.position, soulM, project, px, py, 0.82)) return "form";
       if (hitMesh(soulG.position, soulM, project, px, py, 1.12)) return "metal";
     }
@@ -1560,7 +1588,12 @@ export class SoulRenderer {
     const motion = sc.motion || {};
     const tempo = motion.tempo_mult || 1;
     const tt = t * tempo;
-    const res = Array.isArray(P.internal_res) ? P.internal_res.map((x) => Math.max(32, Math.round(x))) : [480, 270];
+    let res = Array.isArray(P.internal_res) ? P.internal_res.map((x) => Math.max(32, Math.round(x))) : [480, 270];
+    // the soul's rise (tree.js): this frame's pose, all 0 at rest. Risen, a coarse picture is drawn with
+    // enough lines to read the circle and the spheres
+    const pose = this.tree.begin();
+    this.tree.keepPicture(this.targets, (w, h) => new Target(gl, w, h));
+    if (pose.p > 0 && res[1] < TREE_LINES) res = [Math.round(res[0] * TREE_LINES / res[1]), TREE_LINES];
     this._ensureTargets(res);
     this._ensureShadow(P.shadow_res);
     this._soulTexture(Math.round(P.texture_res) || 4);
@@ -1576,7 +1609,7 @@ export class SoulRenderer {
     const R = AR.dome_radius;
     // the view: 0 inside the dome .. 1 the whole globe from outside (eased)
     const F = easeInOut(this._viewProgress());
-    const blackout = F === 0 && P.cam_cut_interval_s > 0 && cut > 0 && (t % P.cam_cut_interval_s) < dt * (P.cut_blackout_frames || 1) ? 1 : 0;
+    const blackout = F === 0 && pose.p === 0 && P.cam_cut_interval_s > 0 && cut > 0 && (t % P.cam_cut_interval_s) < dt * (P.cut_blackout_frames || 1) ? 1 : 0;
     const A = { regard: [0, 6, 1], icon: [0, -6, 0.92], witness: [32, 12, 1.2], profile: [78, 4, 1], over: [18, 30, 1.1] }[angle] || [0, 6, 1];
     const dist0 = (P.cam_distance || 4.5) * A[2];
     const drift = Math.sin(t * 0.05) * 20 * Math.min(1, (P.cam_drift_deg_s || 1) / 2);
@@ -1604,11 +1637,19 @@ export class SoulRenderer {
     const elD = Math.asin(clamp(rel0[1] / d0, -1, 1));
     const camDist = Math.exp(lerp(Math.log(d0), Math.log(AR.full_view_distance * R), F));
     const camEl = lerp(elD, AR.full_view_elevation_deg * RAD, F);
-    const at = scale(atDome, 1 - F);
-    const eye = F > 0 ? add(at, [Math.sin(az) * Math.cos(camEl) * camDist, Math.sin(camEl) * camDist, Math.cos(az) * Math.cos(camEl) * camDist]) : eyeDome;
-    const view = M4.lookAt(eye, at, [0, 1, 0]);
+    let at = scale(atDome, 1 - F);
+    let eye = F > 0 ? add(at, [Math.sin(az) * Math.cos(camEl) * camDist, Math.sin(camEl) * camDist, Math.cos(az) * Math.cos(camEl) * camDist]) : eyeDome;
     // the dome view opens wide so the vault fills the frame; the full view keeps the stage's lens
-    const fovy = lerp(clamp(AR.dome_fov_deg, 20, 100), P.cam_fov_deg || 50, F) * RAD;
+    let fovy = lerp(clamp(AR.dome_fov_deg, 20, 100), P.cam_fov_deg || 50, F) * RAD;
+    let fogBack = 0;                         // how much farther than its stage's distance the camera stands
+    if (pose.cam > 0) {
+      const C = this.tree.camera(az, W, H, this.canvas.width, this.canvas.height, this.opts.fit === "cover");
+      eye = add(scale(eye, 1 - pose.cam), scale(C.eye, pose.cam));
+      at = add(scale(at, 1 - pose.cam), scale(C.at, pose.cam));
+      fovy = lerp(fovy, C.fov, pose.cam);
+      fogBack = Math.max(0, C.dist - dist0) * pose.cam;
+    }
+    const view = M4.lookAt(eye, at, [0, 1, 0]);
     this.camFwd = norm(sub(at, eye));
     const near = Math.max(0.05, camDist * 0.0025), far = len(eye) + R * 1.1;
     const proj = M4.persp(fovy, W / H, near, far);
@@ -1675,7 +1716,7 @@ export class SoulRenderer {
 
     // body geometry for this frame
     const level = clamp(levelForBudget(P.poly_budget || 0) + 1, 2, clamp(get(sc, "clarity.geometry_lod", 4), 2, 4));
-    const radii = this._bodyRadii(level, e, tt);
+    const radii = this._bodyRadii(level, e, tt, smooth(0, 0.25, pose.arms));
     this.bodyG = radialMesh(level, radii, this.bodyG);
     this.meshes.body.upload(this.bodyG);
     const mLevel = clamp(levelForBudget(P.membrane_budget || 160), 1, 3);
@@ -1687,8 +1728,16 @@ export class SoulRenderer {
 
     // breathing and sway
     const breath = 1 + (motion.breath_amp || 0.006) * Math.sin((tt / (motion.breath_period_s || 3.5)) * Math.PI * 2);
-    const sway = (motion.heading || 0) * 0.15 + Math.sin(tt * 0.31) * 0.06 * (motion.undulation || 0.3);
-    const bodyModel = M4.trs([0, 0, 0], sway, breath);
+    // risen, the soul turns to face the viewer
+    const facing = pose.p > 0 ? Math.atan2(Math.sin(this.tree.held || 0), Math.cos(this.tree.held || 0)) : 0;
+    const sway = lerp((motion.heading || 0) * 0.15 + Math.sin(tt * 0.31) * 0.06 * (motion.undulation || 0.3), facing, pose.arms);
+    const lift = pose.lift, soulAt = [0, lift, 0];
+    // (a form without arms, a blob or a solid, is as broad as the tree: it gathers in as it rises)
+    const gather = this.forms[0].fn.arm && S.membraneW < 0.5 ? 1 : 1 - 0.3 * pose.arms;
+    const bodyModel = M4.trs(soulAt, sway, breath * gather);
+    const membraneModel = M4.trs(soulAt, lerp(0, facing, pose.arms), gather);
+    this.armG = null;
+    if (pose.arms > 0) this.armG = this.tree.uploadArms(this._arm());
 
     this.shadow.bind();
     gl.clearDepth(1);
@@ -1700,6 +1749,7 @@ export class SoulRenderer {
     this.meshes.plinth.draw();
     this.prog.depth.set({ u_model: bodyModel });
     if (S.bodyW > 0.2) this.meshes.body.draw();
+    if (this.armG) this.tree.arms.draw();
 
     // ---- the dome of the firmament: its strokes' halos MAX-blended into the HDR scene (they meet
     // without seams and never pile up), then their cores premultiplied over; the cores' coverage goes
@@ -1872,7 +1922,7 @@ export class SoulRenderer {
       u_ambient: [0, 0, 0], u_time: t, u_push: new Float32Array(16), u_floorY: -100,
       u_affine: P.world_affine ?? 0.7, u_lightViewProj: lightVP, u_shadowSoft: P.shadow_softness ?? 2,
       u_shadowBias: P.shadow_bias ?? 0.003, u_sunDir: keyDir, u_sunColour: scale(sunCol, P.shadow_strength ?? 0.8),
-      u_skyZenith: ambSky, u_skyGround: ambGround, u_figurePos: [0, 0, 0],
+      u_skyZenith: ambSky, u_skyGround: ambGround, u_figurePos: soulAt,
       u_figureLight: scale(halo, selfLight * 2.0), u_figureLightRadius: P.world_figure_light_radius ?? 2.5,
       u_mistScroll: P.weather_wind || [0.3, 0], u_emissive: 0, u_alphaCut: 0.5, u_mistCard: 0,
       u_ridgeFrom: 1e6, u_ridgeDark: 1, u_mote: 0, u_haze: [0, 0, 0, 0],
@@ -1887,6 +1937,7 @@ export class SoulRenderer {
     this.meshes.terrain.draw();
     W0.set({ u_albedoTint: [0.72, 0.72, 0.72], u_ridgeFrom: 1e6, u_ridgeDark: 1, u_haze: landHaze }).tex({ u_tex: this.worldTex, u_shadowMap: this.shadow.depth }, this.def);
     this.meshes.plinth.draw();
+    this.tree.drawCircle(W0, this.floorTop, this._now(), this.def, t);
     // the dome of the firmament, seen from outside: after the land, depth tested, so the land hides its
     // far side and its near side passes in front of the land
     if (!domeInside) drawDome();
@@ -1926,25 +1977,26 @@ export class SoulRenderer {
       u_inscatter: scale(mix3(hexToLinear(P.atmo_inscatter_colour || "#cc8a44"), tod.key_colour, 0.5), 0.8 * keyI / 2.2),
       u_inscatterPow: P.atmo_inscatter_power ?? 12, u_glowDir: fogGlow.dir || [0, 0, -1],
       u_glowColour: hexToLinear(fogGlow.colour || "#8fb9b5", fogGlow.intensity ?? 0.5),
-      u_figurePos: [0, 0, 0], u_figureGlow: scale(halo, selfLight * (P.atmo_figure_scatter ?? 0.25)),
+      u_figurePos: soulAt, u_figureGlow: scale(halo, selfLight * (P.atmo_figure_scatter ?? 0.25)),
       u_figureGlowRadius: P.atmo_figure_scatter_radius ?? 1.8,
       u_domeGlow: scale(armHalo, clearOut),
     }).tex({ u_scene: T.scene.tex[0], u_depth: T.scene.depth }, this.def);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     // ---- 4. the soul, the familiar and the hidden layer
+    const melt = S.melt * (1 - 0.8 * pose.arms);      // the rise gathers a melting soul together
     const pulseHz = (motion.pulse_bpm || 60) / 60;
     const soulBase = {
       ...this.metalU,
       u_view: view, u_proj: proj, u_cameraPos: eye, u_internalRes: res, u_targetRes: res, u_pxScale: 1,
       u_snapPx: P.snap_px ?? 1, u_objQuant: P.obj_quant ?? 256, u_lightSteps: P.light_steps ?? 8,
-      u_fogNear: P.fog_near ?? 3, u_fogFar: P.fog_far ?? 9, u_selfLight: selfLight, u_selfColour: halo,
+      u_fogNear: (P.fog_near ?? 3) + fogBack, u_fogFar: (P.fog_far ?? 9) + fogBack, u_selfLight: selfLight, u_selfColour: halo,
       u_keyDir: keyDir, u_keyColour: keyCol, u_rimColour: rimCol, u_accentDir: accDir, u_accentColour: accCol,
       u_ambient: add(scale(voidC, (P.void_ambient ?? 0.06) * 4), scale(ambSky, 0.15)),
       u_time: tt, u_tremorAmp: (motion.tremor_amp || 0) * 0.5, u_tremorHz: motion.tremor_hz || 3,
       u_membraneRound: 0, u_membraneInflate: 0, u_push: new Float32Array(16), u_pushWidth: P.push_width ?? 0.5,
-      u_melt: S.melt, u_sagDepth: Math.max(P.melt_sag ?? 0.5, 0.5) * 2.0, u_spread: Math.max(P.melt_spread ?? 0.3, 0.3) * 2.5, u_dripDensity: P.drip_density ?? 0.2,
-      u_dripLen: P.drip_len ?? 0.5, u_scatter: S.scatter, u_jitterBurst: S.jitter, u_waver: S.waver, u_floorY: this.floorTop,
+      u_melt: melt, u_sagDepth: Math.max(P.melt_sag ?? 0.5, 0.5) * 2.0, u_spread: Math.max(P.melt_spread ?? 0.3, 0.3) * 2.5, u_dripDensity: P.drip_density ?? 0.2,
+      u_dripLen: P.drip_len ?? 0.5, u_scatter: S.scatter, u_jitterBurst: S.jitter, u_waver: S.waver, u_floorY: this.floorTop - lift,
       u_texMix: P.texture_mix ?? 0.5, u_affine: P.affine ?? 0.8, u_colourBits: P.colour_bits ?? 5,
       u_ditherStrength: P.dither ?? 0.8, u_facet: Math.max(P.facet ?? 0.25, P.facet_floor ?? 0), u_fogColour: voidC,
       u_tint: hexToLinear(P.tint || "#ffffff"), u_rimTint: hexToLinear(P.rim_tint || "#2c4f95"),
@@ -1963,7 +2015,8 @@ export class SoulRenderer {
     };
     this.soulBase = soulBase;
     const soul = this.prog.soul;
-    const present = P.present_gain ?? 1;
+    // risen, the soul stands back a little behind the spheres
+    const present = (P.present_gain ?? 1) * (1 - 0.35 * pose.spheres);
 
     // figure layer
     T.figure.bind();
@@ -1978,19 +2031,19 @@ export class SoulRenderer {
     // inner figure: the person inside, punching toward the strongest push
     if (S.innerW > 0.01) {
       soul.set({
-        u_model: M4.trs([0, 0.02, 0], 0, 0.82), u_layerGain: S.innerW * (P.inner_gain ?? 1) * 0.9, u_melt: 0, u_scatter: 0,
+        u_model: M4.trs([0, 0.02 + lift, 0], lerp(0, facing, pose.arms), 0.82 * gather), u_layerGain: S.innerW * (P.inner_gain ?? 1) * 0.9, u_melt: 0, u_scatter: 0,
         u_tint: hexToLinear(P.halo_colour || "#e0c36c", 1.3), u_opacityFace: 0.8, u_opacityRim: 1, u_selfLight: selfLight + 1.2,
         u_screenDoor: Math.min(P.screen_door ?? 0, 0.3),
       });
       this.meshes.inner.draw();
-      soul.set({ u_melt: S.melt, u_scatter: S.scatter, u_tint: soulBase.u_tint, u_opacityFace: soulBase.u_opacityFace, u_opacityRim: soulBase.u_opacityRim, u_selfLight: selfLight, u_screenDoor: soulBase.u_screenDoor });
+      soul.set({ u_melt: melt, u_scatter: S.scatter, u_tint: soulBase.u_tint, u_opacityFace: soulBase.u_opacityFace, u_opacityRim: soulBase.u_opacityRim, u_selfLight: selfLight, u_screenDoor: soulBase.u_screenDoor });
     }
     // ghost poses: earlier instants, fainter
     const ghosts = Math.round(P.ghost_count || 0);
     for (let g = ghosts; g >= 1; g--) {
       const tg = tt - g * (P.ghost_interval_s || 0.15) * 3;
       const sw = (motion.heading || 0) * 0.15 + Math.sin(tg * 0.31) * 0.06 * (motion.undulation || 0.3) + g * 0.03;
-      soul.set({ u_model: M4.trs([g * 0.02, 0, -g * 0.03], sw, breath), u_time: tg, u_layerGain: S.bodyW * (P.ghost_gain ?? 0.3) * (1 - g / (ghosts + 1)) });
+      soul.set({ u_model: M4.trs([g * 0.02, lift, -g * 0.03], lerp(sw, facing, pose.arms), breath * gather), u_time: tg, u_layerGain: S.bodyW * (P.ghost_gain ?? 0.3) * (1 - g / (ghosts + 1)) });
       this.meshes.body.draw();
     }
     // body
@@ -2000,6 +2053,15 @@ export class SoulRenderer {
       soul.set({ u_model: bodyModel, u_time: tt, u_layerGain: S.bodyW * present });
       this.meshes.body.draw();
       gl.disable(gl.CULL_FACE);
+    }
+    // the raised arms: the body's own light, or the membrane's while there is no body yet
+    if (this.armG) {
+      soul.set({ u_model: bodyModel, u_time: tt, u_melt: 0, u_scatter: 0, u_layerGain: Math.max(S.bodyW * present, 0.75 * (1 - S.bodyW)) * smooth(0, 0.12, pose.arms),
+        u_selfLight: selfLight + 0.5 * pose.arms, u_opacityFace: Math.max(soulBase.u_opacityFace, 0.6), u_screenDoor: Math.min(soulBase.u_screenDoor, 0.15),
+        u_dropoutRate: 0, u_scanDepth: Math.min(soulBase.u_scanDepth, 0.25) });
+      this.tree.arms.draw();
+      soul.set({ u_melt: melt, u_scatter: S.scatter, u_selfLight: selfLight, u_opacityFace: soulBase.u_opacityFace, u_screenDoor: soulBase.u_screenDoor,
+        u_dropoutRate: soulBase.u_dropoutRate, u_scanDepth: soulBase.u_scanDepth });
     }
     // halo rings
     const haloW = smooth(2.5, 4.0, e) * (P.halo_intensity ?? 0.5);
@@ -2012,19 +2074,19 @@ export class SoulRenderer {
         this.haloKind = P.halo_kind;
       }
       const hr = (P.halo_radius || 1.4) * 0.55;
-      const hm = M4.mul(M4.trs([0, 0.62, -0.35], Math.sin(tt * (P.secondary_spin_hz || 0.03) * 6.28) * 0.2, hr), rotX(Math.PI / 2));
+      const hm = M4.mul(M4.trs([-0.35 * Math.sin(facing * pose.arms), 0.62 + lift, -0.35 * Math.cos(facing * pose.arms)], facing * pose.arms + Math.sin(tt * (P.secondary_spin_hz || 0.03) * 6.28) * 0.2, hr), rotX(Math.PI / 2));
       soul.set({
         u_model: hm, u_layerGain: haloW * (P.secondary_opacity ?? 1), u_tint: halo, u_melt: 0, u_scatter: 0,
         u_opacityFace: 0.9, u_additive: 1,
       });
       this.meshes.halo.draw();
-      soul.set({ u_tint: soulBase.u_tint, u_melt: S.melt, u_scatter: S.scatter, u_opacityFace: soulBase.u_opacityFace, u_additive: soulBase.u_additive });
+      soul.set({ u_tint: soulBase.u_tint, u_melt: melt, u_scatter: S.scatter, u_opacityFace: soulBase.u_opacityFace, u_additive: soulBase.u_additive });
     }
     // membrane: the amorphous skin the figure pushes against
     if (S.membraneW > 0.01) {
       soul.set({
-        u_model: M4.trs([0, 0, 0], 0, 1.0), u_membrane: 1, u_membraneRound: S.round, u_membraneInflate: (P.membrane_inflate ?? 0.25) * 0.4,
-        u_push: S.pushes, u_tear: S.tear, u_layerGain: S.membraneW * 1.3, u_melt: S.melt * 0.5, u_scatter: 0,
+        u_model: membraneModel, u_membrane: 1, u_membraneRound: S.round, u_membraneInflate: (P.membrane_inflate ?? 0.25) * 0.4,
+        u_push: S.pushes, u_tear: S.tear, u_layerGain: S.membraneW * 1.3 * (1 - 0.45 * pose.spheres), u_melt: melt * 0.5, u_scatter: 0,
         u_opacityFace: Math.max(P.opacity_face ?? 0.3, 0.3), u_opacityRim: 1, u_additive: 1, u_selfLight: selfLight + 0.9,
         u_tint: add(scale(soulBase.u_tint, 0.5), scale(soulBase.u_sssColour, 0.7)), u_screenDoor: Math.min(P.screen_door ?? 0, 0.4),
       });
@@ -2032,6 +2094,7 @@ export class SoulRenderer {
       soul.set({ u_membrane: 0, u_membraneRound: 0, u_membraneInflate: 0, u_push: new Float32Array(16), u_tear: 0, u_opacityFace: soulBase.u_opacityFace,
         u_opacityRim: soulBase.u_opacityRim, u_additive: soulBase.u_additive, u_selfLight: selfLight, u_tint: soulBase.u_tint, u_screenDoor: soulBase.u_screenDoor });
     }
+    this.tree.drawTree(soul, soulBase, P);
 
     // familiar layer
     T.familiar.bind();
@@ -2049,6 +2112,11 @@ export class SoulRenderer {
       const ang = (side * spread * Math.PI) / 180 + (circling ? Math.sin(tt * 0.12) * 0.35 : Math.sin(tt * 0.1) * 0.08);
       const R = 1.1 + (fam.distance || 1.5);
       famPos = [Math.sin(ang) * R, this.floorTop, Math.cos(ang) * R * 0.8];
+      // risen, it comes in beside the circle, where a narrow screen still shows it
+      if (pose.cam > 0) {
+        const c = Math.cos(facing), sn = Math.sin(facing), x = side * 1.38, z = -0.1;
+        famPos = add(scale(famPos, 1 - pose.cam), scale([x * c + z * sn, this.floorTop, z * c - x * sn], pose.cam));
+      }
       const face = Math.atan2(-famPos[0], -famPos[2]);
       const s = 0.9 * (fam.scale || 0.8);
       this.famG = familiarMesh(fam.body, tt, tt * 2.2);
@@ -2073,7 +2141,7 @@ export class SoulRenderer {
       soul.use().set(soulBase).tex({ u_tex: this.soulTex }, this.def);
       hid.slice(0, 3).forEach((g, i) => {
         const th = (g.theta || 0) * Math.PI * 2 + tt * 0.05 * (i + 1);
-        const off = [Math.sin(th) * (g.depth || 0.15), (g.h || 0) * 0.3, Math.cos(th) * (g.depth || 0.15)];
+        const off = [Math.sin(th) * (g.depth || 0.15), (g.h || 0) * 0.3 + lift, Math.cos(th) * (g.depth || 0.15)];
         soul.set({ u_model: M4.trs(off, sway + th * 0.1, breath * 0.97), u_layerGain: P.ghost_gain ?? 0.35 });
         this.meshes.body.draw();
       });
@@ -2087,7 +2155,7 @@ export class SoulRenderer {
     gl.bindFramebuffer(gl.FRAMEBUFFER, T.afterFb[cur]);
     gl.viewport(0, 0, W, H);
     gl.bindVertexArray(this.emptyVao);
-    const centre = M4.xform(vp, [0, 0.1, 0, 1]);
+    const centre = M4.xform(vp, [0, 0.1 + lift, 0, 1]);
     this.prog.after.use().set({
       u_res: res, u_time: t, u_dt: clamp(dt, 0.001, 0.2), u_decay: P.trail_decay ?? 0.5, u_floor: P.trail_floor ?? 0.006,
       u_drift: P.trail_drift || [0, 0.3], u_zoom: P.trail_zoom ?? 1.003,
@@ -2101,8 +2169,9 @@ export class SoulRenderer {
       u_saturation: P.grade_saturation ?? 1, u_colourBits: P.colour_bits ?? 5, u_dither: P.dither ?? 0.8,
       u_blackout: blackout, u_postFollows: 1,
       // the stage's daytime gain, lifted by the hour's ratio to the day value (night 1.0 / day 0.6)
-      u_figureExposure: isNum(P.figure_exposure)
-        ? P.figure_exposure * (tod.figure_exposure / Math.max(this.todTable.day.figure_exposure, 1e-3)) : tod.figure_exposure,
+      // (the spheres shine at their full strength at any hour)
+      u_figureExposure: lerp(isNum(P.figure_exposure)
+        ? P.figure_exposure * (tod.figure_exposure / Math.max(this.todTable.day.figure_exposure, 1e-3)) : tod.figure_exposure, 1.15, pose.spheres),
     }).tex({
       u_scene: T.fog.tex[0], u_figure: T.figure.tex[0], u_hidden: T.hidden.tex[0], u_history: T.ping[prev][0],
       u_figureF: T.familiar.tex[0], u_historyF: T.ping[prev][1],
@@ -2162,7 +2231,7 @@ export class SoulRenderer {
 
     T.final.bind();
     this.prog.grade.use().set({
-      u_bloomStrength: tod.bloom_strength * (0.5 + (P.bloom ?? 0.3)), u_exposure: tod.exposure,
+      u_bloomStrength: tod.bloom_strength * (0.5 + (P.bloom ?? 0.3)), u_exposure: tod.exposure * (1 - 0.22 * pose.spheres),
       u_shadowTint: P.post_grade_shadows || [1, 1, 1], u_highTint: P.post_grade_highlights || [1, 1, 1],
       u_splitBalance: P.post_grade_balance ?? 0.5, u_contrast: P.post_grade_contrast ?? 1.1,
       u_midSat: P.post_grade_mid_saturation ?? 1.1, u_vignette: P.post_vignette ?? 0.3,
@@ -2205,14 +2274,16 @@ export class SoulRenderer {
       gl.blendFunc(gl.ONE, gl.ONE);
       soul.use().set(soulBase).set({
         u_model: bodyModel, u_sheenOnly: 1, u_targetRes: [dw, dh], u_pxScale: W / dw, u_layerGain: S.bodyW,
+        u_sheenResMix: soulBase.u_sheenResMix * (1 - pose.spheres),
       }).tex({ u_tex: this.soulTex }, this.def);
       this.meshes.body.draw();
       gl.disable(gl.BLEND);
       gl.disable(gl.CULL_FACE);
       gl.disable(gl.DEPTH_TEST);
     }
+    this.tree.drawPicture(this.prog.copy, [dx, dy, dw, dh], this.def);
     this.frame = {
-      vp, invVP, eye, res: [W, H], box: [dx, dy, dw, dh], fovy, domeInside, bodyModel, membraneW: S.membraneW, bodyW: S.bodyW,
+      risen: pose.p > 0.5, membraneModel, vp, invVP, eye, res: [W, H], box: [dx, dy, dw, dh], fovy, domeInside, bodyModel, membraneW: S.membraneW, bodyW: S.bodyW,
       armFixedM, armCelM, armR: R, full: F, fade: AR.horizon_fade_deg, bodies: bodyVis > 0.01 ? bodies : null,
     };
     this.frameNo++;
@@ -2309,6 +2380,7 @@ export function run(renderer, opts = {}) {
     if (renderer.playing) t += dt;
     if (opts.onFrame) opts.onFrame(dt, t);
     renderer.render(t, renderer.playing ? dt : 1 / 30);
+    if (renderer.tree.moving()) settle = SETTLE_FRAMES;
     if (still && !renderer.playing) { if (--settle <= 0) return; }   // a still: draw until it settles, then idle
     raf = requestAnimationFrame(frame);
   };

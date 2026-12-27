@@ -783,7 +783,7 @@
         var reg = soul.regionAt(e.clientX, e.clientY), r = $("#tank").getBoundingClientRect(), pr = $("#probe");
         pr.style.left = (e.clientX - r.left) + "px"; pr.style.top = (e.clientY - r.top) + "px"; pr.style.display = "block";
         setTimeout(function () { pr.style.display = "none"; }, 1200);
-        var ch = reg === "armillary" || reg === "moon" || reg === "eye_moon" ? "sky" : reg;
+        var ch = reg === "armillary" || reg === "moon" || reg === "eye_moon" ? "sky" : reg === "anima" || reg === "animus" || reg === "both" ? "familiar" : reg;
         if (!CH.some(function (c) { return c[0] === ch; })) return;
         explain(ch); if (window.innerWidth < 1180) $("#explain").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
       });

@@ -597,6 +597,28 @@ so tapping keeps working. The sky is real time over the birth place
 the device is instead. The app never asks for that permission. There is no timeline scrubber or
 sound in live mode: the API does not serve a dasha timeline or snapshot history.
 
+**The Tree of Life** (live mode, `ui/prototype/js/live/tree-sheet.js`). Tap the soul and it rises, with
+its arms out, the circle at its feet and the spheres in front of it (`docs/visualizer/motion.md` 11.2,
+`docs/visualizer/style.md` 8a and 8b).
+
+- **What a tap opens.** A sphere opens its own sheet. A path opens a small sheet that names its two
+  spheres, each a button. The familiar opens the anima or animus reading, at rest as well as risen. So
+  does the soul itself, once risen, when its form is that figure. That reading is Yesod's.
+- **The sheet.** It says the sphere's state in a word and which modules it was read from. Then come the
+  insights, the write-up and what would reveal more. Da'at also shows the questions the tests raised by
+  disagreeing. A part with nothing in it is not drawn. The words are the server's, from
+  `GET /api/me/tree/{station}`; there are no scores.
+- **The day and the week.** The sheet has one place for it, above the insights. It shows
+  `day_week` (`title` and `text`) when the reading carries it. The server does not send it yet.
+- **Going back.** Tap beside the soul, press "Let it rest", or press Escape. A soul whose form is not
+  the anima or animus also goes back when you tap it.
+- **In words.** Below the facts, "The Tree of Life" has a button that raises the soul, one for every
+  sphere and one for the figure. They open the same sheets from a keyboard or a screen reader.
+- **On a phone.** A tap finds the nearest sphere within 22 px. The sheet rises from the bottom.
+- **The 2D view** does not rise. The buttons under "In words" work there too.
+- The texture channel no longer opens from the image, because that tap raises the soul. It is in the
+  "Explain this" list.
+
 ### 4.7 Insights (`#/insights`)
 
 **Purpose.** Actionable insights, grouped **Now / Pattern / Relationship / Timing / Next step**
