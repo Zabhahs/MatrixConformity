@@ -29,7 +29,7 @@ def _migrate(conn, directory):
         with open(path, encoding="utf-8") as f:
             sql = f.read()
         sql = sql.replace("{pk}", "INTEGER PRIMARY KEY").replace("{without_rowid}", " WITHOUT ROWID").replace(
-            "{bigint}", "INTEGER")
+            "{bigint}", "INTEGER").replace("{only_sqlite}", "").replace("{only_pg}", "--")
         conn.executescript(sql)
 
 
