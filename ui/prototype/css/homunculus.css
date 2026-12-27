@@ -3,7 +3,8 @@
   display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
 .hg[hidden], .hg [hidden] { display: none; }
 .hg > * { pointer-events: auto; }
-.hg-fig { width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+/* the flask is first in the page's order (for Tab) and drawn under the panel */
+.hg-fig { order: 1; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
 .hg-fig canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
 .hg-fig:focus-visible, .hg-btn:focus-visible, .hg-chip:focus-visible { outline: 3px solid var(--accent, #086a9f); outline-offset: 2px; }
 .hg-fig.hg-nofig { width: auto; height: auto; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--glass-fill-solid, #f4fbff);

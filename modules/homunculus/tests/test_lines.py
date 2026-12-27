@@ -57,10 +57,9 @@ class Data(unittest.TestCase):
         jsonschema.Draft202012Validator.check_schema(schema)
         jsonschema.validate(lines.GUIDE, schema)
 
-    def test_ids_are_unique_and_the_name_is_empty(self):
+    def test_ids_are_unique(self):
         ids = [l["id"] for l in lines.GUIDE["lines"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(lines.GUIDE["name"], "")
 
     def test_no_line_holds_a_digit_or_asks_a_question(self):
         for l in lines.GUIDE["lines"]:
@@ -104,6 +103,23 @@ class Today(unittest.TestCase):
         self.assertIsNone(lines._fill("Your {profile.jyotish.mahadasha} years.", day(words={})))
         self.assertIsNone(lines._fill("The {hand.longest_card} card.", day(seconds_on_card=[1] * 8 + [9])))
         self.assertIsNone(lines._fill("{name}, says the label.", day(name="")))
+
+    def test_unknown_new_insights_say_nothing_of_what_is_new(self):
+        d = day("after_reveal")
+        self.assertIn("after_reveal", [l["slot"] for l in lines.today(d)["lines"]])     # [] is known: none
+        del d["new_insights"]
+        for hour, idle in ((2, "asleep"), (12, "at_rest")):
+            out = lines.today(dict(d, local_hour=hour))
+            self.assertEqual([l["slot"] for l in out["lines"]], ["greeting"])
+            self.assertEqual(out["idle"]["state"], idle)
+
+    def test_only_a_non_blank_string_without_braces_fills_a_placeholder(self):
+        for bad in (7, "", "  ", "{name}", "a } b", ["T"], None):
+            d = day(name=bad, insights=[{"id": "X", "title": bad}], new_insights=["X"])
+            self.assertIsNone(lines._fill("{insight.new.title}.", d), repr(bad))
+            if bad:
+                self.assertIsNone(lines._fill("{name}.", d), repr(bad))
+            lines.today(dict(d, done=STEPS["after_reveal"]))
 
     def test_silent_during_the_hand(self):
         out = lines.today(day("before_hand", in_hand=True, new_insights=["JY-PD"]))

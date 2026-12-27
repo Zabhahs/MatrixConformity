@@ -13,8 +13,18 @@ on. Nothing here calls a model.
 | `lines/guide.schema.json` | the shape of that file, checked by the tests |
 | `modules/homunculus/lines.py` | given the day, picks what he says: `today(day)`. The day it takes is described at the top of the file |
 | `tests/test_lines.py` | the checks named below |
+| `server/examrunner/homunculus.py` | the route `GET /api/me/homunculus/today`: what the server holds, mapped onto the day `lines.py` reads |
+| `modules/visualizer/renderer/homunculus.js` | his figure in the flask |
+| `ui/prototype/js/live/homunculus.js`, `ui/prototype/css/homunculus.css` | his corner of the screen |
 
-Not built here: the server route, his figure in the flask, and the screen that shows the lines.
+His clock is UTC until the account's time zone exists, so he may be "asleep" in the person's afternoon.
+
+The page tells the route which steps of the loop it saw done and the last hand's seconds. Nothing stores
+what was seen last, so the route leaves `new_insights` out: after the soul is seen he says nothing about
+what is new, is not pressed to the glass, and makes no invitation for a new insight.
+
+He does not open his panel by himself: his figure is roused until he is tapped. The one exception is his
+reaction at the end of a hand.
 
 ## What he says, and when
 
@@ -61,8 +71,8 @@ Check a change from `modules/` with `python3 -m unittest discover -s homunculus/
 - **His name.** Decision H8 recommends that he asks the person to name him at the end of the first
   week, and the line that does so is written. The `name` field in `lines/guide.json` is empty; the
   lines work without it.
-- **His look.** Your direction is recorded under decision H8. Concept art comes to you for approval
-  before his figure is built.
+- **His look.** Your direction is recorded under decision H8. His figure is built to it and awaits your
+  approval.
 - **His voice.** The lines and the character sheet are a first draft for you to read.
 
 # The conversation

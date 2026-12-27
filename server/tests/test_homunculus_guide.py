@@ -40,6 +40,17 @@ class Guide(unittest.TestCase):
         journal.add_entry(self.app.db, self.req().account["id"], "A line.")
         self.assertEqual(homunculus.guide_today(self.app, self.req(done="hand,reveal"))["state"], "done")
 
+    def test_the_written_entry_is_found_behind_newer_ones_of_other_kinds(self):
+        aid = self.req().account["id"]
+        journal.add_entry(self.app.db, aid, "A line.")
+        for n in range(20):
+            journal.add_entry(self.app.db, aid, "Because.", "explanation", str(n))
+        self.assertEqual(homunculus.guide_today(self.app, self.req(done="hand,reveal"))["state"], "done")
+
+    def test_nothing_is_said_of_what_is_new(self):
+        out = homunculus.guide_today(self.app, self.req(done="hand,reveal"))
+        self.assertEqual([l["slot"] for l in out["lines"]], ["greeting"])
+
     def test_the_day_holds_screen_fields_only(self):
         screen = {"groups": {"next": [{"id": "A", "title": "T", "text": "Words.", "score": 7, "symbols": []}]}}
         with mock.patch.object(self.app.store, "snapshot", return_value={"modules": {}}), \

@@ -11,7 +11,8 @@ THE DAY (the one input, a plain dict; every caller maps its own payload onto thi
   seconds_on_card         list   seconds spent on each card of the hand just ended, in the order shown; optional
   insights                list   insights as the screens get them (insights_screen in server/examrunner/outputs.py),
                                  one flat list in rank order: id, title, text, actions, timing {text}
-  new_insights            list   ids of the insights that fired since the last visit; optional
+  new_insights            list   ids of the insights that fired since the last visit; [] is none, and leaving it
+                                 out is unknown: then he says nothing about what is new after the soul is seen
   words                   dict   profile keys whose value is a name, {"jyotish.mahadasha": "Saturn"}; optional
   name                    str    the name the person gave him; optional
 
@@ -43,7 +44,10 @@ def today(day):
                 "invitation": None, "interface": {}}
     slots = ["greeting"] + {"before_hand": ["before_hand"], "after_hand": ["hand_reaction"],
                             "after_reveal": ["after_reveal"]}.get(ctx["state"], [])
-    lines = [_pick(s, ctx, day) for s in slots if s != "hand_reaction" or ctx["hand"]]
+    skip = set() if ctx["hand"] else {"hand_reaction"}
+    if "new_insights" not in day:
+        skip.add("after_reveal")
+    lines = [_pick(s, ctx, day) for s in slots if s not in skip]
     return {"state": ctx["state"],
             "lines": [l for l in lines if l],
             "idle": {"state": ctx["idle"], "line": _pick("idle", ctx, day)},
@@ -135,6 +139,12 @@ def _name(day):
 
 
 def _value(ref, day):
+    """The placeholder's words: a non-blank string holding no brace, else None."""
+    v = _lookup(ref, day)
+    return v if isinstance(v, str) and v.strip() and not set(v) & set("{}") else None
+
+
+def _lookup(ref, day):
     """name | hand.longest_card | profile.<key> | insight.<ID or new>.<title, text, action or timing>"""
     if ref == "name":
         return _name(day)

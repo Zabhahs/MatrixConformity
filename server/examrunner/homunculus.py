@@ -1,4 +1,5 @@
 """The Homunculus as the guide: what the server holds, mapped onto the day modules/homunculus/lines.py reads.
+new_insights is left out: nothing yet stores what was seen last.
 
 GET /api/me/homunculus/today[?done=hand,reveal][&seconds=4.2,9,3]
 done and seconds are what the page saw happen; the server stores neither yet. The journal it does store."""
@@ -7,7 +8,6 @@ import math
 import zoneinfo
 
 from homunculus import lines
-from intake.store import EntryStore
 
 from . import outputs
 from .journal import zone_of
@@ -38,8 +38,8 @@ def guide_today(app, req):
     seconds = _seconds(req.query.get("seconds"))
     said = req.query.get("done", "").split(",") + (["hand"] if seconds else [])
     done = [s for s in STEPS if s in said]
-    if any(e["kind"] == "written" and e["local"][:10] == date.isoformat()
-           for e in EntryStore(app.db).entries(account["id"], 20)):
+    if app.db.one("SELECT 1 FROM journal_entry WHERE account_id = ? AND kind = 'written' AND substr(local, 1, 10) = ?",
+                  (account["id"], date.isoformat())):
         done.append("journal")
 
     return lines.today({"account_id": str(account["id"]), "date": date.isoformat(), "local_hour": local.hour,

@@ -6,7 +6,6 @@
 //   const fig = mountHomunculus(canvas, { state: "at_rest", reduced: false });   // null without WebGL2
 //   fig.setState(s);     // asleep | reading | pressed_to_glass | turning_page | at_rest | watching | roused
 //   fig.setReduced(b);   // still pictures, one per state
-//   fig.dispose();
 
 import { Program, Mesh, M4, texture, add, sub, scale, norm, cross } from "./gl.js";
 import { TriBuilder, icosphere, noise3 } from "./geometry.js";
@@ -264,23 +263,15 @@ export function mountHomunculus(canvas, opts = {}) {
     clearInterval(timer);
     timer = 0;
     draw();
-    if (!reduced) timer = setInterval(() => { if (!document.hidden) draw(); }, 1000 / FPS);
+    if (!reduced) timer = setInterval(() => { if (!document.hidden && canvas.getClientRects().length) draw(); }, 1000 / FPS);
   };
-  const onLost = (e) => { e.preventDefault(); lost = true; clearInterval(timer); };
-  const onRestored = () => { lost = false; res = build(); run(); };
-  canvas.addEventListener("webglcontextlost", onLost);
-  canvas.addEventListener("webglcontextrestored", onRestored);
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; clearInterval(timer); });
+  canvas.addEventListener("webglcontextrestored", () => { lost = false; res = build(); run(); });
   res = build();
   run();
 
   return {
-    state: () => state,
     setState(s) { if (POSES[s] && s !== state) { state = s; if (reduced) draw(); } },
     setReduced(b) { if (!!b !== reduced) { reduced = !!b; if (!lost) run(); } },
-    dispose() {
-      clearInterval(timer);
-      canvas.removeEventListener("webglcontextlost", onLost);
-      canvas.removeEventListener("webglcontextrestored", onRestored);
-    },
   };
 }

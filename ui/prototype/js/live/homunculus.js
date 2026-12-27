@@ -32,13 +32,16 @@
   }
   function token() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
 
-  function mount(el, opts) {
-    opts = opts || {};
+  function mount(el) {
     var API = (window.MC_API_BASE || "").replace(/\/$/, "");
     var data = null, queue = [], at = 0, open = false, asking = false, hand = false, ended = false, fig = null;
-    var steps = [], greeted = {}, forToken = null, request = 0;
+    // waiting: he has lines not yet heard. lastHand: the last hand's seconds, kept for the day.
+    var steps = [], greeted = {}, forToken = null, request = 0, waiting = false, lastHand = null, day = null, reacting = false;
 
     var root = make("div", "hg", el); root.hidden = true;
+    var face = make("button", "hg-fig", root); face.setAttribute("data-thing", "flask");   // first: Tab goes on into the panel
+    face.setAttribute("aria-controls", "hgPanel");
+    var canvas = make("canvas", "", face); canvas.setAttribute("aria-hidden", "true");
     var panel = make("section", "hg-panel", root); panel.id = "hgPanel"; panel.hidden = true;
     panel.setAttribute("aria-label", "The Homunculus says");
     var line = make("p", "hg-line", panel); line.setAttribute("role", "status");
@@ -48,15 +51,13 @@
     var next = make("button", "hg-btn", row, "Next");
     var what = make("button", "hg-btn", row, "What is this?");
     var close = make("button", "hg-btn hg-close", row, "Close");
-    var face = make("button", "hg-fig", root); face.setAttribute("data-thing", "flask");
-    face.setAttribute("aria-controls", "hgPanel");
-    var canvas = make("canvas", "", face); canvas.setAttribute("aria-hidden", "true");
 
     var reducedMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     function reduced() { return !!(reducedMq && reducedMq.matches) || document.documentElement.getAttribute("data-motion") === "reduced"; }
     function quiet() { return hand || (!ended && /^#\/?run\b/.test(location.hash)) || !!(data && data.state === "in_hand"); }
 
-    function figureState() { return quiet() ? "watching" : open ? "roused" : data ? data.idle.state : "at_rest"; }
+    function figureState() { return quiet() ? "watching" : open || waiting ? "roused" : data ? data.idle.state : "at_rest"; }
+    function key() { return queue.map(function (l) { return l.id; }).join(); }
     function paint() {
       var s = figureState();
       root.classList.toggle("hg-quiet", quiet());
@@ -64,7 +65,7 @@
       if (fig) fig.setState(s);
       panel.hidden = !open;
       face.setAttribute("aria-expanded", String(open));
-      face.setAttribute("aria-label", "The Homunculus, " + STATE_WORDS[s] +
+      face.setAttribute("aria-label", "The Homunculus, " + (waiting && !open && !quiet() ? "with something to say" : STATE_WORDS[s]) +
         (quiet() ? ". He is quiet until the hand is done." : open ? ". Close" : ". Hear him"));
     }
 
@@ -84,6 +85,7 @@
     function speak() {
       if (quiet() || !data) return;
       open = true; asking = false; at = 0;
+      greeted[key()] = true; waiting = false;
       what.hidden = !Object.keys(data.interface).length;
       paint();
       var item = queue[0] || data.idle.line;
@@ -98,14 +100,15 @@
       line.textContent = "Tap the thing you mean, or choose it here.";
       things.textContent = "";
       THINGS.forEach(function (t) {
-        if (data.interface[t[0]]) make("button", "hg-chip", things, t[1]).addEventListener("click", function () { tell(t[0]); });
+        if (data.interface[t[0]] && document.querySelector(t[2])) make("button", "hg-chip", things, t[1]).addEventListener("click", function () { tell(t[0]); });
       });
       things.hidden = false;
       things.firstChild && things.firstChild.focus();
     }
     function tell(id) {
-      asking = false; queue = []; at = 0;
+      asking = false; at = 0;
       show(data.interface[id]);
+      next.hidden = true;
       what.hidden = false;
       close.focus();
     }
@@ -120,13 +123,19 @@
       }
     }
 
-    function load(seconds) {
+    function forget() { steps = []; greeted = {}; lastHand = null; reacting = false; }
+    function newDay() {   // yesterday's steps are not today's
+      var d = new Date().toDateString();
+      if (d !== day) { day = d; forget(); }
+    }
+    function load() {
       var t = token(), mine = ++request;
-      if (t !== forToken) { forToken = t; data = null; steps = []; greeted = {}; open = false; }
+      newDay();
+      if (t !== forToken) { forToken = t; data = null; queue = []; waiting = false; open = false; forget(); }
       if (!t) { root.hidden = true; return Promise.resolve(); }
       var q = [];
       if (steps.length) q.push("done=" + steps.join(","));
-      if (seconds) q.push("seconds=" + seconds.join(","));
+      if (lastHand) q.push("seconds=" + lastHand.join(","));
       return fetch(API + "/api/me/homunculus/today" + (q.length ? "?" + q.join("&") : ""), { headers: { Authorization: "Bearer " + t } })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (out) {
@@ -134,10 +143,13 @@
           data = out;
           root.hidden = false;
           startFigure();
-          queue = out.lines.concat(out.invitation ? [out.invitation] : []);
-          if (seconds) queue = out.lines.filter(function (l) { return l.slot === "hand_reaction"; });
-          var key = queue.map(function (l) { return l.id; }).join();
-          if (key && (seconds || !greeted[key])) { greeted[key] = true; speak(); }   // unasked: once, and after each hand
+          // his reaction is said once, at the hand's end; at any other time he waits to be tapped
+          var after = reacting;
+          reacting = false;
+          queue = out.lines.filter(function (l) { return (l.slot === "hand_reaction") === after; });
+          if (!after && out.invitation) queue.push(out.invitation);
+          waiting = !!queue.length && !greeted[key()];
+          if (after && queue.length) speak();
           paint();
         })
         .catch(function () { if (mine === request && !data) root.hidden = true; });   // not built or unreachable: no corner
@@ -147,7 +159,7 @@
     function startFigure() {
       if (figureStarted) return;
       figureStarted = true;
-      var url = new URL((opts.rendererBase || "../../modules/visualizer/renderer/") + "homunculus.js", document.baseURI).href;
+      var url = new URL("../../modules/visualizer/renderer/homunculus.js", document.baseURI).href;
       import(url).then(function (m) {
         fig = m.mountHomunculus(canvas, { state: figureState(), reduced: reduced() });
         if (!fig) throw new Error("no WebGL2");
@@ -162,12 +174,18 @@
     next.addEventListener("click", function () { at++; show(queue[at]); if (next.hidden) close.focus(); });
     what.addEventListener("click", ask);
     close.addEventListener("click", function () { shut(); face.focus(); });
-    root.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) { shut(); face.focus(); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !open) return;
+      var inside = root.contains(document.activeElement);
+      shut();
+      if (inside) face.focus();
+    });
     document.addEventListener("click", onPageClick, true);
     window.addEventListener("hashchange", function () {
       ended = false;
       if (open && !asking) shut();
       if (token() !== forToken) { load(); return; }
+      newDay();
       if (location.hash === "#/soul" && steps.indexOf("hand") >= 0 && steps.indexOf("reveal") < 0) { steps.push("reveal"); load(); }
       paint();
     });
@@ -179,13 +197,14 @@
     load();
     mounted = {
       inHand: function (on) { hand = !!on; ended = false; if (hand) { open = false; asking = false; } paint(); },
-      done: function (step) { if (steps.indexOf(step) < 0) steps.push(step); return load(); },
+      done: function (step) { newDay(); if (steps.indexOf(step) < 0) steps.push(step); return load(); },
       handEnded: function (seconds) {
-        hand = false; ended = true;
+        newDay();
+        hand = false; ended = true; reacting = true;
+        lastHand = (seconds || []).slice(0, 7);
         if (steps.indexOf("hand") < 0) steps.push("hand");
-        return load((seconds || []).slice(0, 7));
-      },
-      refresh: function () { return load(); }
+        return load();
+      }
     };
     return mounted;
   }
