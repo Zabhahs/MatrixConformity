@@ -1590,6 +1590,7 @@ export class SoulRenderer {
     const pH = len([vPole[0], 0, vPole[2]]) > 1e-3 ? norm([vPole[0], 0, vPole[2]]) : [0, 0, 0];
     const abeam = -Math.cos(az0) * pH[0] + Math.sin(az0) * pH[2];
     const az = az0 + abeam * clamp(AR.dome_turn_deg, 0, 90) * RAD * (1 - F);
+    this.openAz = -pH[0] * clamp(AR.dome_turn_deg, 0, 90) * RAD;      // az of the opening shot (regard, t = 0): the garden faces it
     const el0 = A[1] * RAD;
     // inside: the soul in the lower middle of the frame, the camera aimed a little above its centre
     const eyeDome = [Math.sin(az) * Math.cos(el0) * dist0, 0.1 + Math.sin(el0) * dist0, Math.cos(az) * Math.cos(el0) * dist0];
@@ -1890,7 +1891,7 @@ export class SoulRenderer {
     this.meshes.terrain.draw();
     W0.set({ u_albedoTint: [0.72, 0.72, 0.72], u_ridgeFrom: 1e6, u_ridgeDark: 1, u_haze: landHaze }).tex({ u_tex: this.worldTex, u_shadowMap: this.shadow.depth }, this.def);
     this.meshes.plinth.draw();
-    if (garden) garden.draw(W0, this.def, this.shadow.depth, aNight);
+    if (garden) garden.draw(W0, this.def, this.shadow.depth, aNight, P.snap_px ?? 1);
     // the dome of the firmament, seen from outside: after the land, depth tested, so the land hides its
     // far side and its near side passes in front of the land
     if (!domeInside) drawDome();

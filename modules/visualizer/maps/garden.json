@@ -1,13 +1,18 @@
 {
  "about": "The garden of the mind (docs/visualizer/clarity-and-scene.md, The garden). Every number here is a proposal for the owner to tune.",
  "meters": {"plants": "total", "level": "total"},
- "frame": "Positions are [x, z] on the ground, in renderer world units, with the plinth (radius 1.6) at [0, 0].",
- "rings": {
-  "daily": [{"radius": 6.7, "spots": 14}, {"radius": 7.5, "spots": 18}, {"radius": 8.3, "spots": 24}, {"radius": 9.1, "spots": 28}],
-  "specialty": [{"radius": 10.0, "spots": 36}],
-  "creature": [{"radius": 7.1, "spots": 12}]
+ "frame": "Positions are [x, z] on the ground, in world units, with the plinth (radius 1.6) at [0, 0], as the camera's opening shot sees it: +x to its right, -z away from it, beyond the soul. The renderer turns the whole garden to where that shot stands.",
+ "bed": {
+  "what": "Two halves, right and left of the soul, between the sight lines `inner` and `outer` (x over distance) of an eye `eye` in front of the soul: past the soul's sides, inside a phone's frame. Plants stand thinner toward the outside (`thin` above 1). Each group fills from its `first` point [x, back] outward; `mix` is how far the order may stray for an account.",
+  "eye": 4.0, "inner": 0.13, "outer": 0.49, "thin": 1.35, "mix": 1.2,
+  "first": {"daily": [4.0, 8.7], "specialty": [-4.0, 8.7], "creature": [4.0, 7.9]}
  },
- "density": {"daily": 84, "each_specialty": 12, "grow_step": 0.1, "size_max": 1.4},
+ "rows": {
+  "creature": [{"back": 7.9, "spots": 6}],
+  "daily": [{"back": 8.7, "spots": 8}, {"back": 9.7, "spots": 10}, {"back": 11.7, "spots": 14}, {"back": 12.9, "spots": 14}, {"back": 15.4, "spots": 18}, {"back": 17.8, "spots": 20}],
+  "specialty": [{"back": 10.7, "spots": 8}, {"back": 14.1, "spots": 12}, {"back": 16.6, "spots": 16}]
+ },
+ "density": {"daily": 84, "each_specialty": 12, "grow_step": 0.08, "size_max": 1.24},
  "plants": [
   {"kind": "thoughtgrass", "what": "A tuft of five flat blades that lean together and curl at the tips, pale sage."},
   {"kind": "bellmoss", "what": "A low cushion of moss with three tiny closed bells on wire-thin stems."},
@@ -25,7 +30,7 @@
   {"kind": "pebbleback", "every": 7, "from": 7, "what": "A slow six-legged crawler whose shell is one mossy stone."},
   {"kind": "quillnap", "every": 5, "from": 30, "what": "A sleeping ball of soft flat quills with its tail wrapped round, breathing."},
   {"kind": "inkwader", "every": 7, "from": 90, "what": "A knee-high indigo bird on two thin legs that stands still, then dips its long beak."},
-  {"kind": "foldear", "every": 5, "from": 180, "what": "A small sitting animal whose long flat ears fold down like paper when it rests."},
+  {"kind": "foldear", "every": 5, "from": 180, "what": "A small upright animal with a long hooked tail, whose wide flat ears stand out sideways and fold down like paper when it rests."},
   {"kind": "ribbonfin", "every": 5, "from": 365, "what": "A short flat ribbon of a creature that swims a slow figure of eight just above the plants."}
  ],
  "levels_are_placeholders": true,

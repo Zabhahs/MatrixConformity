@@ -980,8 +980,8 @@ class Garden(unittest.TestCase):
     def test_the_cap_holds(self):
         data = garden.load()
         cap = data["density"]["daily"] + len(data["specialties"]) * data["density"]["each_specialty"]
-        self.assertGreaterEqual(sum(r["spots"] for r in data["rings"]["daily"]), data["density"]["daily"])
-        self.assertGreaterEqual(sum(r["spots"] for r in data["rings"]["specialty"]),
+        self.assertGreaterEqual(sum(r["spots"] for r in data["rows"]["daily"]), data["density"]["daily"])
+        self.assertGreaterEqual(sum(r["spots"] for r in data["rows"]["specialty"]),
                                 len(data["specialties"]) * data["density"]["each_specialty"])
         before = {}
         for n, creatures in ((1, 0), (30, 3), (365, 6), (1000, 6)):
