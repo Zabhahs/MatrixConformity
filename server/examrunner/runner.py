@@ -151,8 +151,9 @@ class Runner:
                   (sid, account_id, dumps(exams), dumps(adm["sequence"]), dumps(plan), "open", at, at))
         return self.state(account_id, sid)
 
-    def session(self, account_id, sid):
-        row = self.db.one("SELECT * FROM exam_session WHERE id = ? AND account_id = ?", (sid, account_id))
+    def session(self, account_id, sid, columns="*"):
+        """The session's row. columns: only these, for a call that already holds the row (its question list is some 400 KB)."""
+        row = self.db.one("SELECT %s FROM exam_session WHERE id = ? AND account_id = ?" % columns, (sid, account_id))
         if row is None:
             raise NotFound("no exam session %s" % sid)
         return row
@@ -239,13 +240,14 @@ class Runner:
         return out
 
     def _summary(self, account_id, row, ans=None):
+        """-> (progress, the next question's {exam, item} or None, the questions still to ask)"""
         ans = self.answers(row["id"]) if ans is None else ans
         path = self._path(account_id, row, ans)
         pending = [q for q in path if (q["exam"], q["item"]) not in ans]
         given = sum(1 for q in path if (q["exam"], q["item"]) in ans)
         open_ = row["status"] == "open"
         return {"answered": given, "remaining": len(pending) if open_ else 0, "total": len(path)}, \
-            ({"exam": pending[0]["exam"], "item": pending[0]["item"]} if pending and open_ else None)
+            ({"exam": pending[0]["exam"], "item": pending[0]["item"]} if pending and open_ else None), pending
 
     def remaining(self, account_id, sid):
         row = self.session(account_id, sid)
@@ -253,7 +255,7 @@ class Runner:
 
     def state(self, account_id, sid):
         row = self.session(account_id, sid)
-        progress, _ = self._summary(account_id, row)
+        progress, _, _ = self._summary(account_id, row)
         return {"session_id": sid, "exams": loads(row["exams"]), "status": row["status"],
                 "progress": progress,
                 "plan": loads(row["plan"]), "created_at": row["created_at"], "finished_at": row["finished_at"],
@@ -270,7 +272,7 @@ class Runner:
         rows = self.db.q(sql, args)
         out = []
         for row in rows:
-            progress, _ = self._summary(account_id, row)
+            progress, _, _ = self._summary(account_id, row)
             exams = loads(row["exams"])
             out.append({"session_id": row["id"], "exams": exams,
                         "short_titles": [load(e).get("short_title") or load(e)["title"] for e in exams],
@@ -308,7 +310,7 @@ class Runner:
                            "answer": a["answer"] if a else None, "before_16": a["before_16"] if a else None,
                            "revision": a["revision"] if a else 0}
             items.append(it)
-        progress, frontier = self._summary(account_id, row, ans)
+        progress, frontier, _ = self._summary(account_id, row, ans)
         return {"session_id": sid, "status": row["status"], "updated_at": row["updated_at"] or row["created_at"],
                 "cursor": loads(row["cursor"]), "frontier": frontier, "items": items}
 
@@ -342,11 +344,13 @@ class Runner:
         return out
 
     # ---- questions ---------------------------------------------------------------------------
-    def next_question(self, account_id, sid, ans=None):
-        row = self.session(account_id, sid)
+    def next_question(self, account_id, sid, pending=None):
+        """pending: the questions still to ask, when the caller has just worked them out."""
+        row = self.session(account_id, sid, "*" if pending is None else "status")
         if row["status"] != "open":
             return {"done": True, "status": row["status"]}
-        pending = self._pending(account_id, row, ans)
+        if pending is None:
+            pending = self._pending(account_id, row)
         if not pending:
             return {"done": True, "status": row["status"]}
         q = pending[0]
@@ -443,7 +447,7 @@ class Runner:
         client_at?}. Any asked subject item of the session is accepted, on the path or not. A write whose
         op_id is the stored one is a replay and changes nothing; a write older (by client_at) than the stored
         one is not applied and comes back with superseded true.
-        -> ({saved: {...}, superseded: bool, session: {status, updated_at, progress, frontier}}, the session's stored answers)"""
+        -> ({saved: {...}, superseded: bool, session: {status, updated_at, progress, frontier}}, the questions still to ask)"""
         row = self.session(account_id, sid)
         if row["status"] != "open":
             raise Conflict("this exam session is %s" % row["status"], status=row["status"])
@@ -509,15 +513,14 @@ class Runner:
                 self.db.conn.execute("UPDATE exam_session SET updated_at = ? WHERE id = ?", (now, sid))
             stored = self.db.conn.execute("SELECT * FROM answer WHERE session_id = ? AND exam = ? AND item = ?",
                                           (sid, exam, item)).fetchone()
-        row = self.session(account_id, sid)
-        ans = self.answers(sid)
-        progress, frontier = self._summary(account_id, row, ans)
+        row = dict(row, **self.session(account_id, sid, "status, updated_at"))  # all that can have changed: the rest is frozen
+        progress, frontier, pending = self._summary(account_id, row)
         return {"saved": {"exam": exam, "item": item, "answer": loads(stored["answer"]), "before_16": loads(stored["before_16"]),
                           "skipped": bool(stored["skipped"]), "revision": stored["revision"],
                           "answered_at": stored["answered_at"], "client_at": stored["client_at"]},
                 "superseded": superseded,
                 "session": {"status": row["status"], "updated_at": row["updated_at"] or row["created_at"],
-                            "progress": progress, "frontier": frontier}}, ans
+                            "progress": progress, "frontier": frontier}}, pending
 
     def save_batch(self, account_id, sid, body):
         """body: {ops: [{exam, item, answer | skip, before_16?, op_id, client_at}]}, applied in order, each on its
@@ -540,7 +543,7 @@ class Runner:
                 r.update(ok=False, status=e.status, error=str(e))
             results.append(r)
         row = self.session(account_id, sid)
-        progress, frontier = self._summary(account_id, row)
+        progress, frontier, _ = self._summary(account_id, row)
         return {"results": results, "session": {"status": row["status"], "updated_at": row["updated_at"] or row["created_at"],
                                                 "progress": progress, "frontier": frontier}}
 
@@ -548,12 +551,12 @@ class Runner:
         """The original route: record one answer (a revisit is allowed). -> the next question, plus `saved`."""
         with self._profile_once():
             try:
-                out, ans = self._save_answer(account_id, sid, body.get("exam"), body.get("item"), body)
+                out, pending = self._save_answer(account_id, sid, body.get("exam"), body.get("item"), body)
             except Conflict as e:
                 raise RunnerError(str(e))  # as before: a closed session is 400 here
             except ItemNotFound as e:
                 raise RunnerError(str(e))
-            nxt = self.next_question(account_id, sid, ans)  # the answers just read, no second read
+            nxt = self.next_question(account_id, sid, pending)  # as the save just worked them out
         nxt["saved"] = out["saved"]
         nxt["superseded"] = out["superseded"]
         return nxt
