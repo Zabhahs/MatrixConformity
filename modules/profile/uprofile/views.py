@@ -59,8 +59,9 @@ def pivot_sql(conn):
     modules = [r[0] for r in conn.execute("SELECT code FROM module ORDER BY code")]
     rows = [(r[0], r[1], r[2], r[3]) for r in conn.execute("SELECT id, key, module, value_type FROM axis ORDER BY id")]
     memo = (tuple(modules), tuple(rows))
-    if memo in _PIVOTS:
-        return _PIVOTS[memo]
+    got = _PIVOTS.get(memo)  # one read: another thread may clear the entries at any time
+    if got is not None:
+        return got
     axes = {}
     for r in rows:
         axes.setdefault(r[2], []).append((r[0], r[1], r[3]))

@@ -63,6 +63,13 @@ class Rules(unittest.TestCase):
         self.assertEqual(len(J.compare_output(out({"body": {"format": "x/1"}}), out({"body": {"format": "x/3"}}), r)[0]), 1)
         self.assertEqual(len(J.compare_output(out({"body": {"format": "x/1"}}), out({"body": {}}), r)[0]), 1)
 
+    def test_changed_each_only_the_listed_paths_with_their_own_values(self):
+        r = [{"name": "two", "kind": "changed_each", "values": {"k/a": [1, 2], "k/b": [3, 4]}}]
+        old = out({"k": {"a": 1, "b": 3, "c": 1}})
+        self.assertEqual(J.compare_output(old, out({"k": {"a": 2, "b": 4, "c": 1}}), r)[0], [])
+        self.assertEqual(J.compare_output(old, out({"k": {"a": 4, "b": 4, "c": 1}}), r)[0], ["k/a: old 1, new 4"])
+        self.assertEqual(J.compare_output(old, out({"k": {"a": 2, "b": 4, "c": 2}}), r)[0], ["k/c: old 1, new 2"])
+
     def test_moved_needs_the_same_value(self):
         r = [{"name": "to readings", "kind": "moved", "from": "modules/*/values/*", "to": "readings/{1}"}]
         old = {"modules": {"qcae": {"values": {"qcae.cognitive": 40}}}}
