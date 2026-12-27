@@ -10,7 +10,6 @@ import io
 import json
 import logging
 import os
-import sqlite3
 import tempfile
 import threading
 import uuid
@@ -199,9 +198,9 @@ class ProfileStore:
 
     def _ident(self):
         try:
-            return (os.stat(self.path).st_ino,)
+            return (os.stat(adapter.sqlite_path(self.path)).st_ino,)
         except (OSError, ValueError):
-            return ()  # no file yet, or a database URL
+            return ()  # no file yet, or a PostgreSQL URL
 
     def _new_store(self):
         self.connections_opened += 1
@@ -325,27 +324,10 @@ class ProfileStore:
     def snapshot(self, subject, as_of=None, strict=False):
         """strict=False keeps keys the schema does not yet admit (the Borderline flags) in `values`,
         so the gather sees them; the JSON export uses strict=True."""
-        if self._no_such_subject(subject):
-            return None
         with self.open() as s:
             if s.conn.execute("SELECT 1 FROM subject WHERE uid = ?", (subject,)).fetchone() is None:
                 return None
             return s.snapshot(subject, as_of, strict=strict)
-
-    def _no_such_subject(self, subject):
-        """True when a SQLite store is there and has no such subject, asked of the file with a read-only connection: opening
-        the store (migrations, registry sync, views) to find nothing is most of the cost of a person's first answers. Any doubt
-        (no file yet, no table yet, a busy file) is False: the store is opened as before. PostgreSQL always is."""
-        if adapter.dialect_of(self.path) != "sqlite":
-            return False
-        try:
-            conn = adapter.connect(self.path, readonly=True)
-            try:
-                return conn.execute("SELECT 1 FROM subject WHERE uid = ?", (subject,)).fetchone() is None
-            finally:
-                conn.close()
-        except sqlite3.Error:
-            return False
 
     def stored(self, subject, module, oid):
         """Whether an observation of `module` with id `oid` or `oid-<suffix>` is stored for subject."""

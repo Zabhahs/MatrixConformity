@@ -17,6 +17,7 @@ from examrunner import owner
 from examrunner.app import App
 from examrunner.db import DB, MIGRATIONS, VERSION_TABLE
 from uprofile import adapter
+from examrunner.pipeline import ProfileStore
 
 PG = os.environ.get("UPROFILE_TEST_PG")
 VERSIONS = [m[0] for m in adapter.migration_files(MIGRATIONS)]
@@ -69,6 +70,35 @@ class RunnerStore(unittest.TestCase):
         self.assertIn("sex_at_birth", db.conn.columns("account"))
         self.assertIn("shown", db.conn.columns("answer"))
         db.close()
+
+
+class ProfileStoreFile(unittest.TestCase):
+    """The SQLite profile store the server opens for each use."""
+    DOC = {"observation": {"observation_id": "o1", "observed_at": "2026-01-01T00:00:00Z"}, "values": {"subject.gender_identity": "woman"}}
+
+    def test_a_deleted_store_file_is_made_again(self):
+        """The migrations and the registry sync run once per store file: a file deleted under a running server gets them again."""
+        for form in ("%s", "sqlite:///%s"):
+            with self.subTest(form):
+                p = os.path.join(H.tempdir(self), "p.sqlite")
+                store = ProfileStore(form % p)
+                store.append("A", "subject", self.DOC)
+                for f in (p, p + "-wal", p + "-shm"):
+                    if os.path.exists(f):
+                        os.remove(f)
+                self.assertIsNone(store.snapshot("A"))
+                store.append("A", "subject", self.DOC)
+                self.assertIsNotNone(store.snapshot("A"))
+
+    def test_a_person_is_read_from_the_stores_own_file(self):
+        """A directory name with characters a URL gives a meaning to: the store beside it is not read, no stray file is made."""
+        d = H.tempdir(self)
+        ProfileStore(os.path.join(d, "aA", "p.sqlite")).append("B", "subject", self.DOC)
+        for name in ("a%41", "run#2"):
+            store = ProfileStore(os.path.join(d, name, "p.sqlite"))
+            store.append("A", "subject", self.DOC)
+            self.assertIsNotNone(store.snapshot("A"), name)
+        self.assertEqual(sorted(os.listdir(d)), ["a%41", "aA", "run#2"])
 
 
 class OwnerPassphrase(unittest.TestCase):
