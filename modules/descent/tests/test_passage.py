@@ -184,6 +184,9 @@ class OldTakes(unittest.TestCase):
         self.assertIs(passage.readings_module("journal"), intake.readings)
         self.assertIs(passage.readings_module("qcae"), qcae.readings)
         self.assertIsNone(passage.readings_module("subject"))
+        for home in {r.get("home") for r in passage.registry_passages()["passages"]}:
+            row = next(r for r in passage.registry_passages()["passages"] if r.get("home") == home and r.get("function"))
+            self.assertEqual(passage.readings_module(home).__name__, row["function"].rsplit(".", 1)[0])
 
 
 class AsOfView(unittest.TestCase):

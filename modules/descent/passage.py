@@ -134,7 +134,7 @@ _REGISTRY = None
 
 
 def registry_passages(path=None):
-    """The registry's `passages` rows (one per reading worked out at a passage), and `held` per key."""
+    """The registry's `passages` rows (one per reading worked out at a passage), `held` and `types` per key, `homes` per module."""
     global _REGISTRY
     if path is None and _REGISTRY is not None:
         return _REGISTRY
@@ -142,7 +142,11 @@ def registry_passages(path=None):
         data = json.load(f)
     out = {"passages": data.get("passages") or [],
            "held": {a["key"]: a.get("held") for a in data.get("axes") or []},
-           "types": {a["key"]: a.get("type") for a in data.get("axes") or []}}
+           "types": {a["key"]: a.get("type") for a in data.get("axes") or []},
+           "homes": {}}  # {home: the module its readings are made in}, from the first row of the home that names a function
+    for r in out["passages"]:
+        if r.get("function"):
+            out["homes"].setdefault(r.get("home"), r["function"].rsplit(".", 1)[0])
     if path is None:
         _REGISTRY = out
     return out
@@ -151,10 +155,8 @@ def registry_passages(path=None):
 def readings_module(module):
     """The home module's readings.py for a namespace, found through the registry's `passages` rows (their
     `function`, e.g. "qcae.readings.work_out"); None for a namespace with no reading worked out."""
-    for row in registry_passages()["passages"]:
-        if row.get("home") == module and row.get("function"):
-            return importlib.import_module(row["function"].rsplit(".", 1)[0])
-    return None
+    name = registry_passages()["homes"].get(module)
+    return importlib.import_module(name) if name else None
 
 
 def polar_keys():
