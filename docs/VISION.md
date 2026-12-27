@@ -439,3 +439,39 @@ On seeing the workflow drawn as the Tree of Life:
 And, a moment later:
 
 > &resume subagent sections
+
+## 2026-12-27 (thirty-sixth statement)
+
+After the report that the build obeys the routes its councils ruled, but that there is no descent
+sphere by sphere, nothing is filtered at each sphere, and the side pillars carry nothing downward:
+
+> keter needs to be altered then. workshop a truly occult flow of the data we collect through the sefira and access resources as needed.
+
+## 2026-12-27 (thirty-seventh statement)
+
+While the fifth tree council sat on the flow of data through the sefirot:
+
+> what are useful transformations to apply at each sphere to help generate the final profile at the end? there must be ways these dimensions of data interplay at each interaction point and continue traveling downstream.
+>
+> do your research given our occult background and write up a determination.
+
+## 2026-12-27 (thirty-eighth statement)
+
+Two seats of the fifth tree council asked whether Tiferet may make new readings beside the
+Borderline coordinate. The owner ruled:
+
+> tiferet new readings; yes with coordinate untouched
+
+## 2026-12-27 (thirty-ninth statement)
+
+On hearing that the Jungian seat of the fifth tree council had finished before the evidence paper
+existed and so had not used it:
+
+> why didnt it use the evidence paper - can we be smart here - your job is to make sure this model is linking these items semantically through platonic space
+
+## 2026-12-27 (fortieth statement)
+
+On the report that the evidence paper left the Jyotish and Babylonian readings standing beside the
+instruments as symbolic only, and most PAS pairings as theory only:
+
+> the jyotish and babylonian and PAS NEED TO GO THRU. ALL DATA GOES THRU THE TREE

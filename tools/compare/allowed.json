@@ -2225,6 +2225,261 @@
       ]
     },
     {"name": "phase 11a: scene.tree and style.circle are added to the scene", "group": "phase 11a of implementation_plan.md: the Tree of Life scene data. New scene fields; the old build has none of them.", "kind": "added", "outputs": "*scene", "paths": ["tree", "body/tree", "style/circle", "body/style/circle", "explain/style.circle"]},
-    {"name": "phase 11a: the style map's hash, for tables.circle", "group": "phase 11a of implementation_plan.md: the Tree of Life scene data. New scene fields; the old build has none of them.", "kind": "changed", "old": "b96f275f1422c3594ee2836ec212344084f3d9d8bc7f6326f0479b0d0037505b", "new": "c3fe65583b43d230423a0433e800a277c9e987e2ad43c99112c4c5ecc446412d", "outputs": "*scene", "paths": ["maps/*", "body/maps/*"]}
+    {"name": "phase 11a: the style map's hash, for tables.circle", "group": "phase 11a of implementation_plan.md: the Tree of Life scene data. New scene fields; the old build has none of them.", "kind": "changed", "old": "b96f275f1422c3594ee2836ec212344084f3d9d8bc7f6326f0479b0d0037505b", "new": "c3fe65583b43d230423a0433e800a277c9e987e2ad43c99112c4c5ecc446412d", "outputs": "*scene", "paths": ["maps/*", "body/maps/*"]},
+    {
+      "name": "X31 (export): PAI-BOR counts as Borderline's exam",
+      "group": "X31 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 04a02c9 of the single-source audit (pull request #11). Da'at's agreement now counts PAI-BOR as Borderline's exam (the exam-to-module map is in modules/consistency/registry.py; the resolver's old map predates the PAI-BOR exam). A person who took PAI-BOR with no divergences has Borderline's consistency component of clarity at 0.8, not 0.5, so Borderline's fidelity and clarity and the scene values that follow rise. Nothing stored changes. One task's one output, only the paths that follow, whatever value they hold. Undo: leave PAI-BOR out of Borderline's agreement.",
+      "kind": "ignore",
+      "outputs": "borderline_without_dcs_after_with/end/export",
+      "paths": [
+        "body/insights/groups/*/*/fidelity",
+        "body/insights/groups/*/*/rank"
+      ]
+    },
+    {
+      "name": "X31 (gather): PAI-BOR counts as Borderline's exam",
+      "group": "X31 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 04a02c9 of the single-source audit (pull request #11). Da'at's agreement now counts PAI-BOR as Borderline's exam (the exam-to-module map is in modules/consistency/registry.py; the resolver's old map predates the PAI-BOR exam). A person who took PAI-BOR with no divergences has Borderline's consistency component of clarity at 0.8, not 0.5, so Borderline's fidelity and clarity and the scene values that follow rise. Nothing stored changes. One task's one output, only the paths that follow, whatever value they hold. Undo: leave PAI-BOR out of Borderline's agreement.",
+      "kind": "ignore",
+      "outputs": "borderline_without_dcs_after_with/end/gather",
+      "paths": [
+        "keys/clarity.*/value"
+      ]
+    },
+    {
+      "name": "X31 (module_fidelity): PAI-BOR counts as Borderline's exam",
+      "group": "X31 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 04a02c9 of the single-source audit (pull request #11). Da'at's agreement now counts PAI-BOR as Borderline's exam (the exam-to-module map is in modules/consistency/registry.py; the resolver's old map predates the PAI-BOR exam). A person who took PAI-BOR with no divergences has Borderline's consistency component of clarity at 0.8, not 0.5, so Borderline's fidelity and clarity and the scene values that follow rise. Nothing stored changes. One task's one output, only the paths that follow, whatever value they hold. Undo: leave PAI-BOR out of Borderline's agreement.",
+      "kind": "ignore",
+      "outputs": "borderline_without_dcs_after_with/end/module_fidelity",
+      "paths": [
+        "flat/clarity.*"
+      ]
+    },
+    {
+      "name": "X31 (module_insights): PAI-BOR counts as Borderline's exam",
+      "group": "X31 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 04a02c9 of the single-source audit (pull request #11). Da'at's agreement now counts PAI-BOR as Borderline's exam (the exam-to-module map is in modules/consistency/registry.py; the resolver's old map predates the PAI-BOR exam). A person who took PAI-BOR with no divergences has Borderline's consistency component of clarity at 0.8, not 0.5, so Borderline's fidelity and clarity and the scene values that follow rise. Nothing stored changes. One task's one output, only the paths that follow, whatever value they hold. Undo: leave PAI-BOR out of Borderline's agreement.",
+      "kind": "ignore",
+      "outputs": "borderline_without_dcs_after_with/end/module_insights",
+      "paths": [
+        "groups/*/*/fidelity",
+        "groups/*/*/rank"
+      ]
+    },
+    {
+      "name": "X31 (module_scene): PAI-BOR counts as Borderline's exam",
+      "group": "X31 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 04a02c9 of the single-source audit (pull request #11). Da'at's agreement now counts PAI-BOR as Borderline's exam (the exam-to-module map is in modules/consistency/registry.py; the resolver's old map predates the PAI-BOR exam). A person who took PAI-BOR with no divergences has Borderline's consistency component of clarity at 0.8, not 0.5, so Borderline's fidelity and clarity and the scene values that follow rise. Nothing stored changes. One task's one output, only the paths that follow, whatever value they hold. Undo: leave PAI-BOR out of Borderline's agreement.",
+      "kind": "ignore",
+      "outputs": "borderline_without_dcs_after_with/end/module_scene",
+      "paths": [
+        "clarity",
+        "form/detail",
+        "metal/clarity_input",
+        "sky/stars/count",
+        "style/atmo_fog_density",
+        "style/audio_lowpass_hz",
+        "style/audio_reverb_decay_s",
+        "style/audio_reverb_mix",
+        "style/audio_wow_depth",
+        "style/band_amp",
+        "style/blend_additive",
+        "style/bloom",
+        "style/cam_cut_interval_s",
+        "style/cam_distance",
+        "style/chroma_px",
+        "style/clut_size",
+        "style/dither",
+        "style/dropout_rate",
+        "style/facet_floor",
+        "style/figure_exposure_day",
+        "style/flicker",
+        "style/floor_reflect",
+        "style/fresnel_power",
+        "style/gaze_track",
+        "style/grade_saturation",
+        "style/halo_intensity",
+        "style/halo_radius",
+        "style/inner_gain",
+        "style/internal_res",
+        "style/membrane_budget",
+        "style/membrane_gain",
+        "style/membrane_round",
+        "style/obj_quant",
+        "style/opacity_face",
+        "style/opacity_rim",
+        "style/palette",
+        "style/point_count",
+        "style/poly_budget",
+        "style/post_rays_trail_catch",
+        "style/present_gain",
+        "style/push_width",
+        "style/scan_density",
+        "style/scan_depth",
+        "style/screen_door",
+        "style/secondary_opacity",
+        "style/selflight",
+        "style/shadow_res",
+        "style/sky_veil",
+        "style/snap_px",
+        "style/stage/fraction",
+        "style/texture_mix",
+        "style/trail_complement",
+        "style/trail_decay",
+        "style/trail_feed",
+        "style/trail_gain",
+        "style/world_terrain_grid",
+        "explain/clarity.*",
+        "explain/form.detail",
+        "explain/metal.clarity_input",
+        "explain/sky.stars.count",
+        "explain/style.atmo_fog_density",
+        "explain/style.audio_lowpass_hz",
+        "explain/style.band_amp",
+        "explain/style.flicker",
+        "explain/style.grade_saturation",
+        "explain/style.inner_gain",
+        "explain/style.membrane_gain",
+        "explain/style.membrane_round",
+        "explain/style.opacity_face",
+        "explain/style.palette",
+        "explain/style.post_rays_trail_catch",
+        "explain/style.push_width",
+        "explain/style.selflight",
+        "explain/style.snap_px",
+        "explain/style.stage",
+        "explain/style.trail_decay"
+      ]
+    },
+    {
+      "name": "X31 (scene): PAI-BOR counts as Borderline's exam",
+      "group": "X31 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 04a02c9 of the single-source audit (pull request #11). Da'at's agreement now counts PAI-BOR as Borderline's exam (the exam-to-module map is in modules/consistency/registry.py; the resolver's old map predates the PAI-BOR exam). A person who took PAI-BOR with no divergences has Borderline's consistency component of clarity at 0.8, not 0.5, so Borderline's fidelity and clarity and the scene values that follow rise. Nothing stored changes. One task's one output, only the paths that follow, whatever value they hold. Undo: leave PAI-BOR out of Borderline's agreement.",
+      "kind": "ignore",
+      "outputs": "borderline_without_dcs_after_with/end/scene",
+      "paths": [
+        "body/clarity",
+        "body/form/detail",
+        "body/metal/clarity_input",
+        "body/sky/stars/count",
+        "body/style/atmo_fog_density",
+        "body/style/audio_lowpass_hz",
+        "body/style/audio_reverb_decay_s",
+        "body/style/audio_reverb_mix",
+        "body/style/audio_wow_depth",
+        "body/style/band_amp",
+        "body/style/blend_additive",
+        "body/style/bloom",
+        "body/style/cam_cut_interval_s",
+        "body/style/cam_distance",
+        "body/style/chroma_px",
+        "body/style/clut_size",
+        "body/style/dither",
+        "body/style/dropout_rate",
+        "body/style/facet_floor",
+        "body/style/figure_exposure_day",
+        "body/style/flicker",
+        "body/style/floor_reflect",
+        "body/style/fresnel_power",
+        "body/style/gaze_track",
+        "body/style/grade_saturation",
+        "body/style/halo_intensity",
+        "body/style/halo_radius",
+        "body/style/inner_gain",
+        "body/style/internal_res",
+        "body/style/membrane_budget",
+        "body/style/membrane_gain",
+        "body/style/membrane_round",
+        "body/style/obj_quant",
+        "body/style/opacity_face",
+        "body/style/opacity_rim",
+        "body/style/palette",
+        "body/style/point_count",
+        "body/style/poly_budget",
+        "body/style/post_rays_trail_catch",
+        "body/style/present_gain",
+        "body/style/push_width",
+        "body/style/scan_density",
+        "body/style/scan_depth",
+        "body/style/screen_door",
+        "body/style/secondary_opacity",
+        "body/style/selflight",
+        "body/style/shadow_res",
+        "body/style/sky_veil",
+        "body/style/snap_px",
+        "body/style/stage/fraction",
+        "body/style/texture_mix",
+        "body/style/trail_complement",
+        "body/style/trail_decay",
+        "body/style/trail_feed",
+        "body/style/trail_gain",
+        "body/style/world_terrain_grid"
+      ]
+    },
+    {
+      "name": "X32 (consistency_explanations earlier_explained, module_scene): a scene number written 1.0 where it was 1",
+      "group": "X32 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 934775c of the single-source audit (pull request #11). The visualizer's motion code (modules/visualizer/resolver/motion.py) now reads its QCAE and RAADS-R ranges from the shared table and normalises through the shared function, which ends in max(0.0, min(1.0, n)) and returns the float 1.0 at the top of a scale where the old clamp returned the whole number 1. Same number; the renderer reads them alike; nothing stored changes. Here the raadsr input circumscribed interests is 42, the top of its scale. Only the repetition value, and only the change of 1 to 1.0; any other value there, and any other path, is still a difference. Undo: write whole numbers at the ends of a scale.",
+      "kind": "changed",
+      "old": 1,
+      "new": 1.0,
+      "outputs": "consistency_explanations/earlier_explained/module_scene",
+      "paths": [
+        "motion/repetition",
+        "explain/motion.repetition/value"
+      ]
+    },
+    {
+      "name": "X32 (consistency_explanations earlier_explained, scene): a scene number written 1.0 where it was 1",
+      "group": "X32 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 934775c of the single-source audit (pull request #11). The visualizer's motion code (modules/visualizer/resolver/motion.py) now reads its QCAE and RAADS-R ranges from the shared table and normalises through the shared function, which ends in max(0.0, min(1.0, n)) and returns the float 1.0 at the top of a scale where the old clamp returned the whole number 1. Same number; the renderer reads them alike; nothing stored changes. Here the raadsr input circumscribed interests is 42, the top of its scale. Only the repetition value, and only the change of 1 to 1.0; any other value there, and any other path, is still a difference. Undo: write whole numbers at the ends of a scale.",
+      "kind": "changed",
+      "old": 1,
+      "new": 1.0,
+      "outputs": "consistency_explanations/earlier_explained/scene",
+      "paths": [
+        "body/motion/repetition"
+      ]
+    },
+    {
+      "name": "X32 (consistency_explanations latest_explained, module_scene): a scene number written 1.0 where it was 1",
+      "group": "X32 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 934775c of the single-source audit (pull request #11). The visualizer's motion code (modules/visualizer/resolver/motion.py) now reads its QCAE and RAADS-R ranges from the shared table and normalises through the shared function, which ends in max(0.0, min(1.0, n)) and returns the float 1.0 at the top of a scale where the old clamp returned the whole number 1. Same number; the renderer reads them alike; nothing stored changes. Here the raadsr input circumscribed interests is 42, the top of its scale. Only the repetition value, and only the change of 1 to 1.0; any other value there, and any other path, is still a difference. Undo: write whole numbers at the ends of a scale.",
+      "kind": "changed",
+      "old": 1,
+      "new": 1.0,
+      "outputs": "consistency_explanations/latest_explained/module_scene",
+      "paths": [
+        "motion/repetition",
+        "explain/motion.repetition/value"
+      ]
+    },
+    {
+      "name": "X32 (consistency_explanations latest_explained, scene): a scene number written 1.0 where it was 1",
+      "group": "X32 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 934775c of the single-source audit (pull request #11). The visualizer's motion code (modules/visualizer/resolver/motion.py) now reads its QCAE and RAADS-R ranges from the shared table and normalises through the shared function, which ends in max(0.0, min(1.0, n)) and returns the float 1.0 at the top of a scale where the old clamp returned the whole number 1. Same number; the renderer reads them alike; nothing stored changes. Here the raadsr input circumscribed interests is 42, the top of its scale. Only the repetition value, and only the change of 1 to 1.0; any other value there, and any other path, is still a difference. Undo: write whole numbers at the ends of a scale.",
+      "kind": "changed",
+      "old": 1,
+      "new": 1.0,
+      "outputs": "consistency_explanations/latest_explained/scene",
+      "paths": [
+        "body/motion/repetition"
+      ]
+    },
+    {
+      "name": "X32 (session_on_old_combined_consistency end, module_scene): a scene number written 1.0 where it was 1",
+      "group": "X32 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 934775c of the single-source audit (pull request #11). The visualizer's motion code (modules/visualizer/resolver/motion.py) now reads its QCAE and RAADS-R ranges from the shared table and normalises through the shared function, which ends in max(0.0, min(1.0, n)) and returns the float 1.0 at the top of a scale where the old clamp returned the whole number 1. Same number; the renderer reads them alike; nothing stored changes. Here the raadsr input circumscribed interests is 42, the top of its scale. Only the repetition value, and only the change of 1 to 1.0; any other value there, and any other path, is still a difference. Undo: write whole numbers at the ends of a scale.",
+      "kind": "changed",
+      "old": 1,
+      "new": 1.0,
+      "outputs": "session_on_old_combined_consistency/end/module_scene",
+      "paths": [
+        "motion/repetition",
+        "explain/motion.repetition/value"
+      ]
+    },
+    {
+      "name": "X32 (session_on_old_combined_consistency end, scene): a scene number written 1.0 where it was 1",
+      "group": "X32 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 934775c of the single-source audit (pull request #11). The visualizer's motion code (modules/visualizer/resolver/motion.py) now reads its QCAE and RAADS-R ranges from the shared table and normalises through the shared function, which ends in max(0.0, min(1.0, n)) and returns the float 1.0 at the top of a scale where the old clamp returned the whole number 1. Same number; the renderer reads them alike; nothing stored changes. Here the raadsr input circumscribed interests is 42, the top of its scale. Only the repetition value, and only the change of 1 to 1.0; any other value there, and any other path, is still a difference. Undo: write whole numbers at the ends of a scale.",
+      "kind": "changed",
+      "old": 1,
+      "new": 1.0,
+      "outputs": "session_on_old_combined_consistency/end/scene",
+      "paths": [
+        "body/motion/repetition"
+      ]
+    }
   ]
 }
