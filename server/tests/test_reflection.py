@@ -1,0 +1,107 @@
+"""Reflection (examrunner/reflection.py): today's exercise and keeping a completed one as a journal entry.
+Run from server/: python3 -m unittest tests.test_reflection -v"""
+import json
+import re
+import unittest
+from unittest import mock
+
+from tests import helpers as H
+from examrunner import journal
+from examrunner.app import App
+from reflection import select
+
+METHOD = re.compile(r"\b(?:DBT|CBT|ABA|ACT|(?i:therapy|treatment))\b")
+
+
+class Reflection(unittest.TestCase):
+    def setUp(self):
+        self.app = App(H.config(H.tempdir(self)), http=H.FakeHTTP())
+        self.addCleanup(self.app.db.close)
+        self.token = self.sign_in("writer")
+
+    def ok(self, method, path, body=None, expect=200, token=None):
+        tok = self.token if token is None else token
+        st, out = self.app.dispatch(method, path, {}, {"Authorization": "Bearer " + tok} if tok else {},
+                                    json.dumps(body).encode() if body is not None else b"", "application/json")
+        self.assertEqual(st, expect, out)
+        return out
+
+    def sign_in(self, subject):
+        return self.ok("POST", "/api/auth/dev", {"subject": subject}, token="")["token"]
+
+    def today(self, **kw):
+        return self.ok("GET", "/api/me/reflection/today", **kw)
+
+    def body(self, exercise, op="op-1"):
+        answers = {}
+        for s in exercise["steps"]:
+            for f in s["fields"]:
+                answers[f["name"]] = {"list": ["walk", "", "tea"], "scale": "7"}.get(f["kind"], "the garden")
+        return {"exercise_id": exercise["id"], "answers": answers, "op_id": op}
+
+    def entries(self, **kw):
+        return self.ok("GET", "/api/me/journal", **kw)["entries"]
+
+    def test_a_new_account_is_offered_an_exercise(self):
+        out = self.today()
+        self.assertEqual(sorted(out), ["done_today", "exercise"])
+        self.assertFalse(out["done_today"])
+        self.assertEqual(sorted(out["exercise"]), ["id", "minutes", "reason", "steps", "title"])
+        self.assertTrue(select.offerable(out["exercise"]["id"]))
+
+    def test_a_completed_exercise_is_one_journal_entry_listed_and_exported(self):
+        x = self.today()["exercise"]
+        e = self.ok("POST", "/api/me/reflection", self.body(x), expect=201)
+        self.assertEqual((e["kind"], e["exercise_id"], e["ref"], e["title"]), ("reflection", x["id"], "op-1", x["title"]))
+        self.assertIn(x["steps"][0]["prompt"], e["text"])
+        self.assertIn("- walk\n- tea", e["text"])
+        again = self.ok("POST", "/api/me/reflection", self.body(x))
+        self.assertEqual(again["id"], e["id"])
+        self.assertEqual([r["id"] for r in self.entries()], [e["id"]])
+        self.assertEqual([r["exercise_id"] for r in self.ok("GET", "/api/me/export")["journal"]], [x["id"]])
+        self.assertTrue(self.today()["done_today"])
+
+    def test_yesterdays_exercise_does_not_count_as_today(self):
+        x = self.today()["exercise"]
+        self.ok("POST", "/api/me/reflection", dict(self.body(x), at="2020-01-01T10:00:00Z"), expect=201)
+        self.assertFalse(self.today()["done_today"])
+
+    def test_what_cannot_be_kept(self):
+        x = self.today()["exercise"]
+        closed = next(i for i in select.EXERCISES if not select.offerable(i))
+        for bad in (dict(self.body(x), exercise_id="nothing"), dict(self.body(x), exercise_id=closed),
+                    dict(self.body(x), answers={}), dict(self.body(x), answers="text"),
+                    dict(self.body(x), answers={x["steps"][0]["fields"][0]["name"]: {"a": 1}})):
+            self.ok("POST", "/api/me/reflection", bad, expect=400)
+        self.assertEqual(self.entries(), [])
+
+    def test_open_prompts_are_passed_on_when_the_route_exists(self):
+        seen = []
+        prompts = [{"id": "D-1", "text": "t", "input": "short_text", "explanation": None}]
+        self.app.routes.append(("GET", r"/api/me/prompts", lambda req: (200, {"prompts": prompts}), True))
+        with mock.patch.object(select, "today", lambda day: seen.append(day)):
+            self.assertIsNone(self.today()["exercise"])
+        self.assertEqual(seen[0]["prompts"], prompts)
+
+    def test_no_method_is_named(self):
+        x = self.today()["exercise"]
+        shown = [x] + [select._screen(e, "r") for i, e in select.EXERCISES.items() if select.offerable(i)]
+        text = json.dumps(shown)
+        self.assertIsNone(METHOD.search(text))
+        self.assertNotIn('"family"', text)
+        self.assertNotIn('"source', text)
+
+    def test_another_account_never_sees_it(self):
+        x = self.today()["exercise"]
+        self.ok("POST", "/api/me/reflection", self.body(x), expect=201)
+        other = self.sign_in("other")
+        self.assertFalse(self.today(token=other)["done_today"])
+        self.assertEqual(self.entries(token=other), [])
+        aid = self.app.authenticate({"Authorization": "Bearer " + other})["id"]
+        self.assertEqual(journal.export(self.app.db, aid), {})    # what the export route puts under `journal`
+        self.ok("POST", "/api/me/reflection", self.body(x), expect=201, token=other)    # the same op_id is its own
+        self.ok("GET", "/api/me/reflection/today", expect=401, token="")
+
+
+if __name__ == "__main__":
+    unittest.main()

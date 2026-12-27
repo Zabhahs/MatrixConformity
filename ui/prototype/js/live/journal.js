@@ -1,14 +1,15 @@
 /* The journal, as a book: a one-line prompt and a page to write on, the pages written (newest first), search, and
-   bringing in notes from files or an iPhone Shortcut (server/examrunner/journal.py).
-   One entry point: MCJournal.mount(element). It reads the sign-in from where live.js keeps it, and draws again each
+   bringing in notes from files or an iPhone Shortcut (server/examrunner/journal.py). Its Reflection part is today's
+   exercise, one step a page (server/examrunner/reflection.py).
+   Entry point: MCJournal.mount(element); req, send and waiting serve reflect.js.  It reads the sign-in from where live.js keeps it, and draws again each
    time the address is #/journal.
-   An entry written is kept on this device first (localStorage "mc-journal-outbox:<subject>") and sent in order, with
+   What is written is kept on this device first (localStorage "mc-journal-outbox:<subject>") and sent in order, with
    retry, as live.js does with answers; its op_id makes a repeated send harmless. */
 (function () {
   "use strict";
   var API = (window.MC_API_BASE || "").replace(/\/$/, "");
   var IMPORT = "/api/me/journal/import", MAX_FILE = 23 * 1024 * 1024;  // as base64, under the server's 32 MB
-  var root = null, subject = null, entries = [], more = false, query = "", memory = {}, sending = false, timer = 0, searchTimer = 0, seq = 0;
+  var root = null, exercise = null, step = 0, values = {}, kept = false, subject = null, entries = [], more = false, query = "", memory = {}, sending = false, timer = 0, searchTimer = 0, seq = 0;
 
   function $(s) { return root.querySelector(s); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -37,7 +38,7 @@
   // signed out: the pages leave the screen. A sign-in that only ran out keeps "mc-live-me", and what is half written.
   function forget() {
     if (!root || subject === null || who()) return;
-    ++seq; clearTimeout(searchTimer); subject = null; entries = []; more = false; query = ""; root.innerHTML = "";
+    ++seq; clearTimeout(searchTimer); subject = null; entries = []; more = false; query = ""; exercise = null; values = {}; root.innerHTML = "";
   }
 
   // ---- outbox ------------------------------------------------------------------------------------
@@ -58,7 +59,7 @@
     if (!item) return;
     sending = true; clearTimeout(timer);
     var owner = subject;
-    req("POST", "/api/me/journal", { op_id: item.op_id, text: item.text, title: item.title, at: item.at }).then(function (res) {
+    req("POST", item.path || "/api/me/journal", item.body || { op_id: item.op_id, text: item.text, title: item.title, at: item.at }).then(function (res) {
       sending = false;
       if (subject !== owner) return flush();
       if (res.ok) {
@@ -155,13 +156,71 @@
     });
   }
 
+  // ---- reflection: today's exercise --------------------------------------------------------------
+  function fetchExercise() {
+    var owner = subject;
+    req("GET", "/api/me/reflection/today").then(function (res) {
+      if (subject !== owner || !res.ok) return;    // no connection: what is on the page stays
+      var next = res.data.exercise;
+      var done = !!next && (res.data.done_today || outbox().some(function (x) { return x.body && x.body.exercise_id === next.id; }));
+      if (next && exercise && next.id === exercise.id && done === kept) return;    // the page being written on stays
+      if (!next || !exercise || next.id !== exercise.id || kept) { step = 0; values = {}; }
+      exercise = next; kept = done;
+      drawExercise();
+    });
+  }
+  function field(f, only) {
+    var name = f.name.charAt(0).toUpperCase() + f.name.slice(1).replace(/_/g, " ");
+    var hint = f.kind === "list" ? "one a line" : f.min != null && f.max != null ? f.min + " to " + f.max : "";
+    var label = [only ? "" : name, hint].filter(Boolean).join(", ");
+    var id = "rf-" + f.name, attrs = ' class="input" id="' + esc(id) + '" data-field="' + esc(f.name) + '"' +
+      (only ? ' aria-labelledby="rfPrompt' + (label ? " " + esc(id) + "-l" : "") + '"' : "");
+    var input = f.kind !== "scale" ? "<textarea" + attrs + ' rows="3">' + esc(values[f.name]) + "</textarea>" :
+      '<input type="number" step="any"' + attrs + (f.min != null ? ' min="' + f.min + '"' : "") + (f.max != null ? ' max="' + f.max + '"' : "") +
+      ' value="' + esc(values[f.name]) + '">';
+    return '<div class="field">' + (label ? '<label id="' + esc(id) + '-l" for="' + esc(id) + '">' + esc(label.charAt(0).toUpperCase() + label.slice(1)) + "</label>" : "") + input + "</div>";
+  }
+  function drawExercise(turned) {
+    var el = $("[data-exercise]");
+    el.classList.toggle("live-hidden", !exercise);
+    if (!exercise) { el.innerHTML = ""; return; }
+    var head = '<p class="caption">Reflection</p><h2>' + esc(exercise.title) + "</h2>";
+    if (kept) { el.innerHTML = head + '<p class="muted" role="status">Kept for today.</p>'; return; }
+    var s = exercise.steps[step], last = step === exercise.steps.length - 1;
+    el.innerHTML = head + '<form data-steps><div class="page"><p class="caption">Page ' + (step + 1) + " of " + exercise.steps.length + "</p>" +
+      '<p id="rfPrompt">' + esc(s.prompt) + "</p>" + s.fields.map(function (f) { return field(f, s.fields.length === 1); }).join("") + "</div>" +
+      '<div class="row">' + (step ? '<button class="btn pearl" type="button" data-back>Back</button>' : "") +
+      '<button class="btn leaf" type="submit">' + (last ? "Keep" : "Next") + '</button></div><p class="small muted" data-step-note role="status"></p></form>';
+    if (turned) el.querySelector("[data-field]").focus();
+  }
+  function keepExercise() {
+    var answers = {}, lines = [];
+    exercise.steps.forEach(function (s) {
+      var written = [];
+      s.fields.forEach(function (f) {
+        var v = String(values[f.name] || "").trim();
+        if (!v) return;
+        answers[f.name] = f.kind === "list" ? v.split("\n").filter(function (l) { return l.trim(); }) : v;
+        written.push(v);
+      });
+      if (written.length) lines.push([s.prompt].concat(written).join("\n"));
+    });
+    if (!lines.length) { say("[data-step-note]", "Nothing is written yet."); return; }
+    var op = uuid(), title = exercise.title;
+    var body = { exercise_id: exercise.id, answers: answers, op_id: op, at: new Date().toISOString() };
+    kept = true; values = {}; drawExercise();
+    send({ op_id: op, path: "/api/me/reflection", body: body, title: title, text: lines.join("\n\n") });
+  }
+
   // ---- drawing the book --------------------------------------------------------------------------
   function frame() {
     root.innerHTML = '<div class="journal stack">' +
+      '<div data-prompts></div>' +
       '<form class="glass pad" data-write><div class="page">' +
       '<div class="field"><label for="jnText">What stayed with you today?</label><textarea class="input" id="jnText" rows="5" required></textarea></div>' +
       '<div class="field"><label for="jnTitle">Title, if you like</label><input class="input" id="jnTitle" autocomplete="off"></div>' +
       '<button class="btn leaf" type="submit">Keep this page</button><p class="small muted" data-write-note role="status"></p></div></form>' +
+      '<div class="glass pad live-hidden" data-exercise></div>' +
       '<div class="glass pad"><div class="field"><label for="jnFind">Search your pages</label><input class="input" id="jnFind" type="search" autocomplete="off"></div>' +
       '<p class="small muted" data-list-note role="status"></p><div class="pages" data-pages></div>' +
       '<button class="btn pearl small live-hidden" type="button" data-more>Older pages</button></div>' +
@@ -188,6 +247,15 @@
     $("#jnFind").addEventListener("input", function () {
       query = this.value.trim(); clearTimeout(searchTimer); searchTimer = setTimeout(function () { fetchList(); }, 250);
     });
+    $("[data-exercise]").addEventListener("input", function (ev) { values[ev.target.dataset.field] = ev.target.value; });
+    $("[data-exercise]").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (step === exercise.steps.length - 1) return keepExercise();
+      step++; drawExercise(true);
+    });
+    $("[data-exercise]").addEventListener("click", function (ev) {
+      if (ev.target.closest("[data-back]")) { step--; drawExercise(true); }
+    });
     $("[data-more]").addEventListener("click", function () { fetchList(true); });
     $("[data-files]").addEventListener("change", function () { importFiles(this.files); });
     $("[data-shortcut]").addEventListener("toggle", function () { if (this.open) tokens(); });
@@ -212,12 +280,28 @@
     });
   }
   function shown() { return /^#\/?journal/.test(location.hash); }
+  // the book of the account signed in; false when there is none
+  function open() {
+    if (!root || !token()) return false;
+    if (who() !== subject) { subject = who(); entries = []; more = false; query = ""; exercise = null; values = {}; frame(); draw(); }  // another account: nothing of the last one stays
+    return true;
+  }
   function refresh() {
-    if (!root || !token()) return;
-    if (who() !== subject) { subject = who(); entries = []; more = false; query = ""; frame(); draw(); }  // another account: nothing of the last one stays
-    fetchList(); flush();
+    if (!open()) return;
+    fetchList(); fetchExercise(); flush();
+    if (window.MCReflect) window.MCReflect.load($("[data-prompts]"));    // on the first load reflect.js asks itself
+  }
+  // queue {path, body, title, text} behind what already waits
+  function send(item) {
+    if (!open()) return;
+    item.op_id = item.op_id || uuid();
+    keep(outbox().concat(item));
+    draw(); flush();
   }
   window.MCJournal = {
+    req: req,
+    send: send,
+    waiting: function () { return open() ? outbox() : []; },
     mount: function (element) {
       root = element; subject = null;
       window.addEventListener("hashchange", function () { forget(); if (shown()) refresh(); });

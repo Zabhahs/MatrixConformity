@@ -172,7 +172,7 @@ class Journal(unittest.TestCase):
         self.assertEqual(self.ok("POST", IMPORT, {"entries": [note, {"text": "another"}]}, token=tok),
                          {"added": 1, "already": 1, "skipped": []})
         for method, pat, _, auth in self.app.routes:
-            path = pat.replace("(google|apple)", "google").replace(r"([\w-]+)", "x").replace(r"([\w.-]+)", "x")
+            path = pat.replace("(google|apple)", "google").replace(r"([\w-]+)", "x").replace(r"([\w.-]+)", "x").replace("\\.", ".")
             if auth:
                 self.assertEqual(self.call(method, path, {}, token=tok)[0], 401, (method, path))
         listed, = self.ok("GET", "/api/me/journal/tokens")["tokens"]

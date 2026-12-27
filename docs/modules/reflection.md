@@ -15,7 +15,7 @@ word that undoes it is "approved" in that one file.
 - `mapping.json`: the 27 rows of the proposed table, and the entry for a conflicting-answers prompt.
 - `select.py`: picks one exercise for one day. The top of the file lists what it takes and returns.
 
-No server route or screen is part of this module.
+The server route and the screen are outside this module (see "The route and the screen", at the end).
 
 ## How an exercise is chosen
 
@@ -85,7 +85,7 @@ One prompt is empty in each.
 ### Open points for the owner
 
 - Some number scales have no range in the sources. `activity_record` and `activity_plan` have two
-  each. The screen needs a range before it can draw them.
+  each. Until a range is set, the screen draws them as plain number boxes.
 - Self-harm has no row and no special case (research question 3). The other rows still apply. So
   `chain_analysis` can be offered to a person who marked self-harm. So can `pros_cons_urge`, once its
   prompt is written.
@@ -103,3 +103,20 @@ When writing an empty prompt, also set that step's and that exercise's wording s
 On approval, set the status in `mapping.json` to "approved".
 
 Check a change from `modules/` with `python3 -m unittest discover -s reflection/tests -t .`
+
+## The route and the screen
+
+The code is `server/examrunner/reflection.py`. The screen is the Reflection part of the journal
+(`ui/prototype/js/live/journal.js`).
+
+| Route | Does |
+|---|---|
+| `GET /api/me/reflection/today` | `{exercise, done_today}`. `exercise` is `{id, title, minutes, steps: [{prompt, fields}], reason}` or null |
+| `POST /api/me/reflection` | `{exercise_id, answers: {field name: value}, op_id, at?}`. Keeps one journal entry of kind `reflection` with the exercise id. A value is text, a number or a list. The same `op_id` twice keeps one entry. 400 for an unknown exercise, one without wording for every prompt, or no answer at all |
+
+- The day is the account's local date. The insights are the ones that fired on the profile.
+- Open prompts are read from `GET /api/me/prompts` once the server has that route. The day's hand is
+  not passed yet: the server has no hands.
+- The screen shows one step a page, with Back, Next and Keep. It shows the title and the prompts.
+  What is kept without a connection is sent later. A half-filled exercise is lost if the page is reloaded.
+- Once one is kept, the screen says "Kept for today." and shows no exercise until the next day.
