@@ -3,25 +3,29 @@
    Screens get words only: no score reaches this page except inside the JSON export download.
 
    The test runner (docs/research/daily-practice/exam-flow.md §3) is in three parts that know nothing of one another's insides:
-     Controls  draws one question and its answer formats, and reads the answer back (replaceable presentation);
+     Controls  draws one question and its answer formats, and reads the answer back (js/live/controls.js);
      Outbox    keeps every answer on this device first and sends it, in order, with retry (localStorage);
-     the runner  Back / Next, the path through the session, the cursor, resume, the save state and Finish. */
+     the runner  Back / Next, the path through the session, the cursor, resume, the save state and Finish.
+   A person answers through the hand (js/live/hand.js), which uses the outbox; the runner is then for testing (runnerOpen).
+   On a server without the hand's routes everyone uses the runner, and the hand is not offered (handsAsk). */
 (function () {
   "use strict";
   var API = (window.MC_API_BASE || "").replace(/\/$/, "");
-  var TOKEN_KEY = "mc-live-token", ME_KEY = "mc-live-me", RETURN_KEY = "mc-live-return", DEV_KEY = "mc-live-dev", TITLES_KEY = "mc-live-titles";
+  var TOKEN_KEY = "mc-live-token", ME_KEY = "mc-live-me", RETURN_KEY = "mc-live-return", DEV_KEY = "mc-live-dev", TITLES_KEY = "mc-live-titles", HANDS_KEY = "mc-live-hands";
+  var Controls = window.Controls;
   var token = null, me = null, soulCtl = null;
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode or full */ } }
-  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var mem = {};  // what the device would not store (private mode, or full): kept while the page is open, so answers are still sent
+  function store(k, v) { delete mem[k]; try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { if (v != null) mem[k] = v; } }
+  function load(k) { if (k in mem) return mem[k]; try { return localStorage.getItem(k); } catch (e) { return null; } }
   function loadJSON(k, dflt) { try { var v = JSON.parse(load(k)); return v == null ? dflt : v; } catch (e) { return dflt; } }
   function keysWith(prefix) {
-    var out = [];
-    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k); } } catch (e) { /* none */ }
-    return out;
+    var out = Object.keys(mem);
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!(k in mem)) out.push(k); } } catch (e) { /* none */ }
+    return out.filter(function (k) { return k && k.indexOf(prefix) === 0; });
   }
   function mq(q) { return !!(window.matchMedia && window.matchMedia(q).matches); }
   function uuid() {
@@ -45,7 +49,7 @@
   function req(method, path, body, opts) {
     opts = opts || {};
     var h = { "Content-Type": "application/json" };
-    if (token) h.Authorization = "Bearer " + token;
+    if (token && !opts.anon) h.Authorization = "Bearer " + token;
     var ctl = window.AbortController && opts.timeout ? new AbortController() : null, timer = 0;
     var init = { method: method, headers: h, body: body == null ? undefined : JSON.stringify(body) };
     if (ctl) { init.signal = ctl.signal; timer = setTimeout(function () { ctl.abort(); }, opts.timeout); }
@@ -78,6 +82,9 @@
     if (name === "home") name = "today";
     if (name === "birth" && parts[1] === "verified") name = "birth-verified";  // its own screen (js/live/birth.js)
     if (!token && name !== "signin") { if (name !== "signin" && location.hash.length > 2) store(RETURN_KEY, location.hash); name = "signin"; }
+    if (token && hands == null && (handsAsk || /^(exams|run|hand)$/.test(name))) return undecided();  // which screens there are is known before one is drawn
+    if (!runnerOpen() && (name === "exams" || name === "run")) name = "hand";
+    if (name === "hand" && !hands) name = "exams";
     var changed = name !== lastRoute; lastRoute = name;
     document.body.setAttribute("data-route", name);
     $$(".screen").forEach(function (s) { s.classList.toggle("active", s.getAttribute("data-route") === name); });
@@ -87,6 +94,7 @@
     });
     if (name !== "soul") disposeSoul();
     if (name !== "run") leaveRun();
+    if (name !== "hand") window.Hand.leave();
     window.dispatchEvent(new CustomEvent("mc:route", { detail: name }));
     if (changed) {  // a new screen: to the top, its heading focused and named in the title (the runner moves focus to its own heading when it has drawn)
       window.scrollTo(0, 0);
@@ -94,6 +102,17 @@
       if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); document.title = h.textContent + " · MatrixConformity"; }
     }
     if (renders[name]) renders[name](parts);
+  }
+  function skeleton() {  // the hand's screen, empty but for the loading state, while it is not known what to draw
+    $$(".screen").forEach(function (s) { s.classList.toggle("active", s.getAttribute("data-route") === "hand"); });
+    busy($("#hand"), 5);
+  }
+  function undecided() {
+    disposeSoul(); window.dispatchEvent(new CustomEvent("mc:route", { detail: "hand" }));
+    skeleton();
+    if (handsAsk) { handsAsk.then(route); return; }
+    idle($("#hand"));
+    window.Hand.say("Could not reach the server", "Check your connection, then try again.", "Try again", function () { askHands(); route(); });
   }
   window.addEventListener("hashchange", route);
   function go(name) { if (location.hash === "#/" + name) route(); else location.hash = "#/" + name; }
@@ -120,7 +139,7 @@
     if (!token) return;
     token = null; store(TOKEN_KEY, null); showWho();
     sync.paused = true; syncState();
-    if (R && lastRoute === "run") { openAuthSheet(); return; }
+    if ((R && lastRoute === "run") || lastRoute === "hand") { openAuthSheet(); return; }
     toast("Your sign-in has ended. Please sign in again.");
     if (location.hash.length > 2) store(RETURN_KEY, location.hash);
     go("signin");
@@ -183,10 +202,10 @@
 
   // the sheet over a question when the sign-in ends during a test
   wireSignin($("#authSheet"), "s-", function (out) {
-    var same = R && out.account && out.account.subject_id === R.subject;
+    var same = out.account && out.account.subject_id === (lastRoute === "hand" ? subject() : R && R.subject);
     closeAuthSheet();
     signedIn(out, same);
-    if (same) { flushAll(); refreshScript(); } else { R = null; }
+    if (same) { flushAll(); refreshScript(); if (lastRoute === "hand") route(); } else { R = null; }
   });
   function openAuthSheet() {
     var sh = $("#authSheet");
@@ -196,7 +215,7 @@
     $("#h-sheet").focus({ preventScroll: true });
   }
   function closeAuthSheet() { $("#authSheet").hidden = true; document.body.classList.remove("sheet-open"); }
-  $("#sheetLater").addEventListener("click", function () { closeAuthSheet(); focusQuestion(); });
+  $("#sheetLater").addEventListener("click", function () { closeAuthSheet(); if (lastRoute === "hand") window.Hand.focus(); else focusQuestion(); });
 
   // ---- exams -------------------------------------------------------------------------------------
   function sessionKey(subj) { return "mc-live-session:" + subj; }
@@ -246,152 +265,8 @@
     });
   });
 
-  // ==== Controls: one question and its answer formats ==============================================
-  // render(root, item, current, on) draws the item into root and returns {kind, read(), focusField(), hasField}.
-  // current: {answer, before_16, draft}. on.pick(value, via) when an option is chosen; on.change() on any edit;
-  // on.enter() for Enter in a single-line field. Nothing here knows about saving or navigation.
-  var Controls = (function () {
-    function kindOf(it) {
-      var r = it.response || {}, o = r.options || [];
-      if (!o.length) return "input";
-      // a scale with unlabelled points (1 … 7, ends named) is a row of numbered chips; fully labelled options are a list
-      if (r.type === "likert" && o.some(function (x) { return x.label == null || x.label === ""; })) return "scale";
-      return "list";
-    }
-    function same(a, b) { return a != null && b != null && String(a) === String(b); }
-    function val(v) { return esc(JSON.stringify(v)); }
-    function radio(cls, v, checked, inner, label) {
-      return '<button class="' + cls + '" type="button" role="radio" tabindex="-1" aria-checked="' + !!checked + '" data-v="' + val(v) + '"' +
-        (label ? ' aria-label="' + esc(label) + '"' : "") + ">" + inner + "</button>";
-    }
-    var CHECK = '<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    function listHtml(it, cur) {
-      var o = it.response.options;
-      return '<div class="options opt-list" role="radiogroup" aria-labelledby="h-run" aria-describedby="runCap" data-group="main">' +
-        o.map(function (x, i) {
-          var lab = x.label != null && x.label !== "" ? x.label : String(x.value);
-          return radio("opt", x.value, same(cur, x.value), (o.length <= 9 ? '<span class="key" aria-hidden="true">' + (i + 1) + "</span>" : "") +
-            "<span>" + esc(lab) + "</span>" + CHECK);
-        }).join("") + unknownHtml(it, cur) + "</div>";
-    }
-    function scaleHtml(it, cur) {
-      var o = it.response.options, n = o.length, size = n <= 5 ? "n-s" : n <= 7 ? "n-m" : "n-l";
-      var first = o[0].label, last = o[n - 1].label;
-      return '<div class="scale-wrap"><div class="scale ' + size + '" style="--n:' + n + '" role="radiogroup" aria-labelledby="h-run" aria-describedby="runCap" data-group="main">' +
-        o.map(function (x, i) {
-          var lab = x.label != null && x.label !== "" ? x.label : "";
-          var name = lab ? x.value + ", " + lab : o[0].value === 1 ? x.value + " of " + n : x.value + ", on a scale from " + o[0].value + " to " + o[n - 1].value;
-          return radio("opt pt", x.value, same(cur, x.value), '<span class="pt-n" aria-hidden="true">' + esc(x.value) + "</span>" +
-            (lab ? '<span class="pt-l" aria-hidden="true">' + esc(lab) + "</span>" : ""), name);
-        }).join("") + "</div>" +
-        '<div class="scale-ends" aria-hidden="true"><span>' + esc(first || "") + "</span><span>" + esc(last || "") + "</span></div>" +
-        (it.response.allow_unknown ? '<div class="options opt-list" role="radiogroup" aria-label="Or" data-group="main">' + unknownHtml(it, cur) + "</div>" : "") + "</div>";
-    }
-    function unknownHtml(it, cur) {
-      if (!it.response.allow_unknown || (it.response.options || []).some(function (x) { return x.value === "unknown"; })) return "";
-      return radio("opt opt-unknown", "unknown", cur === "unknown", "<span>I don't know</span>" + CHECK);
-    }
-    function partBHtml(it, b16) {
-      var pb = it.part_b, opts = (pb.options && pb.options.length ? pb.options : ["yes", "no"]).map(function (x) {
-        return typeof x === "object" ? x : { value: x, label: String(x).charAt(0).toUpperCase() + String(x).slice(1) };
-      });
-      return '<div class="field part-b"><span class="label" id="pbLabel">' + esc(pb.text || pb.label || "Was this also true before you were 16?") + "</span>" +
-        '<div class="options opt-list two" role="radiogroup" aria-labelledby="pbLabel" data-group="b">' +
-        opts.map(function (x) { return radio("opt", x.value, same(b16, x.value), "<span>" + esc(x.label || x.value) + "</span>" + CHECK); }).join("") + "</div></div>";
-    }
-    function inputHtml(it, cur, last) {
-      var r = it.response, t = r.type, v = cur.draft != null ? cur.draft : (cur.answer != null && cur.answer !== "unknown" ? cur.answer : "");
-      var common = ' class="input" id="ans" aria-labelledby="h-run" aria-describedby="runCap runErr" autocomplete="off" enterkeyhint="' + (last ? "done" : "next") + '"';
-      if (t === "integer" || t === "number" || t === "unanchored")
-        return '<input' + common + ' type="number" inputmode="' + (t === "integer" ? "numeric" : "decimal") + '"' + (r.min != null ? ' min="' + r.min + '"' : "") +
-          (r.max != null ? ' max="' + r.max + '"' : "") + (t === "integer" ? ' step="1"' : ' step="any"') + ' value="' + esc(v) + '">';
-      if (t === "date") return '<input' + common + ' type="date" value="' + esc(v) + '">';
-      if (t === "time") return '<input' + common + ' type="time" value="' + esc(v) + '">';
-      return '<textarea' + common + ' maxlength="4000" rows="3">' + esc(v) + "</textarea>";
-    }
-    function roving(group) {
-      var bs = $$('[role="radio"]', group), on = bs.filter(function (b) { return b.getAttribute("aria-checked") === "true"; })[0] || bs[0];
-      bs.forEach(function (b) { b.tabIndex = b === on ? 0 : -1; });
-    }
-    function render(root, it, cur, on, opt) {
-      var kind = kindOf(it), chosen = cur.answer != null ? cur.answer : (it.prefill != null ? it.prefill : null), b16 = cur.before_16;
-      root.innerHTML = (kind === "input" ? '<div class="field">' + inputHtml(it, cur, opt && opt.last) + "</div>" + (it.response.allow_unknown ? '<div class="options opt-list" role="radiogroup" aria-label="Or" data-group="main">' + unknownHtml(it, cur.answer) + "</div>" : "")
-        : kind === "scale" ? scaleHtml(it, chosen) : listHtml(it, chosen)) + (it.part_b ? partBHtml(it, b16) : "");
-      $$('[role="radiogroup"]', root).forEach(roving);
-      // in the main group(s), one choice across the scale and "I don't know"
-      function mark(groupName, btn) {
-        $$('[data-group="' + groupName + '"] [role="radio"]', root).forEach(function (x) { x.setAttribute("aria-checked", String(x === btn)); });
-        $$('[data-group="' + groupName + '"]', root).forEach(roving);
-      }
-      function choose(btn, via) {
-        var g = btn.closest("[data-group]").getAttribute("data-group"), v = JSON.parse(btn.getAttribute("data-v"));
-        mark(g, btn);
-        if (g === "main") {
-          chosen = v;
-          var inp = $("#ans", root); if (inp && v === "unknown") inp.value = "";
-          on.pick(v, via);
-        } else { b16 = v; on.pick(null, via); }
-        on.change();
-      }
-      $$('[role="radio"]', root).forEach(function (b) {
-        b.addEventListener("click", function () { choose(b, "tap"); });
-      });
-      // radio group keys: Up / Down move and select; Home / End (the APG pattern, roving tabindex)
-      $$('[role="radiogroup"]', root).forEach(function (grp) {
-        grp.addEventListener("keydown", function (e) {
-          if (["ArrowUp", "ArrowDown", "Home", "End"].indexOf(e.key) < 0) return;
-          var g = grp.getAttribute("data-group"), bs = $$('[data-group="' + g + '"] [role="radio"]', root), i = bs.indexOf(document.activeElement);
-          if (i < 0) return;
-          e.preventDefault(); e.stopPropagation();
-          var j = e.key === "Home" ? 0 : e.key === "End" ? bs.length - 1 : (i + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length;
-          bs[j].focus(); choose(bs[j], "arrow");
-        });
-      });
-      var inp = $("#ans", root);
-      if (inp) {
-        var grow = function () { if (inp.tagName === "TEXTAREA") { inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight + 2, window.innerHeight * 0.4) + "px"; } };
-        inp.addEventListener("input", function () {
-          if (inp.value !== "" && chosen === "unknown") { chosen = null; mark("main", null); }
-          grow(); on.change(inp.value);
-        });
-        inp.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" && inp.tagName !== "TEXTAREA" && !e.isComposing) { e.preventDefault(); on.enter(); }
-        });
-        setTimeout(grow, 0);
-      }
-      return {
-        kind: kind, hasField: !!inp,
-        focusField: function () { if (inp) inp.focus({ preventScroll: true }); },
-        // -> {ok, answer, before_16} | {ok: false, empty: true} | {ok: false, msg}
-        read: function () {
-          var out;
-          if (inp && chosen !== "unknown") {
-            var t = it.response.type, s = inp.value.trim();
-            if (s === "") return { ok: false, empty: true };
-            if (t === "integer" || t === "number" || t === "unanchored") {
-              var n = Number(s), r = it.response;
-              if (s === "" || isNaN(n)) return { ok: false, msg: "Enter a number." };
-              if (t === "integer" && Math.round(n) !== n) return { ok: false, msg: "Enter a whole number." };
-              if ((r.min != null && n < r.min) || (r.max != null && n > r.max)) return { ok: false, msg: "Enter a number from " + r.min + " to " + r.max + "." };
-              out = { ok: true, answer: n };
-            } else out = { ok: true, answer: s };
-          } else {
-            if (chosen == null) return { ok: false, empty: true };
-            out = { ok: true, answer: chosen };
-          }
-          if (it.part_b && b16 != null) out.before_16 = b16;
-          return out;
-        },
-        // digit keys: on a numbered scale the point showing that number, in a list the n-th option of the main group
-        // shortcut: assumes a scale's values are consecutive integers (all are); match on the value if one is not
-        pickKey: function (d) { var b = $$('[data-group="main"] [role="radio"]', root)[d - (kind === "scale" ? it.response.options[0].value : 1)]; if (b) { b.focus({ preventScroll: true }); choose(b, "key"); return true; } return false; }
-      };
-    }
-    return { render: render, kindOf: kindOf };
-  })();
-
   // ==== Outbox: every answer goes to this device first, then to the server in order ==================
-  // localStorage "mc-outbox:<subject>:<session>" = [{op_id, exam, item, answer | skip, before_16?, client_at}]
+  // localStorage "mc-outbox:<subject>:<session>" = [{op_id, exam, item, answer | skip, before_16?, meta?, client_at}]
   var BACKOFF = [1, 2, 4, 8, 16, 30];
   var sync = { inflight: {}, stopped: {}, timer: 0, attempt: 0, paused: false, lastNet: false, since: 0, shown: "saved", recheck: 0 };
   function obKey(subj, sid) { return "mc-outbox:" + subj + ":" + sid; }
@@ -414,6 +289,7 @@
     var b = { op_id: op.op_id, client_at: op.client_at };
     if (op.skip) b.skip = true; else b.answer = op.answer;
     if (op.before_16 != null) b.before_16 = op.before_16;
+    if (op.meta) b.meta = op.meta;
     return b;
   }
   function sessPath(sid) { return "/api/exam-sessions/" + encodeURIComponent(sid); }
@@ -494,9 +370,10 @@
     });
     function after() { sync.attempt = 0; clearTimeout(sync.timer); syncState(); if (obLoad(subj, sid).length) flushOne(subj, sid); else onDrained(sid); }
   }
-  function gone(subj, sid) { sync.stopped[sid] = "gone"; syncState(); if (R && R.sid === sid) showGone(); }
+  function gone(subj, sid) { sync.stopped[sid] = "gone"; syncState(); window.Hand.stopped(sid, "The server cannot find these cards. Answers it has not taken yet are kept on this device."); if (R && R.sid === sid) showGone(); }
   function closed(subj, sid) {  // 409: the session is not open any more; its queue can never be sent
     obSave(subj, sid, []); sync.stopped[sid] = "closed"; syncState();
+    window.Hand.stopped(sid, "The server takes no more answers for these cards. Answers it had not taken yet were not saved.");
     if (R && R.sid === sid) api("GET", sessPath(sid)).then(function (r) { if (r.ok) showFollowUps(r.data); });
   }
   // the outbox flushed with keepalive as the page goes away (sendBeacon cannot carry the Authorization header);
@@ -521,7 +398,8 @@
   };
   var SAVE_TEXT = { saved: "Saved", saving: "Saving…", offline: "Offline · will sync", auth: "Sign in to keep saving" };
   function syncState() {
-    var subj = R ? R.subject : subject(), n = R ? pendingCount(subj, R.sid) : pendingCount(subj);
+    var run = lastRoute === "hand" ? null : R;
+    var subj = run ? run.subject : subject(), n = run ? pendingCount(subj, run.sid) : pendingCount(subj);
     var s = sync.paused ? "auth" : !n ? "saved" : (navigator.onLine === false || sync.lastNet) ? "offline" : "saving";
     clearTimeout(sync.recheck);
     if (s === "saving") {
@@ -537,7 +415,7 @@
       var live = $("#saveLive");
       if (live && (s === "offline" || s === "auth" || (s === "saved" && (sync.shown === "offline" || sync.shown === "auth")))) live.textContent = SAVE_TEXT[s];
     }
-    sync.shown = s;
+    sync.shown = s; window.Hand.synced(s);
     if (R && R.view === "review") updateFinish();
   }
   window.addEventListener("online", function () { sync.attempt = 0; sync.lastNet = false; clearTimeout(sync.timer); flushAll(); syncState(); });
@@ -588,6 +466,7 @@
     if (data.superseded && before !== JSON.stringify(R.st[key]) && R.view === "item" && R.cursor === key) showItem(key, { keepFocus: true });
   }
   function notSaved(sid, op, msg) {
+    window.Hand.refused(sid, op, msg);
     if (!R || R.sid !== sid) return;
     var key = op.exam + "." + op.item;
     R.errors[key] = "Not saved: " + (msg || "the server did not accept this answer");
@@ -600,7 +479,7 @@
     R.summary = s; if (s.updated_at) R.updated_at = s.updated_at;
     if (s.status && s.status !== "open") closed(R.subject, sid);
   }
-  function onDrained(sid) { if (R && R.sid === sid && R.view === "review") updateFinish(); }
+  function onDrained(sid) { window.Hand.drained(sid); if (R && R.sid === sid && R.view === "review") updateFinish(); }
 
   // the device copy of the session (the script with the states as this device knows them), so a reload offline resumes
   function scheduleCache() { clearTimeout(cacheT); cacheT = setTimeout(saveCache, 300); }
@@ -960,7 +839,7 @@
     }
   });
 
-  // ---- keys in the runner: digits choose (fine pointers only), Up / Down within the options, Left / Right and Enter move ----
+  // ---- keys in the runner: 0-9 choose (fine pointers only), Up / Down within the options, Left / Right and Enter move ----
   document.addEventListener("keydown", function (e) {
     if (lastRoute !== "run" || !R || (R.view !== "item" && R.view !== "review") || !$("#authSheet").hidden) return;
     var a = document.activeElement || {}, tag = a.tagName || "", inField = /INPUT|TEXTAREA|SELECT/.test(tag);
@@ -971,7 +850,7 @@
     if (e.key === "ArrowRight") { e.preventDefault(); if (R.view === "item") next(); return; }
     if (e.key === "Enter" && !/BUTTON|A/.test(tag)) { e.preventDefault(); R.view === "review" ? finish() : next(); return; }
     // the digit keys act only while focus is in the question (its heading or its options), never elsewhere on the page (2.1.4)
-    if (/^[0-9]$/.test(e.key) && finePointer() && R.view === "item" && ctl && a.closest && a.closest("#runCard") && ctl.pickKey(+e.key)) e.preventDefault();
+    if (/^[0-9]$/.test(e.key) && finePointer() && R.view === "item" && ctl && a.closest && a.closest("#runCard") && ctl.pickKey(e.key)) e.preventDefault();
   });
 
   // the phone keyboard: where the browser does not resize the page for it (iOS), the sticky bar would sit under it;
@@ -992,7 +871,7 @@
   document.addEventListener("focusout", function () { setTimeout(kbCheck, 50); });
 
   // ---- outputs -----------------------------------------------------------------------------------
-  function emptyProfile(el) { el.innerHTML = '<div class="glass pad"><p>Nothing to show yet. Add <a href="#/birth">birth data</a> or take <a href="#/exams">an exam</a> first.</p></div>'; }
+  function emptyProfile(el) { el.innerHTML = '<div class="glass pad"><p>Nothing to show yet. Add <a href="#/birth">birth data</a> or ' + (hands ? 'answer <a href="#/hand">a hand of cards</a>' : 'take <a href="#/exams">an exam</a>') + " first.</p></div>"; }
   function insightCard(a) {
     return '<div class="glass pad ins-card"><h3>' + esc(a.title) + "</h3><p>" + esc(a.text) + "</p>" +
       (a.timing && (a.timing.text || a.timing.label) ? '<p class="small timing"><b>' + esc(a.timing.label || "") + "</b> " + esc(a.timing.text || "") + "</p>" : "") +
@@ -1172,15 +1051,21 @@
     var fam = sc.familiar || {};
     $("#hudFamiliar").textContent = fam.species && fam.present !== false ? "Familiar: " + words(fam.species) : ""; $("#hudFamiliar").hidden = !(fam.species && fam.present !== false);
   }
+  // the Tree of Life: the soul's rise, its spheres and their sheet (js/live/tree-sheet.js)
+  var tree = window.TreeSheet.create({ api: api, esc: esc, soul: function () { return soulCtl; } });
+  function onTree(s) {
+    if (s === "rising" || s === "open") { closeExplainSheet(); if (armView === "full") { armView = "dome"; if (soulCtl) soulCtl.setView(armView); showArmView(); } }
+    tree.state(s);
+  }
   function showScene(sc) {
-    soulScene = sc; showHud(sc); showStage(); showSky();
+    soulScene = sc; tree.scene(sc); showHud(sc); showStage(); showSky();
     $("#emergence").classList.remove("live-hidden"); $("#explain").classList.remove("live-hidden");
     $("#channelList").innerHTML = CHANNELS.map(function (c) { return '<button type="button" data-ch="' + c[0] + '" aria-pressed="false">' + c[1] + "</button>"; }).join("");
     $$("#channelList button").forEach(function (b) { b.addEventListener("click", function () { explain(b.getAttribute("data-ch")); }); });
     explain(channel);
   }
   function disposeSoul() {
-    closeExplainSheet();
+    closeExplainSheet(); tree.close(); tree.state("idle");
     soulTok++; clearInterval(soulSkyTimer);
     if (soulCtl) { soulCtl.dispose(); soulCtl = null; }
     showArmView();
@@ -1199,16 +1084,16 @@
   renders.soul = function () {
     var tok = ++soulTok;
     $("#soulMsg").textContent = soulCtl ? "" : "Resolving your scene…";
-    var obsP = deviceObserver();
-    api("GET", "/api/me/scene").then(function (r) {
+    var obsP = deviceObserver(), previous = soulPrevious; soulPrevious = null;
+    api("GET", "/api/me/scene" + (previous ? "?previous=" + encodeURIComponent(previous) : "")).then(function (r) {
       if (tok !== soulTok) return;
-      if (r.status === 404) { $("#soulMsg").textContent = "Nothing to show yet: add birth data or take an exam first."; return; }
+      if (r.status === 404) { $("#soulMsg").textContent = "Nothing to show yet: add birth data or " + (hands ? "answer a hand of cards" : "take an exam") + " first."; return; }
       if (!r.ok) { $("#soulMsg").textContent = errText(r); return; }
       if (soulCtl) { soulCtl.setScene(r.data); $("#soulMsg").textContent = ""; showScene(r.data); return; }
       // a device place that arrives quickly is used from the first frame; a later one is applied when it comes
       within(obsP, 1500).then(function (obs) {
         if (tok !== soulTok) return;
-        var opts = { reduced: reducedMotion(), paused: soulPaused, view: armView };
+        var opts = { reduced: reducedMotion(), paused: soulPaused, view: armView, onTree: onTree };
         if (obs) { opts.observer = obs; observerSource = "device"; }
         return window.Soul.mount($("#liveSoul"), r.data, opts).then(function (ctl) {
           if (tok !== soulTok) { ctl.dispose(); return; }
@@ -1225,9 +1110,10 @@
   // tap to explain: listened on the tank, so it holds if the 2D view replaces the canvas
   $("#tank").addEventListener("click", function (e) {
     if (!soulCtl || !soulScene || e.target.closest("button")) return;
-    var reg = soulCtl.regionAt(e.clientX, e.clientY), r = $("#tank").getBoundingClientRect(), pr = $("#probe");
+    var tap = soulCtl.tap(e.clientX, e.clientY), reg = tap.region, r = $("#tank").getBoundingClientRect(), pr = $("#probe");
     pr.style.left = (e.clientX - r.left) + "px"; pr.style.top = (e.clientY - r.top) + "px"; pr.style.display = "block";
     setTimeout(function () { pr.style.display = "none"; }, 1200);
+    if (tree.tapped(reg) || tap.state !== "idle") return;   // it opened a reading, or the soul rose or returned
     if (reg === "moon" || reg === "eye_moon") reg = "sky";
     if (!CHANNELS.some(function (c) { return c[0] === reg; })) return;
     explain(reg);
@@ -1262,6 +1148,7 @@
   });
 
   renders.profile = function () {
+    window.Hand.settings();
     api("GET", "/api/me/profile").then(function (r) {
       var mods = (r.data && r.data.modules) || {}, names = Object.keys(mods).sort();
       $("#profileList").innerHTML = names.length ? names.map(function (m) {
@@ -1272,6 +1159,42 @@
     });
   };
 
+  // ==== the hand (js/live/hand.js): what it uses of this page, and who may open the whole-instrument runner ====
+  // where there are hands the runner is the owner's test tool: owner access, the development login, or live.html?runner=1
+  var soulPrevious = null;
+  function runnerOpen() {
+    var open = !hands || /[?&]runner=1(&|$)/.test(location.search) || ((me && me.providers) || []).some(function (p) { return p === "owner" || p === "dev"; });
+    if (hands != null) showNav(hands, open);
+    return open;
+  }
+  function showNav(has, open) {
+    [["[data-hands]", has], ["[data-no-hands]", !has], ["[data-runner]", has && open]].forEach(function (x) {
+      $$(x[0]).forEach(function (e) { e.classList.toggle("live-hidden", !x[1]); });
+    });
+  }
+  // Does this server have the hand's routes? Asked for each page load, without the sign-in: a missing route answers 404
+  // and a present one 401, and asking deals no hand. Any other reply decides nothing: then a "yes" this device once
+  // learned holds, and without one `hands` stays null until the server has been asked again.
+  var hands = null, handsAsk = null;
+  if (load(HANDS_KEY) === "yes") showNav(true, false);
+  function askHands() {
+    handsAsk = req("GET", "/api/me/hand", null, { anon: true, timeout: 5000 }).then(function (r) {
+      handsAsk = null;
+      if (r.ok || r.status === 401 || r.status === 404) { hands = r.status !== 404; store(HANDS_KEY, hands ? "yes" : "no"); }
+      else if (load(HANDS_KEY) === "yes") hands = true;
+      runnerOpen();
+    });
+  }
+  askHands();
+  window.addEventListener("online", function () { if (hands == null && !handsAsk) { askHands(); if (/^(exams|run|hand)/.test(routeParts()[0])) route(); } });
+  renders.hand = window.Hand.init({
+    api: api, errText: errText, esc: esc, busy: busy, idle: idle, store: store, loadJSON: loadJSON, subject: subject, toast: toast, finePointer: finePointer, reducedMotion: reducedMotion,
+    send: function (sid, op) { enqueue(subject(), sid, op); },
+    unsent: function (sid) { return obLoad(subject(), sid); },
+    flush: function (sid) { delete sync.stopped[sid]; flushAll(); },
+    has: function () { return hands; },
+    soul: function (previous) { soulPrevious = previous || null; go("soul"); }
+  });
   // what the js/live/ screens reach (shell.js)
   var MC = window.MC;
   MC.api = api; MC.esc = esc; MC.errText = errText; MC.busy = busy; MC.idle = idle; MC.toast = toast; MC.go = go;
@@ -1288,6 +1211,7 @@
   } else token = load(TOKEN_KEY);
   showWho();
   if (token) {
+    skeleton();
     req("GET", "/api/me", null, { timeout: 10000 }).then(function (r) {
       if (r.ok) setMe(r.data);
       else if (r.status === 401) { token = null; store(TOKEN_KEY, null); showWho(); if (location.hash.length > 2) store(RETURN_KEY, location.hash); }

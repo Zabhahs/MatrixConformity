@@ -1,5 +1,6 @@
 /* #/today, the landing screen (docs/design/daily-loop-api.md §2.1): one call to /api/me/today. A missing key is
-   a part not built yet and draws nothing. #todayHands is the hands' place: set MC.todayHands = function (el, today). */
+   a part not built yet and draws nothing. #todayHands is the hands' place: set MC.todayHands = function (el, today).
+   #todayGarden is the garden's, filled the same way (js/live/garden-today.js). */
 (function () {
   "use strict";
   var MC = window.MC, soul = null, tok = 0;
@@ -40,10 +41,11 @@
   }
   function draw(body, t) {
     drop();
-    body.innerHTML = '<div class="today">' + (t.soul ? soulHtml(t.soul) : "") + '<div id="todayHands"></div>' +
+    body.innerHTML = '<div class="today">' + (t.soul ? soulHtml(t.soul) : "") + '<div id="todayHands"></div><div id="todayGarden"></div>' +
       (t.sky ? skyHtml(t.sky) : "") +
       (t.nudge ? '<a class="glass pad today-card today-nudge" href="' + MC.esc(t.nudge.href) + '">' + MC.esc(t.nudge.text) + "</a>" : "") + "</div>";
     if (MC.todayHands) MC.todayHands(body.querySelector("#todayHands"), t);
+    if (MC.todayGarden) MC.todayGarden(body.querySelector("#todayGarden"), t);
     drawSoul(body);
   }
 

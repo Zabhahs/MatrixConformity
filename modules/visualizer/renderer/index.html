@@ -171,7 +171,7 @@ function showHour() {
   $("hour").textContent = `sun ${h.sunAltitude.toFixed(1)}° · ${name}`;
 }
 setInterval(showHour, 1000);
-canvas.addEventListener("click", (ev) => { if (soul) $("hour").textContent = "tapped: " + soul.regionAt(ev.clientX, ev.clientY); });
+canvas.addEventListener("click", (ev) => { if (soul) $("hour").textContent = "tapped: " + soul.tap(ev.clientX, ev.clientY).region; });
 
 function fail(e) { $("err").textContent = String(e && e.message || e); console.error(e); }
 

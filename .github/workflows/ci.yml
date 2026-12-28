@@ -113,7 +113,7 @@ jobs:
           MC_LOG_LEVEL: DEBUG
           MC_LOG_FILE: ${{ runner.temp }}/mc-log.jsonl
         run: |
-          python tools/run_checks.py consistency qcae soir raadsr anima_animus aacs pas borderline descent insights writeup visualizer/resolver visualizer/astrofait babylonian profile server
+          python tools/run_checks.py garden consistency qcae soir raadsr anima_animus aacs pas borderline descent insights writeup visualizer/resolver visualizer/astrofait babylonian profile server
           python -c "import json,sys; n=sum(1 for l in open(sys.argv[1]) if json.loads(l)['stage']); print(n, 'log records')" "$RUNNER_TEMP/mc-log.jsonl"
       - name: Docker image builds (server/Dockerfile, without the GeoNames download) and serves on the host's PORT
         run: |

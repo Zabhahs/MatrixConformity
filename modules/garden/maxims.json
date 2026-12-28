@@ -1,0 +1,9 @@
+{
+ "about": "The owner's maxims, one a day, in the order of this list. The owner fills the list. counted_from: first_day (each person starts at the top on their first day) or date (everyone reads the same one on a given date).",
+ "schema": {
+  "type": "array",
+  "items": {"type": "string", "minLength": 1}
+ },
+ "counted_from": "first_day",
+ "maxims": []
+}

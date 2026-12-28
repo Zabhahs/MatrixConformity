@@ -100,6 +100,7 @@ keys are sorted, and `resolved_at` is left out.
 | --- | --- |
 | `renderer.js` | The frame |
 | `geometry.js` | Meshes |
+| `tree.js` | The soul's rise, the alchemical circle and the Tree of Life |
 | `gl.js` | WebGL2 helpers |
 | `embed.js` | `mountSoul(canvas, sceneOrUrl, opts)` |
 | `index.html` | The demo |
@@ -172,7 +173,8 @@ The demo shows stage names only, the as-of date and the dasha lords. It shows no
 
 **Embedding.** `window.Soul.embedRenderer(canvas, sceneOrUrl, opts)` in `ui/prototype/js/soul.js`
 loads `embed.js` on demand. Its controller offers `setEmergence`, `setScene`, `loadScene`, `play`,
-`pause` and `dispose`. `opts.rendererBase` sets the renderer folder; the default is
+`pause` and `dispose`. `tap(x, y)`, `setMode("tree" | "rest")` and `treeState()` work the soul's
+rise (`motion.md` 11.2). `opts.rendererBase` sets the renderer folder; the default is
 `../../modules/visualizer/renderer/`.
 
 **Headless check.** From the repository root:
@@ -183,6 +185,8 @@ NODE_PATH=$(npm root -g) node modules/visualizer/renderer/headless_check.cjs [--
 
 It serves the repository, renders both samples at several stages in headless Chromium, fails on
 any console error, page error or GL error, and writes the screenshots to `renderer/screens/`.
+The `tree-*` shots also check that every sphere is found where it is drawn, and print the time of a
+frame at rest and risen.
 
 **Pages.** `.github/workflows/pages.yml` builds a site that keeps the repository paths:
 `ui/prototype`, `modules/visualizer/renderer` and `modules/visualizer/shaders`, plus an index

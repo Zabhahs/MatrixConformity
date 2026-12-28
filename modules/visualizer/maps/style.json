@@ -2062,6 +2062,13 @@
    "range": null,
    "default": {},
    "meaning": "Coefficients of the linear response to motion's valence, arousal and dominance: tables.emotion_response. Applied after the stage row and before presets."
+  },
+  {
+   "name": "style.circle",
+   "type": "object",
+   "range": null,
+   "default": {},
+   "meaning": "The alchemical circle: {palette: [#rrggbb], glyphs: [{id, glyph, colour}]}, from the lexicon entries of tables.circle (modules/symbols/): the colour is the entry's own, the glyph the form map's."
   }
  ],
  "rules": [
@@ -2462,6 +2469,14 @@
    },
    "status": "proposed",
    "basis": "anima-animus.md: the polarity gap reads as projection; a small gap lets the two afterimages mix. form.union is the form layer's union between paired bodies."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.circle": "the lexicon colours and form-map glyphs of the entries in tables.circle"
+   },
+   "status": "proposed",
+   "basis": "implementation_plan.md phase 11a: the circle's palette and glyph set come from the symbol lexicon (the four colour stages; the seven metals)."
   }
  ],
  "tables": {
@@ -3349,6 +3364,23 @@
    "exalted_lord": "clear sky: overcast 0, long rays through the trails, crisp shadows, at the real hour",
    "mars_period": "gusting wind, embers, the key light flickers",
    "rahu_or_ketu_lord": "smoky in-scatter: inscatter colour toward the metal.smoke film hue (metal.* reads Rahu smoke)"
+  },
+  "circle": {
+   "palette": [
+    "nigredo",
+    "albedo",
+    "citrinitas",
+    "rubedo"
+   ],
+   "glyphs": [
+    "metal_lead",
+    "metal_tin",
+    "metal_iron",
+    "metal_gold",
+    "metal_copper",
+    "metal_quicksilver",
+    "metal_silver"
+   ]
   }
  }
 }

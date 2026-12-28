@@ -940,6 +940,24 @@ Schema: `modules/visualizer/schema/scene.schema.json`.
   gather's refusals (a key whose namespace has no station, or a Malkhut namespace offered as a
   source).
 
+### 5.1 The Tree of Life (`scene.tree`)
+
+The scene carries the tree the renderer draws around the soul.
+
+- `frame`: the coordinate frame, in words. x is to the viewer's right, y is up, z is towards the
+  viewer. Malkhut is at y = 0 and Keter at y = 1.
+- `spheres`: one `{id, position: [x, y, z], state}` for each station shown. The id is the station's
+  id in `modules/structure/tree.json`. The state is `dark`, `kindled`, `revealed`, `whole` or
+  `deepened`.
+- Da'at is listed only once two different instruments have been compared.
+- `paths`: the 22 paths, each `{joins: [id, id]}`.
+- `figure`: `null`, or `{name, familiar, form, opens}`. `name` is the operative figure (`anima`,
+  `animus` or `both`). `familiar` says the familiar is present. `form` says the soul's own form is
+  that figure. Both open the station named in `opens`, Yesod.
+
+The positions and the state thresholds are in `modules/structure/spheres.json`. The owner can change
+them there. `GET /api/me/tree` gives the same states (`docs/modules/server.md`).
+
 ---
 
 ## 6. Resolver pipeline
@@ -1175,3 +1193,39 @@ Both samples validate against `profile.schema.json` with Python `jsonschema` 4.2
 2020-12, format checking on). A scene resolved from each sample with the clarity formulas (struggle and
 manner included, neutral and two contrasting demeanours) and empty `sky` / `metal` / `form` /
 `motion` / `style` sections validates against `scene.schema.json`.
+
+---
+
+## 8. The garden
+
+The scene has a `garden` part when the server knows the days you signed in. It reads those days
+and nothing else. The map is `modules/visualizer/maps/garden.json`. The code is
+`modules/visualizer/resolver/garden.py`. A scene made without sign-in days has no garden, so the
+sample scenes are as before.
+
+- Each day adds one plant. There are five everyday kinds.
+- Every third day also adds a rosebush. Every fifth and every seventh day add their own plant.
+- Six small creatures arrive over the year, one of each kind: days 5, 7, 30, 91, 180 and 365.
+- The place comes from your account and the day's number. A plant keeps it while the map's numbers and
+  kinds are unchanged. Changing them re-places plants in gardens already grown.
+- Every place is on the ground the camera's opening shot shows, right and left of the soul. The first
+  days take the clearest places.
+- Each kind has its own cap: 84 everyday plants and 12 of each special kind, 120 in all. Past its
+  cap, a new day of that kind goes into an older plant of it, oldest first, and that plant grows.
+  Rosebushes start merging at day 39 and everyday plants at day 85. A plant stops growing at 1.24 times
+  its first size.
+- `GET /api/me/scene?as_of=` still carries today's garden.
+
+What the renderer receives:
+
+| Field | Meaning |
+|---|---|
+| `days` | how many days the garden shows |
+| `plants` | `id`, `kind`, `position`, `size`, `merged`, `day`, `date`, `last_day` |
+| `creatures` | `kind`, `position`, `day`, `date` |
+| `newest` | the plant of the latest day: `id`, `day`, `date`, `grew` |
+
+`position` is `[x, z]` on the ground, with the plinth at the centre, as the opening shot sees it: `x`
+to the right, `-z` away from the camera. The renderer turns the garden to face that shot. `day` is the day the plant
+first appeared and `last_day` the latest day that added to it. `merged` counts the days in it.
+`grew` is true when the latest day went into an older plant.

@@ -165,6 +165,22 @@
           "description": "The dome of the firmament: the chart sphere seen from inside, vaulting over the whole sky; rings red by day and gold by night, glyphs in Astrolog's colours. maps/style.json.",
           "$ref": "#/$defs/armillary_style"
         },
+        "circle": {
+          "description": "The alchemical circle's colours and glyphs, from the symbol lexicon. maps/style.json.",
+          "type": "object",
+          "required": ["palette", "glyphs"],
+          "properties": {
+            "palette": {"type": "array", "items": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}},
+            "glyphs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "glyph", "colour"],
+                "properties": {"id": {"type": "string"}, "glyph": {"type": "string"}, "colour": {"type": "string"}}
+              }
+            }
+          }
+        },
         "sky_bodies": {
           "description": "The Moon and the Eye-moon (an original engraved moon that replaces the Earth). maps/style.json.",
           "$ref": "#/$defs/sky_bodies"
@@ -208,6 +224,111 @@
           "type": "null"
         }
       ]
+    },
+    "garden": {
+      "description": "The garden of the mind, from the login days alone (maps/garden.json; docs/visualizer/clarity-and-scene.md). Present only when the resolver is given the login days (GET /api/me/scene). Positions are [x, z] on the ground as the camera's opening shot sees them, the plinth at [0, 0]: +x to its right, -z away from it.",
+      "type": "object",
+      "required": ["days", "plants", "creatures", "newest"],
+      "additionalProperties": false,
+      "properties": {
+        "days": {"type": "integer", "minimum": 0},
+        "plants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "position", "size", "merged", "day", "date", "last_day"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "kind": {"type": "string"},
+              "position": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+              "size": {"type": "number", "minimum": 1},
+              "merged": {"type": "integer", "minimum": 1},
+              "day": {"type": "integer", "minimum": 1},
+              "date": {"type": "string", "format": "date"},
+              "last_day": {"type": "integer", "minimum": 1}
+            }
+          }
+        },
+        "creatures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "position", "day", "date"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {"type": "string"},
+              "position": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+              "day": {"type": "integer", "minimum": 1},
+              "date": {"type": "string", "format": "date"}
+            }
+          }
+        },
+        "newest": {
+          "description": "The plant of the latest login day: a new one, or (grew) the older one it went into.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["id", "day", "date", "grew"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string"},
+                "day": {"type": "integer", "minimum": 1},
+                "date": {"type": "string", "format": "date"},
+                "grew": {"type": "boolean"}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "tree": {
+      "description": "The Tree of Life around the soul: the spheres shown (Da'at only once two instruments have been compared), each with its position and state, the paths between stations, and the operative anima / animus figure. modules/structure/spheres.py, spheres.json.",
+      "type": "object",
+      "required": ["frame", "spheres", "paths", "figure"],
+      "additionalProperties": false,
+      "properties": {
+        "frame": {"type": "string"},
+        "spheres": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "position", "state"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+              "state": {"enum": ["dark", "kindled", "revealed", "whole", "deepened"]}
+            }
+          }
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["joins"],
+            "additionalProperties": false,
+            "properties": {"joins": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}}
+          }
+        },
+        "figure": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["name", "familiar", "form", "opens"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {"enum": ["anima", "animus", "both"]},
+                "familiar": {"type": "boolean"},
+                "form": {"type": "boolean"},
+                "opens": {"const": "yesod"}
+              }
+            }
+          ]
+        }
+      }
     },
     "clarity": {
       "type": "object",

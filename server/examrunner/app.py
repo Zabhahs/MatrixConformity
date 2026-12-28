@@ -23,10 +23,12 @@ from uprofile.ingest import IngestError
 from . import birthrecord
 from . import birthtime
 from . import daily
+from . import garden
 from . import geo as geo_mod
 from . import outputs
 from . import owner
 from . import sky
+from . import tree as treeview
 from .config import Config
 from . import REPO
 from .db import DB, dumps, loads
@@ -126,6 +128,9 @@ class App:
             ("GET", r"/api/me/writeup", self.writeup, True),
             ("GET", r"/api/me/export", self.export, True),
             ("GET", r"/api/me/scene", self.scene, True),
+            ("GET", r"/api/me/garden", self.my_garden, True),
+            ("GET", r"/api/me/tree", self.tree, True),
+            ("GET", r"/api/me/tree/([\w-]+)", self.tree_station, True),
             ("GET", r"/api/me/today", self.today, True),
             ("GET", r"/api/me/sky/(babylonian|jyotish)", self.sky_card, True),
             ("PUT", r"/api/me/settings", self.put_settings, True),
@@ -161,6 +166,7 @@ class App:
         now = dt.datetime.now(dt.timezone.utc)
         if row is None or row["expires_at"] < now.isoformat():
             raise HTTPError(401, "session unknown or expired")
+        garden.record(self.db, row)  # the day's first signed-in request
         # sliding renewal: under half its life left, the session gets session_days more (so at most once a day)
         expires, life = dt.datetime.fromisoformat(row["expires_at"]), dt.timedelta(days=self.cfg.session_days)
         if expires - now < life / 2:
@@ -796,8 +802,13 @@ class App:
         unresolved lists (inputs and values) stay out."""
         from visualizer.resolver.resolve import resolve
         snap = self._snapshot(req, strict=True, local=True)
-        scene = resolve(snap, as_of=req.query.get("as_of"), armillary=self._sphere(req.account["id"]))
+        scene = resolve(snap, as_of=req.query.get("as_of"), armillary=self._sphere(req.account["id"]),
+                        garden=garden.scene_input(self.db, req.account))
         return 200, {k: v for k, v in scene.items() if k not in ("explain", "unresolved")}
+
+    def my_garden(self, req):
+        """The two meters, the level, the day's maxim and the garden (examrunner/garden.py)."""
+        return 200, garden.screen(self.db, req.account)
 
     def _sphere(self, account_id):
         """The chart sphere for the account's birth data (cached per birth), or None: no birth time, no
@@ -809,6 +820,15 @@ class App:
         return chart_sphere.for_birth({k: b[k] for k in ("date", "time", "tz", "lat", "lon", "utc")},
                                       astrolog=self.cfg.astrolog or "", ephe=self.cfg.astrolog_ephe,
                                       cache_dir=self.cfg.sphere_cache)
+
+    def tree(self, req):
+        return 200, treeview.overview(self.store.snapshot(req.account["subject_uid"], req.query.get("as_of")))
+
+    def tree_station(self, req, sid):
+        out = treeview.station(self.store.snapshot(req.account["subject_uid"], req.query.get("as_of")), sid)
+        if out is None:
+            raise HTTPError(404, "no such station")
+        return 200, out
 
     # ---- the day (daily.py, sky.py) ----------------------------------------------------------
     def today(self, req):

@@ -2216,6 +2216,17 @@
       ]
     },
     {
+      "name": "phase 12: the served scene carries the garden",
+      "group": "phase 12 (implementation_plan.md, the garden of the mind): GET /api/me/scene gains scene.garden from the login days; the old build records none. The resolver run without login days (module_scene) is unchanged.",
+      "kind": "added",
+      "outputs": "*/scene",
+      "paths": [
+        "body/garden"
+      ]
+    },
+    {"name": "phase 11a: scene.tree and style.circle are added to the scene", "group": "phase 11a of implementation_plan.md: the Tree of Life scene data. New scene fields; the old build has none of them.", "kind": "added", "outputs": "*scene", "paths": ["tree", "body/tree", "style/circle", "body/style/circle", "explain/style.circle"]},
+    {"name": "phase 11a: the style map's hash, for tables.circle", "group": "phase 11a of implementation_plan.md: the Tree of Life scene data. New scene fields; the old build has none of them.", "kind": "changed", "old": "b96f275f1422c3594ee2836ec212344084f3d9d8bc7f6326f0479b0d0037505b", "new": "c3fe65583b43d230423a0433e800a277c9e987e2ad43c99112c4c5ecc446412d", "outputs": "*scene", "paths": ["maps/*", "body/maps/*"]},
+    {
       "name": "X31 (export): PAI-BOR counts as Borderline's exam",
       "group": "X31 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-26; commit 04a02c9 of the single-source audit (pull request #11). Da'at's agreement now counts PAI-BOR as Borderline's exam (the exam-to-module map is in modules/consistency/registry.py; the resolver's old map predates the PAI-BOR exam). A person who took PAI-BOR with no divergences has Borderline's consistency component of clarity at 0.8, not 0.5, so Borderline's fidelity and clarity and the scene values that follow rise. Nothing stored changes. One task's one output, only the paths that follow, each from its old value to its new one. Undo: leave PAI-BOR out of Borderline's agreement.",
       "kind": "changed_each",

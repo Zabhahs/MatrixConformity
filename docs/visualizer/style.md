@@ -410,6 +410,50 @@ in a distinct register (`tables.familiar`):
   (`style.trail_braid = 0.2 + 0.6·form.union`, spacing `style.trail_braid_px` 6) in the mean of
   their two colours. The present figures never blend; only their afterimages touch.
 
+## 8a. The alchemical circle (`style.circle`)
+
+`style.circle` gives the renderer the circle's colours and glyphs.
+
+- `palette`: four colours, for nigredo, albedo, citrinitas and rubedo.
+- `glyphs`: the seven metals, each `{id, glyph, colour}`. `id` is the entry in `modules/symbols/`.
+  `glyph` is the planet glyph the form map gives that entry.
+
+The entries are listed in `tables.circle` of `maps/style.json`.
+
+The circle lies on the plinth and lights when the soul rises (`motion.md` 11.2). It belongs to the
+world: it is drawn on the stone, under the fog, like the ground around it.
+
+- **Nigredo** is the dark disc under everything.
+- **Albedo** is the two pale rings.
+- **Citrinitas** is the gold seven-pointed star.
+- **Rubedo** is the small red ring at the soul's feet.
+- The seven glyphs stand between the rings, each in its metal's colour. A dark metal is lifted
+  until it can be read on the stone.
+- The glyphs follow the planetary days: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn. Today
+  stands in front, larger.
+- Each glyph has a small lozenge beside it for its day. A filled lozenge is a day you came in the
+  last seven days. An outline is a day you did not. Today has a second outline round it. The days
+  come from the dates of the garden's plants. Without a garden they are all outlines.
+
+## 8b. The Tree of Life
+
+The spheres stand in front of the risen soul. They belong to the hologram: they are part of the
+soul's own light. The soul dims a little behind them. They show what `scene.tree` says and nothing
+else (`clarity-and-scene.md` 5.1). The paths all look alike and have no direction.
+
+| State | Look |
+|---|---|
+| dark | a faint empty ring |
+| kindled | a small red ember inside a ring |
+| revealed | a plain pale sphere |
+| whole | a gold sphere with one ring round it |
+| deepened | the largest and brightest: a white-gold sphere, two rings and short rays |
+
+The shapes differ as well as the colours, so the five can be told apart without colour.
+
+At low clarity the picture is very coarse. While the soul is up it is drawn with at least 288 lines,
+so the glyphs and the rings can be read. At rest nothing changes.
+
 ## 9. Shaders
 
 GLSL ES 3.00 (WebGL2).

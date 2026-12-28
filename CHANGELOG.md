@@ -302,6 +302,37 @@ GitHub's check passed for the first time since the step "Headless Astrolog" was 
 
 Pull request #8 (draft). Fourteen commits, 5ccca03 to 9aea7ce, all on 2026-12-12. Only three changed a versioned thing.
 
+### 2026-12-26 · track 2, phase 11a: the Tree of Life endpoint and scene data
+Third plan, phase 11a (implementation_plan.md). Decisions S1 to S3 taken by delegation (docs/tracks/track-2.md).
+- New routes `GET /api/me/tree` and `GET /api/me/tree/{station}`: each station's state (dark, kindled, revealed, whole, deepened), stage in words, modules, insights, write-up sections and what would reveal more. Da'at is hidden until two instruments have been compared. No score is in either response.
+- The scene gains `tree` and the style gains `circle`. The four sample scenes were re-resolved: each gained `tree`, `style.circle` and its explain entry, and the hash of the style map changed. No other value moved.
+- `tools/compare/allowed.json`: two entries (the added scene fields; the style map's hash, old to new).
+- New: `server/examrunner/tree.py`, `modules/structure/spheres.py`, `modules/structure/spheres.json`, `server/tests/test_tree.py`. No migration, no registry key, no stored value changes.
+
+### 2026-12-26 · track 2, phase 12 (first part): the garden's data and server side
+Third plan, phase 12. Decisions G1 to G3 taken by delegation (docs/tracks/track-2.md).
+- Migration `0009_garden.sql`: the `login_day` table (one row per account and local day), for SQLite and PostgreSQL. The store bundle carries it.
+- New module `modules/garden/` (the two meters of days and the level; `maxims.json` ships empty for the owner to fill), the map `modules/visualizer/maps/garden.json`, `scene.garden` in the resolver (only when the login days are passed), `GET /api/me/garden`.
+- `tools/compare/allowed.json`: one entry (the served scene carries the garden).
+- Not yet in: the garden drawn in the renderer; the maxim and meters on the Today screen.
+
+### 2026-12-27 · track 2, phase 12 (second part): the garden drawn and placed
+- `modules/visualizer/renderer/garden.js` draws `scene.garden`: five everyday plants, three special plants, six creatures. Small hooks in `renderer.js`. `headless_check.cjs` takes six garden screenshots and fails if any of 60 accounts' day-1 plant is out of the opening shot.
+- `modules/visualizer/maps/garden.json`: plants stand in rows behind the soul (`bed`, `rows`); growth 0.08 a day up to 1.24.
+- `server/examrunner/garden.py`: zone_set re-dates the login days when an account's time zone is first stored; the maxim's day count is never negative. `server/tests/test_garden.py` runs `GET /api/me/today` against the real garden module.
+- Six new screenshots under `modules/visualizer/renderer/screens/` (`sample_full-garden-*`). The 20 older ones are unchanged.
+
+### 2026-12-27 · the AACS scale showed 1 to 11 for 0 to 10 (commit 381d9dd)
+- `ui/prototype/js/live.js`: a numbered scale's labels, screen-reader names and digit keys use each option's value. Before, tapping "5" on the AACS stored 4. Introduced by f5665c1 on 2026-12-12. Only the AACS was shifted. Stored answers are not rewritten.
+- New: `server/tests/browser/scale_values.js`, `server/tests/test_scale_values_browser.py`.
+
+### 2026-12-27 · track 2, phase 8: the card hand (client)
+Third plan, phase 8. Decisions L2, L3, L9 and L11 taken by delegation (docs/tracks/track-2.md).
+- New: `ui/prototype/js/live/controls.js` (the item controls, moved out of `live.js`), `cards.js` (the card faces), `hand.js` (the hand of seven against the routes of docs/design/daily-loop-api.md).
+- `ui/prototype/js/live.js`: one call for each page load asks whether the server has hands. Without them the exams stay for everyone and nothing about cards shows.
+- New tests: `server/tests/test_cards_browser.py`, `test_hand_browser.py` and their scripts under `server/tests/browser/`.
+- Docs: `docs/ui/frutiger-aero.md` 4.5.1 and 4.5.2, `docs/LIVE.md`.
+
 ### 2026-12-26 · efficiency, step 1: one profile read for each answer, settings files read once, one query for the polar table
 Statement 30 (docs/VISION.md): "40 minutes is insane ... i want it done NEARLY INSTANTLY ... WITHOUT COMPROMISING QUALITY". The audit found that the time is not the mathematics: it is the same work done again. No take stores anything different, no registry key, stored value, format version or migration moves, and `allowed.json` is unchanged (142 entries).
 - Counts: server tests 253 (252 and `test_exam_flow.ProfileReadOnce`); uprofile tests 129 (128 and `test_registry.SettingsFileRead`); descent 126, polar 98, structure 21, tools/compare tests 13, explorer 8 are as before.
