@@ -84,6 +84,21 @@ Decisions taken by delegation (VISION 21st statement):
   profile, which is most answers. It changes no output and nothing stored. Undo word: "put the
   shortcut back" (revert commit 9cfbabd).
 
+Decided on 2026-12-28 by delegation under the forty-first statement of `docs/VISION.md` ("You
+have to make the decisions with the information I have given you"), passed on by the overseer.
+These are no longer open:
+
+- An older backup restored into the live file under a running server: left as it is. Undo word:
+  "check the schema at each open".
+- Two tabs answering one session: left as it is. Undo word: "read the answers twice per answer".
+- The same-second tie (D1, and the order of the open sessions list): the order is to be made
+  defined. Wherever rows are ordered by the whole-second time alone, the stable second key the
+  table already has is added, so two rows made in the same second come back in the order they
+  were made; one test per place; the 1.1 second waits in the tests then come out. State: to
+  build, after the per-answer changes of item 3 are merged (both touch the same file). Undo: revert
+  that commit.
+- The removal of step 1's "no such person" shortcut: stands.
+
 ## Item 2: the CI repair
 
 State: done. GitHub's check is green: run 52019369718, commit 863c2b8, 28 steps, 17 minutes 22
