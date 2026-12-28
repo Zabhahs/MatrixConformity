@@ -245,8 +245,42 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
   that has entries.
 - New intake adapters `keep` (Google Keep Takeout) and `enex` (Evernote). The ISO time text of
   `modules/intake/core.py` keeps four-digit years.
-- `tools/compare/allowed.json`: one new entry (155 in all), naming the export's `journal` key.
+- `tools/compare/allowed.json`: one new entry (160 in all, with track 1's five), naming the export's `journal` key.
 - Three profile keys are written from the journal: entries count, words and span of days.
+### 2026-12-27 · track 1, phase 6: the thematic groups
+
+- `modules/exams/groups.json`: 119 thematic groups over the 391 dealt cards (106 forced-choice), each
+  inside one subscale and one block, each marked sourced (64) or proposed (55). The plan's 361 cards
+  was counted before PAI-BOR (24) and AACS (6) became exams.
+- `modules/exams/groups.py`: a group's reading as a band in words. 115 groups have a reading. Four are
+  dealt without one: the two self-harm cards of the DCS (the existing rule speaks for them), and three
+  groups whose names said things the person did not say. PAI-BOR item 17 is dealt and left out of its
+  group's reading.
+- `modules/insights/rules/groups.json`: one rule per read group (305 rules in all), each proposed.
+- The registry and the profile schema take group readings as provisional keys.
+- `docs/design/thematic-groups.md`: the set as it goes to the owner, with ten open choices.
+- Checked: an independent review (structure, counts, 34 bands by hand, every group's wording); its
+  fixes applied. Not checked: the groupings against published papers; any screen.
+
+### 2026-12-27 · track 1, phases 4 and 5: Today, the daily sky, the verified birth time
+
+- Migrations `0006_daily.sql` and `0007_birth_history.sql` (SQLite and PostgreSQL).
+- `GET /api/me/today`, `PUT /api/me/settings`, `GET /api/me/sky/babylonian`, `GET /api/me/sky/jyotish`,
+  `POST /api/me/birth/time`, `GET /api/me/birth/history`; the shapes are in
+  `docs/design/daily-loop-api.md`. The account has a time zone and a local date; insights, the write-up
+  and the scene use the local date. The sign-in renews itself.
+- The two day cards are facts in words: no omens (P5), no transit meanings (P4).
+- A mahadasha's first day no longer keeps the sub-period lords of the mahadasha before
+  (`modules/jyotish/readings.py`). One recorded date moves: the Seattle chart on 2083-01-14.
+- The birth record has a version, a time source and a history; changing the time returns what changed.
+- Screens: Today (the landing), the two sky cards, the time from a record. New screens register
+  through `ui/prototype/js/live/shell.js`.
+- `tools/compare/allowed.json`: 5 new entries (159 in all): the new fields of the birth response and
+  the export, and the two values of the one date.
+- Checked: an independent review of both phases with the real ephemeris drivers and PostgreSQL; its
+  fixes applied; every suite; the comparison. Not checked: a real phone, a screen reader, more than
+  one server process.
+
 ### 2026-12-27 · track 4, item 4: the runner's weak points
 `tools/run_checks.py` and `.github/workflows/ci.yml` only. No version, key, stored value or format moves.
 - Three test folders were in no suite of the runner, so its "every suite" was not every suite: `modules/symbols/tests` (20 tests), `tools/explorer/tests` (8) and the armillary sphere file `modules/visualizer/astrofait/test_sphere.py` (14). They are suites now (`symbols`, `explorer`, `sphere`).

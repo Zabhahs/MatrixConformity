@@ -211,7 +211,7 @@ class Contract(unittest.TestCase):
         keys = set()
         for d in ("modules/insights/rules", "modules/visualizer/maps"):
             for name in os.listdir(os.path.join(REPO, d)):
-                if name.endswith(".json"):
+                if name.endswith(".json") and name != "groups.json":  # group readings are the course's, not the scorer's
                     with open(os.path.join(REPO, d, name), encoding="utf-8") as f:
                         keys |= set(re.findall(r"qcae\.[a-z_]+", f.read()))
         # the clarity tables' ranges, which the resolver reads from this scorer when the maps load

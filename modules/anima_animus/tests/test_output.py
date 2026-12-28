@@ -29,7 +29,9 @@ RECORD_OF_INPUT = {"anima_animus.input.sex_at_birth", "anima_animus.input.gender
 # Direct readings of the answers that were kept in extra and are keys since the owner's fifteenth statement
 # (no tested value outside the registry), whether or not a consumer reads them yet.
 REGISTERED_READINGS = set(scorer.RANGES) | {"anima_animus.polarity.observer_scores"}
-CONSUMERS = (glob.glob(os.path.join(REPO, "modules", "insights", "rules", "*.json"))
+# rules/groups.json reads the group readings, which the course writes, not this scorer
+CONSUMERS = ([p for p in glob.glob(os.path.join(REPO, "modules", "insights", "rules", "*.json"))
+              if os.path.basename(p) != "groups.json"]
              + glob.glob(os.path.join(REPO, "modules", "visualizer", "maps", "*.json"))
              + [os.path.join(REPO, "ui", "prototype", "js", "app.js")])
 

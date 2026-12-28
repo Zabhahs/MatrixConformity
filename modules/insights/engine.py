@@ -1048,6 +1048,9 @@ def unlock_map(rules, snap, thresholds):
 def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
     if rules is None:
         rules, tables, thresholds = load_rules()
+    # A group reading exists only once a hand has closed its group; until then its rule is no part of the run
+    # (listed as skipped, it would name an exam already taken in full as the one that unlocks it).
+    rules = [r for r in rules if all(".groups." not in k or snap.has(k) for k in r.get("requires", []))]
     lexicon = load_lexicon() if lexicon is None else lexicon
     unlock = unlock_map(rules, snap, thresholds)
     ctx = Context(snap, tables, thresholds, unlock)

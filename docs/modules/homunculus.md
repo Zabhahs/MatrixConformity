@@ -17,7 +17,7 @@ on. Nothing here calls a model.
 | `modules/visualizer/renderer/homunculus.js` | his figure in the flask |
 | `ui/prototype/js/live/homunculus.js`, `ui/prototype/css/homunculus.css` | his corner of the screen |
 
-His clock is UTC until the account's time zone exists, so he may be "asleep" in the person's afternoon.
+His clock is the account's time zone, UTC until one is stored (the Today screen stores it).
 
 The page tells the route which steps of the loop it saw done and the last hand's seconds. It also tells the
 server when the insights or the soul screen is opened, and the server keeps the ids of the insights of that
@@ -146,7 +146,7 @@ and the model for each route (decision H2), are in `server/examrunner/config.py`
 
 The code is `server/examrunner/homunculus.py`, the tables are in
 `server/examrunner/migrations/0011_homunculus.sql`, and the screen is `ui/prototype/js/live/homunculus.js`.
-The routes are listed in `docs/modules/server.md` §16.
+The routes are listed in `docs/modules/server.md` §17.
 
 **One turn.** The server looks up the day, the draught and what he may cite, runs the turn, and stores the
 person's message with his reply. A turn that shows no reply stores no message, and the text stays in the box.

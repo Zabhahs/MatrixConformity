@@ -79,7 +79,7 @@ reactions without a user list).
 
 The app's journal keeps its entries somewhere else: in the server's own database (EntryStore in
 `modules/intake/store.py`). It runs on the same SQLite or PostgreSQL connection as the rest of the server, and
-every read and write names the account. It reads files with the adapters below. `docs/modules/server.md` §13
+every read and write names the account. It reads files with the adapters below. `docs/modules/server.md` §14
 says what the app does with it.
 
 ## 3. Data schemas
