@@ -101,7 +101,8 @@ def _default_confidence(module, meta, modules):
 
 
 def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, reg=None, pre_ruling_names=False):
-    """-> (snapshot dict, report dict, observation ids used)."""
+    """-> (snapshot dict, report dict, observation ids used). as_of: a date, or an instant
+    YYYY-MM-DDTHH:MM:SSZ: only what was observed up to then (the snapshot's as_of is its date)."""
     reg = reg or Registry(conn)
     schema = schema or load_schema()
     srow = conn.execute("SELECT * FROM subject WHERE uid = ?", (subject,)).fetchone() if subject else None
@@ -115,14 +116,17 @@ def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, re
     if srow is None:
         raise ExportError("no subject %s" % subject)
     as_of = as_of or _today()
+    until = as_of
+    as_of = as_of[:10]
     sel = ("SELECT o.*, i.name AS instrument, i.version AS instrument_version FROM observation o "
            "LEFT JOIN instrument i ON i.id = o.instrument_id WHERE ")
     if pinned:
         rows = conn.execute(sel + "o.id IN (SELECT observation_id FROM snapshot_member WHERE snapshot_id = ?) "
                             "AND o.role IN %s ORDER BY o.observed_at, o.id" % SNAPSHOT_ROLES, (pinned["id"],)).fetchall()
     else:
-        rows = conn.execute(sel + "o.subject_id = ? AND o.role IN %s AND substr(o.observed_at, 1, 10) <= ? "
-                            "ORDER BY o.observed_at, o.id" % SNAPSHOT_ROLES, (srow["id"], as_of)).fetchall()
+        when = "o.observed_at" if len(until) > 10 else "substr(o.observed_at, 1, 10)"  # stored as norm_time gives it
+        rows = conn.execute(sel + "o.subject_id = ? AND o.role IN %s AND %s <= ? "
+                            "ORDER BY o.observed_at, o.id" % (SNAPSHOT_ROLES, when), (srow["id"], until)).fetchall()
     malkhut = {m for m, info in reg.modules.items() if info["station"] == "malkhut"}
     rows = [r for r in rows if r["module"] not in malkhut]
     sets = [r for r in rows if r["role"] == "responses"]

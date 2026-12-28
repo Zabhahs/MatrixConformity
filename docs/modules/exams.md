@@ -17,10 +17,7 @@ sources by `python -m exams build`. Do not edit them by hand.
 | `type_modes` | The eight type modes, 3 items each | draft | 24 | none |
 | `borderline_pas` | Draft blocks `dcs`, `icd11bp`, `bollas`, `pasqbs`, `pasqc`, `ptarousal` | draft | 73 | none |
 | `paibor` | PAI-BOR: 24 items, 0-3, from the Pittsburgh codebooks (`docs/research/pai-bor/source.md`) | adopted | 24 | `paibor` |
-
-Not included: the AACS (registry exam `aacs`; the article describes its six items but does not
-print their wordings or the numbers on its 11 points, and the TMF block takes its place; project
-wordings are proposed in `docs/research/aacs/proposed-form.md`, awaiting the owner).
+| `aacs` | AACS self form: six items, 0-10 (`docs/modules/aacs.md`) | adopted | 6 | `aacs` |
 
 ## Sources
 
@@ -40,7 +37,7 @@ From `modules/`:
 ```
 python -m exams build            # regenerate defs/*.json and the profile registry's items.json
 python -m exams build --check    # exit 1 and list the files that are out of date
-python -m exams validate         # schema and cross-reference checks on every definition
+python -m exams validate         # schema and cross-reference checks on every definition, and the thematic groups
 python -m exams list
 python -m exams show soir
 python -m exams sequence qcae raadsr anima_animus [--decisions d.json] [--preview-ask-once identical]
@@ -51,7 +48,8 @@ Python:
 
 ```python
 from exams import load, load_all, validate, administration
-from exams.loader import items_in_order
+from exams.loader import items_in_order, groups, card_counts
+from exams.groups import reading
 ```
 
 Rebuild after any source above changes. `validate` reports a registry-backed item whose
@@ -161,6 +159,47 @@ preview_relations)` calls it for the exams that have a `registry_exam` and retur
 
 The same overlap decisions file that `python -m consistency check --decisions` takes works
 here.
+
+## The groups
+
+`modules/exams/groups.json` sorts every card into one thematic group. It is edited by hand. The set, with
+the choices that wait for the owner, is in `docs/design/thematic-groups.md`.
+
+**What a card is.** Every item is a card except the givens: the routing form, the observer form, the RAADS-R
+cover page, the three primitive poles and the Wechsler entry form. The file lists each with its reason. One
+person is dealt 391 cards, 106 of them forced choice. `card_counts()` works this out from the
+definitions.
+
+**What a group is.** Up to seven cards that share an idea, inside one subscale and one block. There are 119
+groups, none of one card. A person meets 110 of them, because PASQ Basic shows nine of its eighteen.
+115 of the 119 are read.
+
+| Field | Meaning |
+|---|---|
+| `id` | Lowercase words joined by hyphens. Unique over all tests. No dots. |
+| `module` | The sphere the group's answers are filed under. |
+| `exam`, `block`, `subscale`, `items` | Where the cards are. For the PASQ forms the subscale is the dimension. |
+| `idea` | The short name a person can be shown. |
+| `high`, `low` | The two ends, in the scored direction. In a forced choice, option (a) is high. |
+| `insight` | What the group can show. |
+| `minimum` | How many cards must be answered before it is read. |
+| `basis` | `sourced` (with `source`, a document and its section) or `proposed` (with `why`). |
+| `reading` | `false`: the cards are dealt and the group has no reading and no insight rule. `why` says why. |
+| `unread` | Items that are dealt and left out of the reading. `why` says why. |
+
+**How it is read.** `reading(group_id, answers)` in `modules/exams/groups.py` takes the exam's answers by item id,
+in the order they were given. It turns reverse-keyed items by the definitions. It returns `band` (words), `text`
+(a sentence), `answered`, `of` and `order` (the items as they were answered). Below the minimum, or for a group with no
+reading, it returns nothing. An answer the item does not offer is an error. SOI-R answers are read on the 9-point form. Forced
+choices get their own sentences ("You chose ... more often than ...").
+
+**How it relates to scoring.** A group reading is not the instrument's normed value. The normed value still needs
+the whole subscale, and only the module's scorer makes it. A group reading has no norm and no cut-off, and it
+shows no number. Its key is the module, then `groups`, then the group id. It is registered as a family for each
+of the seven modules. It is provisional only, never a take. Nothing writes these keys yet: phase 9 stores them.
+
+**What it says.** Each group that is read has one insight rule in `modules/insights/rules/groups.json`. The rule is part of a
+run only when its reading is there.
 
 ## Assumptions (proposed)
 

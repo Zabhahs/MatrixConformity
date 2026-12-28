@@ -1026,7 +1026,7 @@ class Pipeline:
                                    observed_at=at)) for k in stale])
         return oid
 
-    def birth(self, subject, b, engine_tz=None, at=None, birth_observation=None):
+    def birth(self, subject, b, engine_tz=None, at=None, birth_observation=None, sources=None):
         """Computes the readings of the birth record b (stored first with birth_subject): the Babylonian
         reading from whatever is given (date; date and zone; date and place; date, time and place), and
         Jyotish as well when the time and the place are known. The two complement each other
@@ -1034,20 +1034,22 @@ class Pipeline:
                   "babylonian", else the status of the one that was due ("not run: ..." | "failed: ..."),
                  "chart_level": "full" | "date" | "date_place" | None (the leading reading's input level),
                  "charts": the readings computed, leading first (e.g. ["jyotish", "babylonian"]),
-                 "jyotish": "computed" | "not run: ...", "babylonian": "computed" | "not run: ..." | "failed: ..."}
+                 "jyotish": "computed" | "not run: ...", "babylonian": "computed" | "not run: ..." | "failed: ...",
+                 "watch": the Babylonian engine's watch of the birth ({part, watch}) or None}
         A Jyotish failure is returned in `jyotish` (the Babylonian take is stored before it), a Babylonian
         failure in `babylonian`. engine_tz: the --tz for the engines when it differs
         from the IANA zone (birthtime.engine_tz). at: the time of the subject take. birth_observation: the
         subject.birth observation the engines run on (birth_subject's id); each chart take keeps it as a pointer
-        (its observation field `birth_observation`, essence.md section 1.4, C3)."""
+        (its observation field `birth_observation`, essence.md section 1.4, C3). sources: how many sources agree on
+        the birth time, kept on the Jyotish take."""
         at = at or now_iso()
         place = b.get("lat") is not None and b.get("lon") is not None
-        bab, level = self._babylonian(subject, b, at, engine_tz, birth_observation)
+        bab, level, watch = self._babylonian(subject, b, at, engine_tz, birth_observation)
         bab_ok = bab == "babylonian"
         bab_status = "computed" if bab_ok else bab
         if b.get("time") and place:
             try:
-                jy = self._jyotish(subject, b, at, engine_tz, birth_observation)
+                jy = self._jyotish(subject, b, at, engine_tz, birth_observation, sources)
             except Exception as e:  # reported; the Babylonian take of this entry is stored already
                 jy = "failed: %s: %s" % (type(e).__name__, e)
             except SystemExit as e:  # the engine's argument checks exit
@@ -1056,14 +1058,14 @@ class Pipeline:
             charts = (["jyotish"] if ok else []) + (["babylonian"] if bab_ok else [])
             chart = charts[0] if charts else jy
             return {"chart": chart, "chart_level": "full" if charts else None, "charts": charts,
-                    "jyotish": jy, "babylonian": bab_status}
+                    "jyotish": jy, "babylonian": bab_status, "watch": watch}
         why = ("birth time and place unknown" if not (b.get("time") or place)
                else "birth time unknown" if not b.get("time") else "birth place unknown")
         jy = "not run: %s" % why + ("; Babylonian reading computed" if bab_ok else "")
         return {"chart": bab, "chart_level": level, "charts": ["babylonian"] if bab_ok else [], "jyotish": jy,
-                "babylonian": bab_status}
+                "babylonian": bab_status, "watch": watch}
 
-    def _jyotish(self, subject, b, at, engine_tz=None, birth_observation=None):
+    def _jyotish(self, subject, b, at, engine_tz=None, birth_observation=None, sources=None):
         if not (self.cfg.jyotish_drv and self.cfg.jyotish_ephe):
             return "not run: MC_JYOTISH_DRV and MC_JYOTISH_EPHE are not set"
         from jyotish.jyotish import main as jmain
@@ -1081,6 +1083,8 @@ class Pipeline:
             opts["birth_observation"] = birth_observation
         if b.get("time_uncertainty_min") is not None:
             opts["uncertainty_min"] = b["time_uncertainty_min"]
+        if sources is not None:
+            opts["sources"] = sources
         self.store.ingest(doc, kind="jyotish", subject_id=subject, **opts)
         return "computed"
 
@@ -1088,9 +1092,9 @@ class Pipeline:
         """The Babylonian engine (docs/modules/babylonian.md) on what is given: --date, --tz when a zone
         is known, --lat/--lon with a place, --time with a zone or a place (with a place the full level;
         with a zone and no place the date level read at that instant). Ingested as kind "babylonian".
-        -> (chart status, input level or None)."""
+        -> (chart status, input level or None, the watch or None)."""
         if not self.cfg.babylonian_drv:
-            return "not run: MC_BABYLONIAN_DRV is not set", None
+            return "not run: MC_BABYLONIAN_DRV is not set", None, None
         from babylonian.cli import main as bmain
         err = io.StringIO()
         try:
@@ -1113,11 +1117,11 @@ class Pipeline:
             self.store.ingest(doc, kind="babylonian", subject_id=subject, observed_at=at,
                               **({"birth_observation": birth_observation} if birth_observation else {}))
         except Exception as e:
-            return "failed: %s: %s" % (type(e).__name__, e), None
+            return "failed: %s: %s" % (type(e).__name__, e), None, None
         except SystemExit as e:  # the engine's argument checks exit (argparse writes the reason to stderr)
             lines = err.getvalue().strip().splitlines()
-            return "failed: %s" % (lines[-1] if lines else e), None
-        return "babylonian", doc.get("input_level")
+            return "failed: %s" % (lines[-1] if lines else e), None, None
+        return "babylonian", doc.get("input_level"), doc.get("watch")
 
     def clear_chart(self, subject, module, reason):
         """Birth data entered without a chart of `module` (jyotish or babylonian) computed for it (input

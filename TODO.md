@@ -17,7 +17,7 @@ Every part below is code with a test suite that CI runs (step names as in `ci.ym
 | --- | --- | --- | --- |
 | Chat and journal intake | Hod | `modules/intake/` | 83 tests |
 | Consistency checker | Da'at | `modules/consistency/` | 72 tests |
-| Insights engine | Malkhut | `modules/insights/` | 106 tests, `insights check` (184 rules, 3 blocked; `docs/modules/insights.md` 11.4) |
+| Insights engine | Malkhut | `modules/insights/` | 123 tests, `insights check` (305 rules, 3 blocked; `docs/modules/insights.md` 11.4) |
 | Tree audit | all | `modules/structure/` | `audit.py` and 17 tests |
 | QCAE scorer | Chesed | `modules/qcae/` | 24 tests |
 | SOI-R scorer and the author's norm tables | Netzach | `modules/soir/` | 42 tests |
@@ -26,7 +26,7 @@ Every part below is code with a test suite that CI runs (step names as in `ci.ym
 | PAS scorer (Wechsler, PASQ, PASQ supplements) | Binah | `modules/pas/` | 48 tests |
 | Borderline composite | Tiferet | `modules/borderline/` | 35 tests, plus a scored fixture validated against the schema |
 | Jyotish engine | Chokhmah | `modules/jyotish/` | 12 tests on the stub driver (recorded output of a real build) |
-| Exam definitions | | `modules/exams/` | `exams validate` and 24 tests |
+| Exam definitions | | `modules/exams/` | `exams validate` and 39 tests |
 | Universal Profile store | the vessels | `modules/profile/` | 37 tests, plus ingest, export and insights on the export |
 | Descent: Tiferet relay, Yesod gather, provenance | Tiferet, Yesod | `modules/descent/` | 19 tests, plus a gather of the full sample |
 | Write-up engine | Malkhut | `modules/writeup/` | `writeup check`, 12 tests, an HTML run |

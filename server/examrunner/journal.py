@@ -34,8 +34,8 @@ PLAIN = {".txt", ".text", ""}    # taken as an entry even without a date (detect
 
 
 def zone_of(account):
-    """The account's time zone: the account row's `tz` when the row has one, else UTC."""
-    return (account["tz"] if "tz" in account.keys() else None) or "UTC"
+    """The account's time zone (the `tz` the Today route stores), else UTC."""
+    return account["tz"] or "UTC"
 
 
 def _clock(db, account_id):

@@ -17,7 +17,7 @@ on. Nothing here calls a model.
 | `modules/visualizer/renderer/homunculus.js` | his figure in the flask |
 | `ui/prototype/js/live/homunculus.js`, `ui/prototype/css/homunculus.css` | his corner of the screen |
 
-His clock is UTC until the account's time zone exists, so he may be "asleep" in the person's afternoon.
+His clock is the account's time zone, UTC until one is stored (the Today screen stores it).
 
 The page tells the route which steps of the loop it saw done and the last hand's seconds. Nothing stores
 what was seen last, so the route leaves `new_insights` out: after the soul is seen he says nothing about

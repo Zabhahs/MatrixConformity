@@ -51,6 +51,7 @@
 
   <aside class="rail glass" aria-label="Sections">
     <nav>
+      <a class="navlink" href="#/today">Today</a>
       <div class="caption group">Begin</div>
       <a class="navlink" href="#/signin">Sign in</a>
       <a class="navlink" href="#/birth">About you</a>
@@ -67,6 +68,7 @@
   </aside>
 
   <nav class="tabbar glass" aria-label="Sections">
+    <a class="tab" href="#/today"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18.5h18M6.5 18.5a5.5 5.5 0 0 1 11 0M12 5v3.5M4.8 10.8l2.3 2M19.2 10.8l-2.3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Today</span></a>
     <a class="tab" href="#/birth"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Birth</span></a>
     <a class="tab" href="#/exams"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 9l1.6 1.6L13 7.7M8.5 15h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Exams</span></a>
     <a class="tab" href="#/insights"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Insights</span></a>
@@ -256,6 +258,10 @@
 <div id="homunculus"></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 <script src="js/soul.js"></script>
+<script src="js/live/shell.js"></script>
+<script src="js/live/today.js"></script>
+<script src="js/live/sky.js"></script>
+<script src="js/live/birth.js"></script>
 <script src="js/live.js"></script>
 <script src="js/live/journal.js"></script>
 <script src="js/live/homunculus.js"></script>
