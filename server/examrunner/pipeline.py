@@ -569,17 +569,21 @@ class Pipeline:
     def consistency(self, responses, at):
         return ccheck.run(self.registry(), responses, at)
 
-    def run(self, subject, sid, ans, responses, at=None, earlier=None, seq=None, prior_checks=None):
+    def run(self, subject, sid, ans, responses, at=None, earlier=None, seq=None, prior_checks=None, only=None,
+            course=None):
         """ans: {exam: {item: {answer, ...}}} (runner ids); responses: consistency format; earlier:
         answers from the account's earlier finished sessions that a scorer reads when this session lacks
         them; seq: the session's frozen sequence; prior_checks: Da'at's session records of the account's
         earlier finished sessions, oldest first (the subject's current consistency combines them with this
         session's record: consistency.readings.combined).
+        A completion run of a course: sid is the run's id "<course>.<n>", only the modules to score, ans the answers
+        that feed them, responses everything answered in the course, course the course's session id. Da'at keeps one
+        record for the course, each run's replacing the last.
         -> {"consistency": this session's result or None, "scored": [modules], "errors": {module: message}}
         Idempotent per session for a given `at`: a stage whose observations are already stored (a
         finish that was interrupted and is retried) is not scored again."""
         with mclog.run(sid), mclog.stage("pipeline.run", inp=ans, subject=subject) as st:
-            res = self._run(subject, sid, ans, responses, at, earlier, seq, prior_checks)
+            res = self._run(subject, sid, ans, responses, at, earlier, seq, prior_checks, only, course)
             st.set(out={"scored": res["scored"], "not_scored": sorted(res["errors"])})
             for m, e in sorted(res["errors"].items()):
                 st.warn("%s: %s" % (m, e))
@@ -613,7 +617,8 @@ class Pipeline:
             b.append_record(subject, "consistency", record)
             return self.store_consistency(subject, list(ordered), oid_tail, at, store=b)
 
-    def _run(self, subject, sid, ans, responses, at=None, earlier=None, seq=None, prior_checks=None):
+    def _run(self, subject, sid, ans, responses, at=None, earlier=None, seq=None, prior_checks=None, only=None,
+             course=None):
         at = at or now_iso()
         scored, errors, check = [], {}, None
         filled = {}
@@ -629,7 +634,7 @@ class Pipeline:
                 try:
                     if not self.store.stored(subject, "consistency", "consistency-%s" % sid):
                         # Da'at's session record (no copy of the answers, TC3-12) and the combined consistency
-                        rec = creadings.make_record(check, sid, at)
+                        rec = creadings.make_record(check, course or sid, at, oid=creadings.record_id(sid))
                         self.store_session_record(subject, rec, list(prior_checks or []) + [rec], sid, at)
                 except Exception as e:
                     errors["consistency"] = "%s: %s" % (type(e).__name__, e)
@@ -647,6 +652,7 @@ class Pipeline:
             jobs.append(("anima_animus", lambda: [score_anima_animus(ans, at, seq)]))
         if "aacs" in ans:
             jobs.append(("aacs", lambda: [score_aacs(ans, at)]))
+        jobs = [j for j in jobs if only is None or j[0] in only]
         # the session's answers as answer rows, each filed under its sphere; fills from "About you" as pointers
         subj = self._block(subject, "subject")
         filed = file_answers(ans, sid, subj)
@@ -696,8 +702,9 @@ class Pipeline:
                 continue
             if entries:
                 scored.append(module)
-        self._ptarousal_set(subject, sid, filled, filed, ans, seq, at, errors)
-        bl_taken = "borderline_pas" in ans or "paibor" in ans
+        if only is None or "qcae" in only:
+            self._ptarousal_set(subject, sid, filled, filed, ans, seq, at, errors)
+        bl_taken = ("borderline_pas" in ans or "paibor" in ans) and (only is None or "borderline" in only)
         # Re-scored only when a module that descends to Tiferet changed (docs/VISION.md, seventeenth statement):
         # never because of SOI-R or Anima / Animus, which lie below it.
         reach = passage.reaching("borderline")  # read from tree.json and the registry, Tiferet's own module among them

@@ -79,6 +79,7 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_LOG_LEVEL`, `MC_LOG_FILE`, `MC_LOG_DEBUG` | `INFO` for `serve`, `stderr`, off | structured logs (docs/modules/logging.md) |
 | `MC_CORS_ORIGINS` | none | comma-separated origins allowed to call the API from a browser (`*` for any) |
 | `MC_SESSION_DAYS` | 30 | sign-in session lifetime |
+| `MC_HANDS_PER_DAY` | 3 | hands of cards a person can be dealt on one local date (§14) |
 | `MC_DEV_LOGIN` | off | `1` enables `POST /api/auth/dev` (no provider; for local work and CI) |
 | `MC_GUEST_LOGIN` | off | `1` enables `POST /api/auth/guest` ("Continue as guest", §3.2); `server/run.sh` and the codespace turn it on |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | | Google sign-in; enabled when the client id is set |
@@ -623,6 +624,10 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
 - `test_daily.py`: the `today` payload, the time zone stored and refused, the local date behind the UTC
   date, this evening's entries kept in the outputs, the settings and their errors, the session renewal, the
   daily tables on a fresh store. "Now" is pinned through `clock` in `server/examrunner/app.py`.
+- `test_course.py`: the course: today's keys, what is kept with an answer, the old routes, a module scored once and
+  with the values an ordinary session gives, an interrupted run repeated, the check of each hand, the path.
+- `test_hands.py`: the dealer: a hand and its errors, the day's limit, carry-over, instruction cards, the
+  presentation, and a whole round of 59 hands played day by day.
 - `test_sky.py`: both day cards on the stub drivers' recorded day 2026-12-10: their shape, words only, no
   omens, Babylon without a birth record, 400, 409 and 503, the card kept for the day and made again when the
   birth record changes.
@@ -767,7 +772,7 @@ answers it fills, each pipeline stage's observations.
 | `python -m examrunner restore DIR` | Checks the checksums, then puts both stores back (stop the server first) |
 | `python -m examrunner export-bundle -o DIR` | Both stores as a lossless JSONL bundle with the registry and checksums |
 | `python -m examrunner import-bundle DIR` | Loads a bundle into empty stores, SQLite or PostgreSQL (`MC_DB`, `MC_PROFILE_DB`) |
-| `python -m examrunner query [--runner] …` | Read-only SQL or named questions over the views: the profile store's `v_current`, `v_history`, `v_item_answer`, `pivot_<module>` …; with `--runner`, `v_answer` and `v_exam_session` |
+| `python -m examrunner query [--runner] …` | Read-only SQL or named questions over the views: the profile store's `v_current`, `v_history`, `v_item_answer`, `pivot_<module>` …; with `--runner`, `v_answer`, `v_exam_session` and `v_presentation` (§14) |
 
 The GeoNames place database is reference data: rebuilt (`geonames_import build`), not backed up
 or bundled. Its PostgreSQL form (`tsvector` with `unaccent`) is in `docs/modules/profile.md` §3.8.
@@ -779,7 +784,7 @@ settings, Today) and `server/examrunner/sky.py` (the two cards).
 
 | Route | Gives |
 |---|---|
-| `GET /api/me/today[?tz=Area/City]` | local date, zone, soul stage, one line for each sky card, at most one nudge, settings. A valid `tz` is stored; an unknown one is 400. A later phase adds its key in `today` in `daily.py` |
+| `GET /api/me/today[?tz=Area/City]` | local date, zone, soul stage, one line for each sky card, at most one nudge, settings, and the course and today's hands (§14). A valid `tz` is stored; an unknown one is 400. A later phase adds its key in `today` in `daily.py` |
 | `PUT /api/me/settings` | `tz`, `home_place` (a place as the birth route takes it, or null) and `presentation` (`cards`, `list` or null). A field left out stays. 400, 422 or 502 change nothing |
 | `GET /api/me/sky/babylonian[?date=]` | the day's sky in words. No omens |
 | `GET /api/me/sky/jyotish[?date=]` | running periods, Saturn, the nine grahas at noon, signs counted from birth, and the timing insights that hold on the date. 409 `birth_time_and_place_needed` without a birth time and place |
@@ -813,3 +818,80 @@ that no listed period covers has no timing insights.
 record, the place or the zone changes: its `birth_version` column holds a hash of the three. The card's
 `birth_version` is the version of the birth record, or null without birth data. `activity` gets one row for each day, kind
 and card date when a card is opened.
+
+## 14. The course and its hands
+
+A person answers seven cards at a time, up to three times a day. The shapes are in
+`docs/design/daily-loop-api.md` section 4. Code: `server/examrunner/course.py` (what is done, scoring, the map) and
+`server/examrunner/hands.py` (the dealer).
+
+| Route | Gives |
+|---|---|
+| `POST /api/me/course` | starts the course (201) or returns the open one (200) |
+| `GET /api/me/hand[?number=]` | today's current hand, dealing hand 1 when there is none today; `number` reads another hand of today. 404 when it was not dealt, 400 when it is not a number, 409 `no_course`, and 409 `nothing_to_deal` when there is no hand today and no card left |
+| `POST /api/me/hand` | the next hand (201). 409 with `reason` `no_course`, `hand_open`, `cap` (with `cap`) or `nothing_to_deal` |
+| `POST /api/me/hand/{number}/finish` | the hand, done. Safe to repeat. 404 when it was not dealt today |
+| `GET /api/me/path` | the course as a map: cards and words, no score. 409 `no_course` |
+
+Today carries `course` (as `POST /api/me/course` gives it, or null) and `hands`: `cap`, `dealt`, `done`, `current`
+(`number`, `status`, `answered`, `total`, or null) and `can_deal_next`.
+
+**The course** is one exam session of kind `course` that holds the ten exams with cards. Its answers go through the
+answer routes of §5. It is not in the list of exam sessions, and `next`, `script` and `finish` answer 409
+`reason: "course"` for it. `POST …/answers` gives the next question of the same group only. When every card is
+answered or skipped and scored, the course is `scored`, and `POST /api/me/course` starts the next one. In a
+second or later course a module's cards wait for its retake date.
+
+**The givens** are no cards. "About you" and the birth date reach the scorers as in any session. The other
+routing answers (`orientation`, `presentation`, `partner_presentation`) can be sent to the course with the answer
+routes. Without them the figure is worked out from what is there.
+
+**The primitive poles.** PASQ Basic and the `pasqbs` block are worded by the poles that PASQ Primitive gives. Both
+wait until every PASQ Primitive card is answered or skipped. The server then keeps the poles as the course's answers to
+`primd1` to `primd3`. Nothing of PASQ reaches the profile until all that feeds PAS is in. A dimension whose
+cards were all skipped has no pole, and its Basic and `pasqbs` cards are not dealt.
+
+**Scoring.** A module is scored once, when every group filed under it (`module` in `modules/exams/groups.json`) is
+answered or skipped. It is an ordinary take with the run id `<course>.<n>`, so its observation is
+`<module>-<course>.<n>`. The run is written on the session before it starts, so an interrupted one is repeated under the same
+id at the next finish or deal. Borderline is scored again after a module it reads, as after any session. The answers
+that went into a score are locked: a change is 409 for that answer alone, and the rest of a batch is saved.
+
+**The check of each hand.** When a hand closes, the consistency check runs on all the course's answers. The result is
+the session's `consistency`. `daily_plan.divergences` holds the ids that no earlier hand of the course had found.
+
+**Retakes** open at the date of the last take plus the module's `min_interval_days` (`tables.retake` in
+`modules/visualizer/maps/clarity.json`). Borderline has no interval there, so it is not listed and does not wait.
+
+### The dealer
+
+1. A hand has at most seven question cards, from at most two blocks. The cards of a block stay together.
+2. A group is dealt whole.
+3. Cards an earlier hand left unanswered come first, then the rest of groups with some cards answered. A skipped card
+   is answered and does not return.
+4. Then blocks already begun, then new ones in the order of `ORDER` in `server/examrunner/hands.py`.
+5. Among the whole groups of those two blocks, the fullest hand is taken. Ties go to the station of the day when one is
+   given, then to larger groups, then to order. The station also decides which new block opens. Nothing passes one yet.
+6. An instruction card comes before the first card of a block, once in a course. A block without instructions has none.
+7. A hand is stored when it is dealt and does not change.
+8. At most `MC_HANDS_PER_DAY` hands on one local date. The next one needs the last one finished.
+9. A hand left open on another date is closed when the next is dealt.
+
+A whole round takes 59 or 60 hands, by the poles: 20 days at three hands a day.
+
+**Cards or list** (decision L3). A person's `presentation` setting comes first. Without one the account is given `cards` or
+`list` once, by the parity of a hash of its random subject id, kept in `account.presentation_assigned`. The settings
+still show null.
+
+**Stored** (migration 0008): `exam_session.kind` and `course_no`; `answer.meta`; `account.presentation_assigned`;
+`group_state` and `exam_progress` (when each was started and completed, by which hand); `daily_plan` (one row for
+each hand). `answer.meta` is kept for a course only. The client may send `hand`, `presentation`, `ms_on_card` and
+`changes`; a value of the wrong type is 400. The server adds `group`, `subscale`, `local_date`, `shown_pole` and `position`
+(0 to 1 in the scored direction).
+
+`v_presentation` compares cards with the list: one row for each exam, subscale and presentation, with people, cards, skips,
+`mean_position` and `mean_ms_on_card`:
+
+```sh
+python3 -m examrunner query --runner "SELECT * FROM v_presentation ORDER BY exam, subscale, presentation"
+```

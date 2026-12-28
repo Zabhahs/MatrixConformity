@@ -44,7 +44,7 @@ class Today(Day):
     def test_keys_with_an_empty_profile(self):
         t = self.get("/api/me/today")
         # other tracks add keys of their own (the garden's is the first)
-        self.assertEqual(set(t) - {"garden"}, {"local_date", "tz", "soul", "sky", "nudge", "settings"})
+        self.assertEqual(set(t) - {"garden"}, {"local_date", "tz", "soul", "sky", "nudge", "settings", "course", "hands"})
         self.assertEqual((t["local_date"], t["tz"]), ("2026-12-10", "UTC"))
         self.assertEqual(t["nudge"], {"id": "BIRTH-DATA", "text": "Add your birth date", "href": "#/birth"})
         self.assertEqual(t["soul"], {"stage": None, "moved_since_yesterday": False})

@@ -22,8 +22,10 @@ from uprofile.ingest import IngestError
 
 from . import birthrecord
 from . import birthtime
+from . import course
 from . import daily
 from . import geo as geo_mod
+from . import hands
 from . import outputs
 from . import owner
 from . import sky
@@ -78,7 +80,8 @@ class App:
         self.store = ProfileStore(self.cfg.profile_db_path)
         self.pipeline = Pipeline(self.store, self.cfg)
         self._reads = None
-        self.runner = Runner(self.db, self.pipeline.decisions, self._exam_profile_values, self._session_record)
+        self.runner = Runner(self.db, self.pipeline.decisions, self._exam_profile_values, self._session_record,
+                             lambda aid: daily.local_date(self, daily._account(self, aid)).isoformat())
         if geo is None or tz is None:
             g, t = geo_mod.make(self.cfg, http)
             geo, tz = geo or g, tz or t
@@ -89,6 +92,9 @@ class App:
         self.owner_limit = owner.RateLimiter(*self.cfg.owner_rate)
         self._finishing, self._finishing_lock = set(), threading.Lock()  # sessions being finished here
         self._birth_lock = threading.Lock()  # one birth submission at a time: each takes the next version
+        # shortcut: one lock for everyone's dealing and hand finishing in this process, a lock for each account when
+        # finishing a hand is slow enough for people to wait on each other
+        self.course_lock = threading.RLock()
         self._demographic_columns_to_profile()
         self.routes = [
             ("GET", r"/healthz", self.healthz, False),
@@ -129,6 +135,11 @@ class App:
             ("GET", r"/api/me/today", self.today, True),
             ("GET", r"/api/me/sky/(babylonian|jyotish)", self.sky_card, True),
             ("PUT", r"/api/me/settings", self.put_settings, True),
+            ("POST", r"/api/me/course", lambda req: course.start(self, req), True),
+            ("GET", r"/api/me/hand", lambda req: hands.get(self, req), True),
+            ("POST", r"/api/me/hand", lambda req: hands.post(self, req), True),
+            ("POST", r"/api/me/hand/(\d+)/finish", lambda req, number: hands.finish(self, req, int(number)), True),
+            ("GET", r"/api/me/path", lambda req: course.path(self, req), True),
         ]
 
     # ---- accounts ----------------------------------------------------------------------------
@@ -575,6 +586,8 @@ class App:
             if sid in self._finishing:
                 raise HTTPError(409, "this exam session is being finished")
             row = self.runner.session(aid, sid)
+            if row["kind"] == "course":
+                raise HTTPError(409, "this is a course: it is finished hand by hand", reason="course")
             if row["status"] == "open":
                 left = self.runner.remaining(aid, sid)
                 if left:
@@ -658,7 +671,9 @@ class App:
             sid = row["id"]
             mine = [r for r in kept(module)
                     if r["observation"].get("observation_id") in ("%s-%s" % (module, sid), "%s-%s-set" % (module, sid))
-                    or r["observation"].get("session") == sid]
+                    or r["observation"].get("session") == sid
+                    # a course's completion runs: <module>-<course>.<n>
+                    or str(r["observation"].get("observation_id")).startswith("%s-%s." % (module, sid))]
             if not mine:
                 return None
             for r in mine:
@@ -692,11 +707,17 @@ class App:
 
     def _records_around(self, aid, subject, row):
         """The session records of the account's other finished sessions, in the order they finished: (those
-        finished before `row`, those finished after it)."""
+        finished before `row`, those finished after it). An open course counts from its first completion run on,
+        at the time of its latest."""
         records = self._subject_records(subject)
         before, after = [], []
-        rows = self.db.q("SELECT id, finished_at, consistency FROM exam_session WHERE account_id = ? AND id <> ? "
-                         "AND status = 'scored'", (aid, row["id"]))
+        rows = []
+        for r in self.db.q("SELECT id, status, finished_at, consistency FROM exam_session WHERE account_id = ? AND id <> ? "
+                           "AND (status = 'scored' OR kind = 'course')", (aid, row["id"])):
+            if r["status"] == "scored":
+                rows.append(r)
+            elif r["id"] in records:
+                rows.append(dict(r, finished_at=records[r["id"]]["observation"][creadings.FINISHED]))
         for r in sorted(rows, key=lambda r: (r["finished_at"] or "", r["id"])):
             rec = self._session_record(aid, r, records)
             if rec:

@@ -59,6 +59,8 @@ RUNNER_TABLES = (
     ("exam_session", ("id",)),
     ("answer", ("session_id", "exam", "item")), ("activity", ("account_id", "local_date", "kind", "ref")),
     ("sky_cache", ("scope", "key", "local_date")), ("daily_card", ("account_id", "local_date", "kind")),
+    ("group_state", ("session_id", "group_id")), ("exam_progress", ("session_id", "exam")),
+    ("daily_plan", ("account_id", "local_date", "number")),
 )
 STORES = {
     "profile": {"tables": PROFILE_TABLES, "migrations": db.MIGRATIONS, "version_table": db.VERSION_TABLE,

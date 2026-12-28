@@ -193,6 +193,8 @@ in the order they were given. It turns reverse-keyed items by the definitions. I
 reading, it returns nothing. An answer the item does not offer is an error. SOI-R answers are read on the 9-point form. Forced
 choices get their own sentences ("You chose ... more often than ...").
 
+**Where it is dealt.** The course deals whole groups in hands of seven (docs/modules/server.md §14).
+
 **How it relates to scoring.** A group reading is not the instrument's normed value. The normed value still needs
 the whole subscale, and only the module's scorer makes it. A group reading has no norm and no cut-off, and it
 shows no number. Its key is the module, then `groups`, then the group id. It is registered as a family for each

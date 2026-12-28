@@ -14,7 +14,8 @@ import threading
 
 import mcobs
 from exams import administration, load, load_all
-from exams.loader import exam_ids
+from exams.groups import _position
+from exams.loader import exam_ids, read_groups
 
 from .db import dumps, loads
 
@@ -58,7 +59,18 @@ class Conflict(RunnerError):
         self.extra = extra
 
 
+class Locked(RunnerError):
+    """An answer of a course that has gone into a score. Not a Conflict: the rest of a batch is still applied."""
+    status = 409
+
+
 now_iso = mcobs.now_iso
+
+
+@functools.lru_cache(maxsize=1)
+def card_groups():
+    """{(exam, item): the thematic group the card is in}."""
+    return {(g["exam"], i): g for g in read_groups() for i in g["items"]}
 
 
 @functools.lru_cache(maxsize=64)
@@ -105,8 +117,9 @@ def _later(a, b):
 
 
 class Runner:
-    def __init__(self, db, decisions=None, profile_values=None, session_record=None):
+    def __init__(self, db, decisions=None, profile_values=None, session_record=None, local_date=None):
         self.db = db
+        self.local_date = local_date or (lambda account_id: None)  # the person's date, kept with a course's answers
         self.decisions = decisions
         self._read_profile = profile_values or (lambda account_id: {})  # for `fills` and `prefill`
         self._memo = threading.local()  # the profile values read once inside one `_profile_once` call, for that thread only
@@ -136,7 +149,8 @@ class Runner:
             self._memo.values = None
 
     # ---- sessions ----------------------------------------------------------------------------
-    def create(self, account_id, exams):
+    def create(self, account_id, exams, course_no=None):
+        """course_no: the session is that course of the account (course.py)."""
         if not exams or not isinstance(exams, list):
             raise RunnerError("give a list of exam ids")
         known = set(exam_ids())
@@ -147,8 +161,10 @@ class Runner:
         sid = "xs-" + secrets.token_urlsafe(12)
         at = now_iso()
         plan = adm["plan"] and {k: adm["plan"][k] for k in ("count_total", "count_asked", "count_saved")}
-        self.db.x("INSERT INTO exam_session(id, account_id, exams, sequence, plan, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)",
-                  (sid, account_id, dumps(exams), dumps(adm["sequence"]), dumps(plan), "open", at, at))
+        self.db.x("INSERT INTO exam_session(id, account_id, exams, sequence, plan, status, created_at, updated_at, kind, course_no) "
+                  "VALUES (?,?,?,?,?,?,?,?,?,?)",
+                  (sid, account_id, dumps(exams), dumps(adm["sequence"]), dumps(plan), "open", at, at,
+                   "session" if course_no is None else "course", course_no))
         return self.state(account_id, sid)
 
     def session(self, account_id, sid):
@@ -164,12 +180,26 @@ class Runner:
                                           "skipped": bool(r["skipped"]), "via": r["via"], "at": r["answered_at"],
                                           "revision": r["revision"], "client_at": r["client_at"], "op_id": r["op_id"],
                                           "shown": loads(r["shown"])}
+            if r["meta"]:
+                out[(r["exam"], r["item"])]["meta"] = loads(r["meta"])
         return out
 
     @staticmethod
     def sequence(row):
         """The session's frozen sequence: every item as it was when the session was created."""
         return loads(row["sequence"])
+
+    def values(self, account_id, row, ans=None):
+        """The profile values the session's items are worded and chosen by. In a course the primitive poles are the
+        ones its own PASQ gave (kept as answers to the items with `prefill`): the profile has them only later, when
+        everything that feeds PAS is answered."""
+        prof = self.profile_values(account_id)
+        if row["kind"] != "course":
+            return prof
+        ans = self.answers(row["id"]) if ans is None else ans
+        given_here = {q["prefill"]["profile_key"]: ans[(q["exam"], q["item"])]["answer"]
+                      for q in _sequence(row["sequence"]) if q.get("prefill") and (q["exam"], q["item"]) in ans}
+        return dict(prof, **{k: v for k, v in given_here.items() if v is not None})
 
     def _fills_ok(self, account_id, q, prof):
         pole = prof.get(q["fills"]["by"])
@@ -210,22 +240,24 @@ class Runner:
                     continue
             if q.get("fills") and key not in ans:
                 if prof is None:
-                    prof = self.profile_values(account_id)
+                    prof = self.values(account_id, row, ans)
                 if not self._fills_ok(account_id, q, prof):
                     continue  # needs the subject's primitive PAS reading first
             if q.get("profile_fill") and key not in ans:
                 if prof is None:
-                    prof = self.profile_values(account_id)
+                    prof = self.values(account_id, row, ans)
                 if self._profile_filled(q, prof):
                     continue  # answered once on the "About you" screen (or the birth data)
             shown.add(key)
             out.append(q)
         return out
 
-    def _pending(self, account_id, row, ans=None):
-        """The questions still to ask, in order: the path items with no stored row (an answer or a skip)."""
+    def _pending(self, account_id, row, ans=None, exam=None):
+        """The questions still to ask, in order: the path items with no stored row (an answer or a skip); of one
+        exam when it is given."""
         ans = self.answers(row["id"]) if ans is None else ans
-        return [q for q in self._path(account_id, row, ans) if (q["exam"], q["item"]) not in ans]
+        return [q for q in self._path(account_id, row, ans)
+                if (q["exam"], q["item"]) not in ans and exam in (None, q["exam"])]
 
     def visible_answers(self, account_id, row, ans=None):
         """The stored answers whose item is on the path, with the rows they fill (`via`). Answers hidden by
@@ -261,8 +293,9 @@ class Runner:
                 "follow_ups": self.follow_ups(row, account_id)}
 
     def open_sessions(self, account_id, status="open"):
-        """The account's sessions with this status (None: all), newest `updated_at` first."""
-        sql = "SELECT * FROM exam_session WHERE account_id = ?"
+        """The account's sessions with this status (None: all), newest `updated_at` first. A course is not one of
+        them: it is reached through its hands."""
+        sql = "SELECT * FROM exam_session WHERE account_id = ? AND kind <> 'course'"
         args = [account_id]
         if status:
             sql += " AND status = ?"
@@ -283,6 +316,7 @@ class Runner:
         """Every subject item of the session with its stored answer, for a client that navigates and
         branches on its own. Items hidden by `show_if` are included (with the condition)."""
         row = self.session(account_id, sid)
+        self._not_whole(row)
         ans = self.answers(sid)
         prof = None
         items = []
@@ -342,15 +376,26 @@ class Runner:
         return out
 
     # ---- questions ---------------------------------------------------------------------------
-    def next_question(self, account_id, sid, ans=None):
+    @staticmethod
+    def _not_whole(row):
+        if row["kind"] == "course":
+            raise Conflict("this is a course: its cards come in hands", reason="course")
+
+    def next_question(self, account_id, sid, ans=None, group=None):
+        """group: only the questions of that thematic group. A course gives no question without one."""
         row = self.session(account_id, sid)
+        if group is None:
+            self._not_whole(row)
         if row["status"] != "open":
             return {"done": True, "status": row["status"]}
         pending = self._pending(account_id, row, ans)
+        if group is not None:
+            pending = [q for q in pending if card_groups().get((q["exam"], q["item"]), {}).get("id") == group]
         if not pending:
             return {"done": True, "status": row["status"]}
         q = pending[0]
-        return {"done": False, "question": self.present(account_id, q), "remaining": len(pending)}
+        return {"done": False, "question": self.present(account_id, q, self.values(account_id, row, ans)
+                                                        if q.get("fills") else None), "remaining": len(pending)}
 
     @staticmethod
     def _frame(q):
@@ -366,14 +411,15 @@ class Runner:
                 "instructions": block.get("instructions") or x.get("instructions"), "display": block.get("display"),
                 "prefill": it.get("prefill")}
 
-    def present(self, account_id, q):
+    def present(self, account_id, q, prof=None):
+        """prof: the values an item with `fills` is worded from; the profile's when not given."""
         f = self._frame(q)
         rf = q["response_format"]
         m = q.get("merged") or {}
         text = m.get("text") or (q.get("label") if q["text_kind"] in ("field description", "field label") else None) or q["text"]
         options = m.get("options") or q.get("options") or rf.get("options")
         if q.get("fills"):
-            pole = str(self.profile_values(account_id).get(q["fills"]["by"])).rstrip("+")
+            pole = str((self.profile_values(account_id) if prof is None else prof).get(q["fills"]["by"])).rstrip("+")
             vals = q["fills"]["values"][pole]
             text = text.replace("{natural}", vals["natural"]).replace("{acquired}", vals["acquired"])
         resp = {"type": rf["type"], "options": options}
@@ -473,7 +519,8 @@ class Runner:
         if q.get("fills") and not skipped:
             # the pole the wording was filled from, kept with the answer: the scorer reads this one, not the
             # profile's pole at finish (which a later PAS take can change)
-            shown = dumps({"by": q["fills"]["by"], "pole": self.profile_values(account_id).get(q["fills"]["by"])})
+            shown = dumps({"by": q["fills"]["by"], "pole": self.values(account_id, row).get(q["fills"]["by"])})
+        meta = dumps(self._meta(account_id, q, body, val, loads(shown))) if row["kind"] == "course" else None
         targets = [(exam, item, None)]
         for other in (q.get("merged") or {}).get("answers_for", []):
             oe, oi = other.split(".", 1)
@@ -489,6 +536,8 @@ class Runner:
                 pass  # a replay: the stored result stands
             elif old is not None and old["client_at"] is not None and _later(old["client_at"], client_at):
                 superseded = True
+            elif row["kind"] == "course" and self._locked(sid, exam, item):
+                raise Locked("%s.%s has been read already: its answer is locked" % (exam, item))
             else:
                 now = now_iso()
                 for te, ti, via in targets:
@@ -500,12 +549,13 @@ class Runner:
                     at = now if changed else prev["answered_at"]
                     self.db.conn.execute(
                         "INSERT INTO answer(session_id, exam, item, answer, before_16, skipped, via, answered_at, revision, "
-                        "client_at, op_id, shown) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT (session_id, exam, item) DO UPDATE SET "
+                        "client_at, op_id, shown, meta) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT (session_id, exam, item) DO UPDATE SET "
                         "answer = excluded.answer, before_16 = excluded.before_16, skipped = excluded.skipped, "
                         "via = excluded.via, answered_at = excluded.answered_at, revision = excluded.revision, "
-                        "client_at = excluded.client_at, op_id = excluded.op_id, shown = excluded.shown",
+                        "client_at = excluded.client_at, op_id = excluded.op_id, shown = excluded.shown, "
+                        "meta = excluded.meta",
                         (sid, te, ti, dumps(val), dumps(b16), skipped, via, at, rev, client_at, op_id,
-                         shown if via is None else None))
+                         shown if via is None else None, meta if via is None else None))
                 self.db.conn.execute("UPDATE exam_session SET updated_at = ? WHERE id = ?", (now, sid))
             stored = self.db.conn.execute("SELECT * FROM answer WHERE session_id = ? AND exam = ? AND item = ?",
                                           (sid, exam, item)).fetchone()
@@ -518,6 +568,38 @@ class Runner:
                 "superseded": superseded,
                 "session": {"status": row["status"], "updated_at": row["updated_at"] or row["created_at"],
                             "progress": progress, "frontier": frontier}}, ans
+
+    def _locked(self, sid, exam, item):
+        g = card_groups().get((exam, item))
+        return g is not None and self.db.conn.execute(
+            "SELECT 1 FROM group_state WHERE session_id = ? AND group_id = ? AND locked_at IS NOT NULL",
+            (sid, g["id"])).fetchone() is not None
+
+    def _meta(self, account_id, q, body, val, shown):
+        """What is kept with an answer in a course: the client's `meta`, checked, and what the server adds."""
+        m = body.get("meta") or {}
+        if not isinstance(m, dict):
+            raise RunnerError("meta must be an object")
+        out = {"local_date": self.local_date(account_id)}
+        for k in ("hand", "ms_on_card", "changes"):
+            v = m.get(k)
+            if v is None:
+                continue
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v < 1e15:
+                raise RunnerError("meta.%s must be a number, 0 or more" % k)
+            out[k] = int(v)
+        if m.get("presentation") is not None:
+            if m["presentation"] not in ("cards", "list"):
+                raise RunnerError('meta.presentation must be "cards" or "list"')
+            out["presentation"] = m["presentation"]
+        g = card_groups().get((q["exam"], q["item"]))
+        if g:
+            out.update(group=g["id"], subscale=g["subscale"])
+            if val is not None:
+                out["position"] = round(_position(dict(q, reverse_keyed=q.get("reverse_keyed")), q["response_format"], val), 4)
+        if shown:
+            out["shown_pole"] = shown["pole"]
+        return out
 
     def save_batch(self, account_id, sid, body):
         """body: {ops: [{exam, item, answer | skip, before_16?, op_id, client_at}]}, applied in order, each on its
@@ -553,7 +635,10 @@ class Runner:
                 raise RunnerError(str(e))  # as before: a closed session is 400 here
             except ItemNotFound as e:
                 raise RunnerError(str(e))
-            nxt = self.next_question(account_id, sid, ans)  # the answers just read, no second read
+            group = None
+            if self.session(account_id, sid)["kind"] == "course":  # the rest of the card's own group, no further
+                group = card_groups().get((body.get("exam"), str(body.get("item"))), {}).get("id", "")
+            nxt = self.next_question(account_id, sid, ans, group=group)  # the answers just read, no second read
         nxt["saved"] = out["saved"]
         nxt["superseded"] = out["superseded"]
         return nxt
@@ -596,10 +681,16 @@ class Runner:
         and this store's copy only for such a session (as for Da'at's records, C20).
         -> {exam: {item: {answer}}, "_sources": {"<exam>:<prefixes>": the observation the group came from, None
         when it came from this store's copy}}"""
-        rows = [r for r in self.db.q("SELECT * FROM exam_session WHERE account_id = ? AND id <> ? AND status = 'scored'",
-                                     (account_id, sid))
-                if r["finished_at"] and (before is None or r["finished_at"] <= before)]
-        rows.sort(key=lambda r: r["finished_at"], reverse=True)
+        def finished(row):
+            """When its answers were last scored: for an open course, its latest completion run."""
+            if row["status"] == "scored":
+                return row["finished_at"]
+            runs = (loads(row["scored"]) or {}).get("runs")
+            return runs[-1]["at"] if runs else None
+        rows = [r for r in self.db.q("SELECT * FROM exam_session WHERE account_id = ? AND (id <> ? AND status = 'scored' "
+                                     "OR kind = 'course')", (account_id, sid))
+                if finished(r) and (before is None or finished(r) <= before)]
+        rows.sort(key=finished, reverse=True)
         seen = {}  # session id -> (path keys, visible answers)
 
         def of(row):
@@ -617,6 +708,8 @@ class Runner:
                 kept = profile(row, exam, prefixes) if profile is not None else None
                 if kept is not None:
                     got, complete, src = kept
+                elif row["status"] != "scored":
+                    continue  # an open course: only what its runs have scored
                 else:
                     path, vis = of(row)
                     want = {i for e, i in path if e == exam and i.startswith(prefixes)}

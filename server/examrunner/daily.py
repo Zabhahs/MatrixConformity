@@ -5,7 +5,7 @@ import importlib
 import zoneinfo
 
 from . import app as web  # HTTPError; used at call time only (app imports this module)
-from . import outputs, sky
+from . import hands, outputs, sky
 
 
 def zone(account):
@@ -180,6 +180,7 @@ def today(app, req):
            "sky": sky.folded(app, account, day),
            "nudge": _missing(app._me(account["id"])) or nudge,
            "settings": settings_of(account)}
+    out["course"], out["hands"] = hands.today(app, account, day)
     garden = _garden()
     if garden:
         out["garden"] = garden.meters_and_maxim(app.db, account)

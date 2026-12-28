@@ -54,6 +54,7 @@ class Config:
     dev_login: bool = False
     guest_login: bool = False          # "Continue as guest": a fresh private account, no name or password
     session_days: int = 30
+    hands_per_day: int = 3
     providers: dict = field(default_factory=dict)
     geocoder: str = "geonames"
     geonames_db: str = "geonames.sqlite"
@@ -98,6 +99,7 @@ class Config:
             dev_login=_flag("MC_DEV_LOGIN"),
             guest_login=_flag("MC_GUEST_LOGIN"),
             session_days=int(os.environ.get("MC_SESSION_DAYS", "30")),
+            hands_per_day=int(os.environ.get("MC_HANDS_PER_DAY", "3")),
             geocoder=os.environ.get("MC_GEOCODER", "geonames"),
             geonames_db=path("MC_GEONAMES_DB", "geonames.sqlite"),
             geonames_build=_flag("MC_GEONAMES_BUILD", True),
