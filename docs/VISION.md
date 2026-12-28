@@ -475,3 +475,10 @@ On the report that the evidence paper left the Jyotish and Babylonian readings s
 instruments as symbolic only, and most PAS pairings as theory only:
 
 > the jyotish and babylonian and PAS NEED TO GO THRU. ALL DATA GOES THRU THE TREE
+
+## 2026-12-28 (forty-first statement)
+
+On being shown the three tradition seats' revised papers for the fifth tree council and the list of
+questions passed up from the council and the four build tracks:
+
+> You have to make the decisions with the information I have given you. Balance the tree of life. Make it work as per my design
