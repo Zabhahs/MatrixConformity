@@ -57,8 +57,47 @@ class Garden(unittest.TestCase):
         now = at("2026-03-01T03:00:00")
         self.assertEqual(garden.local_date({"id": 1}, now).isoformat(), "2026-03-01")
         self.assertEqual(garden.local_date({"tz": "America/Los_Angeles"}, now).isoformat(), "2026-02-28")
-        for tz in (None, "Not/AZone"):
+        for tz in (None, "Not/AZone", "x" * 300):
             self.assertEqual(garden.local_date({"tz": tz}, now).isoformat(), "2026-03-01")
+
+    def test_a_zone_stored_after_the_first_request(self):
+        db = self.app.db
+        if "tz" not in self.account().keys():
+            db.x("ALTER TABLE account ADD COLUMN tz TEXT")
+        garden.record(db, self.account(), at("2026-03-02T03:00:00"))  # no zone yet: the UTC date
+        db.x("UPDATE account SET tz = ?", ("America/Los_Angeles",))
+        a = self.account()
+        garden.zone_set(db, a["id"], a["tz"])
+        garden.record(db, a, at("2026-03-02T03:01:00"))
+        lines = ["one", "two", "three", "four", "five"]
+        five = dict(cultivation.load_maxims(), maxims=lines, counted_from="first_day")
+        with mock.patch.object(cultivation, "load_maxims", return_value=five):
+            m = garden.meters_and_maxim(db, a, at("2026-03-02T03:01:00"))
+        self.assertEqual((self.rows(), m["meters"]["total"]["days"], m["maxim"]), (["2026-03-01"], 1, "one"))
+        garden.record(db, a, at("2026-03-02T18:00:00"))
+        self.assertEqual(self.rows(), ["2026-03-01", "2026-03-02"])
+
+    def test_re_dating_leaves_a_row_whose_new_date_is_taken(self):
+        a = self.account()
+        for t in ("2026-03-01T12:00:00", "2026-03-02T03:00:00"):
+            garden.record(self.app.db, a, at(t))
+        garden.zone_set(self.app.db, a["id"], "America/Los_Angeles")
+        self.assertEqual(self.rows(), ["2026-03-01", "2026-03-02"])
+
+    def test_re_dating_keeps_a_run_of_days(self):
+        a = self.account()
+        for tz, hour, after in (("Asia/Tokyo", "20", ["02", "03", "04"]), ("America/Los_Angeles", "03", ["28", "01", "02"])):
+            self.app.db.x("DELETE FROM login_day")
+            for d in ("01", "02", "03"):
+                garden.record(self.app.db, a, at("2026-03-%sT%s:00:00" % (d, hour)))
+            garden.zone_set(self.app.db, a["id"], tz)
+            days = garden.scene_input(self.app.db, a)["days"]
+            self.assertEqual([d[-2:] for d in days], after, tz)
+            self.assertEqual(cultivation.streak(days, days[-1]), 3, tz)
+
+    def test_the_maxim_day_count_is_never_negative(self):
+        data = {"maxims": ["one", "two", "three"], "counted_from": "first_day"}
+        self.assertEqual(cultivation.maxim(data, "2026-03-02", "2026-03-01"), "one")
 
     def test_the_streak_breaks_and_the_total_stays(self):
         self.call("GET", "/api/me")

@@ -15,7 +15,7 @@ def local_date(account, now=None):
     if tz:
         try:
             zone = ZoneInfo(tz)
-        except (ZoneInfoNotFoundError, ValueError):
+        except (ZoneInfoNotFoundError, ValueError, OSError):
             pass
     return now.astimezone(zone).date()
 
@@ -27,6 +27,17 @@ def record(db, account, now=None):
     if db.one("SELECT 1 FROM login_day WHERE account_id = ? AND day = ?", key) is None:
         db.x("INSERT INTO login_day(account_id, day, first_at) VALUES (?,?,?) ON CONFLICT (account_id, day) DO NOTHING",
              key + (now.isoformat(),))
+
+
+def zone_set(db, account_id, tz):
+    """For when an account's zone is first stored: re-date its rows from their first_at in that zone. Rows that move
+    to a later date go newest first, then rows that move earlier go oldest first, so a run of days stays a run.
+    A row whose new date another row of the account holds is left as it is."""
+    moves = [(r["day"], local_date({"tz": tz}, dt.datetime.fromisoformat(r["first_at"])).isoformat())
+             for r in db.q("SELECT day, first_at FROM login_day WHERE account_id = ? ORDER BY first_at, day", (account_id,))]
+    for old, new in [m for m in reversed(moves) if m[1] > m[0]] + [m for m in moves if m[1] < m[0]]:
+        db.x("UPDATE login_day SET day = ? WHERE account_id = ? AND day = ? AND NOT EXISTS "
+             "(SELECT 1 FROM login_day WHERE account_id = ? AND day = ?)", (new, account_id, old, account_id, new))
 
 
 def scene_input(db, account, now=None):

@@ -16,6 +16,14 @@
 // They check the controller's timeOfDay() against the expected hour, view(), skyBodies(), the dome's
 // triangle budget, and regionAt() at a few points (the soul, the ground, a sign glyph, the Moon, the
 // Eye-moon, the far sky corner).
+// The garden-* shots lay a garden into sample_full (at local noon but for the night one), made by the
+// resolver's own build() (python3) for 1, 30 and 365 days, on a desktop and a phone-sized page. They
+// check the plant cap, the idle motion, that reduced motion stops it, and that a scene without a garden
+// draws none, and they print the frame time with and without the garden.
+// The garden view check sets the gardens of VIEW_SEEDS accounts into two scenes (a clear soul and a wide, hazy
+// one) and projects them with the renderer's own camera: on day 1 the plant must stand inside the opening shot
+// (t = 0) and clear of the soul, on a desktop and two phone frames; at day 365 every plant and creature must be
+// in frame. It prints the shares, and the share of plants seen from the camera's other angles.
 //
 //   NODE_PATH=$(npm root -g) node modules/visualizer/renderer/headless_check.cjs [--gl=swiftshader|angle]
 //
@@ -24,6 +32,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "../../..");
@@ -62,6 +71,19 @@ const SHOTS0 = [
   ["sample_babylonian_place", "own", null, 3],
   ["sample_babylonian_place", "figure", 4.5, 3],
 ];
+const GARDEN_SEED = "sample-21";
+const VIEW_SEEDS = 60;
+const PHONE = { width: 390, height: 844 };
+const VIEWS = [["desktop", { width: 1280, height: 900 }], ["phone", PHONE], ["phone 4:5", { width: 390, height: 707 }]];     // the last: the canvas shape of the app's Soul screen on a phone (this page's bar takes 219)
+const GARDENS0 = [                  // [label, days, page size, clock]
+  ["garden-day-1", 1, null, NOON],
+  ["garden-day-30", 30, null, NOON],
+  ["garden-day-365", 365, null, NOON],
+  ["garden-day-365-night", 365, null, MIDNIGHT_MOON],
+  ["garden-day-1-phone", 1, PHONE, NOON],
+  ["garden-day-365-phone", 365, PHONE, NOON],
+];
+const GARDENS = GARDENS0.filter((g) => !process.env.ONLY || ("sample_full-" + g[0]).includes(process.env.ONLY));
 const SHOTS = process.env.ONLY ? SHOTS0.filter((s) => (s[0] + "-" + s[1]).includes(process.env.ONLY)) : SHOTS0;
 
 function serve() {
@@ -73,6 +95,133 @@ function serve() {
     fs.createReadStream(f).pipe(res);
   });
   return new Promise((ok) => server.listen(0, "127.0.0.1", () => ok(server)));
+}
+
+// scene.garden for the first `days` days of 2026, one login a day, from resolver/garden.py
+function gardenFor(days, seeds = [GARDEN_SEED]) {
+  const code = `import json, sys, datetime as d
+from visualizer.resolver import garden
+n = int(sys.argv[1])
+dates = [(d.date(2026, 1, 1) + d.timedelta(i)).isoformat() for i in range(n)]
+cap = garden.load()["density"]
+print(json.dumps({"gardens": [garden.build({"seed": s, "days": dates, "streak": n}) for s in sys.argv[2].split(",")], "cap": cap["daily"] + 3 * cap["each_specialty"]}))`;
+  return JSON.parse(execFileSync("python3", ["-c", code, String(days), seeds.join(",")], { cwd: path.join(ROOT, "modules"), maxBuffer: 1 << 26 }));
+}
+
+async function gardenShot(browser, port, [label, days, phone, clock]) {
+  const { gardens: [garden], cap } = gardenFor(days);
+  const page = await browser.newPage({ viewport: phone || { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  const mine = [];
+  page.on("pageerror", (err) => mine.push("pageerror: " + (err.stack || err.message)));
+  page.on("console", (m) => { if (m.type() === "error") mine.push("console.error: " + m.text()); });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const q = new URLSearchParams({ scene: "sample_full", clock, t: "3", paused: "1", lat: String(SEATTLE.lat), lon: String(SEATTLE.lon) });
+  if (phone) q.set("fit", "cover");
+  await page.goto(`http://127.0.0.1:${port}/modules/visualizer/renderer/index.html?${q}`);
+  await page.waitForFunction(() => window.__soulReady === true || document.getElementById("err").textContent, null, { timeout: 60000 });
+  const info = await page.evaluate(async ([g, days]) => {
+    const s = window.__soul, r = s.renderer, gl = r.gl, bare = s.scene();
+    const settle = async () => { const n = r.frameNo; s.time = 3; while (r.frameNo < n + 8) await new Promise(requestAnimationFrame); };
+    const ms = { bare: [], garden: [] }, px = new Uint8Array(4);
+    const time = (k) => {            // 5 frames, each finished before the next, after 2 to settle
+      for (let i = 0; i < 7; i++) {
+        const t0 = performance.now();
+        r.render(3 + i / 30, 1 / 30);
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        if (i > 1) ms[k].push(performance.now() - t0);
+      }
+    };
+    const median = (a) => a.sort((x, y) => x - y)[a.length >> 1];
+    await settle();
+    for (let i = 0; i < 5; i++) { r.setScene(bare); time("bare"); r.setScene({ ...bare, garden: g }); time("garden"); }     // in turns, so the machine's other work falls on both
+    const without = median(ms.bare), withIt = median(ms.garden);
+    const at = () => r.garden.g.plants.position.slice();
+    const same = (a, b) => a.every((v, i) => v === b[i]);
+    r.render(3, 1 / 30); const a = at();
+    r.render(4, 1 / 30); const b = at();
+    const t0 = performance.now(); for (let i = 0; i < 50; i++) r.garden.update(5 + i, [0, 0, 4]);
+    const cpu = (performance.now() - t0) / 50;
+    // reduced motion, as the app mounts it (this page's own mount is told whether to play): once is enough
+    let still = true;
+    if (days === 30) {
+      const canvas = document.body.appendChild(document.createElement("canvas"));
+      canvas.style.cssText = "position:fixed;left:0;top:0;width:320px;height:180px";
+      const { mountSoul } = await import(new URL("embed.js", location.href));
+      const calm = await mountSoul(canvas, { ...bare, garden: g }, {}), q = calm.renderer;
+      const later = async () => { const n = q.frameNo; while (q.frameNo < n + 4) await new Promise(requestAnimationFrame); return q.garden.g.plants.position.slice(); };
+      const c = await later(); still = calm.reducedMotion && same(c, await later());
+      calm.dispose(); canvas.remove();
+    }
+    const tris = Object.values(r.garden.mesh).reduce((n, m) => n + m.count / 3, 0);
+    const out = { without, withIt, cpu, tris, moves: !same(a, b), still, mark: !!r.garden.newest, glErr: gl.getError(), err: document.getElementById("err").textContent };
+    s.setScene(bare); await settle(); out.gone = r.garden === null;
+    s.setScene({ ...bare, garden: g }); await settle();
+    return out;
+  }, [garden, days]);
+  if (garden.plants.length > cap) mine.push(`${garden.plants.length} plants, over the cap of ${cap}`);
+  if (!info.moves) mine.push("the plants do not sway");
+  if (!info.still) mine.push("the garden moves under reduced motion");
+  if (!info.mark) mine.push("the newest plant has no mark");
+  if (!info.gone) mine.push("a scene without a garden still has one");
+  if (info.err) mine.push("page reported: " + info.err);
+  if (info.glErr !== 0) mine.push("gl.getError() = 0x" + info.glErr.toString(16));
+  await page.locator("#soul").screenshot({ path: path.join(OUT, `sample_full-${label}.png`) });
+  await page.close();
+  console.log(`sample_full ${label}: ${garden.plants.length} plants of at most ${cap}, ${garden.creatures.length} creatures, ${info.tris} tris, `
+    + `frame ${info.without.toFixed(1)} ms without, ${info.withIt.toFixed(1)} ms with (${info.cpu.toFixed(2)} ms of it moving the garden)`
+    + (mine.length ? "\n  " + mine.join("\n  ") : ", no console errors"));
+  return mine.map((m) => `sample_full/${label}: ${m}`);
+}
+
+async function gardenView(browser, port) {
+  const seeds = Array.from({ length: VIEW_SEEDS }, (_, i) => "view-" + i);
+  const first = gardenFor(1, seeds).gardens, full = gardenFor(365, seeds.slice(0, 6)).gardens, bad = [];
+  for (const scene of ["sample_full", "sample_jyotish_only"]) for (const [name, size] of VIEWS) {
+    const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
+    const q = new URLSearchParams({ scene, clock: NOON, t: "0", paused: "1", lat: String(SEATTLE.lat), lon: String(SEATTLE.lon) });
+    if (name !== "desktop") q.set("fit", "cover");
+    await page.goto(`http://127.0.0.1:${port}/modules/visualizer/renderer/index.html?${q}`);
+    await page.waitForFunction(() => window.__soulReady === true || document.getElementById("err").textContent, null, { timeout: 60000 });
+    const s = await page.evaluate(([first, full]) => {
+      const soul = window.__soul, r = soul.renderer, box = r.canvas.getBoundingClientRect(), kx = box.width / r.canvas.width, ky = box.height / r.canvas.height;
+      // is a point of the world in the picture, and is the soul (or its familiar) in front of it?
+      const see = (p) => {
+        const { vp: m, res: [W, H], box: [dx, dy, dw, dh] } = r.frame;
+        const [x, y, w] = [0, 1, 3].map((i) => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]);
+        const cx = dx + (x / w * 0.5 + 0.5) * dw, cy = dy + (y / w * 0.5 + 0.5) * dh, W0 = r.canvas.width, H0 = r.canvas.height;
+        const inside = w > 0 && cx > Math.max(0, dx) && cx < Math.min(W0, dx + dw) && cy > Math.max(0, dy) && cy < Math.min(H0, dy + dh);
+        return { inside, clear: inside && !["form", "metal", "familiar"].includes(soul.regionAt(box.left + cx * kx, box.top + (H0 - cy) * ky)) };
+      };
+      const count = (g, all) => {          // of the garden g, how many stand in frame, and clear
+        const a = r.openAz, c = Math.cos(a), s = Math.sin(a), n = { of: 0, inside: 0, clear: 0 };
+        for (const { position: [x, z] } of all ? [...g.plants, ...g.creatures] : g.plants) {
+          const X = c * x + s * z, Z = c * z - s * x, y = r.terrainH(X, Z);
+          const foot = see([X, y + 0.05, Z]), top = see([X, y + 0.7, Z]);
+          n.of++; n.inside += foot.inside && top.inside; n.clear += foot.clear && top.clear;
+        }
+        return n;
+      };
+      const share = (gs, t, all) => {
+        r.render(t);
+        const n = gs.map((g) => count(g, all)), sum = (k) => n.reduce((m, o) => m + o[k], 0);
+        return { inside: sum("inside") / sum("of"), clear: sum("clear") / sum("of") };
+      };
+      const out = { day1: share(first, 0), full: share(full, 0, true), angles: {} };
+      const pole = r.armPole;                      // the same person born as far south: the camera turns the other way
+      r.armPole = [-pole[0], pole[1], pole[2]]; out.south = share(first, 0); r.armPole = pole;
+      const every = r.scene.style.cam_cut_interval_s;
+      if (every > 0) r.scene.style.cam_angles.forEach((a, i) => { out.angles[a] = [share(first, every * i + 1).clear, share(full, every * i + 1).clear]; });
+      return out;
+    }, [first, full]);
+    await page.close();
+    const pc = (v) => Math.round(v * 100) + "%";
+    console.log(`garden view, ${scene}, ${name}: day 1 in view for ${pc(s.day1.clear)} of ${VIEW_SEEDS} accounts (born south ${pc(s.south.clear)}); `
+      + `day 365: ${pc(s.full.inside)} in frame, ${pc(s.full.clear)} clear of the soul`
+      + Object.entries(s.angles).map(([a, [one, all]]) => `; ${a} ${pc(one)} of day 1, ${pc(all)} of day 365`).join(""));
+    if (s.day1.clear < 1 || s.south.clear < 1) bad.push(`garden view/${scene}/${name}: a first plant is out of the opening shot or behind the soul`);
+    if (name !== "phone" && s.full.inside < 1) bad.push(`garden view/${scene}/${name}: a plant or creature is out of the opening shot at day 365`);
+  }
+  return bad;
 }
 
 (async () => {
@@ -237,6 +386,8 @@ function serve() {
       errors.push(...mine.map((m) => `${scene}/${label}: ${m}`));
       await page.close();
     }
+    for (const g of GARDENS) { errors.push(...await gardenShot(browser, port, g)); shots++; }
+    if (!process.env.ONLY || "garden-view".includes(process.env.ONLY)) errors.push(...await gardenView(browser, port));
   } finally {
     await browser.close();
     server.close();

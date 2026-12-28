@@ -226,7 +226,7 @@
       ]
     },
     "garden": {
-      "description": "The garden of the mind, from the login days alone (maps/garden.json; docs/visualizer/clarity-and-scene.md). Present only when the resolver is given the login days (GET /api/me/scene). Positions are [x, z] on the ground, the plinth at [0, 0].",
+      "description": "The garden of the mind, from the login days alone (maps/garden.json; docs/visualizer/clarity-and-scene.md). Present only when the resolver is given the login days (GET /api/me/scene). Positions are [x, z] on the ground as the camera's opening shot sees them, the plinth at [0, 0]: +x to its right, -z away from it.",
       "type": "object",
       "required": ["days", "plants", "creatures", "newest"],
       "additionalProperties": false,

@@ -51,5 +51,5 @@ def maxim(data, first_day, today):
     if data["counted_from"] == "date":
         n = day.toordinal()
     else:
-        n = (day - dt.date.fromisoformat(first_day)).days
+        n = max(0, (day - dt.date.fromisoformat(first_day)).days)
     return lines[n % len(lines)]

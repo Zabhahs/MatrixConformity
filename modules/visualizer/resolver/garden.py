@@ -2,7 +2,7 @@
 
 One plant for each day, keyed to the day's number (1 is the first). Multiples of 3, 5 and 7 days add a specialty
 plant; some of them bring a creature, one of each kind. A plant's spot and look come from the account seed and its
-day number, so it never moves. Above the density cap no plant is added: each later day goes into an older one,
+day number, so it never moves; the ground they stand on is the ground the camera's opening shot shows (the map's `bed`). Above the density cap no plant is added: each later day goes into an older one,
 oldest first, which grows.
 """
 import hashlib
@@ -24,20 +24,21 @@ def _unit(*parts):
     return int.from_bytes(h[:6], "big") / 2.0 ** 48
 
 
-def _spots(seed, name, rings):
-    """(radius, angle in turns, ring size) in the account's order: ring by ring from the inside."""
-    out = []
-    for ring in rings:
-        n = ring["spots"]
-        out += [(ring["radius"], k / n, n) for k in sorted(range(n), key=lambda k: _unit(seed, name, ring["radius"], k))]
-    return out
+def _spots(seed, name, data):
+    """(x, back, width of the spot) in the account's order: from the group's `first` point outward. The bed lies
+    behind the soul as the opening shot sees it, half to each side, between two sight lines from the eye."""
+    bed, first, out = data["bed"], data["bed"]["first"][name], []
+    for row in data["rows"][name]:
+        n, back = row["spots"] // 2, row["back"]
+        away = bed["eye"] + back
+        step = away * (bed["outer"] - bed["inner"]) / n
+        out += [(side * away * (bed["inner"] + (bed["outer"] - bed["inner"]) * ((k + 0.5) / n) ** bed["thin"]), back, step) for side in (1, -1) for k in range(n)]
+    return sorted(out, key=lambda s: math.dist(s[:2], first) + bed["mix"] * _unit(seed, name, s[0], s[1]))
 
 
 def _position(spot, *key):
-    radius, turn, n = spot
-    a = 2 * math.pi * (turn + (_unit(*key, "a") - 0.5) * 0.6 / n)
-    r = radius + (_unit(*key, "r") - 0.5) * 0.3
-    return [round(r * math.cos(a), 3), round(r * math.sin(a), 3)]
+    x, back, step = spot
+    return [round(x + (_unit(*key, "x") - 0.5) * 0.7 * step, 3), round(-back - (_unit(*key, "z") - 0.5) * 0.4, 3)]
 
 
 def build(garden, data=None):
@@ -47,8 +48,8 @@ def build(garden, data=None):
     if data["meters"]["plants"] == "streak":
         dates = dates[len(dates) - garden["streak"]:]
     days, cap = len(dates), data["density"]
-    daily = _spots(seed, "daily", data["rings"]["daily"])
-    special = _spots(seed, "specialty", data["rings"]["specialty"])
+    daily = _spots(seed, "daily", data)
+    special = _spots(seed, "specialty", data)
     plants, newest = {}, None
 
     def add(group, i, limit, spot_of, kind, day):
@@ -70,11 +71,10 @@ def build(garden, data=None):
         newest = {"id": p["id"], "day": day, "date": dates[day - 1], "grew": p["merged"] > 1}
         for j, s in enumerate(data["specialties"]):
             if day % s["every"] == 0:
-                first = j * cap["each_specialty"]
-                add(s["kind"], day // s["every"] - 1, cap["each_specialty"], lambda k: special[first + k],
-                    s["kind"], day)
+                add(s["kind"], day // s["every"] - 1, cap["each_specialty"],
+                    lambda k: special[j + k * len(data["specialties"])], s["kind"], day)
 
-    spots = _spots(seed, "creature", data["rings"]["creature"])
+    spots = _spots(seed, "creature", data)
     creatures = []
     for j, c in enumerate(data["creatures"]):
         day = -(-c["from"] // c["every"]) * c["every"]  # the first multiple of `every` from `from` on

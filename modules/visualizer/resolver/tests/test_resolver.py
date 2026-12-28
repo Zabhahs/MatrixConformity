@@ -5,6 +5,7 @@ Run from modules/:  python3 -m unittest discover -s visualizer/resolver/tests -t
 import copy
 import datetime as dt
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -979,8 +980,8 @@ class Garden(unittest.TestCase):
     def test_the_cap_holds(self):
         data = garden.load()
         cap = data["density"]["daily"] + len(data["specialties"]) * data["density"]["each_specialty"]
-        self.assertGreaterEqual(sum(r["spots"] for r in data["rings"]["daily"]), data["density"]["daily"])
-        self.assertGreaterEqual(sum(r["spots"] for r in data["rings"]["specialty"]),
+        self.assertGreaterEqual(sum(r["spots"] for r in data["rows"]["daily"]), data["density"]["daily"])
+        self.assertGreaterEqual(sum(r["spots"] for r in data["rows"]["specialty"]),
                                 len(data["specialties"]) * data["density"]["each_specialty"])
         before = {}
         for n, creatures in ((1, 0), (30, 3), (365, 6), (1000, 6)):
@@ -997,6 +998,12 @@ class Garden(unittest.TestCase):
         self.assertEqual(len(before), cap)
         self.assertTrue(garden.build(self.given(365))["newest"]["grew"])
         self.assertEqual(max(p["size"] for p in before.values()), data["density"]["size_max"])
+
+    def test_no_creature_stands_in_a_plant(self):
+        for n in range(300):
+            g = garden.build(self.given(365, "u-%d" % n))
+            nearest = min(math.dist(c["position"], p["position"]) for c in g["creatures"] for p in g["plants"])
+            self.assertGreater(nearest, 0.299, n)  # 0.3, less the rounding of positions
 
     def test_the_same_days_give_the_same_garden(self):
         self.assertEqual(garden.build(self.given(40)), garden.build(self.given(40)))
