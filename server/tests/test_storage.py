@@ -15,8 +15,9 @@ from tests import helpers as H
 from tests import test_e2e
 from examrunner import owner
 from examrunner.app import App
-from examrunner.db import DB, VERSION_TABLE
+from examrunner.db import DB, MIGRATIONS, VERSION_TABLE
 from examrunner.pipeline import ProfileStore
+from uprofile import adapter
 
 PG = os.environ.get("UPROFILE_TEST_PG")
 
@@ -46,13 +47,14 @@ class RunnerStore(unittest.TestCase):
         d = H.tempdir(self)
         db = DB(os.path.join(d, "r.sqlite"))
         versions = [r[0] for r in db.q("SELECT version FROM %s ORDER BY version" % VERSION_TABLE)]
-        self.assertEqual(versions, [1, 2, 3, 4, 5, 6, 7])
+        files = [v for v, _, _ in adapter.migration_files(MIGRATIONS)]
+        self.assertEqual(versions, files)
         self.assertEqual(db.one("PRAGMA journal_mode")[0], "wal")
         self.assertEqual(db.one("PRAGMA foreign_keys")[0], 1)
         self.assertEqual(set(db.conn.views()), {"v_answer", "v_exam_session"})
         db.close()
         db = DB(os.path.join(d, "r.sqlite"))  # reopening applies nothing
-        self.assertEqual(len(db.q("SELECT * FROM %s" % VERSION_TABLE)), 7)
+        self.assertEqual(len(db.q("SELECT * FROM %s" % VERSION_TABLE)), len(files))
         db.close()
 
     def test_a_store_from_before_migrations_is_adopted(self):
@@ -64,7 +66,8 @@ class RunnerStore(unittest.TestCase):
         db = DB(p)
         self.assertEqual(db.one("SELECT subject_uid FROM account")[0], "u-old")
         self.assertIn("geonameid", db.conn.columns("birth"))
-        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0], 7)
+        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0],
+                         adapter.migration_files(MIGRATIONS)[-1][0])
         self.assertIn("sex_at_birth", db.conn.columns("account"))
         self.assertIn("shown", db.conn.columns("answer"))
         db.close()

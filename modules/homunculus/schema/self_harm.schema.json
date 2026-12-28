@@ -1,0 +1,28 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "modules/homunculus/schema/self_harm.schema.json",
+ "title": "The scripted response (homunculus-self-harm/1)",
+ "description": "Read by scripted.py in modules/homunculus. The resources come from scripted/support_services.json.",
+ "type": "object",
+ "required": [
+  "format",
+  "resources",
+  "ends_conversation",
+  "referral_card"
+ ],
+ "properties": {
+  "format": {
+   "const": "homunculus-self-harm/1"
+  },
+  "resources": {
+   "const": "scripted/support_services.json"
+  },
+  "ends_conversation": {
+   "type": "boolean"
+  },
+  "referral_card": {
+   "type": "boolean"
+  }
+ },
+ "additionalProperties": false
+}

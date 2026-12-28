@@ -1,0 +1,2235 @@
+{
+ "status": "proposed: awaiting the owner (decision J-R1)",
+ "about": "Exercises for modules/reflection/exercises.json. See README.md and exercises.md beside this file.",
+ "key": {
+  "wording_status": {
+   "from_source": "the prompt is a short phrase of the source, at the place named in wording_from",
+   "paraphrase_of_source": "the prompt restates a step the source describes",
+   "owner_to_supply": "the prompt is empty and waits for the owner"
+  },
+  "exercise_wording_status": "the status of the least finished step",
+  "check": {
+   "page_opened": "the page was opened and read",
+   "search_extract": "only a web search result was read",
+   "citation_read": "the full citation was read in the reference list of an opened article",
+   "not_checked": "neither"
+  },
+  "source": "what the steps were written from",
+  "primary_text": "the book or worksheet the exercise is known from"
+ },
+ "exercises": [
+  {
+   "id": "chain_analysis",
+   "family": "DBT",
+   "title": "How it unfolded",
+   "minutes": 20,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Name one thing they did that they want to understand.",
+     "prompt": "Write down the one behaviour you want to look at.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Kuppelin et al. 2024, the passage on behavioural chain analysis",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "behaviour",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Name what set it off.",
+     "prompt": "What event set it off?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Kuppelin et al. 2024, the passage on behavioural chain analysis",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "prompting_event",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Note what had made them more vulnerable beforehand.",
+     "prompt": "What had already made you more vulnerable before it happened?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Kuppelin et al. 2024, the passage on behavioural chain analysis",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "vulnerability_factors",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "List the links in order between the event and the behaviour.",
+     "prompt": "List each link between the event and the behaviour: emotions, thoughts, body sensations, urges, actions.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Kuppelin et al. 2024, the passage on behavioural chain analysis",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "links",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Write what followed, soon after and later.",
+     "prompt": "What followed in the short term, and in the long term?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Fassbinder et al. 2016, the case example of a chain analysis (short-term and long-term consequences)",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "short_term",
+       "kind": "text"
+      },
+      {
+       "name": "long_term",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Choose links to do differently next time.",
+     "prompt": "Which links could you answer differently, and with what?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Navarro-Haro et al. 2025, the solution analysis that follows the chain analysis",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "different_responses",
+       "kind": "list"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Kuppelin, M., Goetsch, A., Choisel, R., Isner-Horobeti, M.-E., Goetsch, T., & Krasny-Pacini, A.",
+    "title": "An exploratory study of dialectical behaviour therapy for emotional dysregulation and challenging behaviours after acquired brain injury. NeuroRehabilitation, 55(1), 77-94",
+    "year": 2024,
+    "edition": null,
+    "locator": "The passage on behavioural chain analysis in individual therapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11380244/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Linehan, M. M.",
+    "title": "DBT Skills Training Handouts and Worksheets",
+    "year": 2015,
+    "edition": "2nd edition, Guilford Press",
+    "locator": "General Worksheet 2, Chain Analysis of Problem Behavior; the method is in General Handouts 7 and 7a",
+    "url": "https://www.guilford.com/add/linehan6_old/lin-c-worksheets.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the worksheet number, its title and its sections. The network settings of this session refuse this host, so the page was not opened. The Internet Archive catalogue confirms the book and its year."
+   },
+   "supporting_sources": [
+    {
+     "author": "Fassbinder, E., Schweiger, U., Martius, D., Brand-de Wilde, O., & Arntz, A.",
+     "title": "Emotion Regulation in Schema Therapy and Dialectical Behavior Therapy. Frontiers in Psychology, 7, 1373",
+     "year": 2016,
+     "edition": null,
+     "locator": "The case example and its chain analysis figure",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5021701/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+    },
+    {
+     "author": "Navarro-Haro, M. V., Abanades Morillo, A., & García-Palacios, A.",
+     "title": "Applying Dialectical Behavior Therapy as a Transdiagnostic Treatment in a Case of Borderline Personality Disorder and Eating Disorder. Journal of Clinical Psychology, 81(2), 102-112",
+     "year": 2025,
+     "edition": null,
+     "locator": "The chain analysis and solution analysis of one session",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11724320/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+    }
+   ]
+  },
+  {
+   "id": "check_facts",
+   "family": "DBT",
+   "title": "What happened and what I made of it",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "owner_to_supply",
+   "steps": [
+    {
+     "describes": "Name the emotion and the event it came with.",
+     "prompt": "",
+     "wording_status": "owner_to_supply",
+     "wording_from": "The passage read describes no opening step, and the worksheet was not opened.",
+     "check": "not_checked",
+     "fields": [
+      {
+       "name": "emotion",
+       "kind": "text"
+      },
+      {
+       "name": "event",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Separate what they thought and felt from what happened.",
+     "prompt": "Put your thoughts, your emotions and the actual facts in separate lists.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Fassbinder et al. 2016, the passage on the skill \"Check the facts\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "thoughts",
+       "kind": "list"
+      },
+      {
+       "name": "emotions",
+       "kind": "list"
+      },
+      {
+       "name": "facts",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Compare the emotion with the facts.",
+     "prompt": "Is what the emotion pushes you to do in accordance with the facts?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Fassbinder et al. 2016, the passage on when the skill \"opposite action\" is indicated",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "fit_with_facts",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Decide from the facts.",
+     "prompt": "Looking only at the facts, what do you decide?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Fassbinder et al. 2016, the passage on the skill \"Check the facts\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "decision",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Fassbinder, E., Schweiger, U., Martius, D., Brand-de Wilde, O., & Arntz, A.",
+    "title": "Emotion Regulation in Schema Therapy and Dialectical Behavior Therapy. Frontiers in Psychology, 7, 1373",
+    "year": 2016,
+    "edition": null,
+    "locator": "The passages on the skills \"Check the facts\" and \"opposite action\"",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5021701/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Linehan, M. M.",
+    "title": "DBT Skills Training Handouts and Worksheets",
+    "year": 2015,
+    "edition": "2nd edition, Guilford Press",
+    "locator": "Emotion Regulation Worksheet 5, Check the Facts; Emotion Regulation Handout 8",
+    "url": "https://www.guilford.com/add/linehan6_old/lin-c-worksheets.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned both numbers and titles. The network settings of this session refuse this host, so the page was not opened. The Internet Archive catalogue confirms the book and its year."
+   },
+   "supporting_sources": []
+  },
+  {
+   "id": "opposite_action",
+   "family": "DBT",
+   "title": "Doing the opposite of the urge",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "owner_to_supply",
+   "steps": [
+    {
+     "describes": "Name the emotion and the urge that comes with it.",
+     "prompt": "What is the emotion, and what does it urge you to do?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Fassbinder et al. 2016, the passages on the skill \"opposite action\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "emotion",
+       "kind": "text"
+      },
+      {
+       "name": "urge",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Check the urge against the facts and their values.",
+     "prompt": "Does the urge fit the facts? Does it fit your values?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Fassbinder et al. 2016, the passages on the skill \"opposite action\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "fits_facts",
+       "kind": "text"
+      },
+      {
+       "name": "fits_values",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "If it does not fit, write the opposite action.",
+     "prompt": "If it does not fit, what would the opposite action be?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Fassbinder et al. 2016, the passages on the skill \"opposite action\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "opposite",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Come back afterwards and record what they did and how strong the emotion is now.",
+     "prompt": "",
+     "wording_status": "owner_to_supply",
+     "wording_from": "The passage read describes no written follow-up, and the worksheet was not opened.",
+     "check": "not_checked",
+     "fields": [
+      {
+       "name": "what_i_did",
+       "kind": "text"
+      },
+      {
+       "name": "strength_before",
+       "kind": "scale",
+       "range_note": "The source gives no range that was checked. The range is to be set."
+      },
+      {
+       "name": "strength_after",
+       "kind": "scale",
+       "range_note": "The source gives no range that was checked. The range is to be set."
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Fassbinder, E., Schweiger, U., Martius, D., Brand-de Wilde, O., & Arntz, A.",
+    "title": "Emotion Regulation in Schema Therapy and Dialectical Behavior Therapy. Frontiers in Psychology, 7, 1373",
+    "year": 2016,
+    "edition": null,
+    "locator": "The passages on the skill \"opposite action\"",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5021701/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Linehan, M. M.",
+    "title": "DBT Skills Training Handouts and Worksheets",
+    "year": 2015,
+    "edition": "2nd edition, Guilford Press",
+    "locator": "Emotion Regulation Worksheet 7, Opposite Action to Change Emotions",
+    "url": "https://www.guilford.com/add/linehan6_old/lin-c-worksheets.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the number and title. The network settings of this session refuse this host, so the page was not opened. The Internet Archive catalogue confirms the book and its year."
+   },
+   "supporting_sources": [
+    {
+     "author": "Sauer-Zavala, S., Cassiello-Robbins, C., Woods, B. K., Curreri, A., Wilner, J. G., & Rassaby, M.",
+     "title": "Countering Emotional Behaviors in the Treatment of Borderline Personality Disorder. Personality Disorders, 11(5), 328-338",
+     "year": 2020,
+     "edition": null,
+     "locator": "The whole study: 8 adults, single-case design",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7483202/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+    }
+   ]
+  },
+  {
+   "id": "pros_cons_urge",
+   "family": "DBT",
+   "title": "Both sides of an urge",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "owner_to_supply",
+   "steps": [
+    {
+     "describes": "Name the urge.",
+     "prompt": "",
+     "wording_status": "owner_to_supply",
+     "wording_from": "The search result showed no opening line, and the worksheet was not opened.",
+     "check": "not_checked",
+     "fields": [
+      {
+       "name": "urge",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "List what acting on it gives and costs.",
+     "prompt": "List the pros and the cons of acting on the urge.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Search extracts describing Distress Tolerance Worksheets 3 and 3a",
+     "check": "search_extract",
+     "fields": [
+      {
+       "name": "acting_pros",
+       "kind": "list"
+      },
+      {
+       "name": "acting_cons",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "List what resisting it gives and costs.",
+     "prompt": "List the pros and the cons of resisting the urge.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Search extracts describing Distress Tolerance Worksheets 3 and 3a",
+     "check": "search_extract",
+     "fields": [
+      {
+       "name": "resisting_pros",
+       "kind": "list"
+      },
+      {
+       "name": "resisting_cons",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Recall the last time.",
+     "prompt": "What happened the last time you acted on an urge like this?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Search extracts describing Distress Tolerance Worksheets 3 and 3a",
+     "check": "search_extract",
+     "fields": [
+      {
+       "name": "last_time",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Linehan, M. M.",
+    "title": "DBT Skills Training Handouts and Worksheets",
+    "year": 2015,
+    "edition": "2nd edition, Guilford Press",
+    "locator": "Distress Tolerance Worksheets 3 and 3a, Pros and Cons of Acting on Crisis Urges",
+    "url": "https://www.guilford.com/add/linehan6_old/lin-c-worksheets.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the numbers, the title and a description of the grid. The network settings of this session refuse this host, so the page was not opened. The Internet Archive catalogue confirms the book and its year."
+   },
+   "primary_text": null,
+   "supporting_sources": [
+    {
+     "author": "Everett, Y., Frigoletto, O. A., O'Brien, J. R., Byrd, A. L., Stepp, S. D., & Zalewski, M.",
+     "title": "How mothers with severe emotion dysregulation use DBT skills in parenting contexts. Borderline Personality Disorder and Emotion Dysregulation, 12, 5",
+     "year": 2025,
+     "edition": null,
+     "locator": "Table 1 lists Pros and Cons as a distress tolerance skill. It gives no steps",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11792216/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+    }
+   ]
+  },
+  {
+   "id": "request_script",
+   "family": "DBT",
+   "title": "Preparing to ask or to say no",
+   "minutes": 15,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Describe the situation as it is.",
+     "prompt": "Describe the situation as it stands now.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Kuppelin et al. 2024, caption of Figure 2",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "situation",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Say what they feel and think about it.",
+     "prompt": "Say what you feel and think about it.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Kuppelin et al. 2024, caption of Figure 2",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "feelings",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write the request or the refusal.",
+     "prompt": "asking for what you want or saying \"No\" clearly",
+     "wording_status": "from_source",
+     "wording_from": "Kuppelin et al. 2024, caption of Figure 2 (the A of the acronym)",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "request",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write what the other person gains.",
+     "prompt": "What is in it for the other person?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Kuppelin et al. 2024, caption of Figure 2",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "reward",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write what they would give in return.",
+     "prompt": "What are you willing to give in order to get it?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Kuppelin et al. 2024, caption of Figure 2",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "offers",
+       "kind": "list"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Kuppelin, M., Goetsch, A., Choisel, R., Isner-Horobeti, M.-E., Goetsch, T., & Krasny-Pacini, A.",
+    "title": "An exploratory study of dialectical behaviour therapy for emotional dysregulation and challenging behaviours after acquired brain injury. NeuroRehabilitation, 55(1), 77-94",
+    "year": 2024,
+    "edition": null,
+    "locator": "Caption of Figure 2, which spells out the skill DEAR MAN",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11380244/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Linehan, M. M.",
+    "title": "DBT Skills Training Handouts and Worksheets",
+    "year": 2015,
+    "edition": "2nd edition, Guilford Press",
+    "locator": "Interpersonal Effectiveness Worksheet 4, Writing out Interpersonal Effectiveness Scripts",
+    "url": "https://www.guilford.com/add/linehan6_old/lin-c-worksheets.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the number and title from the publisher's contents list. The network settings of this session refuse this host, so the page was not opened. The Internet Archive catalogue confirms the book and its year."
+   },
+   "supporting_sources": []
+  },
+  {
+   "id": "thought_record",
+   "family": "CBT",
+   "title": "A thought, looked at twice",
+   "minutes": 15,
+   "minutes_basis": "estimate",
+   "wording_status": "owner_to_supply",
+   "steps": [
+    {
+     "describes": "Describe the situation briefly.",
+     "prompt": "Describe the situation very briefly in your own words.",
+     "wording_status": "from_source",
+     "wording_from": "Burger et al. 2021, the description of a thought record and Table 1 (first question)",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "situation",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Name the emotion and rate it.",
+     "prompt": "Name the emotion in one word and rate how strong it was.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Burger et al. 2021, the description of a thought record and Table 1",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "emotion",
+       "kind": "text"
+      },
+      {
+       "name": "strength",
+       "kind": "scale",
+       "min": 0,
+       "max": 100,
+       "range_note": "The source uses 0 (a trace) to 100 (the most intense possible)."
+      }
+     ]
+    },
+    {
+     "describes": "Write the first thought that came.",
+     "prompt": "What was the first thought that came to you?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Burger et al. 2021, the description of a thought record and Table 1",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "first_thought",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write what supports the thought and what does not.",
+     "prompt": "What supports this thought, and what does not?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Search extract of Worksheet 9.2 (columns 4 and 5)",
+     "check": "search_extract",
+     "fields": [
+      {
+       "name": "evidence_for",
+       "kind": "list"
+      },
+      {
+       "name": "evidence_against",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Write another way to see it.",
+     "prompt": "What is another way to see it?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Ezawa and Hollon 2023, the definition of a thought record (considering alternatives)",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "alternative",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Rate the emotion again.",
+     "prompt": "",
+     "wording_status": "owner_to_supply",
+     "wording_from": "The last columns of the worksheet were not shown in the search extract.",
+     "check": "not_checked",
+     "fields": [
+      {
+       "name": "strength_now",
+       "kind": "scale",
+       "min": 0,
+       "max": 100,
+       "range_note": "The same range as the first rating."
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Burger, F., Neerincx, M. A., & Brinkman, W.-P.",
+    "title": "Natural language processing for cognitive therapy: Extracting schemas from thought records. PLoS ONE, 16(10), e0257832",
+    "year": 2021,
+    "edition": null,
+    "locator": "The description of a thought record and Table 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8523074/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Greenberger, D., & Padesky, C. A.",
+    "title": "Mind Over Mood: Change How You Feel by Changing the Way You Think",
+    "year": 2016,
+    "edition": "2nd edition, Guilford Press",
+    "locator": "Worksheet 9.2, Thought Record",
+    "url": "https://www.guilford.com/add/greenberger/MOM2-worksheet-9-2.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the worksheet number, title and first five of its seven columns. The network settings of this session refuse this host, so the page was not opened. The Internet Archive catalogue confirms the book and its year."
+   },
+   "supporting_sources": [
+    {
+     "author": "Ezawa, I. D., & Hollon, S. D.",
+     "title": "Cognitive restructuring and psychotherapy outcome: A meta-analytic review. Psychotherapy, 60(3), 396-406",
+     "year": 2023,
+     "edition": null,
+     "locator": "The definition of a thought record, and the pooled result",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10440210/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+    },
+    {
+     "author": "Centre for Clinical Interventions, Department of Health, Western Australia",
+     "title": "Depression Worksheet 08: Thought Diary 3",
+     "year": null,
+     "edition": null,
+     "locator": "The whole worksheet",
+     "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Mental-Health-Professionals/Depression/Depression-Worksheets/Depression-Worksheet---08---Thought-Diary-3.pdf",
+     "verified": false,
+     "check": "search_extract",
+     "check_note": "A web search returned the title and a summary. The network settings of this session refuse this host, so the page was not opened. The search did not show a year."
+    }
+   ]
+  },
+  {
+   "id": "activity_record",
+   "family": "CBT",
+   "title": "A day, hour by hour",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Write down what they did, as the day goes.",
+     "prompt": "Write down what you did through the day.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dahne et al. 2017, the paragraph \"Daily monitoring\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "activities",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Rate how enjoyable each was.",
+     "prompt": "For each activity, rate how much you enjoyed it.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dahne et al. 2017, the paragraph \"Daily monitoring\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "enjoyment",
+       "kind": "scale",
+       "range_note": "A search result says a 10-point scale. The end points were not checked."
+      }
+     ]
+    },
+    {
+     "describes": "Rate how important each was.",
+     "prompt": "For each activity, rate how important it was to you.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dahne et al. 2017, the paragraph \"Daily monitoring\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "importance",
+       "kind": "scale",
+       "range_note": "A search result says a 10-point scale. The end points were not checked."
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Dahne, J., Kustanowitz, J., & Lejuez, C. W.",
+    "title": "Development and Preliminary Feasibility Study of a Brief Behavioral Activation Mobile Application (Behavioral Apptivation). Cognitive and Behavioral Practice, 25",
+    "year": 2017,
+    "edition": null,
+    "locator": "The paragraph \"Daily monitoring\"",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5926244/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Lejuez, C. W., Hopko, D. R., Acierno, R., Daughters, S. B., & Pagoto, S. L.",
+    "title": "Ten Year Revision of the Brief Behavioral Activation Treatment for Depression: Revised Treatment Manual. Behavior Modification, 35(2)",
+    "year": 2011,
+    "edition": null,
+    "locator": "Form 1 (daily monitoring) and Form 2 (life areas, values and activities), as numbered by Dahne et al.",
+    "url": "https://doi.org/10.1177/0145445510390929",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "The manual itself was not opened. Articles that were opened describe its forms."
+   },
+   "supporting_sources": [
+    {
+     "author": "Wang, X., & Feng, Z.",
+     "title": "A Narrative Review of Empirical Literature of Behavioral Activation Treatment for Depression. Frontiers in Psychiatry, 13, 845138",
+     "year": 2022,
+     "edition": null,
+     "locator": "The outline of the treatment and the summary of evidence",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9082162/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+    }
+   ]
+  },
+  {
+   "id": "activity_plan",
+   "family": "CBT",
+   "title": "Something worth doing this week",
+   "minutes": 15,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Pick one part of life.",
+     "prompt": "Pick one area: relationships, daily responsibilities, recreation, career and education, or health.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dahne et al. 2017, the paragraphs \"Life areas, values, and activities\" and \"Scheduling value-driven activities\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "life_area",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write what matters in it.",
+     "prompt": "What do you value in this area?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dahne et al. 2017, the paragraphs \"Life areas, values, and activities\" and \"Scheduling value-driven activities\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "value",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "List activities that would live up to it.",
+     "prompt": "List activities that would let you live according to it.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dahne et al. 2017, the paragraphs \"Life areas, values, and activities\" and \"Scheduling value-driven activities\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "activities",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Put some of them in the week.",
+     "prompt": "Which will you do this week, and when?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dahne et al. 2017, the paragraphs \"Life areas, values, and activities\" and \"Scheduling value-driven activities\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "scheduled",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Come back and rate each one.",
+     "prompt": "Once it is done, rate how enjoyable and how important it was.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dahne et al. 2017, the paragraphs \"Life areas, values, and activities\" and \"Scheduling value-driven activities\"",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "enjoyment",
+       "kind": "scale",
+       "range_note": "A search result says a 10-point scale. The end points were not checked."
+      },
+      {
+       "name": "importance",
+       "kind": "scale",
+       "range_note": "A search result says a 10-point scale. The end points were not checked."
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Dahne, J., Kustanowitz, J., & Lejuez, C. W.",
+    "title": "Development and Preliminary Feasibility Study of a Brief Behavioral Activation Mobile Application (Behavioral Apptivation). Cognitive and Behavioral Practice, 25",
+    "year": 2017,
+    "edition": null,
+    "locator": "The paragraphs \"Life areas, values, and activities\" and \"Scheduling value-driven activities\"",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5926244/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Lejuez, C. W., Hopko, D. R., Acierno, R., Daughters, S. B., & Pagoto, S. L.",
+    "title": "Ten Year Revision of the Brief Behavioral Activation Treatment for Depression: Revised Treatment Manual. Behavior Modification, 35(2)",
+    "year": 2011,
+    "edition": null,
+    "locator": "Form 1 (daily monitoring) and Form 2 (life areas, values and activities), as numbered by Dahne et al.",
+    "url": "https://doi.org/10.1177/0145445510390929",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "The manual itself was not opened. Articles that were opened describe its forms."
+   },
+   "supporting_sources": [
+    {
+     "author": "Greenberger, D., & Padesky, C. A.",
+     "title": "Mind Over Mood: Change How You Feel by Changing the Way You Think",
+     "year": 2016,
+     "edition": "2nd edition, Guilford Press",
+     "locator": "Worksheet 13.6, Activity Schedule, pages 214-215",
+     "url": "https://www.mindovermood.padesky.com/worksheets",
+     "verified": false,
+     "check": "search_extract",
+     "check_note": "A web search returned the worksheet number and pages from the author's site. The network settings of this session refuse this host, so the page was not opened. The Internet Archive catalogue confirms the book and its year."
+    },
+    {
+     "author": "Centre for Clinical Interventions, Department of Health, Western Australia",
+     "title": "Back from the Bluez, Module 2: Behavioural Strategies for Managing Depression",
+     "year": null,
+     "edition": null,
+     "locator": "Weekly Activity Schedule",
+     "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Consumer Modules/Back from The Bluez/Back from the Bluez - 02 - Behavioural Strategies.pdf",
+     "verified": false,
+     "check": "search_extract",
+     "check_note": "A web search returned the title and the contents list. The network settings of this session refuse this host, so the page was not opened. The search did not show a year."
+    }
+   ]
+  },
+  {
+   "id": "test_a_prediction",
+   "family": "CBT",
+   "title": "Testing a prediction",
+   "minutes": 15,
+   "minutes_basis": "estimate of the writing, in two sittings",
+   "wording_status": "owner_to_supply",
+   "steps": [
+    {
+     "describes": "Write what they expect to happen.",
+     "prompt": "What exactly do you expect to happen?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Clément et al. 2019, the passages on preparing and reviewing a behavioral experiment",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "expectation",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Plan the test.",
+     "prompt": "What will you do to test it, and in which situation?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Clément et al. 2019, the passages on preparing and reviewing a behavioral experiment",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "action",
+       "kind": "text"
+      },
+      {
+       "name": "situation",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Afterwards, write what happened and compare.",
+     "prompt": "What happened, set beside what you expected?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Clément et al. 2019, the passages on preparing and reviewing a behavioral experiment",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "outcome",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write what they take from it.",
+     "prompt": "",
+     "wording_status": "owner_to_supply",
+     "wording_from": "The article does not describe this step in detail. The worksheet text was not opened.",
+     "check": "not_checked",
+     "fields": [
+      {
+       "name": "conclusion",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Clément, C., Lin, J., & Stangier, U.",
+    "title": "Efficacy of Behavioral Experiments in Cognitive Therapy for Social Anxiety Disorder: Study protocol for a randomized controlled trial. Trials, 20",
+    "year": 2019,
+    "edition": null,
+    "locator": "The passages on preparing and reviewing a behavioral experiment. This is a trial plan and reports no result",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6921437/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Centre for Clinical Interventions, Department of Health, Western Australia",
+    "title": "Self-Esteem Worksheet 07: Experiments for Biased Expectations",
+    "year": null,
+    "edition": null,
+    "locator": "The whole worksheet, six steps",
+    "url": "https://www.cci.health.wa.gov.au/~/media/CCI/Mental-Health-Professionals/Self-Esteem/Self-Esteem---Worksheets/Self-Esteem-Worksheet---07---Experiments-for-Biased-Expectations.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the title and a summary of the steps. The network settings of this session refuse this host, so the page was not opened. The search did not show a year."
+   },
+   "supporting_sources": []
+  },
+  {
+   "id": "problem_solving",
+   "family": "CBT",
+   "title": "One problem, worked through",
+   "minutes": 20,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "State the problem clearly.",
+     "prompt": "What is the problem, stated clearly?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Choi et al. 2011, the list of the seven steps",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "problem",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Set a goal that can be reached.",
+     "prompt": "What would a clear, realistic goal be?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Choi et al. 2011, the list of the seven steps",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "goal",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "List many possible solutions.",
+     "prompt": "List as many possible solutions as you can.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Choi et al. 2011, the list of the seven steps",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "solutions",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Weigh each one.",
+     "prompt": "What speaks for and against each one?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Choi et al. 2011, the list of the seven steps",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "pros_and_cons",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Choose one.",
+     "prompt": "Compare them. Which do you choose?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Choi et al. 2011, the list of the seven steps",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "choice",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write the plan.",
+     "prompt": "What steps will you take to carry it out?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Choi et al. 2011, the list of the seven steps",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "plan",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Come back and look at the outcome.",
+     "prompt": "How did it turn out?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Choi et al. 2011, the list of the seven steps",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "outcome",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Choi, N. G., Hegel, M. T., Marinucci, M. L., Sirrianni, L., & Bruce, M. L.",
+    "title": "Association between Participant-Identified Problems and Depression Severity in Problem-Solving Therapy for Low-Income Homebound Older Adults. International Journal of Geriatric Psychiatry, 27(5), 491-499",
+    "year": 2011,
+    "edition": null,
+    "locator": "The list of the seven steps in the methods section",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3196815/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Centre for Clinical Interventions, Department of Health, Western Australia",
+    "title": "Bipolar Worksheet 19: Problem Solving",
+    "year": null,
+    "edition": null,
+    "locator": "The whole worksheet",
+    "url": "https://cci.health.wa.gov.au/~/media/CCI/Mental-Health-Professionals/Bipolar-Disorder/Bipolar-Disorder---Worksheets/Bipolar-Worksheet---19---Problem-Solving-Sheet.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the title and its first instruction. The network settings of this session refuse this host, so the page was not opened. The search did not show a year."
+   },
+   "supporting_sources": []
+  },
+  {
+   "id": "qualities_record",
+   "family": "CBT",
+   "title": "A log of good evidence",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "List good qualities.",
+     "prompt": "List positive qualities you have.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Griffioen et al. 2017, the description of the positive data log",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "qualities",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Log events that show them.",
+     "prompt": "Which events today were positive ones?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Griffioen et al. 2017, the description of the positive data log",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "events",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Match events to qualities.",
+     "prompt": "Which of your qualities did each event show?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Search extract of Self-Esteem Worksheet 04, Positive You Journal",
+     "check": "search_extract",
+     "fields": [
+      {
+       "name": "matches",
+       "kind": "list"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Griffioen, B. T., van der Vegt, A. A., de Groot, I. W., & de Jongh, A.",
+    "title": "The Effect of EMDR and CBT on Low Self-esteem in a General Psychiatric Population: A Randomized Controlled Trial. Frontiers in Psychology, 8, 1910",
+    "year": 2017,
+    "edition": null,
+    "locator": "The description of the positive data log",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5682328/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Centre for Clinical Interventions, Department of Health, Western Australia",
+    "title": "Self-Esteem Worksheets 03 (Positive Qualities Record) and 04 (Positive You Journal)",
+    "year": null,
+    "edition": null,
+    "locator": "Both worksheets",
+    "url": "https://cci.health.wa.gov.au/-/media/CCI/Mental-Health-Professionals/Self-Esteem/Self-Esteem---Worksheets/Self-Esteem-Worksheet---03---Positive-Qualities-Record.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned both titles and a summary. The network settings of this session refuse this host, so the page was not opened. The search did not show a year."
+   },
+   "supporting_sources": []
+  },
+  {
+   "id": "abc_log",
+   "family": "ABA",
+   "title": "Before, during, after",
+   "minutes": 5,
+   "minutes_basis": "estimate for each entry",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Write what came just before.",
+     "prompt": "What happened immediately before? Note who was there, what was going on and the surroundings.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Tereshko et al. 2023, the description of narrative recording",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "before",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write what they did.",
+     "prompt": "What did you do, as it could be seen?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Tereshko et al. 2023, the description of narrative recording",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "behaviour",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write what came just after.",
+     "prompt": "What happened right after? Note what others did and what changed.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Tereshko et al. 2023, the description of narrative recording",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "after",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "After several entries, look for a pattern.",
+     "prompt": "Across your entries, what keeps coming before, and what keeps coming after?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Search extract of the IRIS Center activity \"Conduct an A-B-C Analysis\"",
+     "check": "search_extract",
+     "fields": [
+      {
+       "name": "pattern",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Tereshko, L., Weiss, M. J., Harper, J., & Ross, R. K.",
+    "title": "Impact of a Training Package to Improve the Effectiveness of Descriptive Assessment Data. Behavior Analysis in Practice, 16(1), 232-250",
+    "year": 2023,
+    "edition": null,
+    "locator": "The description of narrative recording and the training handout",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10050291/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Cooper, J. O., Heron, T. E., & Heward, W. L.",
+    "title": "Applied Behavior Analysis",
+    "year": 2020,
+    "edition": "3rd edition, Pearson",
+    "locator": "The part on functional behavior assessment",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/applied-behavior-analysis/P200000000905/9780137477210",
+    "verified": false,
+    "check": "not_checked",
+    "check_note": "The chapter number was not checked. Page numbers were not checked. Publisher listings give 2019 to 2022 as the date, depending on the format."
+   },
+   "supporting_sources": [
+    {
+     "author": "IRIS Center, Vanderbilt University",
+     "title": "Conduct an A-B-C Analysis (independent activity)",
+     "year": null,
+     "edition": null,
+     "locator": "The whole activity sheet",
+     "url": "https://iris.peabody.vanderbilt.edu/wp-content/uploads/pdf_activities/independent/IA_Conduct_an_ABC_Analysis.pdf",
+     "verified": false,
+     "check": "search_extract",
+     "check_note": "A web search returned the title and a summary, including that a clear pattern often needs 8 to 10 occurrences. The page was not opened. The search did not show a year."
+    }
+   ]
+  },
+  {
+   "id": "self_monitoring_goal",
+   "family": "ABA",
+   "title": "Counting one thing",
+   "minutes": 10,
+   "minutes_basis": "estimate to set up, then 1 to 2 a day",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Choose and define one behaviour.",
+     "prompt": "Which one behaviour do you want to change? Define it.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dawes 2023, the description of the self-management project",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "behaviour",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Record it for some days before changing anything.",
+     "prompt": "Before you change anything, record each time it happens.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dawes 2023, the description of the self-management project",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "baseline",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Set a goal.",
+     "prompt": "What goal would you like to reach?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Li et al. 2023, the notes on goal setting",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "goal",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Choose what to change, and keep recording.",
+     "prompt": "What will you do to change it? Keep recording.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dawes 2023, the description of the self-management project",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "strategy",
+       "kind": "text"
+      },
+      {
+       "name": "record",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Look at the result.",
+     "prompt": "Compare the two records. What changed?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Dawes 2023, the description of the self-management project",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "result",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Dawes, J.",
+    "title": "Instructor as Subject: An Alternative to the Self-Management Project. Behavior Analysis in Practice, 16(4), 1241-1254",
+    "year": 2023,
+    "edition": null,
+    "locator": "The description of the self-management project set for students",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10700263/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Cooper, J. O., Heron, T. E., & Heward, W. L.",
+    "title": "Applied Behavior Analysis",
+    "year": 2020,
+    "edition": "3rd edition, Pearson",
+    "locator": "Chapter 29, Self-Management",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/applied-behavior-analysis/P200000000905/9780137477210",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the chapter number and title. Page numbers were not checked. Publisher listings give 2019 to 2022 as the date, depending on the format."
+   },
+   "supporting_sources": [
+    {
+     "author": "Li, Y.-F., Byrne, S., Yan, W., & Ewoldt, K. B.",
+     "title": "Self-Monitoring Intervention for Adolescents and Adults with Autism: A Research Review. Behavioral Sciences, 13(2), 138",
+     "year": 2023,
+     "edition": null,
+     "locator": "The definition of self-monitoring and the notes on goal setting",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9952041/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+    }
+   ]
+  },
+  {
+   "id": "cue_plan",
+   "family": "ABA",
+   "title": "Setting the scene",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "owner_to_supply",
+   "steps": [
+    {
+     "describes": "Name something easy and clearly defined.",
+     "prompt": "Name one thing you want to do that is easy to do and clearly defined.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Bostow 2011, the passages on prompts and discriminative stimuli",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "behaviour",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Find the place and moment.",
+     "prompt": "At which place or moment should a reminder meet you?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Bostow 2011, the passages on prompts and discriminative stimuli",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "place_or_moment",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Decide what to keep in sight and what to move.",
+     "prompt": "What will you put in sight, and what will you put out of sight?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Bostow 2011, the passages on prompts and discriminative stimuli",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "in_sight",
+       "kind": "list"
+      },
+      {
+       "name": "out_of_sight",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Come back and note whether the cue worked.",
+     "prompt": "",
+     "wording_status": "owner_to_supply",
+     "wording_from": "The article does not describe a written review step.",
+     "check": "not_checked",
+     "fields": [
+      {
+       "name": "review",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Bostow, D. E.",
+    "title": "The Personal Life of the Behavior Analyst. The Behavior Analyst, 34(2), 267-282",
+    "year": 2011,
+    "edition": null,
+    "locator": "The passages on prompts and discriminative stimuli",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3211386/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Cooper, J. O., Heron, T. E., & Heward, W. L.",
+    "title": "Applied Behavior Analysis",
+    "year": 2020,
+    "edition": "3rd edition, Pearson",
+    "locator": "Chapter 29, Self-Management",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/applied-behavior-analysis/P200000000905/9780137477210",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the chapter number and title. Page numbers were not checked. Publisher listings give 2019 to 2022 as the date, depending on the format."
+   },
+   "supporting_sources": []
+  },
+  {
+   "id": "support_contract",
+   "family": "ABA",
+   "title": "Asking for a hand",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Name something hard to finish.",
+     "prompt": "Which activity is difficult for you to complete?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Balán et al. 2016, the description of Contracts in week 5",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "activity",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write what would help.",
+     "prompt": "What would help you complete it?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Balán et al. 2016, the description of Contracts in week 5",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "help_needed",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Name up to three people.",
+     "prompt": "Name up to three people who might be able to help.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Balán et al. 2016, the description of Contracts in week 5",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "people",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Write what each could do.",
+     "prompt": "What could each of them do?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Balán et al. 2016, the description of Contracts in week 5",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "what_each_does",
+       "kind": "list"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Balán, I. C., Lejuez, C. W., Hoffer, M., & Blanco, C.",
+    "title": "Integrating Motivational Interviewing and Brief Behavioral Activation Therapy: Theoretical and Practical Considerations. Cognitive and Behavioral Practice, 23",
+    "year": 2016,
+    "edition": null,
+    "locator": "The description of Contracts in week 5 of the treatment",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5690572/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Cooper, J. O., Heron, T. E., & Heward, W. L.",
+    "title": "Applied Behavior Analysis",
+    "year": 2020,
+    "edition": "3rd edition, Pearson",
+    "locator": "Chapter 28, Token Economy, Group Contingencies, and Contingency Contracting",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/applied-behavior-analysis/P200000000905/9780137477210",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the chapter number and title. Page numbers were not checked. Publisher listings give 2019 to 2022 as the date, depending on the format."
+   },
+   "supporting_sources": [
+    {
+     "author": "Coupe, N., Peters, S., Rhodes, S., & Cotterill, S.",
+     "title": "The effect of commitment-making on weight loss and behaviour change in adults with obesity/overweight; a systematic review. BMC Public Health, 19, 816",
+     "year": 2019,
+     "edition": null,
+     "locator": "The whole review",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6591991/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+    }
+   ]
+  },
+  {
+   "id": "step_checklist",
+   "family": "ABA",
+   "title": "Small steps, ticked off",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "owner_to_supply",
+   "steps": [
+    {
+     "describes": "Name a task.",
+     "prompt": "Which task do you want to be able to follow through?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Aydin et al. 2024, the passages on task analysis with self-monitoring checklists",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "task",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Break it into steps in order.",
+     "prompt": "Break it into steps, in order.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Aydin et al. 2024, the passages on task analysis with self-monitoring checklists",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "steps",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Tick each step as it is done.",
+     "prompt": "Tick each step as you complete it.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Aydin et al. 2024, the passages on task analysis with self-monitoring checklists",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "done",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Note where they stopped and what to change.",
+     "prompt": "",
+     "wording_status": "owner_to_supply",
+     "wording_from": "The article does not describe a written review step.",
+     "check": "not_checked",
+     "fields": [
+      {
+       "name": "review",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Aydin, O., Sulu, M. D., & Ari-Arat, C.",
+    "title": "A Meta-Analysis of Self-Management Interventions in Teaching Daily Living Skills to Autistic Individuals. Journal of Autism and Developmental Disorders, 55(7), 2377-2392",
+    "year": 2024,
+    "edition": null,
+    "locator": "The passages on task analysis with checklists, and the pooled result",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12167301/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Cooper, J. O., Heron, T. E., & Heward, W. L.",
+    "title": "Applied Behavior Analysis",
+    "year": 2020,
+    "edition": "3rd edition, Pearson",
+    "locator": "Chapter 23, Chaining",
+    "url": "https://www.pearson.com/en-us/subject-catalog/p/applied-behavior-analysis/P200000000905/9780137477210",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the chapter number and title. Page numbers were not checked. Publisher listings give 2019 to 2022 as the date, depending on the format."
+   },
+   "supporting_sources": []
+  },
+  {
+   "id": "values_ratings",
+   "family": "ACT",
+   "title": "What matters, and last week",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "owner_to_supply",
+   "steps": [
+    {
+     "describes": "Rate how important each of ten areas is.",
+     "prompt": "Rate how important each area is to you: physical self-care, spirituality, citizenship, education, recreation, work, friendship, couple relations, parenting, family.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the section on the Valued Living Questionnaire",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "importance",
+       "kind": "scale",
+       "min": 1,
+       "max": 10,
+       "range_note": "The source says a 10-point scale."
+      }
+     ]
+    },
+    {
+     "describes": "Rate how closely last week matched.",
+     "prompt": "For each area, rate how far you acted in line with it over the past week.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the section on the Valued Living Questionnaire",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "last_week",
+       "kind": "scale",
+       "min": 1,
+       "max": 10,
+       "range_note": "The source says a 10-point scale."
+      }
+     ]
+    },
+    {
+     "describes": "Write about the widest gap.",
+     "prompt": "",
+     "wording_status": "owner_to_supply",
+     "wording_from": "The source does not describe a written step after the ratings.",
+     "check": "not_checked",
+     "fields": [
+      {
+       "name": "widest_gap",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Berkout, O. V.",
+    "title": "Working With Values: An Overview of Approaches and Considerations in Implementation. Behavior Analysis in Practice, 15(1), 104-114",
+    "year": 2021,
+    "edition": null,
+    "locator": "The section on the Valued Living Questionnaire",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854463/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Wilson, K. G., Sandoz, E. K., Kitchens, J., & Roberts, M.",
+    "title": "The Valued Living Questionnaire: Defining and measuring valued action within a behavioral framework. The Psychological Record, 60, 249-272",
+    "year": 2010,
+    "edition": null,
+    "locator": "The whole questionnaire",
+    "url": "https://doi.org/10.1007/bf03395706",
+    "verified": false,
+    "check": "citation_read",
+    "check_note": "The paper was not opened."
+   },
+   "supporting_sources": [
+    {
+     "author": "Veterans Health Administration, Office of Patient Centered Care and Cultural Transformation",
+     "title": "Values (Whole Health Library)",
+     "year": null,
+     "edition": null,
+     "locator": "The six exploration exercises",
+     "url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Values.pdf",
+     "verified": false,
+     "check": "search_extract",
+     "check_note": "A web search returned the title and a summary. The page was not opened. The search did not show a year."
+    }
+   ]
+  },
+  {
+   "id": "bulls_eye",
+   "family": "ACT",
+   "title": "How near the centre",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Write what they value in each of four areas.",
+     "prompt": "What do you value in relationships, health and personal growth, work and education, and leisure?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the section on the Bull's-Eye Values Survey",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "relationships",
+       "kind": "text"
+      },
+      {
+       "name": "health_growth",
+       "kind": "text"
+      },
+      {
+       "name": "work_education",
+       "kind": "text"
+      },
+      {
+       "name": "leisure",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Mark how near they are living to it.",
+     "prompt": "For each area, mark how near the centre you have been living.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the section on the Bull's-Eye Values Survey",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "nearness",
+       "kind": "scale",
+       "min": 1,
+       "max": 7,
+       "range_note": "Ly et al. 2012 say a 7-point scale."
+      }
+     ]
+    },
+    {
+     "describes": "Write what stands in the way.",
+     "prompt": "What stands in the way?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the section on the Bull's-Eye Values Survey",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "barriers",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Write a change in what they do.",
+     "prompt": "What could you do that would be more in line with what you value?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the section on the Bull's-Eye Values Survey",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "actions",
+       "kind": "list"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Berkout, O. V.",
+    "title": "Working With Values: An Overview of Approaches and Considerations in Implementation. Behavior Analysis in Practice, 15(1), 104-114",
+    "year": 2021,
+    "edition": null,
+    "locator": "The section on the Bull's-Eye Values Survey",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854463/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Lundgren, T., Luoma, J. B., Dahl, J., Strosahl, K., & Melin, L.",
+    "title": "The Bull's-Eye Values Survey: A Psychometric Evaluation. Cognitive and Behavioral Practice, 19(4), 518-526",
+    "year": 2012,
+    "edition": null,
+    "locator": "The whole paper",
+    "url": "https://doi.org/10.1016/j.cbpra.2012.01.004",
+    "verified": false,
+    "check": "citation_read",
+    "check_note": "The paper was not opened."
+   },
+   "supporting_sources": [
+    {
+     "author": "Ly, K. H., Dahl, J., Carlbring, P., & Andersson, G.",
+     "title": "Development and initial evaluation of a smartphone application based on acceptance and commitment therapy. SpringerPlus, 1",
+     "year": 2012,
+     "edition": null,
+     "locator": "The description of the Bull's Eye scale and of the app's exercises",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725853/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+    }
+   ]
+  },
+  {
+   "id": "stand_for",
+   "family": "ACT",
+   "title": "What I want to stand for",
+   "minutes": 15,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Picture a celebration of their life with the people who matter there.",
+     "prompt": "Picture a celebration held in your honour late in life. Who is there?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the section on end-of-life exercises (the retirement party version)",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "people",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Write what they would hope to hear.",
+     "prompt": "What would you like each of them to say about you?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the section on end-of-life exercises",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "toasts",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "Put it in one line.",
+     "prompt": "What Do You Want Your Life to Stand For?",
+     "wording_status": "from_source",
+     "wording_from": "Berkout 2021, the section on end-of-life exercises, where it is the name of the exercise by Hayes et al. 2012",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "stand_for",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Berkout, O. V.",
+    "title": "Working With Values: An Overview of Approaches and Considerations in Implementation. Behavior Analysis in Practice, 15(1), 104-114",
+    "year": 2021,
+    "edition": null,
+    "locator": "The section on end-of-life exercises",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854463/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Hayes, S. C., Strosahl, K. D., & Wilson, K. G.",
+    "title": "Acceptance and Commitment Therapy: The Process and Practice of Mindful Change",
+    "year": 2012,
+    "edition": "2nd edition, Guilford Press",
+    "locator": "Chapter 11, Connecting with Values",
+    "url": "https://www.guilford.com/books/Acceptance-and-Commitment-Therapy/Hayes-Strosahl-Wilson/9781462528943/contents",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the chapter list. The network settings of this session refuse this host, so the page was not opened. The Internet Archive catalogue confirms the book and its year."
+   },
+   "supporting_sources": [
+    {
+     "author": "Carlile, N., Link, J. S., Cowan, A., & Sarnoski, E. G.",
+     "title": "ACTing Like a Psychiatrist. Innovations in Clinical Neuroscience, 16(9-10), 17-21",
+     "year": 2019,
+     "edition": null,
+     "locator": "The values exercise set at an 85th birthday",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009329/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+    }
+   ]
+  },
+  {
+   "id": "values_writing",
+   "family": "ACT",
+   "title": "Ten minutes on what matters",
+   "minutes": 10,
+   "minutes_basis": "source: Berkout 2021 says 10 minutes",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Consider one area of life and what it could hold.",
+     "prompt": "Choose one area of your life. What could it hold for you?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the section on the Hexaflex Functional Dimensional Experiential Interview",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "area",
+       "kind": "text"
+      },
+      {
+       "name": "possibilities",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write for ten minutes about what they value.",
+     "prompt": "Write about your values for ten minutes.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Berkout 2021, the same section",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "writing",
+       "kind": "text"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Berkout, O. V.",
+    "title": "Working With Values: An Overview of Approaches and Considerations in Implementation. Behavior Analysis in Practice, 15(1), 104-114",
+    "year": 2021,
+    "edition": null,
+    "locator": "The section on the Hexaflex Functional Dimensional Experiential Interview",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854463/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The cited passage was read in the page text."
+   },
+   "primary_text": {
+    "author": "Wilson, K. G., & DuFrene, T.",
+    "title": "Mindfulness for Two: An Acceptance and Commitment Therapy Approach to Mindfulness in Psychotherapy",
+    "year": 2009,
+    "edition": "New Harbinger Publications",
+    "locator": "The part on the Hexaflex Functional Dimensional Experiential Interview. The chapter was not checked",
+    "url": null,
+    "verified": false,
+    "check": "citation_read",
+    "check_note": "The book was not opened."
+   },
+   "supporting_sources": []
+  },
+  {
+   "id": "thought_naming",
+   "family": "ACT",
+   "title": "A thought, held at arm's length",
+   "minutes": 5,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Write the thought and rate it.",
+     "prompt": "Write down the thought. Rate how believable it is and how much it distresses you.",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Zettle et al. 2026, the ratings of believability and distress",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "thought",
+       "kind": "text"
+      },
+      {
+       "name": "believable_before",
+       "kind": "scale",
+       "min": 0,
+       "max": 100,
+       "range_note": "The source uses 0 to 100."
+      },
+      {
+       "name": "distress_before",
+       "kind": "scale",
+       "min": 0,
+       "max": 100,
+       "range_note": "The source uses 0 to 100."
+      }
+     ]
+    },
+    {
+     "describes": "Write it again with a new opening.",
+     "prompt": "I notice I am having the thought...",
+     "wording_status": "from_source",
+     "wording_from": "Carlile et al. 2019, the passage on gaining distance from a thought",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "renamed_thought",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Rate it again.",
+     "prompt": "Rate the thought again: how believable is it, and how much does it distress you?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Zettle et al. 2026, the ratings of believability and distress",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "believable_after",
+       "kind": "scale",
+       "min": 0,
+       "max": 100,
+       "range_note": "The source uses 0 to 100."
+      },
+      {
+       "name": "distress_after",
+       "kind": "scale",
+       "min": 0,
+       "max": 100,
+       "range_note": "The source uses 0 to 100."
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Carlile, N., Link, J. S., Cowan, A., & Sarnoski, E. G.",
+    "title": "ACTing Like a Psychiatrist. Innovations in Clinical Neuroscience, 16(9-10), 17-21",
+    "year": 2019,
+    "edition": null,
+    "locator": "The passage on gaining distance from a thought",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009329/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Hayes, S. C., Strosahl, K. D., & Wilson, K. G.",
+    "title": "Acceptance and Commitment Therapy: The Process and Practice of Mindful Change",
+    "year": 2012,
+    "edition": "2nd edition, Guilford Press",
+    "locator": "Chapter 9, Defusion",
+    "url": "https://www.guilford.com/books/Acceptance-and-Commitment-Therapy/Hayes-Strosahl-Wilson/9781462528943/contents",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the chapter list. The network settings of this session refuse this host, so the page was not opened. The Internet Archive catalogue confirms the book and its year."
+   },
+   "supporting_sources": [
+    {
+     "author": "Zettle, R. D., Quan, H., & Larson, J. M.",
+     "title": "Managing Worrying About Worrying with Metacognitive Restructuring Versus Metacognitive Defusion. Behavioral Sciences, 16(4), 594",
+     "year": 2026,
+     "edition": null,
+     "locator": "The thought prefacing instruction, the ratings and the result. The article has the words said aloud, not written",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13113107/",
+     "verified": true,
+     "check": "page_opened",
+     "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+    }
+   ]
+  },
+  {
+   "id": "toward_away",
+   "family": "ACT",
+   "title": "Toward and away",
+   "minutes": 10,
+   "minutes_basis": "estimate",
+   "wording_status": "paraphrase_of_source",
+   "steps": [
+    {
+     "describes": "Write what matters in this situation.",
+     "prompt": "What matters to you here?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Axenova et al. 2026, the description of toward and away moves",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "what_matters",
+       "kind": "text"
+      }
+     ]
+    },
+    {
+     "describes": "Write the difficult thoughts and feelings.",
+     "prompt": "Which difficult thoughts and feelings show up?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Axenova et al. 2026, the description of toward and away moves",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "difficult",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "List what they do to get away from those.",
+     "prompt": "What do you do to escape or control them?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Axenova et al. 2026, the description of toward and away moves",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "away",
+       "kind": "list"
+      }
+     ]
+    },
+    {
+     "describes": "List what they do that serves what matters.",
+     "prompt": "What concrete, visible steps would move you toward what matters?",
+     "wording_status": "paraphrase_of_source",
+     "wording_from": "Axenova et al. 2026, the description of toward and away moves",
+     "check": "page_opened",
+     "fields": [
+      {
+       "name": "toward",
+       "kind": "list"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "author": "Axenova, K., Lomanowska, A. M., Janmohamed, T., Saif, S. H., Maina, I., McCarthy, M., Katz, J., Clarke, H., & Slepian, P. M.",
+    "title": "Development and Usability Testing of a Scalable Digital Acceptance and Commitment Therapy Intervention for Chronic Postsurgical Pain. Canadian Journal of Pain, 10(1), 2725791",
+    "year": 2026,
+    "edition": null,
+    "locator": "The description of toward and away moves in the ACT Matrix",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847433/",
+    "verified": true,
+    "check": "page_opened",
+    "check_note": "Opened on 2026-12-26. The page was read through a reading tool that returned short quotations and summaries."
+   },
+   "primary_text": {
+    "author": "Harris, R.",
+    "title": "Choice Point 2.0: An Overview",
+    "year": 2018,
+    "edition": "Updated October 2018",
+    "locator": "The whole handout",
+    "url": "https://www.actmindfully.com.au/wp-content/uploads/2018/10/Choice-Point-2.0-An-Overview-Russ-Harris-Updated-October-2018.pdf",
+    "verified": false,
+    "check": "search_extract",
+    "check_note": "A web search returned the title and date. The page was not opened."
+   },
+   "supporting_sources": []
+  }
+ ]
+}

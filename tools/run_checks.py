@@ -19,7 +19,7 @@ import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, te
 
 # name: (directory to run in, start folder, top folder) as in `python3 -m unittest discover -s start -t top`
 PKGS = ("exams consistency insights anima_animus raadsr soir aacs borderline pas qcae descent writeup polar "
-        "intake babylonian jyotish visualizer/resolver visualizer/astrofait").split()
+        "intake homunculus reflection babylonian jyotish visualizer/resolver visualizer/astrofait").split()
 # a fourth entry names the test modules of a folder that discovery would not read as one suite
 SUITES = {"server": ("server", "tests", "."), "server-pg": ("server", "tests", "."),
           "profile-pg": ("modules/profile", "uprofile/tests", "."),

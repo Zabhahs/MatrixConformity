@@ -77,7 +77,7 @@
     var parts = routeParts(), name = parts[0] || (token ? "home" : "signin");
     if (name === "home") name = "today";
     if (name === "birth" && parts[1] === "verified") name = "birth-verified";  // its own screen (js/live/birth.js)
-    if (!token && name !== "signin") { if (name !== "signin" && location.hash.length > 2) store(RETURN_KEY, location.hash); name = "signin"; }
+    if (!token && name !== "signin") { if (name !== "signin" && location.hash.length > 2 && !/^#share=/.test(location.hash)) store(RETURN_KEY, location.hash); name = "signin"; }
     var changed = name !== lastRoute; lastRoute = name;
     document.body.setAttribute("data-route", name);
     $$(".screen").forEach(function (s) { s.classList.toggle("active", s.getAttribute("data-route") === name); });
@@ -118,7 +118,7 @@
   // A 401: the sign-in has ended. The session ids, cursors and the outbox stay on this device, under the subject.
   function unauthorized() {
     if (!token) return;
-    token = null; store(TOKEN_KEY, null); showWho();
+    token = null; store(TOKEN_KEY, null); store("mc-shared-text", null); showWho();
     sync.paused = true; syncState();
     if (R && lastRoute === "run") { openAuthSheet(); return; }
     toast("Your sign-in has ended. Please sign in again.");
@@ -129,7 +129,7 @@
     var n = pendingCount(subject());
     if (n && !window.confirm(n + (n === 1 ? " answer is" : " answers are") + " not saved yet. Sign out anyway?")) return;
     if (token) api("POST", "/api/auth/logout");
-    token = null; store(TOKEN_KEY, null); store(RETURN_KEY, null); setMe(null); R = null;
+    token = null; store(TOKEN_KEY, null); store(RETURN_KEY, null); store("mc-shared-text", null); setMe(null); R = null;
     go("signin");
   }
   $("#btnSignOut").addEventListener("click", signOut);
@@ -1290,7 +1290,7 @@
   if (token) {
     req("GET", "/api/me", null, { timeout: 10000 }).then(function (r) {
       if (r.ok) setMe(r.data);
-      else if (r.status === 401) { token = null; store(TOKEN_KEY, null); showWho(); if (location.hash.length > 2) store(RETURN_KEY, location.hash); }
+      else if (r.status === 401) { token = null; store(TOKEN_KEY, null); store("mc-shared-text", null); showWho(); if (location.hash.length > 2) store(RETURN_KEY, location.hash); }
       route(); flushAll();
     });
   } else route();

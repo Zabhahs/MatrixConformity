@@ -3056,6 +3056,15 @@
       "paths": [
         "2083-01-14/jyotish.pratyantardasha"
       ]
+    },
+    {
+      "name": "phase 13: the export lists the account's journal entries under `journal`",
+      "group": "phase 13 of the third plan in implementation_plan.md (the in-app journal), decision J2, decided by delegation on 2026-12-26 (statement 21): journal entries are in the export, and an explanation of conflicting answers is stored as a journal entry of its own kind. The old build has no journal in the server, so an export of an account that has entries shows the key as added; an account with no entries gets no key, and nothing an export already shows changes.",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/journal"
+      ]
     }
   ]
 }

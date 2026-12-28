@@ -115,9 +115,9 @@ _DEFAULTS = {}
 
 
 def _default_maps_and_lexicon():
-    if not _DEFAULTS:
-        _DEFAULTS["maps"], _DEFAULTS["hashes"] = load_maps()
-        _DEFAULTS["lexicon"] = load_lexicon()
+    if not _DEFAULTS:    # filled in one step: a second thread never sees it half filled
+        maps, hashes = load_maps()
+        _DEFAULTS.update(lexicon=load_lexicon(), maps=maps, hashes=hashes)
     return _DEFAULTS["maps"], _DEFAULTS["hashes"], _DEFAULTS["lexicon"]
 
 

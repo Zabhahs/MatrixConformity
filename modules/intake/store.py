@@ -7,11 +7,15 @@ Layout of a store directory:
     sources/<source>/speakers/<speaker>.txt         plain-text rendering of the same log
                                                     (records of kind message, reaction, system, entry)
     synth/<name>/sequence.jsonl, report.json        synthesized sequences (synth.py)
+
+EntryStore is the other store: the in-app journal's entries in the server's own database.
 """
 import mclog
 import json
 import os
+import re
 import sqlite3
+import unicodedata
 
 from . import adapters
 from .core import Clock, epoch_seconds, iso_utc, short_hash, slug, text_hash
@@ -256,3 +260,89 @@ def write_logs(store, source):
     with open(os.path.join(store.source_dir(source), "source.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(info, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
+
+
+# ------------------------------------------------------------------ the in-app journal
+ENTRY_COLS = ("kind", "ref", "exercise_id", "title", "text", "ts_utc", "local", "tz", "time_inferred", "source", "meta")
+# must read as the index of server/examrunner/migrations/0010_journal.sql does, or PostgreSQL does not use it
+PG_VECTOR = "array_to_tsvector(string_to_array(e.words, ' '))"
+# shortcut: the distinct words of an entry are indexed up to this many bytes (a tsvector holds 1 MB), and a word up
+# to 255 characters; raise the first only as far as that
+MAX_WORDS, MAX_WORD = 500_000, 255
+
+
+def search_words(s):
+    """The words of `s` as both databases index and search them: letters, marks and numbers, without case or Latin
+    accents. Neither database's own tokeniser gets to decide: they disagree on addresses, dates, paths and Hindi."""
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not "\u0300" <= c <= "\u036f").casefold()
+    breaks = {ord(c): " " for c in set(s)
+              if unicodedata.category(c)[0] not in "LNM" and unicodedata.category(c) != "Co"}
+    return [w[:MAX_WORD] for w in s.translate(breaks).split()]
+
+
+def index_words(title, text):
+    """The `words` column: each word of the title and the text once."""
+    out, size = [], 0
+    for w in dict.fromkeys(search_words((title or "") + " " + text)):
+        size += len(w.encode("utf-8")) + 1
+        if size > MAX_WORDS:
+            break
+        out.append(w)
+    return " ".join(out)
+
+
+class EntryStore:
+    """Journal entries in the server's database. `db` is the server's DB (examrunner/db.py): the storage adapter's
+    connection with q / one / x and a lock, SQLite or PostgreSQL. Every read and write names the account."""
+
+    def __init__(self, db):
+        self.db = db
+
+    def put(self, account_id, row, created_at):
+        """Store one entry (ENTRY_COLS) -> (the stored entry, whether it was added). A row whose (kind, ref) the
+        account already holds adds nothing; an explanation replaces that entry's text instead."""
+        cols = ENTRY_COLS + ("words",)
+        row = dict(row, words=index_words(row["title"], row["text"]))
+        values = [row[c] for c in cols]
+        with self.db.lock, self.db.conn.transaction():
+            run = self.db.conn.execute
+            # the insert comes first: another process storing the same ref makes it add nothing, not fail
+            cur = run("INSERT INTO journal_entry(account_id, created_at, %s) VALUES (%s) "
+                      "ON CONFLICT (account_id, kind, ref) DO NOTHING"
+                      % (", ".join(cols), ", ".join("?" * (len(cols) + 2))), [account_id, created_at] + values)
+            added = cur.rowcount == 1
+            if added:
+                new = run("SELECT * FROM journal_entry WHERE id = ?", (cur.lastrowid,)).fetchone()
+            else:
+                key = (account_id, row["kind"], row["ref"])
+                where = " WHERE account_id = ? AND kind = ? AND ref = ?"
+                if row["kind"] == "explanation":
+                    run("UPDATE journal_entry SET %s%s" % (", ".join(c + " = ?" for c in cols), where),
+                        values + list(key))
+                new = run("SELECT * FROM journal_entry" + where, key).fetchone()
+            return dict(new), added
+
+    def entries(self, account_id, limit=None, offset=0):
+        """Newest first."""
+        sql, args = "SELECT * FROM journal_entry WHERE account_id = ? ORDER BY ts_utc DESC, id DESC", [account_id]
+        if limit is not None:
+            sql, args = sql + " LIMIT ? OFFSET ?", args + [limit, offset]
+        return [dict(r) for r in self.db.q(sql, args)]
+
+    def search(self, account_id, query, limit, offset=0):
+        """Entries holding every word of `query` (each as the start of a word), newest first."""
+        words = search_words(query)
+        if not words:
+            return []
+        if self.db.dialect == "postgres":
+            sql = "SELECT e.* FROM journal_entry e WHERE e.account_id = ? AND %s @@ ?::tsquery" % PG_VECTOR
+            match = " & ".join("'%s':*" % w for w in words)
+        else:
+            sql = ("SELECT e.* FROM journal_fts f JOIN journal_entry e ON e.id = f.rowid "
+                   "WHERE e.account_id = ? AND journal_fts MATCH ?")
+            match = " ".join('"%s"*' % w for w in words)
+        sql += " ORDER BY e.ts_utc DESC, e.id DESC LIMIT ? OFFSET ?"
+        return [dict(r) for r in self.db.q(sql, (account_id, match, limit, offset))]
+
+    def delete(self, account_id, entry_id):
+        return self.db.x("DELETE FROM journal_entry WHERE id = ? AND account_id = ?", (entry_id, account_id)).rowcount > 0

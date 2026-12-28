@@ -24,8 +24,12 @@ from . import birthrecord
 from . import birthtime
 from . import daily
 from . import geo as geo_mod
+from . import homunculus
+from . import journal
+from . import reflection
 from . import outputs
 from . import owner
+from . import push
 from . import sky
 from .config import Config
 from . import REPO
@@ -129,7 +133,7 @@ class App:
             ("GET", r"/api/me/today", self.today, True),
             ("GET", r"/api/me/sky/(babylonian|jyotish)", self.sky_card, True),
             ("PUT", r"/api/me/settings", self.put_settings, True),
-        ]
+        ] + journal.routes(self) + reflection.routes(self) + push.routes(self) + homunculus.routes(self)
 
     # ---- accounts ----------------------------------------------------------------------------
     def _account_for(self, provider, sub, email=None):
@@ -632,6 +636,7 @@ class App:
         # the explanation is kept in the profile as a new session record; the runner's copy is written history
         # and is not written again (essence.md section 9: "exam_session.consistency stays as written history")
         self.store.refresh_readings(subject)  # Da'at's combined take is made again, so its readings are
+        journal.add_entry(self.db, aid, text[:2000], "explanation", str(req.body.get("id")))
         return 200, self.runner.state(aid, sid)
 
     def _kept_answers(self, subject):
@@ -768,9 +773,11 @@ class App:
 
     def export(self, req):
         aid = req.account["id"]
-        loose = self._snapshot(req)
-        g = outputs.gathered(loose)
-        ins = outputs.insights_full(g)
+        uid, as_of = req.account["subject_uid"], req.query.get("as_of")
+        loose = self.store.snapshot(uid, as_of, strict=False)
+        # an empty profile (a person with only conversations, say) still has an export: its profile parts are null
+        g = outputs.gathered(loose) if loose else None
+        ins = outputs.insights_full(g) if loose else None
         birth = self._birth(aid)
         sessions = []
         with self.runner._profile_once():  # the profile is read once for all the sessions, not once for each
@@ -782,13 +789,15 @@ class App:
         # (snapshot schema_version 2), and `readings` lists the readings worked out at their passage
         return 200, {"format": EXPORT_FORMAT, "exported_at": now_iso(),
                      "account": self._me(aid), "birth": birth,
-                     "profile": self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=True),
-                     "profile_loose": loose, "readings": outputs.readings_block(g, loose), "insights": ins,
-                     "writeup": outputs.writeup_doc(g, ins), "exam_sessions": sessions,
+                     "profile": self.store.snapshot(uid, as_of, strict=True) if loose else None,
+                     "profile_loose": loose, "readings": outputs.readings_block(g, loose) if loose else None,
+                     "insights": ins, "writeup": outputs.writeup_doc(g, ins) if loose else None, "exam_sessions": sessions,
                      "settings": daily.settings_of(req.account),
                      "birth_history": birthrecord.versions(self, aid, birth),
                      "activity": [dict(r) for r in self.db.q("SELECT local_date, kind, ref, at FROM activity "
-                                                             "WHERE account_id = ? ORDER BY at, kind, ref", (aid,))]}
+                                                             "WHERE account_id = ? ORDER BY at, kind, ref", (aid,))],
+                     **journal.export(self.db, aid),
+                     **push.export(self.db, aid), **homunculus.export(self, req.account)}
 
     def scene(self, req):
         """The soul viewport's scene: the visualizer resolver on the schema-valid snapshot, with the
@@ -850,8 +859,8 @@ class App:
                 rec = {"method": method, "route": route or "unmatched", "status": status,
                        "query_keys": sorted(query) if query else None,
                        "in": mclog.summarise(req.body) if req is not None and req.body else None,
-                       "out": mclog.summarise(body) if isinstance(body, dict) and "_text" not in body else
-                       ({"type": "text", "len": len(body["_text"])} if isinstance(body, dict) else None),
+                       "out": mclog.summarise(body) if isinstance(body, dict) and "_text" not in body and "_stream" not in body else
+                       ({"type": "text", "len": len(body.get("_text") or "")} if isinstance(body, dict) else None),
                        "subject": acc["subject_uid"] if acc else None,
                        "duration_ms": round((time.perf_counter() - t0) * 1000, 2)}
                 if status >= 400 and isinstance(body, dict):
@@ -877,7 +886,7 @@ class App:
                 else:
                     try:
                         req.body = json.loads(body_bytes.decode("utf-8"))
-                    except ValueError:
+                    except (ValueError, RecursionError):
                         raise HTTPError(400, "body must be JSON")
                     if not isinstance(req.body, dict):
                         raise HTTPError(400, "body must be a JSON object")
@@ -911,7 +920,7 @@ def make_handler(app):
                 self.send_header("Access-Control-Allow-Origin", origin)
                 self.send_header("Vary", "Origin")
                 self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
-                self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
+                self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
 
         def do_OPTIONS(self):
             self.send_response(204)
@@ -964,7 +973,7 @@ def make_handler(app):
             if self._static(u):
                 return
             n = int(self.headers.get("Content-Length") or 0)
-            if n > MAX_BODY:
+            if n > (journal.MAX_IMPORT if u.path == journal.IMPORT_PATH else MAX_BODY):
                 status, body = 413, {"error": "body too large"}
             else:
                 raw = self.rfile.read(n) if n else b""
@@ -982,6 +991,20 @@ def make_handler(app):
                 self.send_header("Cache-Control", "no-store")
                 self._cors()
                 self.end_headers()
+                return
+            if "_stream" in body:  # an iterable of strings, one chunk each
+                self.protocol_version = "HTTP/1.1"
+                self.send_response(status)
+                self.send_header("Content-Type", body["_type"])
+                self.send_header("Transfer-Encoding", "chunked")
+                self.send_header("Connection", "close")
+                self.send_header("Cache-Control", "no-store")
+                self._cors()
+                self.end_headers()
+                for piece in body["_stream"]:
+                    data = piece.encode("utf-8")
+                    self.wfile.write(b"%x\r\n%s\r\n" % (len(data), data))
+                self.wfile.write(b"0\r\n\r\n")
                 return
             if "_text" in body:
                 data, ctype = body["_text"].encode("utf-8"), body["_type"]
@@ -1001,7 +1024,7 @@ def make_handler(app):
             self.end_headers()
             self.wfile.write(data)
 
-        do_GET = do_POST = do_PUT = do_HEAD = _go
+        do_GET = do_POST = do_PUT = do_DELETE = do_HEAD = _go
 
         def log_message(self, fmt, *args):
             # with JSON logging on, server.request records replace the plain access log

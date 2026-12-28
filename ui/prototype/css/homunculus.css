@@ -1,0 +1,70 @@
+/* The Homunculus's corner (js/live/homunculus.js). Uses aero.css's tokens when they are there. */
+.hg { position: fixed; z-index: 28; right: max(8px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.hg[hidden], .hg [hidden] { display: none; }
+.hg > * { pointer-events: auto; }
+/* the flask is first in the page's order (for Tab) and drawn under the panel */
+.hg-fig { order: 1; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+.hg-fig canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.hg-fig:focus-visible, .hg-btn:focus-visible, .hg-chip:focus-visible { outline: 3px solid var(--accent, #086a9f); outline-offset: 2px; }
+.hg-fig.hg-nofig { width: auto; height: auto; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--glass-fill-solid, #f4fbff);
+  color: var(--ink, #0c2a3d); border: 1px solid var(--line-strong, #8aa); font: inherit; }
+.hg-panel { box-sizing: border-box; width: min(300px, calc(100vw - 16px)); max-height: 46vh; overflow-y: auto; padding: 14px;
+  border-radius: 18px 18px 4px 18px; background: var(--glass-fill-solid, #f4fbff); color: var(--ink, #0c2a3d);
+  border: 1px solid var(--line-strong, rgba(11, 64, 95, .28)); box-shadow: var(--shadow-2, 0 8px 24px rgba(0, 0, 0, .25)); }
+.hg-line { margin: 0 0 10px; }
+.hg-row, .hg-chips, .hg-things { display: flex; flex-wrap: wrap; gap: 8px; }
+.hg-chips:not(:empty), .hg-things { margin-bottom: 10px; }
+.hg-btn, .hg-chip { min-height: 44px; padding: 0 12px; border-radius: 999px; font: 600 .875rem/1.2 var(--font, sans-serif);
+  color: var(--ink, #0c2a3d); background: transparent; border: 1px solid var(--line-strong, rgba(11, 64, 95, .28)); cursor: pointer; }
+.hg-chip { border-color: var(--accent, #086a9f); }
+span.hg-chip { display: inline-flex; align-items: center; min-height: 28px; cursor: default; }
+.hg-close { margin-left: auto; }
+/* during a hand: small, silent, and clear of the runner's bar */
+.hg-quiet .hg-fig { width: 56px; height: 56px; }
+.hg-quiet { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 599px) {
+  body:not([data-route="signin"]):not([data-route="run"]) .hg:not(.hg-quiet) {
+    bottom: calc(var(--tab-h, 64px) + env(safe-area-inset-bottom, 0px) + 8px); }
+  /* room at the end of a page, so its last controls scroll clear of the flask */
+  body:not([data-route="signin"]):not([data-route="run"]):has(.hg:not([hidden])) .main {
+    padding-bottom: calc(var(--tab-h, 64px) + env(safe-area-inset-bottom, 0px) + 128px); }
+}
+/* the conversation */
+.hg-sheet { box-sizing: border-box; position: fixed; inset: auto 0 0 auto; margin: 0; width: min(480px, 100vw); max-width: none;
+  height: min(720px, 94vh); height: min(720px, 94dvh); max-height: none; padding: 14px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  flex-direction: column; gap: 10px; border: 1px solid var(--line-strong, rgba(11, 64, 95, .28)); border-radius: 18px 18px 0 0;
+  background: var(--glass-fill-solid, #f4fbff); color: var(--ink, #0c2a3d); }
+.hg-sheet[open] { display: flex; }
+.hg-sheet::backdrop { background: rgba(4, 30, 48, .45); }
+.hg-sheet h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.hg-sheet h2:focus { outline: none; }
+.hg-head { display: flex; align-items: center; gap: 12px; }
+.hg-flask { position: relative; flex: none; box-sizing: border-box; width: 34px; height: 40px; overflow: hidden;
+  border: 2px solid var(--ink-3, #3f6479); border-radius: 12px 12px 17px 17px; }
+.hg-flask span { position: absolute; inset: auto 0 0; background: var(--accent, #086a9f); transition: height .5s; }
+.hg-corked { border-top-width: 8px; }
+.hg-log { flex: 1 1 auto; min-height: 80px; padding: 3px 3px 6px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.hg-log:focus-visible, .hg-referral:focus-visible, .hg-sheet summary:focus-visible, .hg-sheet a:focus-visible { outline: 3px solid var(--accent, #086a9f); outline-offset: -2px; }
+.hg-msg { flex: none; max-width: 88%; align-self: flex-start; }
+.hg-msg p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hg-msg > p { padding: 10px 12px; border: 1px solid var(--line-strong, rgba(11, 64, 95, .28)); border-radius: 14px 14px 14px 4px; }
+.hg-person { align-self: flex-end; }
+.hg-person > p { border-color: var(--accent, #086a9f); border-radius: 14px 14px 4px 14px; }
+.hg-by, .hg-date { font-size: .8125rem; color: var(--ink-3, #3f6479); }
+.hg-msg .hg-chips { margin: 6px 0 0; }
+.hg-msg .hg-chip { text-align: left; }
+.hg-cited { margin-top: 6px; padding: 10px 12px; border-left: 3px solid var(--accent, #086a9f); }
+.hg-cited a, .hg-referral a { display: inline-block; padding: 12px 0; color: var(--accent, #086a9f); }
+.hg-shelf { flex: 0 1 auto; max-height: 40%; overflow-y: auto; }
+.hg-shelf summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; }
+.hg-shelf p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.hg-referral { flex: none; max-height: 60%; overflow-y: auto; min-height: 44px; padding: 12px; border: 2px solid var(--accent, #086a9f); border-radius: 14px; }
+.hg-referral p { margin: 0; }
+.hg-note { margin: 0; min-height: 1.3em; font-size: .875rem; }
+.hg-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hg-form label { flex: 1 0 100%; font-size: .875rem; }
+.hg-form .input { flex: 1 1 160px; min-width: 0; min-height: 44px; font-size: 1rem; resize: none; }
+.hg-journal { padding: 10px; border: 1px dashed var(--line-strong, rgba(11, 64, 95, .28)); border-radius: 14px; }
+@media (prefers-reduced-motion: reduce) { .hg-flask span { transition: none; } }
+:root[data-motion="reduced"] .hg-flask span { transition: none; }

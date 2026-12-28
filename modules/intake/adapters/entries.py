@@ -13,6 +13,7 @@ file names), front matter, HTML-to-text, paragraph accounting and the record bui
 import email.utils
 import os
 import re
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
@@ -299,13 +300,15 @@ def fm_draft(fm):
 
 # ------------------------------------------------------------------ text shape
 QUOTE_LINE = re.compile(r"^\s{0,3}>")
+MAX_QUOTE_DEPTH = 20    # deeper quote marks are dropped: their words stay, quoted at this level
+DEEP_QUOTE = re.compile(r"^(\s{0,3}(?:>\s?){%d})(?:>\s?)+" % MAX_QUOTE_DEPTH)
 
 
 def normalize_text(text):
     """Line endings to \\n, trailing spaces removed, runs of blank lines collapsed to one,
-    leading and trailing blank lines removed."""
+    leading and trailing blank lines removed, quote marks past MAX_QUOTE_DEPTH removed."""
     t = (text or "").replace("\r\n", "\n").replace("\r", "\n")
-    t = "\n".join(l.rstrip() for l in t.split("\n"))
+    t = "\n".join(DEEP_QUOTE.sub(r"\1", l).rstrip() for l in t.split("\n"))
     t = re.sub(r"\n{3,}", "\n\n", t)
     return t.strip("\n")
 
@@ -419,7 +422,7 @@ REBLOG_RE = re.compile(r"reblog|twitter-tweet|instagram-media|embedded-post|quot
 
 class _Acc:
     def __init__(self):
-        self.pars, self.buf, self.atts = [], [], []
+        self.pars, self.buf, self.atts = [], [], {}    # atts: a dict kept as an ordered set
 
     def flush(self, depth, pre):
         raw = "".join(self.buf)
@@ -431,7 +434,7 @@ class _Acc:
             lines = [l for l in lines if l and l != "-"]
         if not any(l.strip() for l in lines):
             return
-        pre_q = "> " * depth
+        pre_q = "> " * min(depth, MAX_QUOTE_DEPTH)
         self.pars.append("\n".join((pre_q + l).rstrip() for l in lines))
 
 
@@ -451,6 +454,7 @@ class HtmlText(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.newlines = newlines
         self.stack = []
+        self.open = Counter()    # the stack's tags: an end tag that closes nothing is seen without a walk
         self.skip = self.comments = self.quote = self.pre = 0
         self.article_depth = self.main_depth = 0
         self.articles = 0
@@ -508,8 +512,7 @@ class HtmlText(HTMLParser):
                 self._flush()
             elif tag == "img" and at.get("src"):
                 for a in self._active():
-                    if at["src"] not in a.atts:
-                        a.atts.append(at["src"])
+                    a.atts[at["src"]] = None
             return
         flags = set()
         tokens = (at.get("id", "") + " " + at.get("class", "")).split()
@@ -542,6 +545,7 @@ class HtmlText(HTMLParser):
             for a in self._active():          # items of one list stay together in one paragraph
                 a.buf.append("\n- ")
         self.stack.append((tag, flags))
+        self.open[tag] += 1
 
     def handle_endtag(self, tag):
         tag = tag.lower().rsplit(":", 1)[-1]
@@ -551,10 +555,11 @@ class HtmlText(HTMLParser):
             self.in_author_link = False
         if tag in VOID:
             return
-        if not any(t == tag for t, _ in self.stack):
+        if not self.open[tag]:
             return
         while self.stack:
             t, flags = self.stack.pop()
+            self.open[t] -= 1
             if t in BLOCK or flags:
                 self._flush()
             for f in flags:
@@ -625,7 +630,7 @@ class HtmlText(HTMLParser):
                   or (self.author_link or "").strip() or None)
         url = self.links.get("canonical") or m.get("og:url") or None
         return {"text": "\n\n".join(pars), "title": title, "date": date, "author": author, "url": url,
-                "attachments": acc.atts, "scope": scope, "articles": self.articles}
+                "attachments": list(acc.atts), "scope": scope, "articles": self.articles}
 
 
 def html_to_text(html, newlines=False):

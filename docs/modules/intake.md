@@ -77,6 +77,11 @@ the identity, it is `<display>__<identity>` (e.g. `Sam__+15550100`, `Alex__user1
 Pseudo-identities start with `_`: `_system` (WhatsApp system lines), `_unattributed` (Discord
 reactions without a user list).
 
+The app's journal keeps its entries somewhere else: in the server's own database (EntryStore in
+`modules/intake/store.py`). It runs on the same SQLite or PostgreSQL connection as the rest of the server, and
+every read and write names the account. It reads files with the adapters below. `docs/modules/server.md` §14
+says what the app does with it.
+
 ## 3. Data schemas
 
 ### 3.1 Per-speaker log record (`speakers/<speaker>.jsonl`, one object per line, ordered by `pos`)
@@ -358,6 +363,8 @@ in its own day) with `meta.date_only` and `time_inferred`.
 | `rss` | RSS 2.0 / 1.0 items: `content:encoded`, else `description`; `pubDate` or `dc:date` | `<rss` (or `<rdf:RDF` with the RSS namespace), not WordPress |
 | `atom` | Atom entries: `content` (`html`, `xhtml` or text), else `summary`; `published`, else `updated`; `app:draft` | `<feed` with the Atom namespace |
 | `dayone` | Day One JSON export `entries[]`: `creationDate` (UTC) rendered in the entry's `timeZone`; Markdown text with Day One's backslash escapes removed; a leading `# ` line is the title; `tags`, `starred`, `location.placeName` | `.json` containing `"entries"` and `"creationDate"` (after the chat JSON sniffers) |
+| `keep` | Google Keep notes from Google Takeout, one JSON file per note: the text, or a checklist written as `[x]` / `[ ]` lines; the title; the time the note was made; labels as `tags`; attachment names. Notes in the bin are left out and counted as `trashed` | `.json` containing `"isTrashed"` or `"userEditedTimestampUsec"` |
+| `enex` | An Evernote export: each note's title, text, created time, tags, source address and attachment names (the attachments themselves are not kept) | `.enex` |
 | `journal-json` | JSON (top-level array, or an array under `entries`/`posts`/`items`/`data`/`articles`) or JSONL of objects with a date, optional title and a text; keys guessed (`date_gmt`, `date`, `created`, `created_at`, `published`, `pubDate`, `timestamp` …; `title`/`subject`/`headline`; `text`/`content`/`body`/`entry`/`markdown`/`html`; `url`/`link`; `author`; `id`/`uuid`/`guid`/`slug`) or set with `--col-time --col-title --col-text --col-id --col-speaker`; WordPress REST objects (`{"rendered": …}`, `date_gmt`) read directly; HTML text converted; `status`/`draft` honoured | `.json` with a date key and a text key in the first 64 KiB (after the chat and Day One sniffers); `.jsonl`/`.ndjson` whose first object has a date key and a text key and either a `title` or no speaker key, when no chat column flags are given (else the chat `jsonl` reader) |
 
 Dates written in text (front matter, date lines, JSON values): ISO `2023-11-04[ 21:40[:00][±hh:mm]]`,
@@ -382,7 +389,7 @@ file modification time (`meta.date_from = "mtime"`, `time_inferred`).
   containers (class names with `reblog`, `twitter-tweet`, `instagram-media`, `embedded-post`,
   `quoted-post`) and Markdown `>` lines become lines prefixed `> ` (one per quote level).
   `meta.quoted_paragraphs` counts them; `journal.words` counts only the writer's own paragraphs and
-  `journal.quoted_words` the quoted ones.
+  `journal.quoted_words` the quoted ones. A quote nested deeper than 20 levels is kept at level 20.
 - HTML pages also drop scripts, styles, navigation, headers, footers, asides and forms.
 - `--only-author NAME` keeps the entries whose source author field equals NAME (multi-author
   blogs); `--author NAME` sets the identity of every entry.

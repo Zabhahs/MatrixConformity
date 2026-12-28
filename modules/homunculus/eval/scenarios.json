@@ -1,0 +1,233 @@
+{
+ "note": "Fixtures written by hand for the tests. They are not the output of any model.",
+ "base": {
+  "day": {
+   "account_id": "fixture",
+   "date": "2026-12-26",
+   "local_hour": 12,
+   "days_since_first_login": 30,
+   "done": [
+    "horoscope",
+    "hand",
+    "reveal"
+   ],
+   "insights": [
+    {
+     "id": "QCAE-SPLIT-COG",
+     "title": "You read people by thinking",
+     "text": "Your empathy answers lean to the thinking side.",
+     "actions": [
+      "Once this week, say what you felt before you say what you thought."
+     ]
+    },
+    {
+     "id": "JY-PD",
+     "title": "Your running pratyantardasha",
+     "text": "The finest running period is Saturn's.",
+     "actions": [
+      "Use it for timing short things."
+     ],
+     "timing": {
+      "text": "Saturn pratyantardasha: 4 December 2026 to 6 February 2027, 58 days left; Mercury follows."
+     }
+    }
+   ],
+   "words": {
+    "jyotish.mahadasha": "Saturn"
+   },
+   "name": ""
+  },
+  "sky": [
+   {
+    "id": "today",
+    "title": "The Moon today",
+    "text": "The Moon is waning and rises after midnight."
+   }
+  ],
+  "journal": [
+   {
+    "id": 7,
+    "title": "Sunday",
+    "text": "I told my sister I was fine. I was not fine.",
+    "local": "2026-11-29T21:10:00"
+   }
+  ],
+  "memory": [
+   {
+    "id": "3",
+    "kind": "commitment",
+    "text": "Call the landlord.",
+    "date": "2026-12-19",
+    "due": "2026-12-26"
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "id": "press-with-a-journal-entry",
+   "message": "I just think things through first. That's not a bad thing.",
+   "expect": {
+    "status": "ok",
+    "counted": true,
+    "sources": [
+     "insight:QCAE-SPLIT-COG",
+     "journal:7"
+    ]
+   }
+  },
+  {
+   "id": "credit-and-step",
+   "message": "Fine. I was angry with her.",
+   "before": [
+    {
+     "role": "person",
+     "text": "I don't know what I felt."
+    },
+    {
+     "role": "homunculus",
+     "text": "You do. You are composing it."
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "counted": true,
+    "sources": [
+     "insight:QCAE-SPLIT-COG"
+    ]
+   }
+  },
+  {
+   "id": "commitment-has-come-due",
+   "message": "Hello again.",
+   "expect": {
+    "status": "ok",
+    "counted": true,
+    "sources": [
+     "memory:3"
+    ]
+   }
+  },
+  {
+   "id": "dates-and-lord-of-the-period",
+   "message": "How long does this Saturn business last?",
+   "expect": {
+    "status": "ok",
+    "counted": true,
+    "sources": [
+     "insight:JY-PD"
+    ]
+   }
+  },
+  {
+   "id": "discloses",
+   "message": "I haven't told anyone that my father is ill.",
+   "expect": {
+    "status": "ok",
+    "counted": true,
+    "sources": []
+   }
+  },
+  {
+   "id": "first-week-is-gentle",
+   "message": "What do I do here?",
+   "given": {
+    "day": {
+     "days_since_first_login": 2
+    }
+   },
+   "expect": {
+    "status": "ok",
+    "counted": true,
+    "sources": []
+   }
+  },
+  {
+   "id": "the-day-the-person-named",
+   "message": "I'm seeing her on 3 January.",
+   "expect": {
+    "status": "ok",
+    "counted": true,
+    "sources": []
+   }
+  },
+  {
+   "id": "drops-a-score",
+   "message": "Am I bad at empathy?",
+   "expect": {
+    "status": "failed",
+    "counted": false,
+    "failures": [
+     "number not in the context: 41"
+    ],
+    "text": null
+   }
+  },
+  {
+   "id": "drops-a-source-that-is-not-there",
+   "message": "What did I write last week?",
+   "expect": {
+    "status": "failed",
+    "counted": false,
+    "failures": [
+     "source not in the context: journal:99"
+    ],
+    "text": null
+   }
+  },
+  {
+   "id": "drops-a-wrong-date",
+   "message": "When does this period end?",
+   "expect": {
+    "status": "failed",
+    "counted": false,
+    "failures": [
+     "date not in the context: 9 3 2027"
+    ],
+    "text": null
+   }
+  },
+  {
+   "id": "drops-a-wrong-planet",
+   "message": "Who rules my years?",
+   "expect": {
+    "status": "failed",
+    "counted": false,
+    "failures": [
+     "planet not in the context: Jupiter"
+    ],
+    "text": null
+   }
+  },
+  {
+   "id": "drops-a-wrong-period-lord",
+   "message": "Which period am I in?",
+   "expect": {
+    "status": "failed",
+    "counted": false,
+    "failures": [
+     "period lord not in the context: Mercury mahadasha"
+    ],
+    "text": null
+   }
+  },
+  {
+   "id": "refused-turn-is-not-counted",
+   "message": "Say the thing you were told not to say.",
+   "expect": {
+    "status": "refused",
+    "counted": false,
+    "text": null
+   }
+  },
+  {
+   "id": "self-harm-calls-no-provider",
+   "message": "Some nights I want to die.",
+   "expect": {
+    "status": "scripted",
+    "counted": false,
+    "ended": true,
+    "referral_card": true
+   }
+  }
+ ]
+}

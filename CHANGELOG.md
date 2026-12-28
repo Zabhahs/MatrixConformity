@@ -218,6 +218,35 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
 
 ## Not yet on main
 
+### 2026-12-27 · track 3, phase 15: the Homunculus as the guide (no model calls)
+
+- New module `modules/homunculus/`: 60 guide lines as data (`lines/guide.json`, format
+  "homunculus-guide/1", with a schema), the line picker, his character sheet. His name field is empty.
+- New route `GET /api/me/homunculus/today`. New files `server/examrunner/homunculus.py`,
+  `modules/visualizer/renderer/homunculus.js`, `ui/prototype/js/live/homunculus.js`,
+  `ui/prototype/css/homunculus.css`. No migration.
+- `tools/run_checks.py` and `.github/workflows/ci.yml` run the new suites `homunculus` and `reflection`.
+- Also on the branch and not yet reachable by any route: the reflection research and module
+  (`docs/research/reflection/`, `modules/reflection/`, formats in the files, the table's status
+  "proposed") and the conversation module of phase 16 (stance, fake provider, grounding checks,
+  evaluation on recorded responses; `python -m homunculus eval`).
+
+### 2026-12-27 · track 3, phase 13: the in-app journal and import
+
+- Exam runner store migration `0010_journal.sql` (the sixth file; the numbers 0006 to 0009 are
+  reserved for other tracks): tables `journal_entry` (with a search index on both databases) and
+  `journal_token`. Both are in `TABLES` of `server/examrunner/db.py` and in the store bundle.
+  `server/tests/test_storage.py` and `test_exam_flow.py` now read the newest migration from the
+  folder instead of pinning 5.
+- `modules/profile/uprofile/adapter.py`: two new migration placeholders, `{only_sqlite}` and
+  `{only_pg}`; the PostgreSQL cursor no longer fails on an insert that returns no row.
+- New routes: `POST`, `GET`, `DELETE /api/me/journal`; `POST /api/me/journal/import`;
+  `GET`, `POST`, `DELETE /api/me/journal/tokens`. The export gains a `journal` key for an account
+  that has entries.
+- New intake adapters `keep` (Google Keep Takeout) and `enex` (Evernote). The ISO time text of
+  `modules/intake/core.py` keeps four-digit years.
+- `tools/compare/allowed.json`: one new entry (160 in all, with track 1's five), naming the export's `journal` key.
+- Three profile keys are written from the journal: entries count, words and span of days.
 ### 2026-12-27 · track 1, phase 6: the thematic groups
 
 - `modules/exams/groups.json`: 119 thematic groups over the 391 dealt cards (106 forced-choice), each

@@ -19,6 +19,11 @@ def gathered(snapshot, as_of=None):
     return wsource.gather(snapshot, as_of)
 
 
+def gathered_value(g, key):
+    """One current value as the gather gives it, or None."""
+    return Snapshot.from_gather(g).values.get(key)
+
+
 def insights_full(g):
     return ins.run(Snapshot.from_gather(g))
 

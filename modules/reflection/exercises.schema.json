@@ -1,0 +1,62 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "modules/reflection/exercises.schema.json",
+ "title": "The reflection exercises",
+ "description": "Documented in docs/modules/reflection.md; read by modules/reflection/select.py.",
+ "type": "object",
+ "required": ["status", "about", "key", "exercises"],
+ "properties": {
+  "status": {"type": "string"},
+  "about": {"type": "string"},
+  "key": {"type": "object"},
+  "exercises": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/exercise"}}
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "status": {"enum": ["from_source", "paraphrase_of_source", "owner_to_supply"]},
+  "exercise": {
+   "type": "object",
+   "required": ["id", "family", "title", "minutes", "wording_status", "steps", "source"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z]+(_[a-z]+)*$"},
+    "family": {"enum": ["DBT", "CBT", "ABA", "ACT"]},
+    "title": {"type": "string", "minLength": 1},
+    "minutes": {"type": "integer", "minimum": 1},
+    "minutes_basis": {"type": "string"},
+    "wording_status": {"$ref": "#/$defs/status"},
+    "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}},
+    "source": {"type": "object", "required": ["title"], "properties": {"title": {"type": "string", "minLength": 1}}},
+    "primary_text": {"type": ["object", "null"]},
+    "supporting_sources": {"type": "array"}
+   },
+   "additionalProperties": false
+  },
+  "step": {
+   "type": "object",
+   "required": ["describes", "prompt", "wording_status", "fields"],
+   "properties": {
+    "describes": {"type": "string"},
+    "prompt": {"type": ["string", "null"]},
+    "wording_status": {"$ref": "#/$defs/status"},
+    "wording_from": {"type": ["string", "null"]},
+    "check": {"type": ["string", "null"]},
+    "fields": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/field"}}
+   },
+   "if": {"required": ["prompt"], "properties": {"prompt": {"type": "string", "minLength": 1}}},
+   "then": {"required": ["wording_from"], "properties": {"wording_from": {"type": "string", "minLength": 1}}},
+   "additionalProperties": false
+  },
+  "field": {
+   "type": "object",
+   "required": ["name", "kind"],
+   "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["text", "list", "scale"]},
+    "min": {"type": "integer"},
+    "max": {"type": "integer"},
+    "range_note": {"type": "string"}
+   },
+   "additionalProperties": false
+  }
+ }
+}

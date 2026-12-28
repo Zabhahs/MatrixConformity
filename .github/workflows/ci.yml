@@ -14,6 +14,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install jsonschema -r server/requirements.txt -r server/requirements-pg.txt
+      - name: Homunculus conversation evaluation (recorded replies)
+        working-directory: modules
+        run: python -m homunculus eval
       - name: Insights rule check
         working-directory: modules
         run: python -m insights check

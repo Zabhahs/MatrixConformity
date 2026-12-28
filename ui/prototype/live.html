@@ -6,10 +6,12 @@
 <meta name="theme-color" content="#0b78b2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#031726" media="(prefers-color-scheme: dark)">
 <title>MatrixConformity · live</title>
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/mukta-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/aero.css">
+<link rel="stylesheet" href="css/homunculus.css">
 <style>
   /* live mode: a few additions to aero.css */
   .live-hidden { display: none !important; }
@@ -61,6 +63,7 @@
       <a class="navlink" href="#/writeup">Write-up</a>
       <a class="navlink" href="#/soul">Soul</a>
       <div class="caption group">Keep</div>
+      <a class="navlink" href="#/journal">Journal</a>
       <a class="navlink" href="#/profile">Profile &amp; export</a>
     </nav>
   </aside>
@@ -71,6 +74,7 @@
     <a class="tab" href="#/exams"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 9l1.6 1.6L13 7.7M8.5 15h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Exams</span></a>
     <a class="tab" href="#/insights"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Insights</span></a>
     <a class="tab" href="#/soul"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3.5h4M10.5 3.5v5.2L5.6 17a2.4 2.4 0 0 0 2.1 3.5h8.6a2.4 2.4 0 0 0 2.1-3.5l-4.9-8.3V3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14.5h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Soul</span></a>
+    <a class="tab" href="#/journal"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 5v13.5c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5c-3.5-.5-6 0-8 1.5zM12 6.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Journal</span></a>
     <a class="tab" href="#/profile"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Profile</span></a>
   </nav>
 
@@ -220,6 +224,11 @@
           <button class="btn leaf small" type="button" id="btnExport">Export everything (JSON)</button></div></div>
       <div class="glass pad"><ul class="list" id="profileList"></ul></div>
     </section>
+
+    <section class="screen" data-route="journal" aria-labelledby="h-jn">
+      <div class="screen-head"><div><p class="caption">Keep</p><h1 id="h-jn">Journal</h1></div></div>
+      <div data-journal></div>
+    </section>
   </main>
 </div>
 <div class="sheet-wrap" id="authSheet" hidden>
@@ -247,6 +256,7 @@
     <button class="btn ghost" type="button" id="sheetLater">Not now</button>
   </div>
 </div>
+<div id="homunculus"></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 <script src="js/soul.js"></script>
 <script src="js/live/shell.js"></script>
@@ -254,5 +264,10 @@
 <script src="js/live/sky.js"></script>
 <script src="js/live/birth.js"></script>
 <script src="js/live.js"></script>
+<script src="js/live/journal.js"></script>
+<script src="js/live/install.js"></script>
+<script src="js/live/reflect.js"></script>
+<script src="js/live/homunculus.js"></script>
+<script>window.MCHomunculus.mount(document.getElementById("homunculus"));</script>
 </body>
 </html>

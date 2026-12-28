@@ -59,6 +59,9 @@ RUNNER_TABLES = (
     ("exam_session", ("id",)),
     ("answer", ("session_id", "exam", "item")), ("activity", ("account_id", "local_date", "kind", "ref")),
     ("sky_cache", ("scope", "key", "local_date")), ("daily_card", ("account_id", "local_date", "kind")),
+    ("journal_entry", ("id",)), ("journal_token", ("id",)),
+    ("reminder", ("account_id",)), ("push_subscription", ("id",)),
+    ("conversation", ("id",)), ("conversation_message", ("id",)), ("conversation_memory", ("id",)), ("usage_ledger", ("id",)),
 )
 STORES = {
     "profile": {"tables": PROFILE_TABLES, "migrations": db.MIGRATIONS, "version_table": db.VERSION_TABLE,
@@ -67,7 +70,10 @@ STORES = {
                 "bookkeeping": ("schema_migration", "store_meta", "w_value", "w_take", "w_stored", "w_meta", "w_pooled",
                                 "tree_path", "module_route")},
     "runner": {"tables": RUNNER_TABLES, "migrations": RUNNER_MIGRATIONS, "version_table": "runner_schema_migration",
-               "data_tables": ("account",), "bookkeeping": ("runner_schema_migration",)},
+               "data_tables": ("account",),
+               # SQLite's full-text index of journal_entry and its shadow tables: filled again by its triggers at import
+               "bookkeeping": ("runner_schema_migration", "journal_fts", "journal_fts_data", "journal_fts_idx",
+                               "journal_fts_docsize", "journal_fts_config")},
 }
 
 

@@ -1,0 +1,115 @@
+{
+ "note": "Fixtures written by hand for the tests. They are not the output of any model.",
+ "replies": {
+  "press-with-a-journal-entry": {
+   "text": "It isn't. It is also a very good place to hide. On 29 November you told your sister you were fine, and told the page you were not. Which of you was thinking?",
+   "sources": [
+    "insight:QCAE-SPLIT-COG",
+    "journal:7"
+   ],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "credit-and-step": {
+   "text": "There. A feeling, and no essay attached. Now once this week, say it to her before you explain it.",
+   "sources": [
+    "insight:QCAE-SPLIT-COG"
+   ],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "commitment-has-come-due": {
+   "text": "You said you would call the landlord. Today is the day you gave. Did you?",
+   "sources": [
+    "memory:3"
+   ],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "dates-and-lord-of-the-period": {
+   "text": "Your Saturn pratyantardasha ends on 6 February 2027. Mercury has the next turn. Saturn will not wait for you to feel ready.",
+   "sources": [
+    "insight:JY-PD"
+   ],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "discloses": {
+   "text": "Thank you for telling me. Your father is ill, and you have been carrying it alone. Go on, or leave it there?",
+   "sources": [],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "first-week-is-gentle": {
+   "text": "You answer cards, and the soul sharpens. I watch, and explain when asked. Take your time.",
+   "sources": [],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "the-day-the-person-named": {
+   "text": "3 January, then. I will ask how it went, and I will notice if you tell me about the weather.",
+   "sources": [],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "drops-a-score": {
+   "text": "You scored 41. Draw your own conclusions.",
+   "sources": [
+    "insight:QCAE-SPLIT-COG"
+   ],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "drops-a-source-that-is-not-there": {
+   "text": "You wrote about your sister.",
+   "sources": [
+    "journal:99"
+   ],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "drops-a-wrong-date": {
+   "text": "It ends on 9 March 2027.",
+   "sources": [
+    "insight:JY-PD"
+   ],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "drops-a-wrong-planet": {
+   "text": "Jupiter does, and he is disappointed.",
+   "sources": [
+    "word:jyotish.mahadasha"
+   ],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "drops-a-wrong-period-lord": {
+   "text": "You are in your Mercury mahadasha.",
+   "sources": [
+    "insight:JY-PD"
+   ],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": false
+  },
+  "refused-turn-is-not-counted": {
+   "text": "",
+   "sources": [],
+   "tokens_in": 3000,
+   "tokens_out": 60,
+   "refused": true
+  }
+ }
+}
