@@ -20,11 +20,14 @@ from consistency import readings as creadings
 from descent import passage
 from uprofile.ingest import IngestError
 
+from . import birthrecord
 from . import birthtime
+from . import daily
 from . import garden
 from . import geo as geo_mod
 from . import outputs
 from . import owner
+from . import sky
 from . import tree as treeview
 from .config import Config
 from . import REPO
@@ -36,7 +39,7 @@ from .runner import TIME_RE, Runner, RunnerError, catalogue, now_iso
 MAX_BODY = 256 * 1024
 DEMOGRAPHIC_FIELDS = ("sex_at_birth", "gender_identity")
 # fields of the birth record kept only in the runner's `birth` table (how the place was found, when)
-BIRTH_RECORD_ONLY = ("geocoder", "country_code", "updated_at")
+BIRTH_RECORD_ONLY = ("geocoder", "country_code", "updated_at", "time_source", "time_attested_at", "version")
 # Served from the same origin as the API (MC_SERVE_UI): the prototype UI and the soul renderer. The
 # URL paths mirror the repository, so the prototype's relative path to the renderer holds.
 STATIC_ROOTS = {"/ui/prototype/": os.path.join(REPO, "ui", "prototype"),
@@ -82,10 +85,12 @@ class App:
             g, t = geo_mod.make(self.cfg, http)
             geo, tz = geo or g, tz or t
         self.geo, self.tz = geo, tz
+        self.clock = lambda: dt.datetime.now(dt.timezone.utc)  # "now" for the person's date; tests replace it
         if self.cfg.owner_pass_hash:
             owner.parse(self.cfg.owner_pass_hash)  # refuse to start on a malformed hash
         self.owner_limit = owner.RateLimiter(*self.cfg.owner_rate)
         self._finishing, self._finishing_lock = set(), threading.Lock()  # sessions being finished here
+        self._birth_lock = threading.Lock()  # one birth submission at a time: each takes the next version
         self._demographic_columns_to_profile()
         self.routes = [
             ("GET", r"/healthz", self.healthz, False),
@@ -103,6 +108,8 @@ class App:
             ("GET", r"/api/geocode", self.geocode, True),
             ("GET", r"/api/me/birth", self.get_birth, True),
             ("PUT", r"/api/me/birth", self.put_birth, True),
+            ("POST", r"/api/me/birth/time", self.post_birth_time, True),
+            ("GET", r"/api/me/birth/history", self.get_birth_history, True),
             ("PUT", r"/api/me/demographics", self.put_demographics, True),
             ("GET", r"/api/exams", self.exams, True),
             ("POST", r"/api/exam-sessions", self.create_session, True),
@@ -124,6 +131,9 @@ class App:
             ("GET", r"/api/me/garden", self.my_garden, True),
             ("GET", r"/api/me/tree", self.tree, True),
             ("GET", r"/api/me/tree/([\w-]+)", self.tree_station, True),
+            ("GET", r"/api/me/today", self.today, True),
+            ("GET", r"/api/me/sky/(babylonian|jyotish)", self.sky_card, True),
+            ("PUT", r"/api/me/settings", self.put_settings, True),
         ]
 
     # ---- accounts ----------------------------------------------------------------------------
@@ -153,9 +163,15 @@ class App:
             raise HTTPError(401, "sign in first (Authorization: Bearer <token>)")
         row = self.db.one("SELECT a.*, s.expires_at FROM auth_session s JOIN account a ON a.id = s.account_id "
                           "WHERE s.token_hash = ?", (_hash(h[7:].strip()),))
-        if row is None or row["expires_at"] < dt.datetime.now(dt.timezone.utc).isoformat():
+        now = dt.datetime.now(dt.timezone.utc)
+        if row is None or row["expires_at"] < now.isoformat():
             raise HTTPError(401, "session unknown or expired")
         garden.record(self.db, row)  # the day's first signed-in request
+        # sliding renewal: under half its life left, the session gets session_days more (so at most once a day)
+        expires, life = dt.datetime.fromisoformat(row["expires_at"]), dt.timedelta(days=self.cfg.session_days)
+        if expires - now < life / 2:
+            self.db.x("UPDATE auth_session SET expires_at = ? WHERE token_hash = ? AND expires_at = ?",
+                      ((expires + life).isoformat(), _hash(h[7:].strip()), row["expires_at"]))
         return row
 
     def _signed_in(self, provider, claims):
@@ -301,6 +317,7 @@ class App:
         out = {f: prof.get(k) for k, f in BIRTH_KEY_FIELDS.items()}
         row = self.db.one("SELECT * FROM birth WHERE account_id = ?", (aid,))
         out.update({f: (row[f] if row is not None else None) for f in BIRTH_RECORD_ONLY})
+        out["version"] = out["version"] or 1
         return out
 
     def get_birth(self, req):
@@ -349,13 +366,10 @@ class App:
         t = b.get("time")
         if t is not None and not TIME_RE.match(str(t)):
             raise HTTPError(400, "time: HH:MM (local clock at the birth place), or null when unknown")
-        fold = b.get("fold")
-        if fold is not None and fold not in (0, 1):
-            raise HTTPError(400, "fold: 0 (the earlier of a repeated hour) or 1 (the later)")
-        unc = b.get("time_uncertainty_min")
-        if unc is not None and (isinstance(unc, bool) or not isinstance(unc, (int, float)) or not unc >= 0
-                                or unc == float("inf")):
-            raise HTTPError(400, "time_uncertainty_min: a number of minutes, 0 or more, or null")
+        fold, unc = self._time_options(b)
+        source = b.get("time_source")
+        if source is not None:
+            self._time_source(source)
         place = b.get("place")
         if place in (None, {}):  # no place (D6): the date alone, or with a zone
             pl, tz = None, b.get("tz") or None
@@ -372,10 +386,41 @@ class App:
             except geo_mod.GeoError as e:
                 raise HTTPError(502, str(e))
             tz = pl["tz"]
+        with self._birth_lock:
+            rec, conv, res, meta, _ = self._save_birth(req.account, b["date"], t, pl, tz, b.get("utc_offset"), fold,
+                                                       unc, source)
+        out = dict(rec, chart=res["chart"], chart_level=res["chart_level"], charts=res["charts"],
+                   jyotish=res["jyotish"], babylonian=res["babylonian"],
+                   **{k: meta[k] for k in ("version", "time_source", "time_attested_at")})
+        for k in ("shifted_time", "shifted_date", "candidates", "tzdata"):
+            if k in conv:
+                out[k] = conv[k]
+        return 200, out
+
+    @staticmethod
+    def _time_options(b):
+        fold = b.get("fold")
+        if fold is not None and fold not in (0, 1):
+            raise HTTPError(400, "fold: 0 (the earlier of a repeated hour) or 1 (the later)")
+        unc = b.get("time_uncertainty_min")
+        if unc is not None and (isinstance(unc, bool) or not isinstance(unc, (int, float)) or not unc >= 0
+                                or unc == float("inf")):
+            raise HTTPError(400, "time_uncertainty_min: a number of minutes, 0 or more, or null")
+        return fold, unc
+
+    @staticmethod
+    def _time_source(source):
+        if source not in birthrecord.TIME_SOURCES:
+            raise HTTPError(400, "time_source: one of %s" % ", ".join(birthrecord.TIME_SOURCES))
+
+    def _save_birth(self, account, date, t, pl, tz, utc_offset, fold, unc, source, note=None, compare=False):
+        """One submission of the birth data, under _birth_lock: the profile take, the table row with its next
+        version, the history and the readings. compare: count the sources that agree on the time.
+        -> (the record, its time conversion, the readings' outcome, the record-only time fields, the record before)."""
         conv = {}
-        if t is not None and (tz or b.get("utc_offset") not in (None, "")):
+        if t is not None and (tz or utc_offset not in (None, "")):
             try:
-                conv = birthtime.to_utc(b["date"], t, tz, utc_offset=b.get("utc_offset"), fold=fold)
+                conv = birthtime.to_utc(date, t, tz, utc_offset=utc_offset, fold=fold)
             except birthtime.AmbiguousTime as e:
                 raise HTTPError(409, str(e), reason="ambiguous_local_time", tz=tz, candidates=e.candidates,
                                 place=pl)
@@ -384,30 +429,37 @@ class App:
             if conv.get("utc") and conv["utc"] > dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"):
                 raise HTTPError(400, "date and time: a birth cannot be in the future")
         pl = pl or {}
-        rec = {"date": b["date"], "time": t, "time_uncertainty_min": unc, "place_name": pl.get("name"), "lat": pl.get("lat"),
+        rec = {"date": date, "time": t, "time_uncertainty_min": unc, "place_name": pl.get("name"), "lat": pl.get("lat"),
                "lon": pl.get("lon"), "tz": tz, "geocoder": pl.get("source"), "country_code": pl.get("country_code"),
                "geonameid": pl.get("geonameid"), "utc": conv.get("utc"), "utc_offset": conv.get("utc_offset"),
                "offset_source": conv.get("offset_source"), "time_check": conv.get("time_check")}
-        subject = req.account["subject_uid"]
+        subject, aid = account["subject_uid"], account["id"]
+        old = self._birth(aid)
         # The profile's subject.birth.* take is the one store of the birth data and goes first: when the store
         # refuses it nothing is changed (the table, the readings and every reader keep the earlier data).
         at = now_iso()
+        meta = {"version": old["version"] + 1 if old else 1, "time_source": source, "time_source_note": note,
+                "time_attested_at": at if t is not None and source in birthrecord.RECORD_SOURCES else None,
+                "time_sources": birthrecord.time_sources(old, rec, source) if compare else None}
         try:
             birth_oid = self.pipeline.birth_subject(subject, rec, at)
         except Exception as e:
             raise HTTPError(503, "birth data not saved: %s" % type(e).__name__)
         try:  # the birth takes are stored: the readings table follows them even when what comes after fails
             cols = ("date", "time", "time_uncertainty_min", "place_name", "lat", "lon", "tz", "geocoder", "country_code",
-                    "updated_at", "geonameid", "utc", "utc_offset", "offset_source", "time_check")
+                    "updated_at", "geonameid", "utc", "utc_offset", "offset_source", "time_check", *meta)
+            if old:
+                birthrecord.supersede(self, aid, old, at)
             self.db.x("INSERT INTO birth(account_id, %s) VALUES (?,%s) ON CONFLICT (account_id) DO UPDATE SET %s"
                       % (", ".join(cols), ",".join("?" * len(cols)), ", ".join("%s = excluded.%s" % (c, c) for c in cols)),
-                      (req.account["id"], rec["date"], t, unc, rec["place_name"], rec["lat"], rec["lon"], tz,
+                      (aid, rec["date"], t, unc, rec["place_name"], rec["lat"], rec["lon"], tz,
                        rec["geocoder"], rec["country_code"], at, rec["geonameid"], rec["utc"], rec["utc_offset"],
-                       rec["offset_source"], rec["time_check"]))
+                       rec["offset_source"], rec["time_check"], *meta.values()))
+            birthrecord.keep(self, aid, dict(rec, **meta), at)
             # the engines get the IANA zone for a plain reading, else the fixed offset that was applied
             try:
                 res = self.pipeline.birth(subject, rec, engine_tz=birthtime.engine_tz(tz, conv) if conv else None, at=at,
-                                          birth_observation=birth_oid)
+                                          birth_observation=birth_oid, sources=meta["time_sources"])
             except Exception as e:
                 res = {"chart": "failed: %s: %s" % (type(e).__name__, e), "chart_level": None}
             except SystemExit as e:  # the engine's argument checks exit
@@ -418,14 +470,49 @@ class App:
             for m in ("jyotish", "babylonian"):  # a reading of the earlier birth data no longer holds
                 if res[m] != "computed":
                     self.pipeline.clear_chart(subject, m, res[m])
+            birthrecord.keep_charts(self, aid, meta["version"],
+                                    {k: res.get(k) for k in ("jyotish", "babylonian", "watch")})
         finally:
             self.store.refresh_readings(subject)  # the readings table follows the birth data and the charts made from it
-        out = dict(rec, chart=res["chart"], chart_level=res["chart_level"], charts=res["charts"],
-                   jyotish=res["jyotish"], babylonian=res["babylonian"])
-        for k in ("shifted_time", "shifted_date", "candidates", "tzdata"):
-            if k in conv:
-                out[k] = conv[k]
-        return 200, out
+        return rec, conv, res, meta, old
+
+    def post_birth_time(self, req):
+        """POST /api/me/birth/time: a new time for the birth on record; the date and the place stay."""
+        b, account = req.body, req.account
+        t, source, note = b.get("time"), b.get("time_source"), b.get("note")
+        if not TIME_RE.match(str(t)):
+            raise HTTPError(400, "time: HH:MM (local clock at the birth place)")
+        self._time_source(source)
+        if note is not None:
+            if not isinstance(note, str):
+                raise HTTPError(400, "note: text")
+            note = note[:2000]
+        fold, unc = self._time_options(b)
+        if unc is None and source in birthrecord.RECORD_SOURCES:
+            unc = 5
+        with self._birth_lock:
+            cur = self._birth(account["id"])
+            if cur is None:
+                raise HTTPError(404, "no birth data yet")
+            pl = None
+            if cur["lat"] is not None:
+                pl = {"name": cur["place_name"], "lat": cur["lat"], "lon": cur["lon"], "tz": cur["tz"],
+                      "source": cur["geocoder"], "country_code": cur["country_code"], "geonameid": cur["geonameid"]}
+            # an offset the person gave with the place stays with it; a looked-up one is looked up again
+            offset = cur["utc_offset"] if cur["offset_source"] == "manual" else None
+            before = sky._values(self, account)
+            watch = birthrecord.charts_of(self, account["id"], cur["version"]).get("watch")
+            _, _, res, meta, _ = self._save_birth(account, cur["date"], t, pl, cur["tz"], offset, fold, unc, source,
+                                                  note=note, compare=True)
+            changed = birthrecord.changes(before, sky._values(self, account), daily.local_date(self, account), watch,
+                                          res.get("watch"))
+            birth = self._birth(account["id"])
+        return 200, {"birth": birth, "version": meta["version"], "jyotish": res["jyotish"],
+                     "babylonian": res["babylonian"], "changes": changed}
+
+    def get_birth_history(self, req):
+        aid = req.account["id"]
+        return 200, {"versions": birthrecord.versions(self, aid, self._birth(aid))}
 
     # ---- demographics (asked once; docs/modules/server.md, Demographics) ----------------------
     def put_demographics(self, req):
@@ -623,8 +710,12 @@ class App:
         return before, after
 
     # ---- outputs -----------------------------------------------------------------------------
-    def _snapshot(self, req, strict=False):
-        snap = self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=strict)
+    def _snapshot(self, req, strict=False, local=False):
+        """The profile as of ?as_of=; without it, local: as it stands on the account's local date."""
+        if local and not req.query.get("as_of"):
+            snap = daily.snapshot_on(self.store, req.account["subject_uid"], daily.local_date(self, req.account), strict)
+        else:
+            snap = self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=strict)
         if snap is None:
             raise HTTPError(404, "the profile is empty: take an exam or enter birth data first")
         return snap
@@ -668,11 +759,11 @@ class App:
         return 200, outputs.profile_screen(self.store.snapshot(req.account["subject_uid"], req.query.get("as_of")))
 
     def insights(self, req):
-        g = outputs.gathered(self._snapshot(req))
+        g = outputs.gathered(self._snapshot(req, local=True))
         return 200, outputs.insights_screen(outputs.insights_full(g))
 
     def writeup(self, req):
-        g = outputs.gathered(self._snapshot(req))
+        g = outputs.gathered(self._snapshot(req, local=True))
         doc = outputs.writeup_doc(g)
         fmt = req.query.get("format", "json")
         if fmt == "md":
@@ -699,14 +790,18 @@ class App:
                      "account": self._me(aid), "birth": birth,
                      "profile": self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=True),
                      "profile_loose": loose, "readings": outputs.readings_block(g, loose), "insights": ins,
-                     "writeup": outputs.writeup_doc(g, ins), "exam_sessions": sessions}
+                     "writeup": outputs.writeup_doc(g, ins), "exam_sessions": sessions,
+                     "settings": daily.settings_of(req.account),
+                     "birth_history": birthrecord.versions(self, aid, birth),
+                     "activity": [dict(r) for r in self.db.q("SELECT local_date, kind, ref, at FROM activity "
+                                                             "WHERE account_id = ? ORDER BY at, kind, ref", (aid,))]}
 
     def scene(self, req):
         """The soul viewport's scene: the visualizer resolver on the schema-valid snapshot, with the
         subject's own chart sphere as scene.armillary. Render parameters only: the resolver's explain and
         unresolved lists (inputs and values) stay out."""
         from visualizer.resolver.resolve import resolve
-        snap = self._snapshot(req, strict=True)
+        snap = self._snapshot(req, strict=True, local=True)
         scene = resolve(snap, as_of=req.query.get("as_of"), armillary=self._sphere(req.account["id"]),
                         garden=garden.scene_input(self.db, req.account))
         return 200, {k: v for k, v in scene.items() if k not in ("explain", "unresolved")}
@@ -734,6 +829,16 @@ class App:
         if out is None:
             raise HTTPError(404, "no such station")
         return 200, out
+
+    # ---- the day (daily.py, sky.py) ----------------------------------------------------------
+    def today(self, req):
+        return daily.today(self, req)
+
+    def sky_card(self, req, kind):
+        return sky.card(self, req, kind)
+
+    def put_settings(self, req):
+        return daily.put_settings(self, req)
 
     # ---- static files (the UI and the renderer, same origin) -------------------------------------
     def static(self, path):

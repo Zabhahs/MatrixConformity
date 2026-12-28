@@ -1047,3 +1047,29 @@ body.hand-play .main { overflow-x: clip; }
 }
 @media (forced-colors: active) { .pile i, .hand-spread li { border: 1px solid CanvasText; } }
 /* ==== end of the card hand ======================================================================================== */
+/* ------------------------------------------------------------------ Today and the daily sky (js/live/today.js, sky.js) */
+@media (max-width: 599px) { .has-tabbar .tabbar { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+.today, .sky-head { max-width: 560px; }
+.today > * { margin-bottom: var(--s-4); }
+.today > :empty { display: none; }
+.today-soul .viewport .tank { aspect-ratio: 4 / 3; }
+.today-soul canvas { cursor: default; }
+.today-soul > p { margin: var(--s-3) 4px; }
+.today-card { display: block; min-height: var(--tap); color: var(--ink); text-decoration: none; }
+.today-card h2 { font: var(--t-h3); }
+.today-card p { margin: 0; }
+.today-nudge { font-weight: 600; color: var(--accent); }
+.sky-facts { margin: 0; }
+.sky-facts dt { font: var(--t-small); color: var(--ink-3); }
+.sky-facts dd { margin: 0 0 var(--s-3); font-weight: 600; overflow-wrap: anywhere; }
+.sky-facts dd:last-child { margin-bottom: 0; }
+.sky-facts dd span { display: block; font-weight: 400; }
+.sky-insights { margin-top: var(--s-5); }
+
+/* what a new birth time changed (js/live/birth.js): three columns that fit a phone */
+.verified { max-width: 560px; }
+.verified h2 { margin-top: 0; }
+table.data.changes { table-layout: fixed; overflow-wrap: anywhere; margin-bottom: var(--s-4); }
+table.data.changes th, table.data.changes td { padding-inline: 4px; vertical-align: top; }
+table.data.changes tbody th { font: var(--t-small); text-transform: none; letter-spacing: normal; border-bottom: 1px solid var(--line); }
+table.data.changes td span { display: block; }

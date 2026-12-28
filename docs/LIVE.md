@@ -93,7 +93,9 @@ GitHub Codespaces extension); the app then opens at `http://localhost:8750/`.
 
 ## 3. Use the app
 
-The left rail has every screen: **Begin** (Sign in, Birth data), **Measure** (Cards, or Exams on a server without hands of cards),
+After sign-in the app opens on **Today** (§3.9).
+
+The left rail has every screen: **Today**, **Begin** (Sign in, Birth data), **Measure** (Cards, or Exams on a server without hands of cards),
 **See** (Insights, Write-up, Soul), **Keep** (Profile & export). The top bar shows the **Live**
 chip, your account id, **Demo** (the static prototype with its sample soul; it does not touch your
 data) and **Sign out**.
@@ -113,12 +115,23 @@ The Jyotish engine computes your sidereal chart and dasha timeline from these.
    zone and daylight saving at that date are worked out from the place). Tick **I don't know the
    time** if you do not know it.
 2. **How exact is the time?** Documented, ± 5 min, ± 15 min, ± 30 min or ± 2 hours.
-3. **Birth place**: type a few letters, then click the place in the list (each shows its time
+3. **How do you know the time?** Memory, family, birth certificate, hospital record, another
+   record or not sure.
+4. **Birth place**: type a few letters, then click the place in the list (each shows its time
    zone). "Chosen: …" confirms it.
-4. **Save**. The **Stored** panel shows date, time, place, time zone, UTC, **Clock check** and
+5. **Save**. The **Stored** panel shows date, time, place, time zone, UTC, **Clock check** and
    **Chart: computed**.
 
 **Skip for now** goes on to the cards, or to the exams; birth data can be added or changed any time.
+
+**Time from a record** shows once a place is stored. The Jyotish card has the same button. It
+opens a screen with your record now. Type the time as it is written on the birth certificate,
+hospital record or other record, say which it is, add a note if you like (such as the issuing
+office), and press **Work it out again**. Nothing is uploaded. If the clocks showed that time
+twice, it asks which. **What changed** then lists, for Jyotish and for the Babylonian reading,
+each fact before and after, and by how many days a period date moved. **Versions** below lists
+every time you have saved, with its source. The screen is drawn by
+`ui/prototype/js/live/birth.js`.
 
 ### 3.3 Exams
 
@@ -180,6 +193,23 @@ animation.
 Which parts of your profile hold something, and since when. **Export everything (JSON)** downloads
 `matrixconformity-export.json`: the account, birth data, the profile with every score, insights,
 the write-up and the exam sessions.
+
+### 3.9 Today and the daily sky
+
+**Today** is the first screen after sign-in. The day is your own local date; the browser sends its
+time zone. From top to bottom:
+
+- **The soul**: a still picture, with its stage in words. "It took shape since yesterday" shows
+  when the stage moved. **See the soul** opens the living view.
+- **Today in the Babylonian sky** and **Your Jyotish today**: one line each. Tap a card to open
+  it. The Jyotish card needs your birth time and place; until then it says **Add your birth time
+  and place** and opens Birth data.
+- At most one suggestion for what to do next.
+
+An open card lists the facts of the day under headings. The Jyotish card also shows the insights
+about the running periods. **Back to Today** returns. The screens are drawn by
+`ui/prototype/js/live/today.js` and `ui/prototype/js/live/sky.js`; a new screen file builds on
+`ui/prototype/js/live/shell.js`.
 
 ---
 

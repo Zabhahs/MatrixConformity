@@ -38,7 +38,7 @@ which phase adds each.
 |---|---|---|---|
 | `local_date` | text | 4 | today for this person |
 | `tz` | text | 4 | the zone used; `"UTC"` when none is stored |
-| `soul` | object | 4 | `stage`: the emergence stage in words, or null with an empty profile. `moved_since_yesterday`: true or false |
+| `soul` | object | 4 | `stage`: the emergence stage in words, or null with an empty profile. `moved_since_yesterday`: true when the stage differs from the one the profile had when the person's local yesterday began |
 | `sky` | object | 4 | `babylonian` and `jyotish`, each `{ready, summary, reason}`; see below |
 | `nudge` | object or null | 4 | at most one: `{id, text, href}` |
 | `settings` | object | 4 | the same object the settings route returns |
@@ -48,14 +48,22 @@ which phase adds each.
 | `horoscope` | object | 10 | see 6.1 |
 | `prompts` | object | 14 | `{open: <count>}`: conflicting-answer prompts not yet explained |
 
-Other tracks add their own keys (the garden's meters and the maxim are phase 12). They do not
-change the keys above.
+Other tracks add their own keys. The first is `garden` (phase 12, track 2): `{meters, level, maxim}`,
+present once the garden is merged. They do not change the keys above.
 
-`sky.babylonian` is always ready. `sky.jyotish` has `ready: false` and
+`sky.babylonian` is ready unless the server has no working ephemeris driver; then it has
+`ready: false` and `reason: "engine_unavailable"`. `sky.jyotish` has `ready: false` and
 `reason: "birth_time_and_place_needed"` until the account has a birth time and place; `summary` is
 then null. `summary` is one line for the folded card.
 
-`nudge.href` is a client route in the form the page already uses (`#/birth`, for example).
+`nudge.href` is a client route in the form the page already uses (`#/birth`, for example). Two
+nudges come before any other: `BIRTH-DATA` with no birth data yet, then `ABOUT-YOU` while the two
+"About you" answers are missing.
+
+`settings.tz` is null until a zone is stored; the top-level `tz` then says `"UTC"`.
+
+The soul's picture is not in this payload: the screen draws it from `GET /api/me/scene`, a second
+call.
 
 Example (phase 4 only):
 
@@ -63,7 +71,7 @@ Example (phase 4 only):
 {
   "local_date": "2026-12-26",
   "tz": "Europe/Vienna",
-  "soul": {"stage": "A first outline", "moved_since_yesterday": false},
+  "soul": {"stage": "Struggle", "moved_since_yesterday": false},
   "sky": {
     "babylonian": {"ready": true, "summary": "Day 17 of Kislimu. The Moon wanes in the Twins.", "reason": null},
     "jyotish": {"ready": false, "summary": null, "reason": "birth_time_and_place_needed"}
@@ -80,7 +88,7 @@ Request: any of these fields; a field left out is not changed.
 | Field | Type | Meaning |
 |---|---|---|
 | `tz` | text | an IANA zone |
-| `home_place` | object or null | `{geonameid}` or `{lat, lon, name?}`, as the birth route takes a place; null clears it |
+| `home_place` | object or null | `{geonameid}`, `{query}` or `{lat, lon, name?}`, as the birth route takes a place; null clears it |
 | `presentation` | `"cards"`, `"list"` or null | how hands are shown; null lets the server assign one (decision L3) |
 
 Response 200: the settings.
@@ -118,7 +126,7 @@ Section ids, Babylonian: `calendar`, `moon`, `planets`, `visibility`, `eclipses`
 
 Errors: `GET /api/me/sky/jyotish` is 409 with `reason: "birth_time_and_place_needed"` until the
 account has a birth time and place. Either card is 503 with `reason: "engine_unavailable"` when the
-server has no ephemeris driver. A bad `date` is 400.
+server has no ephemeris driver or the driver fails. A bad `date` is 400.
 
 ```json
 {
@@ -130,7 +138,7 @@ server has no ephemeris driver. A bad `date` is 400.
   "sections": [
     {"id": "calendar", "title": "The day",
      "facts": [{"label": "Babylonian date", "value": "17 Kislimu, year 2337 of the Seleucid Era"},
-               {"label": "The day changes", "value": "at sunset, 16:05", "note": "local time"}]},
+               {"label": "The day changes", "value": "at sunset, 16:05", "note": "sunset at Vienna"}]},
     {"id": "moon", "title": "The Moon",
      "facts": [{"label": "Sign", "value": "The Twins (MAŠ.TAB.BA)"},
                {"label": "Phase", "value": "waning, a little over half lit"}]}
@@ -149,7 +157,8 @@ Opening a card is recorded as the day's activity. Nothing in the response shows 
 The request may add `time_source`: one of `memory`, `family`, `birth_certificate`,
 `hospital_record`, `other_record`, `unknown`. Left out, it is stored as null. The responses add
 `version` (a number, 1 for the first record), `time_source` and `time_attested_at`. Nothing else
-about these two routes changes.
+about these two routes changes. A screen that saves the birth form again must send back the source
+it loaded: a `PUT` without `time_source` stores null.
 
 ### 3.2 `POST /api/me/birth/time`
 
@@ -199,7 +208,8 @@ Errors: 404 with no birth data yet; 400 for a bad time or source; 409 with
 
 ### 3.3 `GET /api/me/birth/history`
 
-Response 200, newest first. The current record is the first entry, with `superseded_at` null.
+Response 200, newest first. The current record is the first entry, with `superseded_at` null. With
+no birth data the list is empty.
 
 ```json
 {"versions": [
@@ -220,8 +230,8 @@ existing answer routes work on it unchanged. No route deals a whole instrument.
 Request: `{}`. Starts the course, or returns the open one (200 instead of 201).
 
 ```json
-{"session_id": "s-4f2a9c", "number": 1, "cards_total": 361, "cards_done": 0,
- "instruments_total": 12, "instruments_done": 0, "started_at": "2026-12-26T09:00:00Z"}
+{"session_id": "s-4f2a9c", "number": 1, "cards_total": 391, "cards_done": 0,
+ "instruments_total": 10, "instruments_done": 0, "started_at": "2026-12-26T09:00:00Z"}
 ```
 
 This object is also the `course` key of `today`.
@@ -319,8 +329,8 @@ The course as a map. No scores; progress is cards and words.
 
 ```json
 {
-  "course": {"session_id": "s-4f2a9c", "number": 1, "cards_total": 361, "cards_done": 14,
-             "instruments_total": 12, "instruments_done": 0},
+  "course": {"session_id": "s-4f2a9c", "number": 1, "cards_total": 391, "cards_done": 14,
+             "instruments_total": 10, "instruments_done": 0},
   "instruments": [
     {"exam": "soir", "title": "Revised Sociosexual Orientation Inventory", "short_title": "SOI-R",
      "station": "netzach", "status": "started", "locked_reason": null,
@@ -330,7 +340,7 @@ The course as a map. No scores; progress is cards and words.
   ],
   "side": [{"id": "pas_wechsler", "status": "available"},
            {"id": "verified_birth_time", "status": "available"}],
-  "stages": [{"name": "A first outline", "reached": true}, {"name": "Taking shape", "reached": false}],
+  "stages": [{"name": "Struggle", "reached": true}, {"name": "Shake off", "reached": false}],
   "retakes": [{"module": "qcae", "available_on": "2027-01-20"}]
 }
 ```
@@ -364,7 +374,7 @@ It is the `result` of a finished hand (4.2, 4.4) and the `last_result` of `today
                      "reading": {"band": "leaning open", "text": "Your answers lean toward ..."}}],
   "instruments_completed": [],
   "stations_fed": [{"id": "netzach", "name": "Netzach", "cards": 7}],
-  "stage": {"before": "A first outline", "after": "A first outline", "changed": false},
+  "stage": {"before": "Struggle", "after": "Struggle", "changed": false},
   "previous": "2026-12-26T09:00:02Z",
   "prompts": []
 }
@@ -428,7 +438,22 @@ a journal entry of kind `explanation` once the journal (phase 13) is merged.
 
 Errors: 400 without an id or text; 404 for an unknown id; 409 when the profile store refuses it.
 
-## 8. Not on this page
+## 8. Adding a screen to the page
+
+The live page loads small scripts from `ui/prototype/js/live/`. A track adds a script tag before
+`js/live.js` in `ui/prototype/live.html` and registers its screen in its own file:
+
+```js
+MC.screen("hand", "Your hand", function (body, parts, h1) {
+  MC.load(body, "/api/me/hand", function (data) { body.innerHTML = "..."; });
+});
+```
+
+`MC.load` draws the loading state, the error and Retry. Today leaves an empty element with the id
+`todayHands` under the soul; the hand's script fills it by setting `MC.todayHands` to a function
+that takes the element and the `today` payload.
+
+## 9. Not on this page
 
 Garden, journal, reflection, the tree, the Homunculus, reminders and the shrine belong to other
 phases and tracks. Each adds its own routes and its own keys to `today`.

@@ -3010,6 +3010,63 @@
       "paths": [
         "body/motion/repetition"
       ]
+    },
+    {
+      "name": "track 1, phase 5: the birth record's response carries its version, time source and attested time",
+      "group": "phase 5 of the third plan in implementation_plan.md (the verified birth time), build track 1, 2026-12-27; docs/design/daily-loop-api.md section 3. The old build has no birth version, time source or history, so each shows as added; nothing the old build wrote moves. Undo: remove the three fields from the birth record's response.",
+      "kind": "added",
+      "outputs": "*/birth/finish",
+      "paths": [
+        "body/version",
+        "body/time_source",
+        "body/time_attested_at"
+      ]
+    },
+    {
+      "name": "track 1, phase 5: the export's birth record carries its version, time source and attested time",
+      "group": "phase 5 of the third plan in implementation_plan.md (the verified birth time), build track 1, 2026-12-27; docs/design/daily-loop-api.md section 3. The old build has no birth version, time source or history, so each shows as added; nothing the old build wrote moves. Undo: remove the three fields from the birth record's response.",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/birth/version",
+        "body/birth/time_source",
+        "body/birth/time_attested_at"
+      ]
+    },
+    {
+      "name": "track 1, phases 4 and 5: the export carries the settings, the birth record's versions and the days' activity",
+      "group": "phases 4 and 5 of the third plan in implementation_plan.md, build track 1, 2026-12-27, after the independent review of the two phases: the person's own export also carries what these phases store about them (the settings, the birth record's versions, the days' activity). The old build stores none of it, so each shows as added; nothing the old build wrote moves. Undo: remove the three keys from the export.",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/settings",
+        "body/settings/*",
+        "body/birth_history",
+        "body/birth_history/*/*",
+        "body/activity"
+      ]
+    },
+    {
+      "name": "track 1, phase 4 (charts, Seattle, 2083-01-14): the antardasha on the first day of the Moon mahadasha",
+      "group": "phase 4 of the third plan in implementation_plan.md, build track 1, 2026-12-27. On the first day of a mahadasha the old code left that day without a sub-period (day rounding), so the sub-period lords of the mahadasha before stayed in place: on 2083-01-14 the Seattle chart's Moon mahadasha begins, and the old build still read antardasha Mars and pratyantardasha Jupiter under it. In Vimshottari a mahadasha opens with its own lord's antardasha and pratyantardasha, so the reading is now Moon and Moon (the fix is in modules/jyotish/readings.py; the plan orders it: 'which ends the stale period'). Only this date, only these two keys, only these two changes of value; any other is still a difference. Undo: restore the old rounding in readings.py.",
+      "kind": "changed",
+      "old": "Mars",
+      "new": "Moon",
+      "outputs": "charts/server_seattle/dated",
+      "paths": [
+        "2083-01-14/jyotish.antardasha"
+      ]
+    },
+    {
+      "name": "track 1, phase 4 (charts, Seattle, 2083-01-14): the pratyantardasha on the first day of the Moon mahadasha",
+      "group": "phase 4 of the third plan in implementation_plan.md, build track 1, 2026-12-27. On the first day of a mahadasha the old code left that day without a sub-period (day rounding), so the sub-period lords of the mahadasha before stayed in place: on 2083-01-14 the Seattle chart's Moon mahadasha begins, and the old build still read antardasha Mars and pratyantardasha Jupiter under it. In Vimshottari a mahadasha opens with its own lord's antardasha and pratyantardasha, so the reading is now Moon and Moon (the fix is in modules/jyotish/readings.py; the plan orders it: 'which ends the stale period'). Only this date, only these two keys, only these two changes of value; any other is still a difference. Undo: restore the old rounding in readings.py.",
+      "kind": "changed",
+      "old": "Jupiter",
+      "new": "Moon",
+      "outputs": "charts/server_seattle/dated",
+      "paths": [
+        "2083-01-14/jyotish.pratyantardasha"
+      ]
     }
   ]
 }

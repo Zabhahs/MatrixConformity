@@ -9381,6 +9381,41 @@
  ],
  "families": [
   {
+   "pattern": "qcae.groups.*",
+   "type": "text",
+   "unit": "a band in words; provisional, never a take (docs/modules/exams.md, The groups)"
+  },
+  {
+   "pattern": "raadsr.groups.*",
+   "type": "text",
+   "unit": "a band in words; provisional, never a take (docs/modules/exams.md, The groups)"
+  },
+  {
+   "pattern": "soir.groups.*",
+   "type": "text",
+   "unit": "a band in words; provisional, never a take (docs/modules/exams.md, The groups)"
+  },
+  {
+   "pattern": "pas.groups.*",
+   "type": "text",
+   "unit": "a band in words; provisional, never a take (docs/modules/exams.md, The groups)"
+  },
+  {
+   "pattern": "anima_animus.groups.*",
+   "type": "text",
+   "unit": "a band in words; provisional, never a take (docs/modules/exams.md, The groups)"
+  },
+  {
+   "pattern": "aacs.groups.*",
+   "type": "text",
+   "unit": "a band in words; provisional, never a take (docs/modules/exams.md, The groups)"
+  },
+  {
+   "pattern": "borderline.groups.*",
+   "type": "text",
+   "unit": "a band in words; provisional, never a take (docs/modules/exams.md, The groups)"
+  },
+  {
    "pattern": "borderline.ampd.*",
    "type": "number",
    "unit": "observation.value_range, else 0-1"
