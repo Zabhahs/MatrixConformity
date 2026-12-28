@@ -1,45 +1,64 @@
 # Fifth Tree of Life council: the classical Lurianic seat
 
-Seat: Moses Cordovero, *Pardes Rimonim*, and Isaac Luria as written down by Chaim Vital, *Etz Chaim*.
-Written for the owner. Nothing in the build was changed by this paper.
+**Revised after the evidence paper and the forms paper.** The evidence paper is
+[`interplay-research.md`](interplay-research.md). The forms paper is [`forms.md`](forms.md), with its list in
+`forms-draft.json`. This version replaces the first. It also answers three rulings the owner has made since
+(`docs/VISION.md`):
+
+> tiferet new readings; yes with coordinate untouched (statement 38)
+
+> why didnt it use the evidence paper - can we be smart here - your job is to make sure this model is linking
+> these items semantically through platonic space (statement 39)
+
+> the jyotish and babylonian and PAS NEED TO GO THRU. ALL DATA GOES THRU THE TREE (statement 40)
+
+Seat: Moses Cordovero, *Pardes Rimonim* and *Or Ne'erav*, and Isaac Luria as written down by Chaim Vital,
+*Etz Chaim*. Written for the owner. Nothing in the build was changed by this paper.
 
 "Path" means one of the 22 lines of this project's tree, by its number and letter in
 `modules/structure/tree.json`. The letters on the lines are this project's own assignment, not my
-sources'. Hebrew sources were fetched for this task; the English of them is my own translation unless a
-translator is named. Addresses are in section 13.
+sources'. A "form" is one of the 33 shared ideas in the forms paper. Its short name is given in `code type`.
+Hebrew sources were fetched for this council. The English is mine unless a translator is named. Addresses are
+in section 13.
 
 ## 1. The short answer
 
-**My vote: a course of my own, built on course C. I call it "Three columns from the crown".**
+**My course stands, and it is completed. The vote is still "Three columns from the crown".** The columns are
+the same. What changed is that Jyotish and PAS now also branch to every sphere below them.
 
-1. **Keter becomes the one door.** Everything the person gives enters at the crown and descends.
+1. **Keter is the one door.** Everything the person gives enters at the crown and descends.
 2. **It descends in three columns.** Right: Chokhmah, Chesed, Netzach. Left: Binah, Gevurah, Hod.
    Middle: Keter, Da'at, Tiferet, Yesod.
-3. **Each sphere does real work.** Where a reading from above meets what the sphere holds of its own, a
-   *new* reading is born. It gets its own name and travels on down. Section 9 sets out the work, sphere by
-   sphere. It is the heart of this paper.
-4. **The readings that met are not altered.** They travel on beside the new one.
-5. **The columns meet at Yesod**, and Yesod alone gives to Malkhut, which shows the profile.
+3. **Branches carry each reading to the other spheres below it.** Jyotish and PAS now take part in meetings
+   at all six spheres from Chesed to Yesod. The Babylonian reading takes part at Hod and at Yesod.
+4. **Two readings meet through a form they share,** or through a named link between two forms. The meeting
+   bears a new reading with its own name.
+5. **The readings that met are not altered.** They travel on beside the new one.
+6. **Tiferet makes ten new readings.** The Borderline coordinate and its nine feeds are not touched.
+7. **Yesod receives the three columns** and alone gives to Malkhut, which shows the profile.
 
-The doctrine under points 3 and 4 is one sentence of Cordovero's. He separates two things that pass
-between sefirot. The ordinary flow is not union but "food". Union is for "a renewed being" (Pardes 8:17).
-**So what flows down feeds; what meets gives birth.** The first is not changed. The second is new.
+**19 of the 22 paths carry something,** against 11 today and 17 in my first version. Only the three
+horizontals rest.
 
-**The main finding about the build.** It already makes 35 comparisons between instruments, but it makes
-them all at the very end, in Malkhut's insights. My tradition says Malkhut has nothing of its own. The
-comparisons belong higher up, at the sphere where the two readings meet. Much of what the owner asks for
-in statement 37 is therefore *moving and naming* work that exists, not inventing psychology.
+**What changed my mind on the branches.** Two things. The owner's statement 40 asks for it. And I found that
+my first version was wrong about the texts. I had said that the two crossing lines, 13 (Zayin) and 15 (Tet),
+get no work from Cordovero. But his own short book, *Or Ne'erav*, lists them plainly among "the major
+channels". His list of 22 is exactly this project's 22. I had not opened that chapter. Section 7 has the words.
 
-**What it costs.** The tree file, the gather, the record of inputs, the insights, the chart and the tests
-all change. One part is dangerous if done carelessly (section 8.5). One point needs the owner's word
-(section 9.13).
+**The doctrine behind it all** is two sentences of Cordovero's:
 
-**What I expect to happen to scores: nothing.** I tested the re-routing of the readings on the project's
-sample person. All 220 values stayed identical and 47 route labels changed. The new meetings are not built
-or tested.
+- What only flows down is "food". Union is for "a renewed being" (Pardes 8:17). **So what flows feeds, and
+  what meets gives birth.**
+- Two sefirot are bound together by the part of each that is in the other (Or Ne'erav VI:2). **So things meet
+  by likeness.** This is the old form of what the owner calls linking through platonic space.
 
-**If the owner does not answer,** the build stays as it is and keeps working. **To undo it later,** the old
-routes are put back and the new readings are dropped. No stored answer or score is rewritten.
+**What I expect to happen to scores: nothing.** With the main roads changed, all 220 values of the project's
+sample person stayed identical, and 47 route labels changed. The branches and the new readings are not built,
+so they are not tested.
+
+**If the owner does not answer the questions in section 9.15,** the build stays as it is and keeps working.
+**To undo it later,** the old routes are put back and the new readings are dropped. No stored answer or score
+is rewritten.
 
 ## 2. Keter
 
@@ -115,19 +134,20 @@ Gikatilla for Tiferet as the trunk (`docs/audit/council/classical-lurianic.md`, 
 is not foreign to the tradition. Its fault is that four pillar channels, two of which my main source calls
 the *main* nursing of the lower spheres, carry nothing at all.
 
-**The two uses are not rivals.** The pillar carries a sphere's readings down. The diagonal carries what
-Tiferet needs for its own act of joining. I keep both and separate them.
+**The two uses are not rivals.** The pillar is a reading's main road to Yesod. The diagonals are branches: they
+bring it to the other spheres where it has a meeting. I keep both and separate them.
 
 ## 4. Question 2. Must the descent follow the order of emanation?
 
-**Yes, by level. Not as a single zigzag through all ten.**
-
-Cordovero's rule: "Keter, Chokhmah and Binah bestow into Chesed, Tiferet, Gevurah; and Chesed, Tiferet,
-Gevurah bestow into Netzach, Hod, Yesod. But Yesod receives them all and bestows into Malkhut"
-(Pardes 8:26).
+**Yes, by level.** Cordovero's rule: "Keter, Chokhmah and Binah bestow into Chesed, Tiferet, Gevurah; and
+Chesed, Tiferet, Gevurah bestow into Netzach, Hod, Yesod. But Yesod receives them all and bestows into
+Malkhut" (Pardes 8:26).
 
 The order: Keter. Then Chokhmah and Binah. Then Chesed, Gevurah, and Tiferet, which joins them. Then
 Netzach and Hod. Then Yesod. Then Malkhut. No level passes anything on until the level above has finished.
+
+This sentence also supports the branches. It does not say that Chokhmah bestows into Chesed only. It says
+that the three upper sefirot bestow into the three middle ones.
 
 **Where readings differ.** Cordovero records three opinions and lets all three stand:
 
@@ -137,14 +157,14 @@ Netzach and Hod. Then Yesod. Then Malkhut. No level passes anything on until the
 
 He reconciles them. Gevurah's root is Binah, but it was revealed to its place "by way of Chesed", a way of
 passage (Pardes 5:6). I take this so: **the one-by-one order tells when each sphere came to be; the column
-tells what it is rooted in.** That is my reading of his reconciliation. It lets the build keep the order as
-timing and the column as route.
+tells what it is rooted in.** That is my reading of his reconciliation.
 
-**By which lines.** On this tree the one-by-one order would need paths 11 (He), 1 (Shin), 15 (Tet),
-2 (Alef), 18 (Nun), 19 (Samekh), 3 (Mem) and 22 (Qof). The step from Binah to Chesed has only the diagonal
-Tet. Pardes 7:2 lists the channels one by one and gives no work to a Binah to Chesed line. In 7:1 it
-appears only in variant readings. So the zigzag can serve as a sequence, but my source does not support it
-as a road on this tree.
+**A correction in favour of the Kircher seat.** I had written that my sources do not support the single
+zigzag as a road on this tree, because the step from Binah to Chesed was missing. It is not missing. *Or
+Ne'erav* lists that line. The same chapter says that each sefirah is found in the next: "Keter [is found] in
+Ḥokhmah, Ḥokhmah in Binah, Binah in Ḥesed", and so on (Robinson's translation). So the zigzag is lawful. I
+still prefer the columns, for the reasons in question 1 and section 7. That is a preference between two
+lawful roads, not a ruling against one of them.
 
 ## 5. Question 3. What may "filtering the light" mean?
 
@@ -197,10 +217,8 @@ its merits.
 
 ## 6. Question 4. How should answers enter the lower spheres?
 
-**Through Keter, down their own column.** This replaces most of T9 in `docs/OPEN-ITEMS.md`.
-
-T9 sent some answers down the middle and out again by a diagonal. It left QCAE and RAADS-R off the paths,
-because from Tiferet they would have to climb. From the crown no climb is needed.
+**Through Keter, down their own column.** This replaces most of T9 in `docs/OPEN-ITEMS.md`. T9 left QCAE and
+RAADS-R off the paths, because from Tiferet they would have to climb. From the crown no climb is needed.
 
 | What is given | Goes to | Paths from Keter |
 | --- | --- | --- |
@@ -208,451 +226,539 @@ because from Tiferet they would have to climb. From the crown no climb is needed
 | Wechsler scores, PAS questionnaires | Binah | 12 Vav |
 | QCAE answers | Chesed | 11 He, 5 Gimel |
 | RAADS-R answers, and answers filled in from other sheets | Gevurah | 12 Vav, 6 Dalet |
-| Borderline's own questions | Tiferet | 4 Bet |
+| Borderline's own questions, with the PAI-BOR | Tiferet | 4 Bet |
 | SOI-R answers | Netzach | 11 He, 5 Gimel, 7 Kaf |
 | Chat and journal | Hod | 12 Vav, 6 Dalet, 8 Peh |
-| Anima / Animus and type modes | Yesod | 4 Bet, 9 Resh |
-| AACS, self and observer | Yesod | 4 Bet, 9 Resh |
+| Anima / Animus, type modes, AACS (self and observer) | Yesod | 4 Bet, 9 Resh |
 | "About you" | Yesod, for the outputs | 4 Bet, 9 Resh |
 | Explanations of conflicts | Da'at | 4 Bet, as far as Da'at |
-
-Two givens are shared facts, not answers belonging to a column. They come by the middle and turn out once:
-
-| Shared fact | Goes to | Paths from Keter |
-| --- | --- | --- |
 | Birth date and sex, for the SOI-R norm | Netzach | 4 Bet, 19 Samekh |
 | Birth data, for the Babylonian chart | Hod | 4 Bet, 20 Ayin |
 
-These two keep what the third and fourth councils already ruled (TC3-9 and TC4-9). Sending them down the
-side columns would also be defensible. I prefer the middle because they belong to the whole person.
+The last two are shared facts, not answers that belong to a column. They keep what the third and fourth
+councils ruled (TC3-9 and TC4-9).
 
-**Does this mean Jyotish reads the QCAE answers?** No. Answers pass through sealed. Only *readings* meet,
-and only the ones named in section 9. Cordovero's phrase for the passage is "a mere serving as a conduit"
-(Pardes 7:3).
-
-**No step rises.** I checked each of these routes against the tree file.
+**Answers pass through sealed.** Jyotish does not read the QCAE answers on their way. Only *readings* meet.
+Cordovero's phrase for such a passage is "a mere serving as a conduit" (Pardes 7:3). **No step rises.** I
+checked each route against the tree file.
 
 ## 7. Question 5. The idle horizontals and diagonals
 
-**The fourth council's rule stands: nothing moves up or sideways to make a count come out**
-(`docs/audit/tree-council-4/resolution.md`).
+**The four idle diagonals go live. The three horizontals rest.**
 
 | Path | Ruling | Reason |
 | --- | --- | --- |
-| 1 Shin, 2 Alef, 3 Mem | Idle in the descent | Cordovero says these three channels "are for times", the times of union (Pardes 7:2). |
-| 13 Zayin, 15 Tet | Idle | Pardes 7:2 gives them no work. They appear as variants in 7:1. |
-| 19 Samekh | Carries the SOI-R norm facts | A delivery that already exists. |
-| 20 Ayin | Carries the Babylonian birth data | A delivery that already exists. |
+| 13 Zayin, Chokhmah to Gevurah | **Live** (changed) | Brings Jyotish to Gevurah. In Cordovero's own list. |
+| 15 Tet, Binah to Chesed | **Live** (changed) | Brings PAS to Chesed. In Cordovero's own list. |
+| 19 Samekh, Tiferet to Netzach | Live | Carries the SOI-R norm facts, and now RAADS-R to Netzach. |
+| 20 Ayin, Tiferet to Hod | Live | Carries the Babylonian birth data. |
+| 1 Shin, 2 Alef, 3 Mem | At rest | Cordovero says these three "are for times", the times of union (Pardes 7:2). |
 
-**Where, then, do the pairs meet?** One step below, in the middle column:
+**The text I had missed.** *Or Ne'erav* VI:2, in Ira Robinson's translation: "one from Ḥokhmah to Binah, one
+from Ḥokhmah from Ḥesed, one from Ḥokhmah to Gevurah, and one from Ḥokhmah to Tiferet, totaling four; one from
+Binah to Ḥesed, one from Binah to Gevurah, and one from Binah to Tiferet, totaling three". (The second "from"
+is a slip for "to"; the Hebrew has "to".) He closes: "These are the major channels." I compared his list with
+the tree file. The 22 lines are the same.
 
-- Chokhmah and Binah are joined by Da'at: "Da'at unites them" (Pardes 8:17).
-- Chesed and Gevurah are joined in Tiferet, the blend of the red and the white, which "mediates peace
-  between the extremes" (Pardes 8:17).
-- The two names that part to the right and left in Netzach and Hod "are both united in Yesod"
-  (Pardes 8:23).
+- It settles 13 and 15. Pardes 7:1 has them only in variants because there he reports other writers. The
+  editor's note there says so, and points to this chapter.
+- It also removes a doubt about 14 (Chet), Chokhmah to Tiferet. Pardes 7:2 found it in one author only. Here
+  he gives it as his own.
+- **What it does not give:** a separate task for 13 and 15. "Jyotish to Gevurah" and "PAS to Chesed" are
+  **our reading**. For 15 there is a hint in the same chapter: Binah "contains within itself the roots of
+  Mercy and Ḥesed".
 
-So the pairs do interplay, and nothing has to move sideways. The recorded cross-check from QCAE to RAADS-R
-along Alef is a comparison, not descending light. I leave it as it is.
-
-The result is that 17 of the 22 paths carry something, against 11 today. That number is a result, not a
-reason.
+**The horizontals, honestly.** The same list has them too, each running from right to left. So they are true
+channels. If the council wants Binah to read Jyotish along Shin, or Gevurah to read QCAE along Alef, my
+sources do not forbid it. I leave them at rest for two reasons. Pardes 7:2 keeps them for the times of union.
+And no pair needs them, since every pair meets one step lower in any case. The fourth council's rule stands:
+nothing moves sideways to make a count come out.
 
 ## 8. Question 6. The whole flow
 
 ### 8.1 In one view
 
 1. Everything enters at **Keter** and is marked.
-2. It parts into three columns and descends to its own sphere, where the answers are kept.
+2. It parts into three columns and descends, sealed, to its own sphere, where the answers are kept.
 3. Each sphere works out its readings from its own answers.
 4. **Da'at** measures the readings and sets its gates.
-5. The readings descend, level by level, each in its own column. At each sphere they meet what is there,
-   and the new reading joins the descent.
-6. **Tiferet** joins right and left and makes its coordinate.
+5. The readings descend level by level: whole down their own column, and by branches to the other spheres
+   below. At each sphere they meet what is there. The new reading joins the descent.
+6. **Tiferet** joins right and left, beside its coordinate.
 7. **Yesod** receives the three columns, pools, joins and sorts.
 8. **Malkhut** receives from Yesod alone, by path 10 (Tav), and shows the profile.
 
-### 8.2 The routes of the readings
+### 8.2 The roads
 
-| Sphere | Module | Today, to Yesod | Proposed, to Yesod |
-| --- | --- | --- | --- |
-| Keter | The person's record | 4 Bet, 9 Resh | The same |
-| Da'at | Consistency and clarity | 4 Bet (from Da'at down), 9 Resh | The same |
-| Chokhmah | Jyotish | 14 Chet, 9 Resh | **5 Gimel, 7 Kaf, 21 Tzadi** |
-| Binah | PAS | 16 Yod, 9 Resh | **6 Dalet, 8 Peh, 22 Qof** |
-| Chesed | QCAE | 17 Lamed, 9 Resh | **7 Kaf, 21 Tzadi** |
-| Gevurah | RAADS-R | 18 Nun, 9 Resh | **8 Peh, 22 Qof** |
-| Tiferet | Borderline | 9 Resh | The same |
-| Netzach | SOI-R | 21 Tzadi | The same |
-| Hod | Babylonian, chat, journal | 22 Qof | The same |
-| Yesod | Anima / Animus, type modes, AACS, pooled polar lines | Already there | The same |
+| Sphere | Module | Main road to Yesod | Branches | Takes part in meetings at |
+| --- | --- | --- | --- | --- |
+| Keter | The person's record | 4, 9 | none | Yesod |
+| Da'at | Consistency and clarity | 4 (from Da'at down), 9 | none | Yesod |
+| Chokhmah | **Jyotish** | 5, 7, 21 | Gevurah 13; Tiferet 14; Hod 13, 8 | Chesed, Gevurah, Tiferet, Netzach, Hod, Yesod |
+| Binah | **PAS** | 6, 8, 22 | Chesed 15; Tiferet 16; Netzach 15, 7 | Chesed, Gevurah, Tiferet, Netzach, Hod, Yesod |
+| Chesed | QCAE | 7, 21 | Tiferet 17 | Chesed, Tiferet, Yesod |
+| Gevurah | RAADS-R | 8, 22 | Tiferet 18; Netzach 18, 19 | Gevurah, Tiferet, Netzach, Hod, Yesod |
+| Tiferet | Borderline | 9 | none (question 3 in section 9.15) | Tiferet, Yesod |
+| Netzach | SOI-R | 21 | none | Netzach, Yesod |
+| Hod | **Babylonian**, chat, journal | 22 | none | Hod, Yesod |
+| Yesod | Anima / Animus, type modes, AACS, pooled lines | already there | none | Yesod |
 
-From Yesod everything goes by path 10 (Tav). A new reading takes the route of the sphere where it is born.
-The symbols travel with the reading each one is tied to.
+- Today Jyotish, PAS, QCAE and RAADS-R go to Yesod by 14, 16, 17 and 18, then 9. Those four lines become
+  branches.
+- **Each reading is counted once at Yesod,** with the list of stations it passed. Without this the pooled
+  lines would count some shares twice.
+- **From Gevurah to Hod, and from Chesed to Netzach, the branches use 8 (Peh) and 7 (Kaf).** Going through
+  Tiferet would be equally lawful. I follow the Jungian seat here, because Pardes 7:2 calls 7 and 8 the *main*
+  nursing of Netzach and Hod, and because one agreed table is better than two.
+- QCAE passes Netzach on its main road but makes no meeting there, because no form or link joins it to the
+  SOI-R soundly (section 9.8).
+- **The Babylonian reading cannot rise.** It meets Jyotish, PAS, RAADS-R and the writing at Hod. It meets
+  QCAE, Borderline, SOI-R and the inner figure at Yesod, one step on.
 
-### 8.3 The lines into Tiferet
+### 8.3 A reading and the sphere its form belongs to
 
-Paths 14 (Chet), 16 (Yod), 17 (Lamed) and 18 (Nun) bring Tiferet the values it joins. Two uses are kept
-apart:
+The forms paper found that some forms belong to one sphere while their questions sit at another. Anger and
+restraint belong to Gevurah, but most of their questions are at Tiferet, in Borderline. What does my tradition
+say?
 
-- The **coordinate** reads today's nine feeds, unchanged. This keeps the owner's seventeenth statement.
-- The **new meetings** at Tiferet (section 9) read a few values more. The coordinate does not read these.
+- **The form's sphere is present wherever the question is.** "Gevurah is intertwined with Ḥesed in one of two
+  ways": through the Gevurah that is in Chesed, and through the Chesed that is in Gevurah. "Through this
+  [attraction] they agree upon one action." Tiferet is joined to both "from the portion of Ḥesed and Gevurah
+  which are in Tiferet" (Or Ne'erav VI:2; the like in Pardes 8:2). *Tradition.*
+- So an anger question at Tiferet is **Gevurah within Tiferet**. Its form is at home there in a lesser way.
+  *Our reading.*
+- **It meets its kin coming down, and does not climb.** Mars and the PAS answers on temper meet at Gevurah,
+  the form's own sphere. What is born there goes on to Tiferet and meets Borderline's temper questions.
+  *Our reading.*
+- **At the end each is sorted to its root.** The light reaches Yesod mixed, and Yesod divides it "each by its
+  nature, derived from its root" (Pardes 8:26). So Yesod and the write-up may gather all the anger readings
+  under one heading, wherever they were asked. *Our reading of a stated function.*
+- **What the texts do not say.** No text I read tells of a reading travelling to the sphere of its form. The
+  sphere of a form is a label for understanding. It moves no instrument and opens no road upward.
 
-One weakness: Cordovero says the Chokhmah to Tiferet channel, path 14, is found in only one author
-(Pardes 7:2). It is a line of the owner's ratified tree, so I use it.
+### 8.4 The lines into Tiferet
 
-### 8.4 Da'at's place
+Paths 14, 16, 17 and 18 bring Tiferet what it joins. Two uses are kept apart:
 
-Da'at stays uncounted, on path 4 (Bet). It heads the middle column where Keter is not counted, as Etz Chaim
-42:1 has it.
+- The **coordinate** reads today's nine feeds, unchanged (statements 17 and 38).
+- The **new readings** at Tiferet use more values. The coordinate does not read these, nor what they bear.
 
-The readings rise to Da'at **for measure only** (ruling TC3-3). No reading is made from them there. Then
-the descent goes down under that measure. In doctrine the gate belongs at each sphere's own outlet: a
-closed vessel does not give. In the build the gates are applied once, at Yesod's gather. With meetings on
-the way, that is no longer enough: **a meeting must also ask whether both its sources are open.**
+### 8.5 Da'at's place
 
-Three present behaviours must be kept exactly:
+Da'at stays uncounted, on path 4 (Bet). It heads the middle column where Keter is not counted (Etz Chaim
+42:1). Readings rise to Da'at **for measure only** (ruling TC3-3).
+
+In the build the gates are applied once, at Yesod's gather. With meetings on the way, that is no longer
+enough: **a meeting must also ask whether both its sources are open.** Otherwise a closed reading would slip
+out inside a new one. Three present behaviours must be kept exactly:
 
 - The self-harm answer is still raised through a closed gate.
 - Yesod still knows which shares were withheld, so the polar lines can say what is missing.
 - The Borderline feeds do not obey the gates today and should not begin to. That would change results.
 
-### 8.5 The dangerous part
+### 8.6 The dangerous part
 
-The build finds the Borderline feeds by asking which spheres' readings *leave towards Tiferet*
-("reaching" in `modules/descent/passage.py`). I tested what happens if only the routes are changed. The
-answer drops from Borderline plus Jyotish, PAS, QCAE and RAADS-R to **Borderline alone**. The coordinate
-would lose everything from above, and people's results could change without any error being shown.
+The build finds the Borderline feeds by asking which spheres' readings *leave towards Tiferet* ("reaching" in
+`modules/descent/passage.py`). I tested what happens if only the routes are changed. The answer drops from
+Borderline plus Jyotish, PAS, QCAE and RAADS-R to **Borderline alone**. The coordinate would lose everything
+from above, and people's results could change with no error shown.
 
-So the four lines into Tiferet must be recorded as their own kind of line **before** the routes move. This
-hazard was not in the material the council was given.
+So the four lines into Tiferet must be recorded as their own kind of line **before** the main roads move. The
+council's reader found a second danger: a change to the tree file alone makes 47 of 220 readings vanish at the
+gather. The gather must be widened in the same change.
 
-The council's reader found a second one: a change to the tree file alone makes 47 of 220 readings vanish
-at the gather. The gather must be widened in the same change.
+### 8.7 What the work consists of
 
-### 8.6 What the work consists of
+1. Record main roads and branches as two kinds of line. Make the feed finder read the branches into Tiferet.
+2. Change the four main roads; widen the gather's list of spheres in `modules/descent/gather.py`; count each
+   reading once. Steps 1 and 2 ship together.
+3. Record all inputs as entering at Keter (section 6). Add the receipt.
+4. Adopt one reviewed list of forms and links. Let Jyotish, PAS and the Babylonian sky give out rows that name
+   a form, a direction and a strength, as the forms paper describes.
+5. Move the 35 existing comparisons to the spheres where they meet (section 9.12). Same conditions, same
+   wording.
+6. Add the new readings, the studied ones first (section 9.14).
+7. Amend the earlier rulings this replaces: the route table and relay in `docs/audit/council/resolution.md`
+   section 4.4, and T9. Update the audit, the chart, the fixtures and the tests.
 
-1. Record the four lines into Tiferet; make the feed finder read them.
-2. Change the four routes; widen the gather's list of spheres in `modules/descent/gather.py`. Steps 1 and 2
-   ship together.
-3. Record all inputs as entering at Keter, with the tables in section 6. Add the receipt.
-4. Move the 35 existing comparisons to the spheres where they meet (section 9.12). Same conditions, same
-   wording. Compare the insights before and after.
-5. Add the new readings of section 9, each registered with its sphere, its sources and its basis.
-6. Amend the earlier rulings this replaces: the route table and relay in `docs/audit/council/resolution.md`
-   section 4.4, and T9.
-7. Regenerate the registry's item list; update the audit, the chart, the fixtures and the tests.
-
-Each of steps 1 to 5 can be stopped after without breaking the one before, apart from steps 1 and 2.
-
-### 8.7 The vote
-
-| Course | My vote | Why |
-| --- | --- | --- |
-| A. Keep and record | Closed | Statement 36 asks for the flow to be altered. |
-| B1. Sequence stamp only | No, as a whole | Right about order. It leaves the side pillars dry and gives the spheres no work. |
-| B2. Sequence with altered values | No | Section 5. It invents numbers and changes results. |
-| C. Side pillars live | Yes, but not enough | Right about routes. Silent on the crown, the inputs and the work of each sphere. |
-| **Three columns from the crown** | **My vote** | C, plus one door at Keter, plus a work for each sphere, in level order. |
-
-If the council will not take the whole course, C with the lines into Tiferet protected is my second choice.
-
-**What would change my vote:**
-
-- A text of Cordovero or Vital naming another *standing* road for the side spheres.
-- A test in which any score, coordinate or picture value moves and cannot be made not to.
-- The owner saying they want scores themselves transformed. That would open B2, and formulas would then
-  have to be chosen by the owner and labelled as the project's own.
+I have not timed this. It is large if everything is built. Steps 1 and 2 are small to medium.
 
 ## 9. The work of each sphere
 
-This answers statement 37: what useful transformations to apply at each sphere, so that the dimensions
-interplay where they meet and travel on downstream.
+This answers statement 37, now joined by meaning as statement 39 asks.
 
 ### 9.0 How every meeting works
 
-The same pattern serves all spheres:
-
 1. **Two arrive, three leave.** The two readings go on unaltered. The new one goes with them.
-2. **The new reading is mostly a word, not a number.** For example "held back", "carried", "running ahead".
-   A word does not pretend to a precision nobody has measured. It also obeys the project's rule that scores
-   are not shown.
-3. **It keeps its parentage.** It records which two readings it came from and where they met.
-4. **It is no clearer than its dimmer parent.** Da'at's clarity for the two sources is compared and the
-   lower one is taken.
-5. **If a source is missing or its gate is closed, there is no birth.** The new reading is absent. It is
-   not guessed.
+2. **They meet by a form.** Three relations are used:
+   - *Same:* both say the same of one form.
+   - *Opposed:* they say opposite things of one form. This is a held pair, never an average.
+   - *Bearing on:* two different forms, joined by a named link in the forms file.
+3. **The new reading is a word, not a number.** This also keeps the project's rule that scores are not shown.
+4. **It keeps its parentage:** which readings, which form, which sphere.
+5. **It is no clearer than its dimmer parent.**
+6. **If a source is missing or its gate is closed, there is no birth.** It is not guessed.
 
-Points 1 and 3 rest on doctrine (Pardes 8:17). Points 2, 4 and 5 are design choices.
+Points 1, 2 and 4 rest on doctrine as *our reading* (Pardes 8:17; Or Ne'erav VI:2). The others are design
+choices.
 
-**How firmly each thing stands** is marked with one of three words:
+**A planet in season.** Several meetings set a planet beside a person's own reading. I take the Jungian seat's
+one operation for all of them. A planet is in season when it rules one of the three running Jyotish periods.
+Then: *fed* (in season, and the reading is strong), *called* (in season, reading quiet), *its own* (not in
+season, reading strong), or no word at all.
 
-- **Tradition**: my sources say this of the sefirah.
-- **Our reading**: a fair application of what they say to this data.
-- **Design**: a practical choice. The tradition neither asks for it nor forbids it.
+**The evidence word** for each reading is one of four:
 
-No text of my tradition speaks of questionnaires. So **every transformation below is at best "our
-reading"**. Only the functions of the sefirot are "tradition". I claim no psychological validity for any
-new reading. Where an existing rule of the project already carries a cited source, I say so; I did not
-re-check those sources.
+- **Studied:** studies in the evidence paper support the pairing.
+- **Theory:** a psychological claim not tested for this pairing. Most of PAS is here.
+- **By the form:** the two share an idea. Nothing is claimed about cause. All sky readings are here.
+- **Design choice:** a practical decision.
 
-"Exists" means the build already works it out. "Moves" means it exists as an insight at Malkhut and would
-be made higher up. "New" means it does not exist.
+A shared form is not evidence that two things go together in people. No text of my tradition speaks of
+questionnaires, so on the side of tradition every reading below is at best *our reading*. **I claim no
+psychological validity beyond what the evidence paper reports,** and I did not open its studies myself.
+
+In the tables, "first version" says what became of my earlier reading: **kept**, **rebuilt**, **withdrawn**, or
+**new**.
 
 ### 9.1 Keter: the crown marks what arrives
 
-**What the tradition says.** The crown is "a trait over all of the Traits", yet it "goes down and always
-looks downwards" (Tomer Devorah 2). It holds the root "in potential and not in act" (Etz Chaim 42:1).
-*Tradition.*
+**Tradition.** The crown is "a trait over all of the Traits", yet it "goes down and always looks downwards"
+(Tomer Devorah 2). It holds the root "in potential and not in act" (Etz Chaim 42:1).
 
-**What arrives; what it holds.** Everything the person gives. It holds the "About you" record.
-
-| New reading | Inputs and operation | What it adds to the profile | Ground |
-| --- | --- | --- | --- |
-| **The receipt** (new) | For each item: what it is, when, from whom, for which sphere. It parts the items into three columns. | The write-up can say what the portrait rests on and from which dates. | Our reading |
-| **Fullness of the vessels** (new) | For each sphere: questions asked and questions answered. Output: full, part-filled, empty. | The write-up names the empty spheres. The soul image can leave that part unlit instead of guessing. | Design |
+| Reading | What it does | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| **The receipt** | Records for each item what it is, when, from whom, for which sphere. | `witness`, `season`; one source, no meeting | Design choice | Kept |
+| **Fullness of the vessels** | Names the spheres that were given nothing or only part. | `witness`; no meeting | Design choice | Kept |
 
 ### 9.2 Chokhmah: the point and its season
 
-**What the tradition says.** Wisdom "endows each and every Sefirah according to its size and need". It is
-"surveying all things in existence" (Tomer Devorah 3). It is "inner thought" (Tikkunei Zohar 17a).
-*Tradition.*
+**Tradition.** Wisdom "endows each and every Sefirah according to its size and need" (Tomer Devorah 3).
 
-**What arrives; what it holds.** The birth moment and the dates on the receipt. It holds Jyotish: signs,
-birth star, planetary periods, Saturn's passages.
+| Reading | What it does | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| **The seed** | Gives out one row per planet and one per running period: its form, its strength, its dates. The rising sign, Moon sign, birth star and main period still open the portrait. | Mars `anger`, `drive`; Venus `desire`, `bond`; Jupiter `fortune`, `fellow`; Saturn opposite of `fortune`; Mercury `word`; Moon opposite of `even`, and `feminine`; Sun `self`; Rahu `hidden` | By the form | **Rebuilt.** Four marks could meet nothing below. |
+| **Dated window** (was "The season of each sitting") | Stamps each sitting with the period and Saturn phase of its day. | `season`, same | By the form. The evidence paper found no known link between periods and scores. | Kept, renamed |
 
-| New reading | Inputs and operation | What it adds | Ground |
-| --- | --- | --- | --- |
-| **The seed** (new) | Select four marks from the chart: rising sign, Moon sign, birth star, present main period. No arithmetic. | The opening line of the portrait; the anchor of the sky in the soul image. Symbolic. | Our reading |
-| **The season of each sitting** (new) | For each date on the receipt, look up the main period, the sub-period and Saturn's phase on that day. Output: one season label per sitting. | Every later reading can say *when in the person's time* it was taken. Retakes can be compared season by season. Symbolic. | Our reading |
-
-The season is the most useful thing Chokhmah can give. It touches every instrument and changes none.
+"Wisdom endows each according to its need" now has a plain meaning here. Each sphere takes up the planet whose
+form it holds.
 
 ### 9.3 Binah: the seed is given form
 
-**What the tradition says.** Binah brings what it receives "from potential to act" (Pardes 7:2). It is the
-heart that understands (Tikkunei Zohar 17a). It is its way "to sweeten all of the judgments" (Tomer
-Devorah 4). *Tradition.*
+**Tradition.** Binah brings what it receives "from potential to act" (Pardes 7:2).
 
-**What arrives; what it holds.** Wechsler scores and the PAS sheets. It holds PAS: for each of three
-dimensions, what was inborn, how it was compensated, and how it shows now.
+| Reading | What it does | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| **Learned against given** (was "The built form") | For each PAS dimension: the pole born, the pole shown, the pole held back. Says "as born", "turned", or "turned and covered". Gives each out as a row for the spheres below. | `learned`, `hidden`; the born pole *opposed* to the shown one | Theory | **Rebuilt.** I had counted how many of three were turned. The count joins nothing. The named poles do. |
 
-| New reading | Inputs and operation | What it adds | Ground |
-| --- | --- | --- | --- |
-| **The built form** (new; its parts exist) | For each of the three PAS dimensions, compare the inborn pole with the pole that now appears. Output per dimension: "kept as born", "turned", or, where the PAS state already says so, "turned and covered". Then count how many of three were turned. | One line on how much of the present person was built over what was given. It can give the figure in the soul image an inner and an outer layer. | Our reading |
-
-Chokhmah and Binah do not feed each other here, because path 1 (Shin) is idle. Their joining is Da'at's.
+I still make no meeting of Jyotish and PAS here, because Shin rests. They first meet at Chesed and Gevurah.
 
 ### 9.4 Da'at: the bond and the measure
 
-**What the tradition says.** "Da'at unites them", Chokhmah and Binah (Pardes 8:17). Da'at is also "clothed
-in Tiferet and is a soul to it" (Pardes 8:17). A later witness, the Tanya, says that when Da'at is removed
-for a moment, what was born goes back into concealment, "in potentia but not in act" (Iggeret HaKodesh 15).
-*Tradition.*
+**Tradition.** "Da'at unites them", Chokhmah and Binah (Pardes 8:17).
 
-**What arrives; what it holds.** All first readings, for measure. It holds the consistency check, the
-person's explanations, and clarity.
-
-| New reading | Inputs and operation | What it adds | Ground |
-| --- | --- | --- | --- |
-| **The standing** (new; its parts exist) | For each pair of spheres that will meet below: the lower of the two clarities, and whether an unexplained contradiction lies between them. Output: "clear", "faint" or "contested". | Decides how firmly the write-up speaks, and how sharp or misty that part of the image is. | Our reading |
-| **The healed contradiction** (new; its parts exist) | Where two instruments disagreed and the person explained why, attach the explanation to that meeting. Output: "contested, then explained". | The person's own words stand beside the two readings that disagreed. | Our reading |
-
-Da'at makes no reading *about the person*. It says how much a meeting can bear. This keeps the ruling that
-Da'at changes "the *measure* of a vessel", never another station's value.
+| Reading | What it does | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| **The standing** | For each meeting below, the lower of the two clarities: "clear" or "faint". | `witness`, same | Design choice | **Rebuilt.** An unexplained contradiction used to lower a meeting. It must not. In the study the evidence paper cites, inconsistent answers did not mean invalid answers. |
+| "The healed contradiction" | | `witness` | | **Rebuilt** as "Held tension". Da'at finds the pair; Yesod, where every reading has arrived, tells it. |
 
 ### 9.5 Chesed: outflow
 
-**What the tradition says.** Chesed's flow is drawn "from Chokhmah" (Pardes 7:2). The Tanya puts its nature
-as "to diffuse without limit" (Iggeret HaKodesh 15). *Tradition.*
+**Tradition.** The flow of Chesed is drawn "from Chokhmah" (Pardes 7:2). Its nature is "to diffuse without
+limit" (Tanya, a later witness). **Arrives:** Jyotish by 5, PAS by 15. **Holds:** QCAE.
 
-**What arrives; what it holds.** By path 5 (Gimel): the seed and the seasons. It holds QCAE: understanding
-others and feeling with them.
-
-| New reading | Inputs and operation | What it adds | Ground |
-| --- | --- | --- | --- |
-| **The way of outflow** (new; its parts exist) | Compare QCAE's understanding side with its feeling side, each as a share of its own range. Output: "by understanding", "by feeling" or "by both alike". | A plain sentence on how the person reaches others; which hand or gesture of the figure is open. | Our reading |
-| **Outflow in its season** (moves, one rule; widened) | Set the way of outflow beside the season label of that sitting. With two or more sittings, say whether it changed and in which season. | A timing line. Symbolic: it reports a coincidence in time, not a cause. | Our reading |
+| Reading | What meets and what it says | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| **The way of outflow** | QCAE's understanding beside its feeling. "By understanding", "by feeling", "by both alike". | `reading` and `fellow`; two sides of one instrument | Studied, for the two parts. The words are a design choice. | Kept, with a warning. "Feels more than it understands" is **not** the autistic direction only. People with borderline features show it too. The reading names no cause. |
+| **Jupiter and the open hand** | Jupiter in season beside QCAE feeling. "The season opens the hand, and it is open." | `fellow`, same | By the form | **Rebuilt** from "Outflow in its season". That leaned on Saturn, which reaches fellow-feeling only by a link. Jupiter shares the form. |
+| **Insulation or openness** | The PAS regulated or flexible pole beside QCAE caught feeling. "Open from birth, and open now", or "walled at birth, and moods still get in". | `porous`, same or opposed | Theory | New, by path 15 |
+| **What holds under strain**, first half | PAS contact beside whether QCAE understanding survives being upset. "The manner gives way, but you still see the other's side." | `holding`, same or opposed | Theory | New, by path 15 |
 
 ### 9.6 Gevurah: boundary
 
-**What the tradition says.** Gevurah is judgement and restraint: "to withhold from diffusing so much or
-from diffusing altogether" (Tanya, Iggeret HaKodesh 15). Its root is Binah (Pardes 5:6), and Binah sweetens
-the judgements (Tomer Devorah 4). *Tradition.*
+**Tradition.** Gevurah is restraint: "to withhold from diffusing so much or from diffusing altogether"
+(Tanya). Its root is Binah (Pardes 5:6). Anger "intensifies the harsh severities", and "the evil impulse must be
+tied and bound" (Tomer Devorah 6). **Arrives:** PAS by 6, Jyotish by 13. **Holds:** RAADS-R.
 
-**What arrives; what it holds.** By path 6 (Dalet): PAS and the built form. It holds RAADS-R, the one
-instrument here with published cut points.
+| Reading | What meets and what it says | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| **Where the boundary stands** | Which of the four RAADS-R areas are at or over their published cut. | `porous`, `reading`, `word`, `depth`; one source | Design choice, on published cuts | Kept |
+| **Role and cost** (from "The root of the boundary") | The PAS role pole beside RAADS-R social difficulty. "Fits in, by effort"; "few roles, by nature". | `mask` and `ease`, same or opposed | Theory | **Rebuilt.** "Rooted" could be heard as proof. The new words name effort, not origin. |
+| **A narrow focus, and born so** | PAS regulated beside RAADS-R narrow interests. | `depth` and `sameness`, same or opposed | Theory | Kept, split off from the root |
+| **The door of the senses** | PAS regulated or flexible beside RAADS-R senses. "No door", or "walls, and it still gets in". | `porous`, same or opposed | Theory | New |
+| **Two explanations of pace** | A low Digit Symbol score beside high RAADS-R. It says both: slow processing, and the PAS mood reading. | `drive` bearing on `company` | Studied for slow processing; theory for the PAS side | New |
+| **The heat**, first half | Mars beside the PAS answers on being slow to anger. "Mars's season runs, and you are slow to anger." | `anger`, same or opposed | By the form | New, by path 13. It rests on three PAS questions, so it is thin. |
 
-| New reading | Inputs and operation | What it adds | Ground |
-| --- | --- | --- | --- |
-| **Where the boundary stands** (new; its parts exist) | For each of the four RAADS-R areas: is it at or over its published cut? Output: the list of areas that are. | Names the boundaries instead of giving one total. | Our reading |
-| **The root of the boundary** (moves, three rules) | Pair a boundary with the PAS pole that leans the same way. The three existing pairs: social area with inborn self-containment; social area with a uniform role; narrow interests with a regulated temperament. Output: "rooted" when both are present, else "standing alone". | Says whether a boundary goes with the person's earliest form. This is judgement "sweetened" by its root: understood, not reduced. | Our reading |
-
-**The sweetening never lowers the RAADS-R score.** "Rooted" is not "less autistic" and "standing alone" is
-not "more". The wording at Malkhut has to carry that sense.
+Mars meets **anger** here, not sensory load. That keeps the form at its own sphere (section 8.3). None of these
+lowers or raises a RAADS-R score.
 
 ### 9.7 Tiferet: joining the two hands
 
-**What the tradition says.** Its beauty "is the compounding of the red and the white", and it "mediates
-peace between the extremes" (Pardes 8:17). In true debate "Kindness and Severity" come to Tiferet
-(Tomer Devorah 7). *Tradition.*
+**Tradition.** Its beauty "is the compounding of the red and the white", and it "mediates peace between the
+extremes" (Pardes 8:17). **Arrives:** Jyotish by 14, PAS by 16, QCAE by 17, RAADS-R by 18, with all that was born
+above. **Holds:** Borderline and the PAI-BOR.
 
-**What arrives; what it holds.** By paths 14, 16, 17 and 18: chosen values from Jyotish, PAS, QCAE and
-RAADS-R. By path 4: Da'at's standing. It holds Borderline.
+**Settled by statement 38:** Tiferet makes new readings, and the coordinate is untouched. My first version asked
+the owner this. The question is closed. The coordinate keeps its nine feeds, its formula and its value. None of
+the ten readings below enters it.
 
-| New reading | Inputs and operation | What it adds | Ground |
-| --- | --- | --- | --- |
-| **The coordinate** (exists) | Its nine feeds and its own answers, by today's formula. Unchanged. | As today. | Settled by the owner, statement 17 |
-| **Reaching and holding back** (moves, five rules) | Set Chesed's way of outflow beside Gevurah's social and language boundaries. Output: "reaches freely", "reaches at a cost", "holds back, feels much", or "holds back". | The centre of the portrait: how giving and boundary live in one person. The posture of the figure. | Our reading |
-| **One sign, two roots** (moves, two rules) | Where a Borderline criterion counts *and* a RAADS-R social or sensory boundary stands, name both possible roots. Choose neither. | Stops the write-up from giving one explanation where the answers support two. The two existing rules are marked as sourced. | Our reading |
+| Reading | What meets and what it says | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| 1. **Told apart** | RAADS-R senses and narrow interests, against PAI-BOR identity and self-harm. First pattern, second, both, or neither. | `porous` bearing on `self`, and on `restraint` | Studied: one direct comparison with large effects | "One sign, two roots" **withdrawn as built.** I used the RAADS-R social scale. It is raised in both groups and cannot tell them apart. |
+| 2. **Empathy balance** (from "Reaching and holding back") | QCAE's balance, read with or without high RAADS-R social difficulty. Includes "reads people well, and it still costs". | `reading` and `fellow`, same or opposed | Studied for the balance; theory for "it still costs" | **Rebuilt.** 16 pairs of questions in the two exams are nearly alike, so they are not two independent witnesses. |
+| 3. **Borrowed weather** | QCAE caught feeling beside PAI-BOR changing mood. "Moods that swing, and are also caught from others"; "swings from within". | `porous` bearing on `even` | Studied, replicated | New |
+| 4. **Reading or over-reading** | High QCAE understanding beside stormy closeness in the PAI-BOR. A question to the person: do you sometimes see more in others than is there? | `reading` bearing on `bond` | Studied on tests; weak for self-report | New |
+| 5. **The Sun and the self** | The Sun in season beside PAI-BOR identity. "The season calls the self to stand, and it wavers." | `self`, same or opposed | By the form | New |
+| 6. **The heat**, whole | What Gevurah bore, beside the Borderline and PAI-BOR answers on temper. "Hot in any season"; "called, and quiet". | `anger`, same or opposed | By the form | New |
+| 7. **The tide** | The Moon, the PAS episodic reading, and PAI-BOR mood. "The Moon's period runs, and your mood holds." | `even`, same or opposed | By the form for the Moon; theory for PAS | New |
+| 8. **What holds under strain**, whole | What Chesed bore, beside Borderline's answers on coming apart. Which layer goes first: manner, understanding, or the sense of self. | `holding`, same or opposed; bearing on `self` | Theory | New |
+| 9. **The known and the edge** | RAADS-R need for routine, against Borderline answers on feeling alive near a crisis. "You need calm, and are drawn to the storm." | `sameness`, opposed | By the form | New |
+| 10. **Weight and gladness** | Saturn or Jupiter in season beside "a pretty happy person". "A heavy season, and gladness holds." | `fortune`, same or opposed | By the form. One question only, so it is the thinnest. | New |
 
-The second is the classic work of this sphere: right and left, neither cancelled, in a third thing that
-contains both. **It needs the owner's word, because of statement 17. See 9.13.**
+Readings 1, 3, 4, 5, 7 and 8 use the four PAI-BOR scales or like values. The scorer still works those scales
+out, but the registry marks them as removed from the profile. They would come back as something made at each
+opening, not stored. The project has no published cut for each scale, so "high" would mean past half-way. That
+is a design choice, taken from the Jungian paper.
 
 ### 9.8 Netzach: what is carried through
 
-**What the tradition says.** Netzach's main nursing is from Chesed (Pardes 7:2). The Tanya describes
-Netzach as prevailing against what holds the influence back (Iggeret HaKodesh 15). Netzach and Hod are the
-"messengers that do the deeds" (Pardes 8:25). *Tradition.*
+**Tradition.** Netzach's main nursing is from Chesed (Pardes 7:2). Netzach and Hod are the "messengers that do the
+deeds" (Pardes 8:25). **Arrives:** Jyotish by 5 and 7, PAS by 15 and 7, RAADS-R by 18 and 19. **Holds:** SOI-R.
 
-**What arrives; what it holds.** By path 7 (Kaf): QCAE, the way of outflow, the seasons. By path 19
-(Samekh): birth date and sex. It holds SOI-R: behaviour, attitude and desire.
-
-| New reading | Inputs and operation | What it adds | Ground |
-| --- | --- | --- | --- |
-| **Place among others** (exists) | SOI-R against its published norm group. Unchanged. | As today. | Design |
-| **Desire and deed** (new name; the gap exists) | Compare desire with behaviour. Output: "held back", "carried" or "running ahead". | One word on whether wish becomes act; the forward or checked motion of the figure. | Our reading |
-| **Whose wish** (moves, one rule) | Where deed runs ahead of desire *and* QCAE shows strong catching of others' feelings, say so. Output: "perhaps another's wish", else absent. | A question for the person, put as a question. It is the project's own proposal, without a cited source. | Our reading |
+| Reading | What meets and what it says | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| **Place among others** | SOI-R beside its published group. As today. | `vow`, `desire`; one source | Design choice, on a published norm | Kept |
+| **Wanted, allowed, done**, first step (was "Desire and deed") | Desire, attitude and behaviour, each by its place in the group. Names the one that stands apart. | `desire`, `vow`, `restraint`; within one source | Studied: the scale has three distinct parts (as the Jungian paper cites) | **Rebuilt.** I had compared raw scores, which ask different kinds of question. |
+| "Whose wish" | | `porous` bearing on `restraint` | None | **Withdrawn.** The evidence paper finds no known relation between SOI-R and QCAE, and one small result near zero. The existing rule X-BEHAVIOR-AHEAD-CONTAGION says the same thing. It is a question for the owner (section 9.15). |
+| **Two kinds of reserve** | Low SOI-R behaviour beside RAADS-R social difficulty. "Does not want it", or "wants it, and finds it hard to reach". | `vow` bearing on `company` | Studied, modest effects | New |
+| **Venus and the wish** | Venus in season beside SOI-R desire. "Venus calls, and the wish is quiet." | `desire`, same or opposed | By the form | New |
+| **The learned brake** | A wish held back beside a PAS pole learned against the grain. "The brake is an old one." | `learned` bearing on `restraint` | Theory | New |
 
 ### 9.9 Hod: what is put into words
 
-**What the tradition says.** Hod's main nursing is from judgement (Pardes 7:2). This seat's first paper
-takes Hod from *hoda'ah*, thanks and acknowledgement (`docs/audit/council/classical-lurianic.md`,
-section 1). The Tanya has Netzach and Hod arrange a teaching "every word spoken in a proper manner" so that
-it can be absorbed (Iggeret HaKodesh 15). *Tradition.*
+**Tradition.** Hod's main nursing is from judgement (Pardes 7:2). The Tanya has Netzach and Hod arrange a teaching so
+that the one who hears can absorb it. **Arrives:** PAS by 6 and 8, RAADS-R by 8, Jyotish by 13 and 8. **Holds:** the
+Babylonian sky, the chat and the journal.
 
-**What arrives; what it holds.** By path 8 (Peh): RAADS-R, its boundaries, PAS and the built form. By path
-20 (Ayin): birth data. It holds the chat, the journal and the Babylonian sky.
-
-| New reading | Inputs and operation | What it adds | Ground |
-| --- | --- | --- | --- |
-| **The rhythm of telling** (new; its parts exist) | Days with an entry as a share of the days the journal spans. Output: "steady", "in bursts" or "too little to say". | How the person keeps their own record; a slow or broken pulse in the image. | Our reading |
-| **A voice kept in writing** (new) | Where the RAADS-R language boundary stands *and* the telling is steady, name the two together. | Sets a strength beside a difficulty. It says that both are present, not that one makes up for the other. | Design |
-
-These read only counts and dates, not the content of what was written. This is the thinnest station: Hod
-holds the person's words and the build reads almost nothing in them.
+| Reading | What meets and what it says | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| **The scribe** (from "The rhythm of telling" and "A voice kept in writing") | Mercury, Nabû, the RAADS-R language area, and how steadily the person writes. "Nabû was seen, and the pen is moving"; "words come hard, and the pen still moves". | `word`, same or opposed | By the form | **Rebuilt.** Alone, the rhythm met nothing. |
+| **Hidden and shown** | Planets unseen at the birth beside the side PAS finds held back. "A god was there and not seen; so is a side of you." | `hidden`, same | By the form | New |
+| **Two skies** (moved from Yesod) | Jyotish beside Babylonian, planet by planet. For Venus, Mars, Mercury and Jupiter it is a meeting. For the Moon's sign it is a check between two accounts. | `desire`, `anger`, `word`, `fortune`, same; for the Moon only `witness` | By the form | **Rebuilt.** The forms paper is right that my Moon comparison joined nothing. |
+| **The omen and the answer** | An omen that applies beside a PAS answer on the same form. "Mercy by the omen, and you comfort easily." | The omen's own form, same or opposed | By the form | New |
+| Said and written | Distress reported beside feeling words in the text. | `word` bearing on `even` | Studied, small | Waits. The build does not read what the text says. |
 
 ### 9.10 Yesod: the union of the three columns
 
-**What the tradition says.** Yesod is "the groomsman who ties and unites" (Pardes 8:23). It "receives them
-all" (Pardes 8:26). The light comes to it mixed, and Yesod "is the one that divides" it, each to its kind
-(Pardes 8:26). *Tradition.*
+**Tradition.** Yesod is "the groomsman who ties and unites" (Pardes 8:23). It "receives them all", and divides them each
+by its nature (Pardes 8:26). **Arrives:** everything. **Holds:** Anima / Animus, the type modes and AACS.
 
-**What arrives; what it holds.** All three columns and all the new readings. It holds Anima / Animus, the
-type modes and AACS.
-
-| New reading | Inputs and operation | What it adds | Ground |
-| --- | --- | --- | --- |
-| **The pooled polar lines** (exists) | The shares of each line, added. Unchanged. | The positions in the soul image, as today. | Our reading |
-| **The inner figure at the door** (moves, six rules) | Set the inner figure (its stage, its face, how self and observer see it) beside what has descended: Borderline's closeness and identity answers, PAS, and Da'at's contradictions. Output: a named pairing for each one present. | The relationship part of the write-up; the second figure in the soul image. | Our reading |
-| **Two skies** (new) | Compare the Moon's sign in the Jyotish sky, from the right column, with the Moon's sign in the Babylonian sky, from the left. Output: "one voice" or "two voices". If the birth time leaves the Babylonian Moon uncertain, no output. | One line in the sky section. Symbolic. The two systems place the sign borders slightly differently, so disagreement is not an error. | Our reading |
-
-The other six comparisons that meet here (SOI-R with PAS or Borderline, the journal with Jyotish) move with
-their present conditions and wording.
-
-Yesod also ties the season label to the sittings of the left and middle columns, which the right column
-could not reach on its way down.
+| Reading | What meets and what it says | Forms and relation | Evidence | First version |
+| --- | --- | --- | --- | --- |
+| **The pooled polar lines** | As today. | The forms that have a polar line; same | Design choice | Kept |
+| **What the figure carries** (from "The inner figure at the door") | The side PAS finds held back, the least-used type mode, and the unseen god, given to the inner figure. "She carries the side you put away." | `hidden`, same | By the form | **Rebuilt.** The Jungian seat's version joins by a form. |
+| **The figure and closeness** (the rest of the same) | The six existing rules on the figure's face, stage and gap beside Borderline and PAS. | `guide` bearing on `holding`; `spirit` on `self`; `witness` on `bond` | Theory | Kept, moved here from Malkhut, conditions unchanged |
+| **The Moon and the figure** | The Moon (or, for the animus, the Sun) beside the figure. "She wears the Moon's sign." | `feminine`, same | By the form | New |
+| **Seen by self, seen by other** | The two views carried as two. Neither corrects the other. | `feminine`, same or opposed; `witness` | Studied in part: self and others differ; not tested on this trait | New name; the gap exists |
+| **Wanted, allowed, done**, second step | SOI-R behaviour and attitude beside AACS. **Desire is left out,** because it followed sex only. | `vow` bearing on `feminine` | Studied | New |
+| **The speaking figure** | Mercury, the RAADS-R language area, the writing, and an animus who wins by words. | `word`, same or opposed | By the form | New |
+| **Rule and heart** | The PAS regulated pole, the thinking and feeling modes, and Šamaš. "Ruled by feeling at birth, by thought now." | `rule`, same or opposed | Theory | New |
+| **Omens with what the centre bore** | The omens of temper, weight, change and loss beside the heat, the tide, and weight and gladness. | `anger`, `fortune`, `even`, `bond`, same or opposed | By the form | New |
+| **Held tension** (from "The healed contradiction") | Two readings that disagree are carried as a pair, with the person's own explanation. Never averaged. | Any form, opposed; `witness` | Theory | **Rebuilt** |
 
 ### 9.11 Malkhut: the kingdom shows, and adds nothing
 
-**What the tradition says.** Malkhut is the mouth (Tikkunei Zohar 17a). Cordovero teaches a person to
-imitate it by thinking "that there is not a thing that is attached to him from all that he has"
-(Tomer Devorah 9). *Tradition.*
+**Tradition.** Malkhut is the mouth (Tikkunei Zohar 17a). It "receives nothing except from Yesod alone" (Or Ne'erav
+VI:2, Robinson).
 
-**What arrives; what it holds.** Everything, by path 10 (Tav). It holds no instrument.
-
-| Work | Operation | What it adds | Ground |
+| Work | What it does | Evidence | First version |
 | --- | --- | --- | --- |
-| **The telling in order** (new) | Order the write-up by the descent: season, form, outflow and boundary, the joining, desire and word, the inner figure. Choose among readings by strength and by Da'at's standing. | The profile reads as one descent, not as a list of test results. | Our reading |
-| **The clothing** (exists; widened) | Give each new reading its symbol from the lexicon, or none if none fits. | The meetings become visible in the soul image. | Our reading |
+| **The telling in order** | Orders the write-up by the descent. Each meeting is told once, under its form. | Design choice | Kept |
+| **The clothing** | Gives each new reading its symbol, or none if none fits. | Design choice | Kept |
 
-**Malkhut makes no new comparison.** If a comparison is wanted, it has a sphere above.
+**Malkhut makes no new comparison.** If one is wanted, it has a sphere above.
 
 ### 9.12 The 35 comparisons that already exist
 
-I sorted them by where their two sources first meet in the proposed flow. They are the 34 rules in
-`modules/insights/rules/cross.json` and one more in `modules/insights/rules/writing.json`.
+They are the 34 rules in `modules/insights/rules/cross.json` and one in `modules/insights/rules/writing.json`. I
+sorted them again under the completed roads.
 
-| They meet at | How many | Which instruments |
-| --- | --- | --- |
-| Chesed | 1 | Jyotish with QCAE |
-| Gevurah | 3 | PAS with RAADS-R |
-| Tiferet | 17 | QCAE with RAADS-R (5), QCAE with PAS (5), Borderline with QCAE, RAADS-R, PAS or Jyotish (6), PAS with Jyotish (1) |
-| Netzach | 1 | QCAE with SOI-R |
-| Yesod | 12 | Anything joining SOI-R, the journal or the inner figure to another column |
-| Nowhere: it is advice about retaking, and stays at Malkhut | 1 | Many |
+| They meet at | First version | Now | Which |
+| --- | --- | --- | --- |
+| Chesed | 1 | 6 | QCAE with PAS (5), QCAE with Jyotish (1) |
+| Gevurah | 3 | 4 | PAS with RAADS-R (3), low Digit Symbol with Saturn's phase (1) |
+| Tiferet | 17 | 11 | QCAE with RAADS-R (5), Borderline with the others (6) |
+| Netzach | 1 | 3 | SOI-R with PAS (2), SOI-R with QCAE (1, in question) |
+| Hod | 0 | 1 | The journal with Jyotish |
+| Yesod | 12 | 9 | The inner figure; SOI-R with Borderline |
+| Malkhut | 1 | 1 | Advice on when to retake |
 
-This table is the strongest practical argument in this paper. The interplay the owner asks for is half
-built. It is only sitting in the wrong sphere, unnamed, where nothing further down can use it.
+The Digit Symbol and Saturn pair reaches Chesed and Gevurah at the same level. I put it at Gevurah, beside the
+other reading of pace.
 
-**An invented example of one thread, from top to bottom.** The person's QCAE sitting falls in a Saturn
-period (Chokhmah). Their outflow is "by understanding" (Chesed). The social boundary stands, and is
-"rooted" in an inborn self-containment (Gevurah, from Binah). Da'at calls the pair "clear". Tiferet names
-it "reaches at a cost". Yesod sets the inner figure beside it. Malkhut writes: "You read people well, and
-being with them costs you. That goes with how you were from the start." Every score behind that sentence is
-the same as today.
+**The forms paper's criticism is met.** It said my course left half the meetings to Yesod. I repeated its count on
+meetings that share a first form. I left out Da'at's and Keter's few, so my total is 115 and not 120.
 
-### 9.13 What needs the owner's word
+| Sphere | First version | Now | Jungian, in the forms paper |
+| --- | --- | --- | --- |
+| Chesed | 0 | 9 | 9 |
+| Gevurah | 9 | 11 | 11 |
+| Tiferet | 37 | 26 | 26 |
+| Netzach | 1 | 2 | 2 |
+| Hod | 13 | 23 | 24 |
+| Yesod | 55 (60 in the forms paper) | 44 | 48 |
 
-**What it is.** May Tiferet make readings beside the Borderline coordinate?
+What is left at Yesod is mostly Anima / Animus. It lives there, so it can meet nothing higher.
 
-**Why it came up.** In statement 17 the owner agreed that the coordinate is the only place mixing happens.
-Item T2 in `docs/OPEN-ITEMS.md` later settled that this means "at Tiferet". Statement 37 now asks for
-interplay "at each interaction point". Tiferet is the greatest interaction point on the tree. The two
-statements pull against each other there, and nowhere else.
+### 9.13 The forms: twelve placed, and where I disagree
 
-| Choice | What it means | Cost |
-| --- | --- | --- |
-| 1. Tiferet makes them, beside the coordinate | True to the sphere. The coordinate and Borderline's own readings stay untouched. | Narrows statement 17. The build must keep the two kinds apart. |
-| 2. Yesod makes them instead | Statement 17 stands to the letter. | Weaker doctrine: Chesed and Gevurah are joined in Tiferet. 17 comparisons crowd into Yesod. |
+**The twelve that no seat had placed.** Placing a form says which sphere it is akin to. It moves no instrument.
+"Firm" means a text speaks to the idea. "Fair" means the sphere's function fits. "Weak" means I would not defend
+it hard. All are our reading.
 
-**My recommendation: choice 1.** What statement 17 protected was the purity of Borderline's readings and of
-the coordinate. Choice 1 keeps both.
+| Form | Sphere | Why | How sure |
+| --- | --- | --- | --- |
+| `vow` | Yesod | Yesod is "the sign of the covenant", and guarding it is keeping sex within bounds (Tomer Devorah 8). | Firm |
+| `trust` | Chesed | Nachum of Gamzo said "This too (Gam zo) is for the good", to connect all things "to the side of Kindness" (Tomer Devorah 5). | Firm |
+| `depth` | Binah | Binah contemplates "in the length, width, and depth" (Tanya, a later witness). | Firm |
+| `ability` | Binah | "To understand one matter out of another" (the same). PAS also measures it at Binah. | Fair |
+| `company` | Chesed; its opposite, solitude, Gevurah | Going out is diffusing; turning inward is withholding. | Fair |
+| `ease` | Chesed; its opposite, shyness, Gevurah | The same movement, felt as comfort or as nerves. | Fair |
+| `spirit` | Yesod | It runs between body and spirit. Yesod joins what is above to Malkhut below. | Fair |
+| `mask` | Hod | A role fits oneself to the one who receives. Netzach and Hod arrange things for the receiver (Tanya). | Fair |
+| `guide` | Hod, with Netzach | They are the messengers (Pardes 8:25). A guide is sent. Their data stands at Yesod. | Weak |
+| `sameness` | Gevurah | A fixed limit on what may change. Netzach, as endurance, is a rival claim. | Weak |
+| `ending` | Gevurah | Judgement closes and cuts off. | Weak |
+| `strange` | **No place** | It says how a person looks to others. No sefirah in my sources is oddness, and I will not invent one. Its data still travels, and its two sources meet at Tiferet. | |
 
-**Until the owner answers:** build choice 2, which breaks no word of theirs. **To undo either:** change the
-sphere recorded for those readings. Their words and conditions do not change.
+**Placements I accept:** `anger` and `restraint` at Gevurah (Tomer Devorah 6 is a direct text for both), `reading` at
+Binah, `bond` at Yesod, `hidden` and `witness` at Da'at, and the rest as listed there. **One I would change:** `showing`
+is placed at Chesed on the strength of my own first paper, for outflow. That is fair, no more.
 
-### 9.14 What I considered and left out
+**Bindings and links I disagree with, or want changed:**
 
-- **An overall "right, left or balanced" score for the person.** It would mostly measure which
-  questionnaires they had taken.
-- **Weighting scores by season or by sphere.** That is B2.
-- **Chart marks compared with test scores as if one confirmed the other.** Seasons are placed beside a
-  reading, never counted as evidence for it.
+1. **A link is missing.** "Told apart" uses RAADS-R narrow interests. That scale is tied to `depth` and `sameness`,
+   and no link joins either to `self` or `restraint`. So the audit proposed in the forms paper would pass this best
+   reading only on its other half. *Proposed:* link `sameness` to `self`, studied, from evidence row 1.
+2. **`porous` holds two ideas:** moods that get in, and noise or touch that gets in. A person can have one without
+   the other. *Proposed:* keep one form, but mark each binding "moods" or "senses", and let "Insulation or openness"
+   use only moods.
+3. **Saturn has too many second forms.** *Proposed:* keep `rule`. Drop `sameness`, the opposite of `drive`, and `ending`
+   until someone gives a source. The author marked those three as unsure.
+4. **The coordinate should have no form.** It is tied to coming apart. It is a total, and statement 38 leaves it
+   untouched. With no form, no meeting can ever pick it up by accident.
+5. **Self-harm under impulse** is doubtful, as the author says, since some is planned. I would keep the second form,
+   coming apart, as the first. "Told apart" uses the scale itself and works either way.
+6. **The link from `porous` to `restraint`** rests on the rule behind "Whose wish". If that rule goes, its reason goes.
+   "Told apart" would then need its own, studied sentence for the pair.
+7. **I agree with** Sîn under `season` and not `feminine`, with the Moon first under change, and with caught feeling
+   first under `porous`.
 
-## 10. What a person using the app would see differently
+### 9.14 What to build first
 
-- **Scores and today's picture values:** no change.
-- **The write-up:** it reads as a descent, from the season to the inner figure. It has new sentences where
-  two readings met, and it says when a meeting is faint or contested.
-- **The insights:** the same 35 comparisons, now placed at their spheres.
-- **The soul image:** new details only where a new reading has a symbol. This is a visible change, and it
-  comes only with step 5 of section 8.6.
-- **The explanation of where a thing came from:** new stations and letters. A Jyotish mark would read Gimel,
-  Kaf, Tzadi, Tav instead of Chet, Resh, Tav.
-- **The tree chart:** both side pillars live, and every input beginning at the crown.
-- **Answering questions:** no difference.
+1. The roads, with the hazard in section 8.6 handled.
+2. **The studied readings:** Told apart, Empathy balance, Borrowed weather, Two explanations of pace, Wanted allowed
+   done, Two kinds of reserve, Reading or over-reading, Seen by self and other.
+3. **One sky or PAS reading at each sphere,** so that statement 40 holds from the first release: Jupiter and the open
+   hand, Insulation or openness, The door of the senses, The tide, Venus and the wish, The scribe, Hidden and shown,
+   What the figure carries.
+4. Held tension. It works for every form.
+5. The rest, after the owner has seen a portrait made from these.
 
-## 11. What would not change
+**Left out on purpose:** an overall "right, left or balanced" score, since it would mostly show which exams were
+taken; any score changed by a season or a sphere; and any chart mark counted as proof of a test result.
 
-- Stored answers. They stay once, in their own sphere.
-- Every instrument's score and its formula.
-- The nine Borderline feeds, the coordinate and the pooled polar lines.
+### 9.15 Questions for the owner
+
+Settled since my first version: Tiferet's new readings (38), joining by meaning (39), all data through the tree (40).
+
+| Question | Why it came up | Choices and cost | My recommendation | Until answered | To undo |
+| --- | --- | --- | --- | --- | --- |
+| **1. Is Keter as the one door the change you meant?** | Statement 36 can also be read as "give Keter an exam". | One door: small to medium. An exam at Keter: a new design, which my sources speak against. | One door | Keter stays as it is | Drop the receipt |
+| **2. Build everything, or the first groups?** | This paper lists 42 readings. Two exist as they are; the rest are new, rebuilt or moved. | All: large, and much text for you to approve. Steps 1 to 4 of 9.14: about half. | Steps 1 to 4, then look | Nothing is built | Each reading can be removed alone |
+| **3. Should Borderline also go down to Netzach and Hod?** | Statement 40 says all data goes through. In statement 17 you agreed that what SOI-R says beside Borderline is told after the gather. | Open 19 and 20 to it: small, and true to Cordovero, whose Tiferet gives to both. Leave it: it goes straight to Yesod by 9, which is also through the tree. | Leave it. The pair is already told at Yesod. | It stays as it is | Close the two branches |
+| **4. Adopt the forms and links as one list?** | Every meeting here depends on it. | Adopt: a careful review of 1,583 bindings. Keep hand-made pairs: no new file, but nothing can be checked. | Adopt, with the changes in 9.13 | The draft is read by nothing | Remove the file and its audit check |
+| **5. What of three things the evidence questions in the present build?** | (a) The rule joining sex to caught feeling has no support. (b) A note in `docs/modules/qcae.md` calls "feels more than understands" the autistic direction. (c) Very low Digit Symbol is read as mood swings and feeds the coordinate, by about 0.02 at most. | (a) Retire it or keep it. (b) Correct a sentence. (c) Changing the feed would touch the coordinate. | (a) Retire. (b) Correct. (c) **Leave the feed,** by statement 38, and let "Two explanations of pace" say the other half. | All three stay | Restore the rule or the sentence |
+
+## 10. My vote, and where I differ from the other two seats
+
+**Vote: "Three columns from the crown", completed. In the council's letters, course C completed, with one door at Keter.
+Live paths: 19 of 22.** At rest: 1 (Shin), 2 (Alef), 3 (Mem).
+
+| Course | My vote |
+| --- | --- |
+| A. Keep and record | Closed by statement 36 |
+| B1. Single file, stamp only | No. Lawful as an order, but alone it leaves the pillars dry |
+| B2. Single file, values altered | No (section 5) |
+| C. Side pillars live | Yes, with the branches, the door at Keter and the meetings |
+
+**The Jungian seat.** We now have the same main roads, the same branches for Jyotish, PAS and RAADS-R, and the same 19
+paths. These differences remain:
+
+- **How answers go down.** I send SOI-R answers down the right column and the writing down the left. They send both
+  through the middle. Neither changes a result.
+- **How a planet finds its sphere.** They give each sphere one planet, from Fludd's list, which their paper marks as
+  recall. I give no sphere a planet. The form does the joining, so several planets may serve one sphere. My sources
+  give me no such list.
+- **Mars.** They set it against sensory load, by a link. I set it against anger, by its first form.
+- **Readings they do not have:** The heat, The tide, The known and the edge, and The speaking figure, all from the forms
+  paper, and a few smaller ones. I also take "What holds under strain" in its three-part form, where they use two parts.
+- **The gate.** They leave it at Yesod only. I ask that a meeting also check it, so that a closed reading does not slip
+  out inside a new one.
+
+**The Kircher seat.** We agree on one door at Keter, on the main roads, and on a new reading beside the old. We also both
+have 19 live paths, but not the same 19. Differences:
+
+- **The way in.** They bring every sealed answer down the single zigzag, 11, 1, 15, 2, 18, 19, 3, 22. I now grant that
+  this is lawful (section 4). I prefer the columns, because Pardes 8:25 roots each sphere in its column.
+- **The horizontals.** They use all three for the way in and for meetings. I leave them at rest. In exchange I use 13
+  (Zayin), 20 (Ayin) and 12 (Vav), which they leave idle.
+- **Where some meetings fall.** With Shin and Alef in use, theirs have Binah read Jyotish, and Gevurah read QCAE. Mine
+  make those meetings one step lower.
+- **Statements 38 to 40.** Their paper was written before these and before the evidence paper. It does not bring Jyotish
+  to Gevurah. Its "Two Explanations" uses social cost, which is shared ground, as mine did.
+
+**If the council will not take my course,** the Jungian table of roads is my second choice. The gap between us is small.
+
+**What would change my vote:**
+
+- A text of Cordovero or Vital that forbids the crossing lines, or that names another *standing* road for the side
+  spheres.
+- A test in which any score, coordinate or picture value moves and cannot be made not to.
+- The owner saying that scores themselves should be transformed.
+
+## 11. What a person would see, and what would not change
+
+**They would see:**
+
+- A write-up that reads as one descent, with new sentences where two readings met.
+- Sky and PAS lines set beside their own answers, and not only in chapters of their own.
+- Two explanations where the answers support two.
+- On the tree chart, both side pillars live and every input beginning at the crown.
+- New details in the soul image only where a new reading has a symbol.
+
+**It would not change:**
+
+- Stored answers, and every instrument's score and formula.
+- The coordinate, its nine feeds, and the pooled polar lines.
 - Da'at's gates and the self-harm exception.
 - Malkhut's single inlet, path 10 (Tav).
-- The seating of the modules and the ratified lines and letters.
+- Which module sits at which sphere, and the 22 lines and letters.
 
-## 12. Where this seat's earlier papers were wrong
+## 12. Where this seat was wrong
+
+**In the first version of this paper:**
+
+1. It called 13 and 15 idle, and said Cordovero gives them no work. It had not opened *Or Ne'erav* VI:2, where he lists
+   them as his own, although this seat's paper for the first council cites that chapter from the editor's note.
+2. It said the zigzag has no road from Binah to Chesed. It has.
+3. "One sign, two roots" used a scale that cannot tell the roots apart.
+4. "Whose wish" joined two things with no known relation.
+5. It let a contradiction weaken a reading.
+6. It left the Babylonian sky with one comparison, of the Moon's sign, which joined nothing by meaning.
+7. It left half the meetings to Yesod.
+
+**In this seat's earlier papers:**
 
 1. `docs/audit/architecture-council/lurianic-scholar.md`, lines 98 to 100, refused the side pillars because
    they "would carry the answers through Jyotish and PAS". That was inconsistent: the same seat accepted
@@ -671,7 +777,7 @@ sphere recorded for those readings. Their words and conditions do not change.
 
 ## 13. Sources
 
-Fetched from Sefaria on 2026-12-27. Segment numbers are Sefaria's.
+Fetched from Sefaria on 2026-12-27, and *Or Ne'erav* on 2026-12-28. Segment numbers are Sefaria's.
 
 | Text | Address | Words relied on |
 | --- | --- | --- |
@@ -681,7 +787,7 @@ Fetched from Sefaria on 2026-12-27. Segment numbers are Sefaria's.
 | Pardes 5:4, seg. 8 | https://www.sefaria.org/Pardes_Rimonim.5.4 | "שאם לא היה מתעלם לא היה מתגלה" |
 | Pardes 5:5, seg. 5 | https://www.sefaria.org/Pardes_Rimonim.5.5 | "היה בתוכו ע"ס זו בתוך זו"; "אבל העיקר שהיו מתגלים בו היו החכמה והבינה" |
 | Pardes 5:6, seg. 1, 6 | https://www.sefaria.org/Pardes_Rimonim.5.6 | "כי דרך החסד נתגלה אל מקומה ודרך בה דרך העברה" |
-| Pardes 7:1, seg. 6-7 | https://www.sefaria.org/Pardes_Rimonim.7.1 | The variant readings for the two unused diagonals |
+| Pardes 7:1, seg. 6-7 | https://www.sefaria.org/Pardes_Rimonim.7.1 | The variant readings for 13 and 15, and the editor's note that sends to *Or Ne'erav* |
 | Pardes 7:2, seg. 5-21 | https://www.sefaria.org/Pardes_Rimonim.7.2 | "והבינה מוציאה אותו מכח אל הפועל"; "נמשך שפע החסד אל הגדולה מהחכמה"; "משם עיקר יניקת הנצח מהחסד"; "ועל ידו עקר יניקת ההוד מן הדין"; "למתק דינו מעט"; "הם לעתות" |
 | Pardes 7:3, seg. 4 | https://www.sefaria.org/Pardes_Rimonim.7.3 | "וכאילו המלכות ממש היתה מקבלת מהבינה ממש בלי אמצעי כלל"; "אחר שאינו משתנה מעניינו בסבת ההמשכה"; "שמוש צנור בעלמא עם היות שאינו כן אל העניינים אחרים ואל שפע אחר" |
 | Pardes 8:17, seg. 1 | https://www.sefaria.org/Pardes_Rimonim.8.17 | "ההדר והיופי הוא הרכבת האדום והלובן"; "מתווך שלום בין הקצוות" |
@@ -689,13 +795,15 @@ Fetched from Sefaria on 2026-12-27. Segment numbers are Sefaria's.
 | Pardes 8:17, seg. 4-5 | the same | "שאין ענין השפע שמוש אלא מזון"; "וענין השמוש הוא להיות הוויה מחודשת" |
 | Pardes 8:23, seg. 1, 6 | https://www.sefaria.org/Pardes_Rimonim.8.23 | "והיסוד הוא השושבין הקושר ומיחד"; "ושניהם מתיחדים ביסוד" |
 | Pardes 8:25, seg. 8 | https://www.sefaria.org/Pardes_Rimonim.8.25 | "שכתר נשמה לת"ת בסוד דעת, והחכמה נשמה לגדולה, ובינה נשמה לגבורה, וחסד נשמה לנצח, וגבורה נשמה להוד, ות"ת נשמה ליסוד"; "ולמעלה מהם כתר כלול כל שלשה בחינות"; "נצח הוד יסוד הם השלוחים הפועלים הפעולות" |
-| Pardes 8:26, seg. 1, 4 | https://www.sefaria.org/Pardes_Rimonim.8.26 | "הכתר והחכמה והבינה משפיעים בחסד ת"ת גבורה, וחסד ת"ת גבורה משפיעים בנה"י. אמנם היסוד מקבל כלם ומשפיע למלכות"; "כמו שהוא נשפע מלמעלה ואין בידו לעכב או לשנות"; "והיסוד הוא המחלק אל האוצרות כל אחד לפי טבעו" |
-| Tomer Devorah 2, 3, 4, 7, 9 (Cordovero) | https://www.sefaria.org/Tomer_Devorah.3 and the like | Quoted in English above, translated by R. Francis Nataf, Sefaria 2019 |
+| Pardes 8:26, seg. 1, 4 | https://www.sefaria.org/Pardes_Rimonim.8.26 | "הכתר והחכמה והבינה משפיעים בחסד ת"ת גבורה, וחסד ת"ת גבורה משפיעים בנה"י. אמנם היסוד מקבל כלם ומשפיע למלכות"; "כמו שהוא נשפע מלמעלה ואין בידו לעכב או לשנות"; "והיסוד הוא המחלק אל האוצרות כל אחד לפי טבעו הנגזר משרשו" |
+| Or Ne'erav VI:2, seg. 3, 5, 8, 10 (Cordovero) | https://www.sefaria.org/Or_Neerav%2C_PART_VI.2 | "ואחד מחכמה לגבורה"; "ואחד מבינה לחסד"; "אלה הם הצנורות הכוללים"; "נמצאת הגבורה נקשרת בחסד באחד משני פנים". English above by Ira Robinson, *Moses Cordovero's Introduction to Kabbalah*, 1994 |
+| Pardes 8:2, seg. 3 | https://www.sefaria.org/Pardes_Rimonim.8.2 | "ותמצא שיש בחסד כח הגבורה ויש בגבורה כח החסד וכן לכל הספי'" |
+| Tomer Devorah 2, 3, 5, 6, 8 (Cordovero) | https://www.sefaria.org/Tomer_Devorah.3 and the like | Quoted in English above, translated by R. Francis Nataf, Sefaria 2019 |
 | Etz Chaim 1:2, seg. 5 | https://www.sefaria.org/Sefer_Etz_Chaim.1.2 | "influence according to their need only" (Sefaria Community Translation) |
 | Etz Chaim 9:8 | https://www.sefaria.org/Sefer_Etz_Chaim.9.8 | "גם לא היו נחלקים לקוין"; "לכן מתו אך עתה שנתלבשו זה בתוך זה וכן היה ע"ד קוין לכן נתקיימו" |
 | Etz Chaim 42:1 | https://www.sefaria.org/Sefer_Etz_Chaim.42.1 | "הכתר הוא בחי' ממוצע ממאציל ונאצל"; "בכח ולא בפועל"; "ובמקומו נמנה הדעת" |
 | Tikkunei Zohar 17a, seg. 16-19 | https://www.sefaria.org/Tikkunei_Zohar.17a | English above by David Solomon, Margalya Press, 2024 |
-| Tanya, Iggeret HaKodesh 15 (a later witness) | https://www.sefaria.org/Tanya%2C_Part_IV%3B_Iggeret_HaKodesh.15 | English above from the Kehot translation, seg. 9, 11, 12, 14, 32 |
+| Tanya, Iggeret HaKodesh 15 (a later witness) | https://www.sefaria.org/Tanya%2C_Part_IV%3B_Iggeret_HaKodesh.15 | English above from the Kehot translation, seg. 9, 11, 12, 30 |
 
 **One caution about Pardes 8:17.** Cordovero speaks there of the union of Chokhmah with Binah and of
 Tiferet with Malkhut. He says such union is not like the bond of the other sefirot. I extend "a renewed
@@ -707,23 +815,26 @@ which nurses from the one above. The build would be the same.
 
 **Checked by this seat:**
 
-- Every route in sections 6 and 8 joins end to end and never rises, against `modules/structure/tree.json`.
-- The final descent of the readings on the sample person, old routes against new, with the gather widened
-  in a test copy: 220 values each, all identical, 47 routes changed.
+- Every road, branch and input route joins end to end and never rises, against `modules/structure/tree.json`. The live
+  paths count to 19.
+- Cordovero's list of 22 lines, compared with the tree file: the same 22.
+- The main roads on the sample person, old against new, with the gather widened in a test copy: 220 values each, all
+  identical, 47 routes changed.
 - The Borderline feed hazard, by running the feed finder with the new routes.
-- The 35 comparisons, sorted by script from the two rule files.
-- The Hebrew quotations in section 13, matched by script against the fetched text.
-- The tree audit as it stands: integrity OK, design OK, 48 off-path connections.
+- By script against `forms-draft.json`: for the two-sided readings in sections 9.5 to 9.10, that each scale is tied to the form
+  I name, that the pair shares a form or has a link, and that both reach the sphere. The one gap found is point 1 in
+  section 9.13. "The omen and the answer", "Omens with what the centre bore" and "Held tension" are families of pairs
+  and were not run.
+- The 35 comparisons and the count of meetings per sphere, sorted again by script.
+- The new quotations, matched by script against the fetched text.
 
 **Not checked:**
 
-- The inputs, the Keter receipt, the separate lines into Tiferet and every new reading of section 9. None
-  is built.
-- Whether the new readings are psychologically sound. I do not claim it. A separate reader has that task.
-- Whether each new reading has a fitting symbol in the lexicon.
-- Any other person's data. The sample may not exercise closed gates in every sphere.
-- A full Borderline scoring, and the full test suites, under the new routes.
-- Whether every screen ignores the route letters.
+- **Nothing here is built.** The branches, the one-count rule at Yesod, the receipt and all new readings are untested.
+- The studies. I relied on the evidence paper and did not open them.
+- All 1,583 bindings. I looked at those my readings use, not at the rest.
+- Whether the wording of each new reading reads well to a person. The sentences are samples.
+- Whether each new reading has a fitting symbol.
+- Any other person's data; a full Borderline scoring; the full test suites under the new routes.
 - My translations, by a second Hebrew reader; and Sefaria's text against a printed edition.
 - The Gikatilla passages. I rely on this seat's first paper for them.
-- The other seats' papers for this council. I did not read them.
