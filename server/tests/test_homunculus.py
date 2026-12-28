@@ -44,7 +44,7 @@ class Case(unittest.TestCase):
     def show(self, *insights):
         """The insights the screens would get from now on."""
         if not self.insights:
-            for name, value in (("gathered", None), ("insights_full", None)):
+            for name, value in (("gathered", None), ("gathered_value", None), ("insights_full", None)):
                 p = mock.patch.object(homunculus.outputs, name, return_value=value)
                 p.start()
                 self.addCleanup(p.stop)
@@ -125,14 +125,6 @@ class Turn(Case):
         [t.start() for t in threads], [t.join() for t in threads]
         self.assertEqual(sorted(got), [200, 429, 429, 429])
 
-    def test_extra_hands_when_the_dealer_s_table_is_there(self):
-        aid = self.app.authenticate({"Authorization": "Bearer " + self.token})["id"]
-        date = self.ok("GET", "conversations") and self.app.db.one("SELECT created_at FROM account")[0][:10]
-        self.app.db.x("CREATE TABLE daily_plan (account_id INTEGER, date TEXT, number INTEGER, done_at TEXT)")
-        for number, done in ((1, "x"), (2, "x"), (3, None)):
-            self.app.db.x("INSERT INTO daily_plan(account_id, date, number, done_at) VALUES (?,?,?,?)", (aid, date, number, done))
-        self.assertEqual(self.ok("GET", "conversations")["draught"], {"size": 7, "left": 7})
-
     def test_what_is_not_shown_is_not_counted_or_stored(self):
         for text, status, tokens in (("Refuse.", "refused", 1000), ("Score.", "failed", 1000), ("Not recorded.", "failed", 0)):
             out = self.say(text)
@@ -167,13 +159,57 @@ class Turn(Case):
         items = self.ok("GET", "conversations")["memory"]
         self.assertEqual({(i["kind"], i["text"], i["due"]) for i in items},
                          {("summary", "They spoke of a sister.", None), ("commitment", "Write to her.", "2020-01-01")})
+        self.say("More.", second)
         self.assertEqual({s["text"] for s in self.fake.requests[-1]["sources"] if s["kind"] == "memory"},
                          {"They spoke of a sister.", "Write to her. Due 2020-01-01."})
-        self.assertEqual([(r["route"], r["counted"]) for r in self.rows("usage_ledger")], [("reply", 1), ("summary", 0), ("reply", 1)])
+        self.assertEqual([(r["route"], r["counted"]) for r in self.rows("usage_ledger")],
+                         [("reply", 1), ("reply", 1), ("summary", 0), ("reply", 1)])
         for i in items:
             self.ok("DELETE", "memory", id=i["id"])
         self.ok("DELETE", "memory", expect=404, id=items[0]["id"])
         self.assertEqual(self.ok("GET", "conversations")["memory"], [])
+
+    def test_a_first_message_that_gets_no_answer_ends_nothing(self):
+        cid = self.say("Hello.")["conversation_id"]
+        for text in ("Not recorded.", "Refuse.", "Score."):
+            self.assertIsNone(self.say(text)["conversation_id"])
+        self.assertIsNone(self.rows("conversation")[0]["ended_at"])
+        self.assertEqual([r["route"] for r in self.rows("usage_ledger")], ["reply"] * 4)
+        self.say("More.", cid)
+
+    def test_a_malformed_reply_is_a_failed_turn_with_a_ledger_row(self):
+        no_tokens = said()
+        del no_tokens["tokens_in"]
+        for reply, tokens in ((None, 0), ("text", 0), (no_tokens, 0), (said(None), 1000), (dict(said(), sources=None), 1000),
+                              (said("a", {"id": 1}), 1000), (said("a", ["x"]), 1000), (dict(said(), tokens_in=None), 0),
+                              (dict(said(), refused="no"), 1000), (said(commitments=["Write to her."]), 1000)):
+            self.fake.recorded["Q"] = reply
+            out = self.say("Q")
+            self.assertEqual((out["status"], out["draught"]["left"]), ("failed", 6), reply)
+            row = self.rows("usage_ledger")[-1]
+            self.assertEqual((row["status"], row["tokens_in"]), ("failed", tokens), reply)
+        self.assertEqual((len(self.rows("usage_ledger")), self.rows("conversation")), (10, []))
+
+    def test_a_malformed_summary_keeps_nothing_and_the_turn_stands(self):
+        self.say("Hello.")
+        self.fake.recorded[homunculus.KEEP] = said("They spoke.", commitments=["Write to her."])
+        self.assertEqual(self.say("More.")["status"], "ok")
+        row = self.rows("usage_ledger")[-1]
+        self.assertEqual((row["route"], row["status"], row["tokens_in"]), ("summary", "failed", 1000))
+        self.assertEqual(self.rows("conversation_memory"), [])
+
+    def test_a_text_or_name_that_is_not_a_string_is_refused(self):
+        for bad in (5, True, False, 0, ["a"], {"a": 1}):
+            self.say(bad, expect=400)
+            self.ok("PUT", "name", {"name": bad}, expect=400)
+        self.assertEqual((self.rows("conversation"), self.ok("GET", "conversations")["name"]), ([], None))
+
+    def test_a_scripted_conversation_is_listed_with_its_services(self):
+        self.say("Hello.")
+        self.say("More.")
+        self.say(context.STANCE["self_harm"]["phrases"][0])
+        got = self.ok("GET", "conversations")["conversations"]
+        self.assertEqual([c.get("resources") for c in got], [scripted.response()["resources"], None, None])
 
     def test_deleting_a_conversation_takes_what_was_kept_from_it(self):
         self.fake.recorded[homunculus.KEEP] = said("They spoke of a sister.")
@@ -196,7 +232,8 @@ class Turn(Case):
         self.assertNotIn("river.", json.dumps(self.fake.requests[-1]["sources"]))
         self.app.cfg.homunculus_journal = True
         self.say("The river again")
-        entry = next(s for s in self.fake.requests[-1]["sources"] if s["kind"] == "journal")
+        asked = [r for r in self.fake.requests if r["messages"][-1]["text"] == "The river again"][-1]   # not the summary's
+        entry = next(s for s in asked["sources"] if s["kind"] == "journal")
         self.assertEqual(entry["text"], "I walked by the river.")
         self.fake.recorded["The river again"] = said("Yes.", entry["id"])
         self.assertEqual(self.say("The river again")["sources"][0]["text"], "I walked by the river.")
@@ -235,6 +272,17 @@ class Turn(Case):
 
 
 class NameAndNew(Case):
+    def test_the_self_harm_insight_is_new_without_its_title_or_words(self):
+        marked = {"id": "BL-SELF-HARM-MARKED", "title": "You marked self-harm", "text": "You marked that."}
+        self.show(INSIGHT)
+        self.ok("POST", "insights-seen", {})
+        self.show(INSIGHT, marked)
+        out = self.ok("GET", "today", done="hand,reveal")
+        self.assertEqual((out["invitation"]["text"], out["invitation"]["insight"]),
+                         ("There is something new to read in the analysis.", "BL-SELF-HARM-MARKED"))
+        self.say("Hello.")
+        self.assertNotIn("marked", json.dumps(self.fake.requests[0]))
+
     def test_the_name(self):
         self.assertIsNone(self.ok("GET", "conversations")["name"])
         self.assertEqual(self.ok("PUT", "name", {"name": "  Old \x00 Soot "})["name"], "Old Soot")
@@ -280,6 +328,12 @@ class Account(Case):
         self.assertEqual(self.fake.requests[-1]["sources"], [])
         self.assertEqual(len(self.ok("GET", "conversations")["conversations"]), 2)
 
+    def test_export_with_conversations_and_an_empty_profile(self):
+        self.say("Hello.")
+        out = self.ok("GET", "/api/me/export")
+        self.assertEqual([out[k] for k in ("birth", "profile", "profile_loose", "readings", "insights", "writeup")], [None] * 6)
+        self.assertEqual([m["text"] for m in out["homunculus"]["conversations"][0]["messages"]], ["Hello.", "It will keep."])
+
     def test_export_the_bundle_and_deletion_with_the_account(self):
         account = self.app.authenticate({"Authorization": "Bearer " + self.token})
         self.assertEqual(homunculus.export(self.app, account), {})
@@ -305,6 +359,11 @@ class Account(Case):
 
 
 class Settings(unittest.TestCase):
+    def test_a_price_that_is_not_two_numbers_from_0_up_stops_the_server(self):
+        for text in ("big=3", "big=3/15/2", "big", "big=nan/1", "big=1/inf", "big=-3/1", "big=3/-1"):
+            with mock.patch.dict(os.environ, {"MC_HOMUNCULUS_PRICES": text}, clear=True):
+                self.assertRaises(ValueError, Config.from_env)
+
     def test_defaults_and_environment(self):
         with mock.patch.dict(os.environ, clear=True):
             c = Config.from_env()

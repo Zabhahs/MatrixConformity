@@ -105,8 +105,10 @@
 
     // the chips of a reply; one opens what it cites, in place
     function chips(item, sources) {
-      var row = make("div", "hg-chips", item), open = null, openBtn = null;
+      var row = make("div", "hg-chips", item), open = null, openBtn = null, seen = {};
       sources.forEach(function (s) {
+        if (seen[s.id]) return;     // cited twice, shown once
+        seen[s.id] = true;
         var name = s.title && !KINDS[s.title] ? KINDS[s.kind] + ": " + s.title : KINDS[s.title] || KINDS[s.kind] || s.kind;
         if (!s.text) { make("span", "hg-chip", row, name + " (gone)"); return; }
         var b = make("button", "hg-chip", row, name);
@@ -167,21 +169,24 @@
         });
       });
     }
-    // his name, the draught and the shelf as the server has them; with talk, the open conversation too
+    // his name, the draught and the shelf as the server has them; with talk, the open conversation too, or the one a
+    // scripted answer ended, with its card. Resolves true when it was drawn.
     function refresh(talk) {
       var mine = ++turn;
       return req(API, "GET", "/api/me/homunculus/conversations").then(function (res) {
         if (mine !== turn) return;
-        if (!res.ok) { note.textContent = why(res); return; }
+        if (!res.ok) { note.textContent = why(res); return false; }
         title.textContent = res.data.name || "The Homunculus";
         setDraught(res.data.draught);
         drawShelf(res.data.memory);
-        if (!talk) return;
+        if (!talk) return true;
         clear();
         var last = res.data.conversations[0];
-        if (!last || last.ended_at) return;
+        if (!last || (last.ended_at && !last.resources)) return true;
         current = last.id;
         last.messages.forEach(function (m) { bubble(m.role, m.text, m.sources); });
+        if (last.resources) { setEnded(true); referral(last.resources); }
+        return true;
       });
     }
 
@@ -204,6 +209,7 @@
         if (at !== turn) return null;
         if (!res.ok) {
           failed(res.status === 429 ? "" : why(res));
+          if (res.status === 409 || res.status === 404) current = null;     // it is over: the next one starts anew
           if (res.data.draught) setDraught(res.data.draught);
           return null;
         }
@@ -224,8 +230,19 @@
         his.remove();     // drawn word by word for the eye; the whole reply is what a screen reader hears
         if (corked) note.textContent = "That was the last of the flask for today.";
         bubble("homunculus", out.text, out.sources);
-        if (fresh0) refresh();      // the conversation before this one may have left something on the shelf
-      }).catch(function () { if (at === turn) failed(why({ status: 0 })); })
+        if (fresh0) { refresh(); at = turn; }     // the conversation before this one may have left something on the shelf
+      }).catch(function () {
+        if (at !== turn) return null;
+        // the answer broke after it began, so the server may hold the turn: show what it has, lest it be sent twice
+        var drawn = refresh(true);
+        at = turn;
+        return drawn.then(function (ok) {
+          if (at !== turn) return;
+          if (!ok) { failed(why({ status: 0 })); return; }
+          var sent = log.querySelectorAll(".hg-person p");
+          if (!sent.length || sent[sent.length - 1].textContent !== text) failed(why({ status: 0 }));
+        });
+      })
         .then(function () { setBusy(false); if (at === turn && dlg.open && !ended) box.focus(); });
     }
 
@@ -247,9 +264,13 @@
     dlg.addEventListener("click", function (e) { if (e.target.closest("a[href^='#']")) dlg.close(); });
     setDraught({ size: 1, left: 1 });
     return {
-      open: function () { dlg.showModal(); title.focus(); setBusy(true); refresh(true).then(function () { setBusy(false); }); },
+      open: function () {
+        dlg.showModal(); title.focus();
+        if (busy) return;     // a message is on its way: the sheet is as it was left
+        setBusy(true); refresh(true).then(function () { setBusy(false); });
+      },
       close: function () { if (dlg.open) dlg.close(); },
-      forget: function () { ++turn; if (dlg.open) dlg.close(); clear(); drawShelf([]); box.value = ""; title.textContent = "The Homunculus"; opId = null; }
+      forget: function () { ++turn; setBusy(false); if (dlg.open) dlg.close(); clear(); drawShelf([]); box.value = ""; title.textContent = "The Homunculus"; opId = null; }
     };
   }
 
@@ -434,6 +455,7 @@
       if (inside) face.focus();
     });
     document.addEventListener("click", onPageClick, true);
+    document.addEventListener("mc-reminder-saved", function () { load(); });     // so he does not ask for one again
     window.addEventListener("hashchange", function () {
       ended = false;
       if (open && !asking) shut();

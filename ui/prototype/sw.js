@@ -1,6 +1,6 @@
 /* The installed app's worker (docs/modules/reminders.md). Its scope is this folder.
    The page and its files: from the network, the cache when there is none. The API: never cached, except the day's
-   screens (DAY below), kept per day and per sign-in. Outboxes stay with the page; the worker only wakes it.
+   screens (DAY below), kept per day and per sign-in. Outboxes stay with the page.
    VERSION: change it and the old cache is dropped when the new worker takes over. */
 "use strict";
 var VERSION = "1";
@@ -64,15 +64,21 @@ function dayAnswer(request) {
     return dropDays(name).then(function () { return fresh(request, name, url.href); });
   });
 }
-// signing out: this device stops getting the account's reminders and forgets the day's answers
-function signOut(request) {
-  var auth = request.headers.get("Authorization");
+// signing out: this device stops getting the account's reminders and forgets the day's answers. The logout waits a
+// few seconds at most for the subscription's removal, and not at all for the push service.
+function signOut(e) {
+  var request = e.request, auth = request.headers.get("Authorization");
   var url = request.url.replace(/auth\/logout$/, "me/push-subscriptions");
-  return Promise.resolve(self.registration.pushManager && self.registration.pushManager.getSubscription()).then(function (s) {
-    if (!s) return;
-    return fetch(url, { method: "DELETE", headers: { "Content-Type": "application/json", Authorization: auth },
-      body: JSON.stringify({ endpoint: s.endpoint }) }).catch(function () {}).then(function () { return s.unsubscribe(); });
-  }).catch(function () {}).then(function () { return dropDays(); }).then(function () { return fetch(request); });
+  var found = Promise.resolve(self.registration.pushManager && self.registration.pushManager.getSubscription()).catch(function () {});
+  var told = Promise.race([found.then(function (s) {
+    return s && fetch(url, { method: "DELETE", headers: { "Content-Type": "application/json", Authorization: auth },
+      body: JSON.stringify({ endpoint: s.endpoint }) });
+  }).catch(function () {}), new Promise(function (done) { setTimeout(done, 3000); })]);
+  var out = told.then(function () { return fetch(request); });
+  e.waitUntil(told.then(function () {
+    return Promise.all([found.then(function (s) { return s && s.unsubscribe(); }), dropDays()]);
+  }).catch(function () {}));
+  return out;
 }
 // text shared to the installed app: handed to the page in the address fragment, which no server sees
 function shared(request) {
@@ -87,7 +93,7 @@ self.addEventListener("fetch", function (e) {
   if (request.method === "POST" && url.origin === scope.origin && url.pathname === scope.pathname + "share") {
     e.respondWith(shared(request));
   } else if (request.method === "POST" && /\/api\/auth\/logout$/.test(url.pathname)) {
-    e.respondWith(signOut(request));
+    e.respondWith(signOut(e));
   } else if (request.method !== "GET") {
     return;
   } else if (/\/api\//.test(url.pathname)) {
@@ -96,13 +102,6 @@ self.addEventListener("fetch", function (e) {
       url.pathname.indexOf(new URL(VIZ, scope).pathname) === 0)) {
     e.respondWith(fresh(request, SHELL_CACHE, url.origin + url.pathname));
   }
-});
-
-// Background Sync, where the browser has it: the connection is back, so the open pages send their outboxes
-self.addEventListener("sync", function (e) {
-  e.waitUntil(self.clients.matchAll({ type: "window" }).then(function (all) {
-    all.forEach(function (c) { c.postMessage({ type: "mc-flush" }); });
-  }));
 });
 
 self.addEventListener("push", function (e) {

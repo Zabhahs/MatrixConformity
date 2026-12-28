@@ -1,4 +1,4 @@
-"""Today's exercise: the data (exercises.json) chosen by the proposed table (mapping.json).
+"""Today's exercise: the data (exercises.json) chosen by the approved rows of the table (mapping.json).
 
 THE DAY (the one input, a plain dict; every caller maps its own payload onto this):
 
@@ -60,21 +60,20 @@ def today(day):
 
 
 def _tiers(day):
-    """Lists of mapping entries in mapping.md's order: open prompt, hesitated card, insights; the default
-    row only when none of those has an exercise to offer."""
-    default = [[r for r in MAPPING["rows"] if "none_of_the_above" in r["when"]]]
-    if MAPPING["status"] != "approved":  # the table is the owner's to approve (J-R1): until then, the default row only
-        return default
+    """Lists of approved mapping entries in mapping.md's order: open prompt, hesitated card, insights; the
+    default row only when none of those has an exercise to offer."""
+    approved = [r for r in MAPPING["rows"] if r["status"] == "approved"]
+    rows = [r for r in approved if "none_of_the_above" not in r["when"]]
     fired = set(day["insights"])
-    rows =[r for r in MAPPING["rows"] if "none_of_the_above" not in r["when"]]
-    open_prompt = any(not p.get("explanation") for p in day.get("prompts") or [])
+    open_prompt = (MAPPING["open_prompt"]["status"] == "approved"
+                   and any(not p.get("explanation") for p in day.get("prompts") or []))
     line = _hesitated_line(day.get("hand"))
     tiers = [[MAPPING["open_prompt"]] if open_prompt else [],
              [r for r in rows if line and _on_line(r, line, fired)],
              [r for r in rows if _on(r, fired)]]
     if any(offerable(e[k]) for t in tiers for e in t for k in ("first", "second")):
         return tiers
-    return default
+    return [[r for r in approved if "none_of_the_above" in r["when"]]]
 
 
 def _on(row, fired):

@@ -1,6 +1,6 @@
 # Reflection: which exercise for which profile (a proposal)
 
-**This table is a proposal for the owner to approve (decision J-R1). It is not in force, and nothing has been built from it.** Written 2026-12-26.
+**Rows 7 and 27 are in force (decision J-R1). The other rows are still proposed.** Each row's status, and the reason for it, is in `modules/reflection/mapping.json`. The table was written on 2026-12-26.
 
 ## How to read it
 

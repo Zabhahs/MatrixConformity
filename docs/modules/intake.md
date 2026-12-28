@@ -389,7 +389,7 @@ file modification time (`meta.date_from = "mtime"`, `time_inferred`).
   containers (class names with `reblog`, `twitter-tweet`, `instagram-media`, `embedded-post`,
   `quoted-post`) and Markdown `>` lines become lines prefixed `> ` (one per quote level).
   `meta.quoted_paragraphs` counts them; `journal.words` counts only the writer's own paragraphs and
-  `journal.quoted_words` the quoted ones.
+  `journal.quoted_words` the quoted ones. A quote nested deeper than 20 levels is kept at level 20.
 - HTML pages also drop scripts, styles, navigation, headers, footers, asides and forms.
 - `--only-author NAME` keeps the entries whose source author field equals NAME (multi-author
   blogs); `--author NAME` sets the identity of every entry.

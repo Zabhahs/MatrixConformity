@@ -300,13 +300,15 @@ def fm_draft(fm):
 
 # ------------------------------------------------------------------ text shape
 QUOTE_LINE = re.compile(r"^\s{0,3}>")
+MAX_QUOTE_DEPTH = 20    # deeper quote marks are dropped: their words stay, quoted at this level
+DEEP_QUOTE = re.compile(r"^(\s{0,3}(?:>\s?){%d})(?:>\s?)+" % MAX_QUOTE_DEPTH)
 
 
 def normalize_text(text):
     """Line endings to \\n, trailing spaces removed, runs of blank lines collapsed to one,
-    leading and trailing blank lines removed."""
+    leading and trailing blank lines removed, quote marks past MAX_QUOTE_DEPTH removed."""
     t = (text or "").replace("\r\n", "\n").replace("\r", "\n")
-    t = "\n".join(l.rstrip() for l in t.split("\n"))
+    t = "\n".join(DEEP_QUOTE.sub(r"\1", l).rstrip() for l in t.split("\n"))
     t = re.sub(r"\n{3,}", "\n\n", t)
     return t.strip("\n")
 
@@ -432,7 +434,7 @@ class _Acc:
             lines = [l for l in lines if l and l != "-"]
         if not any(l.strip() for l in lines):
             return
-        pre_q = "> " * depth
+        pre_q = "> " * min(depth, MAX_QUOTE_DEPTH)
         self.pars.append("\n".join((pre_q + l).rstrip() for l in lines))
 
 

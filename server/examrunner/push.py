@@ -15,7 +15,7 @@ from .runner import NotFound, RunnerError, now_iso
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "reminder.json"), encoding="utf-8") as _f:
     TEXT = json.load(_f)
 CHANNELS = ("webpush", "apns", "fcm")
-WINDOW = 60     # minutes after the reminder time in which a run of `remind` still sends it
+WINDOW = 75     # minutes after the reminder time in which a run of `remind` still sends it
 # (up to this many days since the last visit, send every n-th day); after the last row, nothing.
 # docs/audit/loop-council/retention-designer.md 4.2 (decision L13).
 # shortcut: the paper sends the weekly and monthly ones only on a sky or personal event; no event data exists
@@ -75,10 +75,22 @@ def export(db, account_id):
 # ---- who is due -----------------------------------------------------------------------------------
 def _done(db, account_id, day):
     """Today's visit is done: daily_plan (the daily loop's table) says so. No such table yet: not done."""
-    cols = db.conn.columns("daily_plan") if "daily_plan" in db.conn.tables() else ()
+    cols = set(db.conn.columns("daily_plan"))
     col = next((c for c in ("completed_at", "done_at") if c in cols), None)
-    return bool(col and db.one("SELECT 1 FROM daily_plan WHERE account_id = ? AND local_date = ? "
-                               "AND %s IS NOT NULL" % col, (account_id, day)))
+    if not col or not {"account_id", "date"} <= cols:
+        return False
+    return bool(db.one("SELECT 1 FROM daily_plan WHERE account_id = ? AND date = ? AND %s IS NOT NULL" % col,
+                       (account_id, day)))
+
+
+def _instant(day, at, zone):
+    """The UTC moment of `at` (HH:MM) on `day` in `zone`. A time the clocks skip that day: the next one there is."""
+    wall = dt.datetime.combine(day, dt.time.fromisoformat(at))
+    while True:
+        t = wall.replace(tzinfo=zone).astimezone(dt.timezone.utc)
+        if t.astimezone(zone).replace(tzinfo=None) == wall:
+            return t
+        wall += dt.timedelta(minutes=1)
 
 
 def due(db, now):
@@ -87,11 +99,12 @@ def due(db, now):
     for r in db.q("SELECT a.*, r.at_time, r.seen_on, r.sent_on FROM reminder r JOIN account a ON a.id = r.account_id "
                   "WHERE r.enabled = 1 AND EXISTS (SELECT 1 FROM push_subscription p WHERE p.account_id = a.id) "
                   "ORDER BY a.id"):
-        local = now.astimezone(_zone(r))
-        hour, minute = map(int, r["at_time"].split(":"))
-        late = (local.hour * 60 + local.minute - hour * 60 - minute) % 1440
-        day = (local - dt.timedelta(minutes=late)).date()
-        if (late < WINDOW and r["sent_on"] != day.isoformat()
+        zone = _zone(r)
+        today = now.astimezone(zone).date()
+        # today's reminder, or yesterday's when the window runs past midnight
+        day = next((d for d in (today, today - dt.timedelta(days=1))
+                    if dt.timedelta(0) <= now - _instant(d, r["at_time"], zone) < dt.timedelta(minutes=WINDOW)), None)
+        if (day and r["sent_on"] != day.isoformat()
                 and sends_on((day - dt.date.fromisoformat(r["seen_on"])).days)
                 and not _done(db, r["id"], day.isoformat())):
             out.append((r, day.isoformat()))
@@ -112,7 +125,7 @@ class RecordingSender:
 
 
 def sender(cfg):
-    """The configured sender. A Web Push sender would be chosen here, from cfg.vapid_*."""
+    """The configured sender. A Web Push sender would be chosen here."""
     return RecordingSender()
 
 
@@ -121,6 +134,10 @@ def remind(db, send_with, now=None):
     out = []
     message = {"title": TEXT["title"], "body": TEXT["body"]}
     for account, day in due(db, now or dt.datetime.now(dt.timezone.utc)):
+        # the day is claimed before sending, so an overlapping run leaves it alone
+        if db.x("UPDATE reminder SET sent_on = ? WHERE account_id = ? AND (sent_on IS NULL OR sent_on <> ?)",
+                (day, account["id"], day)).rowcount != 1:
+            continue
         sent = []
         for s in _subscriptions(db, account["id"]):
             try:
@@ -132,12 +149,24 @@ def remind(db, send_with, now=None):
             if send_with.delivers:
                 db.x("UPDATE push_subscription SET last_success_at = ? WHERE id = ?", (now_iso(), s["id"]))
         if sent:
-            db.x("UPDATE reminder SET sent_on = ? WHERE account_id = ?", (day, account["id"]))
             out.append((account, sent))
+        else:
+            db.x("UPDATE reminder SET sent_on = ? WHERE account_id = ?", (account["sent_on"], account["id"]))
     return out
 
 
 # ---- the calendar file ----------------------------------------------------------------------------
+def _fold(line):
+    """A calendar line in pieces of at most 75 octets, the later ones starting with a space (RFC 5545 3.1)."""
+    out, piece = [], ""
+    for ch in line:
+        if len((piece + ch).encode()) > 75:
+            out.append(piece)
+            piece = " "
+        piece += ch
+    return "\r\n".join(out + [piece])
+
+
 def ics(account, at, url):
     """A daily event at `at`, in floating time: the calendar's own local time, wherever that is."""
     uid = hashlib.sha256(account["subject_uid"].encode()).hexdigest()[:24]
@@ -151,13 +180,14 @@ def ics(account, at, url):
         lines.append("URL:" + url)
     lines += ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc(TEXT["body"]), "TRIGGER:PT0S", "END:VALARM",
               "END:VEVENT", "END:VCALENDAR"]
-    return "".join(l + "\r\n" for l in lines)
+    return "".join(_fold(l) + "\r\n" for l in lines)
 
 
 # ---- routes ---------------------------------------------------------------------------------------
 def _state(app, account):
     row = _row(app.db, account["id"])
     return {"at": row["at_time"] if row else TEXT["default_time"], "on": bool(row and row["enabled"]),
+            "saved": bool(row),
             "tz": zone_of(account), "vapid_public_key": app.cfg.vapid_public_key,
             "subscriptions": [_public(s) for s in _subscriptions(app.db, account["id"])]}
 

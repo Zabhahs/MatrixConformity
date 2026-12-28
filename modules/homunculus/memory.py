@@ -19,15 +19,11 @@ def add(items, item_id, kind, text, date, due=None):
     return items + [{"id": item_id, "kind": kind, "text": text, "date": date, "due": due}]
 
 
-def listed(items, kind=None):
-    """The items, or those of one kind, newest first."""
-    return sorted((i for i in items if kind in (None, i["kind"])), key=lambda i: i["date"], reverse=True)
+def listed(items):
+    """The items, newest first."""
+    return sorted(items, key=lambda i: i["date"], reverse=True)
 
 
 def due(items, date):
     """The commitments whose day has come."""
     return [i for i in items if i["due"] and i["due"] <= date]
-
-
-def remove(items, item_id):
-    return [i for i in items if i["id"] != item_id]

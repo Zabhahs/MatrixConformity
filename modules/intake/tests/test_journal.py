@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import time
 import unittest
 from datetime import datetime
 
@@ -172,6 +173,49 @@ class MarkdownText(unittest.TestCase):
         s2 = fresh("j_md_again")
         run(s2, "ingest", J("md"), J("text"), "--source", "j", "--tz", "America/New_York")
         self.assertEqual(a, rows(s2, "SELECT id FROM messages ORDER BY id"))
+
+
+class DeepQuotes(unittest.TestCase):
+    def ingest(self, name, fname, content):
+        d = fresh(name)
+        path = os.path.join(d, fname)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+        store = os.path.join(d, "store")
+        start = time.perf_counter()
+        run(store, "ingest", path, "--source", "j")
+        took = time.perf_counter() - start
+        return entries(store)[0]["text"], took
+
+    @staticmethod
+    def note(body):
+        return ('<?xml version="1.0"?><en-export><note><title>q</title><content><![CDATA[<en-note>%s</en-note>]]>'
+                '</content><created>20231104T214000Z</created></note></en-export>' % body)
+
+    def check(self, text, words):
+        self.assertEqual(E.WORD_RE.findall(text), words)
+        self.assertLessEqual(max(re.match(r"[> ]*", l).group().count(">") for l in text.split("\n")), 20)
+
+    def test_25_levels_keep_words(self):
+        words = ["w%d" % i for i in range(1, 26)]
+        md = "".join("%s %s\n" % (">" * i, w) for i, w in enumerate(words, 1))
+        html = "".join("<blockquote>" + w for w in words) + "</blockquote>" * 25
+        for name, fname, content in (("deep_md", "n.md", md), ("deep_enex", "n.enex", self.note(html))):
+            text, _ = self.ingest(name, fname, content)
+            self.check(text, words)
+            last = text.split("\n")[-1]
+            self.assertEqual((last.count(">"), last.lstrip("> ")), (20, "w25"), name)
+
+    def test_huge_quotes_are_quick(self):
+        cases = (
+            ("huge_line", "n.md", ">" * 100000 + " word\n", 1),
+            ("huge_nest", "n.md", "".join(">" * i + " word\n" for i in range(1, 5001)), 5000),
+            ("huge_enex", "n.enex", self.note("<blockquote>word " * 5000 + "</blockquote>" * 5000), 5000),
+        )
+        for name, fname, content, n in cases:
+            text, took = self.ingest(name, fname, content)
+            self.check(text, ["word"] * n)
+            self.assertLess(took, 1.0, name)
 
 
 class Html(unittest.TestCase):

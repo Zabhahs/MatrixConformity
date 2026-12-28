@@ -60,6 +60,12 @@ class Push(unittest.TestCase):
         self.assertEqual(st, expect, out)
         return out
 
+    def ok_query(self, query):
+        st, out = self.app.dispatch("GET", "/api/me/homunculus/today", dict(p.split("=") for p in query.split("&")),
+                                    {"Authorization": "Bearer " + self.token}, b"", "application/json")
+        self.assertEqual(st, 200, out)
+        return out
+
     def sign_in(self, subject):
         return self.ok("POST", "/api/auth/dev", {"subject": subject}, token="")["token"]
 
@@ -85,6 +91,7 @@ class Push(unittest.TestCase):
         first = self.ok("GET", "/api/me/reminder")
         self.assertEqual((first["at"], first["on"], first["tz"], first["vapid_public_key"], first["subscriptions"]),
                          ("19:00", False, "UTC", None, []))
+        self.assertFalse(first["saved"])
         self.assertIsNone(self.app.db.one("SELECT 1 FROM reminder"))     # asking writes nothing
         self.assertEqual(self.ok("PUT", "/api/me/reminder", {"at": "07:30", "on": True})["at"], "07:30")
         self.assertEqual(self.ok("PUT", "/api/me/reminder", {"on": False})["at"], "07:30")    # what is not given stays
@@ -120,7 +127,6 @@ class Push(unittest.TestCase):
         self.assertEqual(len(self.ok("GET", "/api/me/reminder", token=other)["subscriptions"]), 1)
 
     def test_due_at_the_local_minute_in_two_time_zones(self):
-        self.app.db.x("ALTER TABLE account ADD COLUMN tz TEXT")     # another track's column, as zone_of reads it
         east = self.sign_in("east")
         self.app.db.x("UPDATE account SET tz = ? WHERE id = ?", ("Asia/Kolkata", self.aid(east)))        # +5:30
         self.app.db.x("UPDATE account SET tz = ? WHERE id = ?", ("America/New_York", self.aid()))         # -5, -4
@@ -129,8 +135,8 @@ class Push(unittest.TestCase):
         e, w = self.aid(east), self.aid()
         self.assertEqual(self.due("2026-03-03T02:29:00"), [])
         self.assertEqual(self.due("2026-03-03T02:30:00"), [e])
-        self.assertEqual(self.due("2026-03-03T03:29:00"), [e])
-        self.assertEqual(self.due("2026-03-03T03:30:00"), [])
+        self.assertEqual(self.due("2026-03-03T03:44:00"), [e])
+        self.assertEqual(self.due("2026-03-03T03:45:00"), [])
         self.assertEqual(self.due("2026-03-03T12:59:00"), [])
         self.assertEqual(self.due("2026-03-03T13:00:00"), [w])
         self.app.db.x("UPDATE reminder SET seen_on = '2026-03-08'")
@@ -141,6 +147,56 @@ class Push(unittest.TestCase):
         self.set_up(at="23:30")
         (account, day), = push.due(self.app.db, utc("2026-03-04T00:10:00"))
         self.assertEqual(day, "2026-03-03")
+
+    def test_a_time_the_clocks_skip_is_sent_at_the_next_minute_there_is(self):
+        self.app.db.x("UPDATE account SET tz = ? WHERE id = ?", ("America/New_York", self.aid()))
+        for at in ("02:00", "02:30"):                                   # neither exists on 8 March 2026
+            self.set_up(at=at, seen="2026-03-07")
+            self.assertEqual(self.due("2026-03-08T06:59:00"), [], at)
+            (account, day), = push.due(self.app.db, utc("2026-03-08T07:00:00"))     # 03:00 in New York
+            self.assertEqual(day, "2026-03-08")
+
+    def test_runs_75_minutes_apart_do_not_miss_a_reminder(self):
+        self.set_up()
+        self.assertEqual(self.due("2026-03-03T07:59:59"), [])
+        self.assertEqual(self.due("2026-03-03T09:00:00"), [self.aid()])
+
+    def test_an_overlapping_run_does_not_send_again(self):
+        self.set_up()
+        now, db, second = utc("2026-03-03T08:00:00"), self.app.db, push.RecordingSender()
+
+        class Overlapped(push.RecordingSender):
+            def send(self, s, m):
+                push.remind(db, second, now)                            # another run, while this one sends
+                super().send(s, m)
+        first = Overlapped()
+        push.remind(db, first, now)
+        self.assertEqual((len(first.sent), second.sent), (1, []))
+
+    def test_a_day_that_could_not_be_sent_is_given_back(self):
+        self.set_up()
+        self.app.db.x("UPDATE reminder SET sent_on = '2026-03-02'")
+
+        class Dead(push.RecordingSender):
+            def send(self, s, m):
+                raise OSError("gone")
+        with self.assertLogs("examrunner.push", "ERROR"):
+            self.assertEqual(push.remind(self.app.db, Dead(), utc("2026-03-03T08:00:00")), [])
+        self.assertEqual(self.app.db.one("SELECT sent_on FROM reminder")["sent_on"], "2026-03-02")
+        self.assertEqual(self.due("2026-03-03T08:05:00"), [self.aid()])
+
+    def test_a_daily_plan_with_other_columns_is_not_read(self):
+        self.set_up()
+        self.app.db.x("CREATE TABLE daily_plan (account_id INTEGER, local_date TEXT, completed_at TEXT)")
+        self.assertEqual(self.due("2026-03-03T08:00:00"), [self.aid()])
+
+    def test_no_thanks_ends_the_invitation(self):
+        def invited():
+            return self.ok_query("done=hand,reveal")["invitation"]
+        self.assertEqual(invited()["reason"], "reminder")
+        self.ok("PUT", "/api/me/reminder", {"on": False})                # no row before it
+        self.assertTrue(self.ok("GET", "/api/me/reminder")["saved"])
+        self.assertNotEqual((invited() or {}).get("reason"), "reminder")
 
     def test_the_cadence_thins_after_a_lapse_then_stops(self):
         self.set_up(seen="2026-01-01")
@@ -162,7 +218,7 @@ class Push(unittest.TestCase):
         self.assertEqual(self.due(when), [])
         self.ok("PUT", "/api/me/reminder", {"on": True})
         self.app.db.x("UPDATE reminder SET seen_on = '2026-03-02'")
-        self.app.db.x("CREATE TABLE daily_plan (account_id INTEGER, local_date TEXT, completed_at TEXT)")
+        self.app.db.x("CREATE TABLE daily_plan (account_id INTEGER, date TEXT, completed_at TEXT)")
         self.app.db.x("INSERT INTO daily_plan VALUES (?, '2026-03-03', NULL)", (self.aid(),))
         self.assertEqual(self.due(when), [self.aid()])
         self.app.db.x("UPDATE daily_plan SET completed_at = 'x'")
@@ -241,6 +297,13 @@ class Push(unittest.TestCase):
         self.assertEqual(fields["VEVENT", "RRULE"], "FREQ=DAILY")
         self.assertTrue(fields["VEVENT", "UID"] and fields["VEVENT", "DTSTAMP"])
         self.assertEqual(fields["VALARM", "TRIGGER"], "PT0S")
+
+    def test_a_long_calendar_line_is_folded(self):
+        self.app.cfg.ui_url = "https://a-long-preview-name-for-the-site.example.invalid/" + "\u00e9/" * 40 + "live.html"
+        text = self.ok("GET", "/api/me/reminder.ics")["_text"]
+        for line in text.split("\r\n"):
+            self.assertLessEqual(len(line.encode()), 75, line)
+        self.assertIn("\r\nURL:%s\r\n" % self.app.cfg.ui_url, text.replace("\r\n ", ""))
 
     def test_export_bundle_and_deletion_with_the_account(self):
         self.set_up()

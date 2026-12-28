@@ -5,6 +5,7 @@ import datetime as dt
 import functools
 import math
 import time
+import zoneinfo
 
 from intake.core import Clock
 from reflection import select
@@ -18,21 +19,34 @@ def _today(account):
     return Clock(zone_of(account)).epoch(int(time.time()))[1][:10]
 
 
-def _done(db, account_id, days):
-    """local date -> ids of the exercises completed that day."""
+def _began(account, date):
+    """The last second before the account's local day `date`, in UTC. What is chosen for a day is chosen from what
+    was known then, so the same day gives the same exercise."""
+    midnight = dt.datetime.combine(dt.date.fromisoformat(date), dt.time(), zoneinfo.ZoneInfo(zone_of(account)))
+    return (midnight.astimezone(dt.timezone.utc) - dt.timedelta(seconds=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _done(db, account_id, yesterday, date, began):
+    """local date -> ids of the exercises completed that day; yesterday's only as they were kept by `began`."""
     out = {}
     for r in db.q("SELECT exercise_id, substr(local, 1, 10) AS day FROM journal_entry WHERE account_id = ? "
-                  "AND kind = 'reflection' AND substr(local, 1, 10) IN (?, ?)", (account_id,) + days):
+                  "AND kind = 'reflection' AND (substr(local, 1, 10) = ? OR substr(local, 1, 10) = ? AND created_at <= ?)",
+                  (account_id, date, yesterday, began)):
         out.setdefault(r["day"], []).append(r["exercise_id"])
     return out
 
 
-def _insights(app, account):
-    """The ids of the insights that fired, read the way the Homunculus's route reads them."""
-    snap = app.store.snapshot(account["subject_uid"], None, strict=False)
-    if not snap:
+def _insights(app, account, began):
+    """The ids of the insights that had fired by `began`, through the gather."""
+    snap = app.store.snapshot(account["subject_uid"], began, strict=False)
+    if not (snap and snap.get("modules")):
         return []
     return [i["id"] for group in outputs.insights_full(outputs.gathered(snap))["groups"].values() for i in group]
+
+
+def _reads_insights():
+    """Whether any row but the default one is approved; without one no insight is read."""
+    return any(r["status"] == "approved" and "none_of_the_above" not in r["when"] for r in select.MAPPING["rows"])
 
 
 def get_today(app, req):
@@ -40,11 +54,11 @@ def get_today(app, req):
     account = req.account
     date = _today(account)
     yesterday = (dt.date.fromisoformat(date) - dt.timedelta(1)).isoformat()
-    done = _done(app.db, account["id"], (yesterday, date))
-    approved = select.MAPPING["status"] == "approved"    # until then select.py reads no insight
+    began = _began(account, date)
+    done = _done(app.db, account["id"], yesterday, date, began)
     # shortcut: no `hand` yet, the server has no hands to read; add it when the daily loop's hands are merged
     exercise = select.today({"account_id": str(account["id"]), "date": date,
-                             "insights": _insights(app, account) if approved else [], "done": done})
+                             "insights": _insights(app, account, began) if _reads_insights() else [], "done": done})
     return 200, {"exercise": exercise, "done_today": date in done}
 
 

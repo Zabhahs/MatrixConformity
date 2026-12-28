@@ -1,21 +1,22 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "modules/reflection/mapping.schema.json",
- "title": "Which exercise for whom (proposed, decision J-R1)",
+ "title": "Which exercise for whom (decision J-R1)",
  "description": "Documented in docs/modules/reflection.md; read by modules/reflection/select.py.",
  "type": "object",
- "required": ["status", "about", "open_prompt", "rows"],
+ "required": ["about", "open_prompt", "rows"],
  "properties": {
-  "status": {"enum": ["proposed", "approved"]},
   "about": {"type": "string"},
   "open_prompt": {
    "type": "object",
-   "required": ["id", "first", "second", "basis", "why"],
+   "required": ["id", "status", "basis", "first", "second", "evidence", "why"],
    "properties": {
     "id": {"const": "open_prompt"},
+    "status": {"$ref": "#/$defs/status"},
+    "basis": {"$ref": "#/$defs/basis"},
     "first": {"type": "string"},
     "second": {"type": "string"},
-    "basis": {"type": "string"},
+    "evidence": {"type": "string"},
     "why": {"type": "string", "minLength": 1}
    },
    "additionalProperties": false
@@ -24,11 +25,15 @@
  },
  "additionalProperties": false,
  "$defs": {
+  "status": {"enum": ["proposed", "approved"], "description": "Only an approved entry chooses."},
+  "basis": {"type": "string", "minLength": 1, "description": "Why the status is what it is."},
   "row": {
    "type": "object",
-   "required": ["id", "when", "first", "second", "basis", "why"],
+   "required": ["id", "status", "basis", "when", "first", "second", "evidence", "why"],
    "properties": {
     "id": {"type": "string", "pattern": "^row-[0-9]+$"},
+    "status": {"$ref": "#/$defs/status"},
+    "basis": {"$ref": "#/$defs/basis"},
     "when": {
      "type": "object",
      "description": "any: one signal is enough. all: every signal. none_of_the_above: the default.",
@@ -43,7 +48,7 @@
     },
     "first": {"type": "string"},
     "second": {"type": "string"},
-    "basis": {"enum": ["Published, close", "Published, close, and mixed", "Published, close, for the first. Judgement for the second.", "Published, whole treatment", "Judgement"]},
+    "evidence": {"enum": ["Published, close", "Published, close, and mixed", "Published, close, for the first. Judgement for the second.", "Published, whole treatment", "Judgement"]},
     "why": {"type": "string", "minLength": 1}
    },
    "additionalProperties": false

@@ -1,4 +1,5 @@
 """Settings, all from environment variables (docs/modules/server.md, Configuration)."""
+import math
 import os
 from dataclasses import dataclass, field
 
@@ -23,7 +24,10 @@ def _prices(text):
     out = {"fake": (0.0, 0.0)}
     for part in filter(None, text.split(",")):
         model, _, price = part.strip().rpartition("=")
-        out[model] = tuple(float(p) for p in price.split("/", 1))
+        price_in, price_out = (float(p) for p in price.split("/"))
+        if not all(math.isfinite(p) and p >= 0 for p in (price_in, price_out)):
+            raise ValueError("MC_HOMUNCULUS_PRICES: a price is a number, 0 or more: %r" % part)
+        out[model] = (price_in, price_out)
     return out
 
 
@@ -100,8 +104,6 @@ class Config:
     homunculus_draught: int = 6
     homunculus_journal: bool = False   # bring journal entries into his context, by a message's key words
     vapid_public_key: str = None       # Web Push: the pages subscribe with it (docs/modules/reminders.md)
-    vapid_private_key: str = None
-    vapid_subject: str = None          # a mailto: or https: address the push service may write to
 
     @classmethod
     def from_env(cls):
@@ -150,8 +152,6 @@ class Config:
             homunculus_draught=int(os.environ.get("MC_HOMUNCULUS_DRAUGHT", "6")),
             homunculus_journal=_flag("MC_HOMUNCULUS_JOURNAL"),
             vapid_public_key=os.environ.get("MC_VAPID_PUBLIC_KEY") or None,
-            vapid_private_key=os.environ.get("MC_VAPID_PRIVATE_KEY") or None,
-            vapid_subject=os.environ.get("MC_VAPID_SUBJECT") or None,
         )
         c.public_url = os.environ.get("MC_PUBLIC_URL", "http://%s:%d" % (c.host, c.port)).rstrip("/")
         if c.serve_static and not c.ui_url:  # the UI is served here: redirect sign-ins back to it

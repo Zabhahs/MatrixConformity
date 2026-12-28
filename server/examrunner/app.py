@@ -773,9 +773,11 @@ class App:
 
     def export(self, req):
         aid = req.account["id"]
-        loose = self._snapshot(req)
-        g = outputs.gathered(loose)
-        ins = outputs.insights_full(g)
+        uid, as_of = req.account["subject_uid"], req.query.get("as_of")
+        loose = self.store.snapshot(uid, as_of, strict=False)
+        # an empty profile (a person with only conversations, say) still has an export: its profile parts are null
+        g = outputs.gathered(loose) if loose else None
+        ins = outputs.insights_full(g) if loose else None
         birth = self._birth(aid)
         sessions = []
         with self.runner._profile_once():  # the profile is read once for all the sessions, not once for each
@@ -787,9 +789,9 @@ class App:
         # (snapshot schema_version 2), and `readings` lists the readings worked out at their passage
         return 200, {"format": EXPORT_FORMAT, "exported_at": now_iso(),
                      "account": self._me(aid), "birth": birth,
-                     "profile": self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=True),
-                     "profile_loose": loose, "readings": outputs.readings_block(g, loose), "insights": ins,
-                     "writeup": outputs.writeup_doc(g, ins), "exam_sessions": sessions,
+                     "profile": self.store.snapshot(uid, as_of, strict=True) if loose else None,
+                     "profile_loose": loose, "readings": outputs.readings_block(g, loose) if loose else None,
+                     "insights": ins, "writeup": outputs.writeup_doc(g, ins) if loose else None, "exam_sessions": sessions,
                      "settings": daily.settings_of(req.account),
                      "birth_history": birthrecord.versions(self, aid, birth),
                      "activity": [dict(r) for r in self.db.q("SELECT local_date, kind, ref, at FROM activity "

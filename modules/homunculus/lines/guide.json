@@ -55,6 +55,7 @@
   {"id": "invitation.new.first.1", "slot": "invitation", "when": {"week": "first", "reason": "new_insight"}, "text": "Something new has come up: {insight.new.title}. Open it when you like."},
   {"id": "invitation.new.later.1", "slot": "invitation", "when": {"week": "later", "reason": "new_insight"}, "text": "New since you last looked: {insight.new.title}. It is yours. Open it."},
   {"id": "invitation.new.later.2", "slot": "invitation", "when": {"week": "later", "reason": "new_insight"}, "text": "The glass has a new reading in it: {insight.new.title}. Go and read it."},
+  {"id": "invitation.new.plain.1", "slot": "invitation", "when": {"reason": "new_insight"}, "text": "There is something new to read in the analysis."},
   {"id": "invitation.divergences.first.1", "slot": "invitation", "when": {"week": "first", "reason": "new_insight", "insight": "NEXT-DIVERGENCES"}, "text": "{insight.NEXT-DIVERGENCES.text} It happens to people who answer honestly. Have a look at them when you like."},
   {"id": "invitation.divergences.later.1", "slot": "invitation", "when": {"week": "later", "reason": "new_insight", "insight": "NEXT-DIVERGENCES"}, "text": "{insight.NEXT-DIVERGENCES.text} They cannot both be the whole truth. Go and look them in the eye."},
   {"id": "invitation.lingered.first.1", "slot": "invitation", "when": {"week": "first", "reason": "lingered"}, "text": "The {hand.longest_card} card held you. If there is a line in it, the journal is open."},

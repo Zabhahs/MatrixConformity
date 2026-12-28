@@ -29,7 +29,9 @@ from .runner import Conflict, NotFound, RunnerError, now_iso
 
 STEPS = ("horoscope", "hand", "reveal")
 FIELDS = ("id", "title", "text", "actions", "timing")
-PER_ENTRY, PER_EXTRA_HAND = 2, 1    # replies a top-up adds (docs/audit/loop-council/companion-lead.md 4.3)
+# handled in the analysis only (TODO.md section 2): he says there is something new to read, never its title or words
+ANALYSIS_ONLY = {"BL-SELF-HARM-MARKED"}
+PER_ENTRY = 2                       # replies a journal entry adds (docs/audit/loop-council/companion-lead.md 4.3)
 KEY_WORDS, ENTRIES = 3, 5           # words of a message the journal is searched for, entries brought at most
 MEMORIES = 20                       # memory items brought to a turn, besides the commitments that are due
 PAGE = 50                           # conversations listed, newest first
@@ -53,9 +55,11 @@ def _day(app, account, query):
     insights, words = [], {}
     snap = app.store.snapshot(account["subject_uid"], None, strict=False)
     if snap:  # an empty profile still gets his lines
-        screen = outputs.insights_screen(outputs.insights_full(outputs.gathered(snap)))
-        insights = [{k: i[k] for k in FIELDS if k in i} for group in screen["groups"].values() for i in group]
-        lord = app.store.values_of(snap).get("jyotish.mahadasha")
+        g = outputs.gathered(snap)
+        screen = outputs.insights_screen(outputs.insights_full(g))
+        insights = [{k: i[k] for k in (("id",) if i["id"] in ANALYSIS_ONLY else FIELDS) if k in i}
+                    for group in screen["groups"].values() for i in group]
+        lord = outputs.gathered_value(g, "jyotish.mahadasha")
         if isinstance(lord, str):
             words["jyotish.mahadasha"] = lord
 
@@ -98,22 +102,9 @@ def _entries_written(app, account, date):
                       "AND substr(local, 1, 10) = ?", (account["id"], date))[0]
 
 
-def _extra_hands(app, account, date):
-    """Extra hands finished that day, from the dealer's daily_plan (implementation_plan.md phase 7).
-    shortcut: that table is not built, so its column names are a guess and without them the count is 0; set them here
-    when the dealer lands."""
-    with app.db.lock:
-        have = set(app.db.conn.columns("daily_plan"))
-    if not {"account_id", "date", "number", "done_at"} <= have:
-        return 0
-    return app.db.one("SELECT count(*) FROM daily_plan WHERE account_id = ? AND date = ? AND number > 1 "
-                      "AND done_at IS NOT NULL", (account["id"], date))[0]
-
-
 def _draught(app, account, date):
     """{size, left}: the day's replies with their top-ups, and how many are left."""
-    size = (app.cfg.homunculus_draught + PER_ENTRY * _entries_written(app, account, date)
-            + PER_EXTRA_HAND * _extra_hands(app, account, date))
+    size = app.cfg.homunculus_draught + PER_ENTRY * _entries_written(app, account, date)
     used = app.db.one("SELECT count(*) FROM usage_ledger WHERE account_id = ? AND date = ? AND counted = 1",
                       (account["id"], date))[0]
     return {"size": size, "left": max(0, size - used)}
@@ -135,7 +126,25 @@ class DraughtOut(Exception):
 
 
 class NoReply(Exception):
-    pass
+    def __init__(self, tokens_in=0, tokens_out=0):
+        super().__init__()
+        self.tokens = {"tokens_in": tokens_in, "tokens_out": tokens_out}
+
+
+def _count(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _shaped(reply):
+    """Whether a reply has the shape modules/homunculus/provider.py gives; a refused one's text and sources are not read."""
+    if not (isinstance(reply["refused"], bool) and _count(reply["tokens_in"]) and _count(reply["tokens_out"])):
+        return False
+    if reply["refused"]:
+        return True
+    commitments = reply.get("commitments") or []
+    return (isinstance(reply["text"], str) and isinstance(reply["sources"], list)
+            and all(isinstance(i, str) for i in reply["sources"]) and isinstance(commitments, list)
+            and all(isinstance(c, dict) and isinstance(c.get("text"), str) for c in commitments))
 
 
 class Seam:
@@ -148,12 +157,17 @@ class Seam:
     def reply(self, request):
         if self.left <= 0:
             raise DraughtOut()
+        reply = None
         try:
-            return PROVIDERS[self.name](self.model).reply(request)
-        except Exception as e:      # the fake has no reply for the message; a real one cannot be reached
+            reply = PROVIDERS[self.name](self.model).reply(request)
+            if not _shaped(reply):
+                raise ValueError("not a reply")
+            return reply
+        except Exception as e:      # the fake has no reply for the message; a real one cannot be reached, or is malformed
             mclog.emit("server.homunculus.provider", mclog.WARNING, provider=self.name, model=self.model,
                        error=type(e).__name__)
-            raise NoReply() from e
+            got = reply if isinstance(reply, dict) else {}
+            raise NoReply(*(got[k] if _count(got.get(k)) else 0 for k in ("tokens_in", "tokens_out"))) from e
 
 
 def _ledger(app, account, date, route, status, counted=False, tokens_in=0, tokens_out=0):
@@ -206,8 +220,8 @@ def _summarise(app, account, conversation_id, day):
     request = context.build(day, talk + [{"role": "person", "text": KEEP}])
     try:
         reply = Seam(app, "summary", 1).reply(request)
-    except NoReply:
-        app.db.x(*_ledger(app, account, day["date"], "summary", "failed"))
+    except NoReply as e:
+        app.db.x(*_ledger(app, account, day["date"], "summary", "failed", **e.tokens))
         return
     kept = []
     if not reply["refused"]:
@@ -238,8 +252,16 @@ def _turn_lock(account):
     return _TURNS.setdefault(account["id"], threading.Lock())
 
 
+def _string(req, key):
+    """The body's string under key, "" when it has none."""
+    value = req.body.get(key)
+    if value is not None and not isinstance(value, str):
+        raise RunnerError("%s must be a string" % key)
+    return journal._clean(value or "")
+
+
 def post_message(app, req):
-    text = journal._clean(req.body.get("text") or "").strip()
+    text = _string(req, "text").strip()
     if not text:
         raise RunnerError("text is required")
     with _turn_lock(req.account):
@@ -272,10 +294,6 @@ def _turn(app, account, text, conversation_id):
     day = _day(app, account, {})
     date = day["date"]
     draught = _draught(app, account, date)
-    # a new conversation ends the open ones, each kept as a summary; not when this message will reach no provider
-    if conversation_id is None and draught["left"] and not scripted.triggered(text):
-        for r in app.db.q("SELECT id FROM conversation WHERE account_id = ? AND ended_at IS NULL ORDER BY id", (account["id"],)):
-            _summarise(app, account, r["id"], day)
     items = _memory(app, account)
     due = memory.due(items, date)
     brought = due + [i for i in items if i not in due][:MEMORIES]
@@ -285,8 +303,8 @@ def _turn(app, account, text, conversation_id):
                                    journal=_journal(app, account, text), memory=brought)
     except DraughtOut:
         return {"status": "out", "error": "The draught is out for today.", "draught": draught}
-    except NoReply:
-        result = {"status": "failed", "counted": False, "tokens_in": 0, "tokens_out": 0}
+    except NoReply as e:
+        result = dict(e.tokens, status="failed", counted=False)
 
     if result["status"] == "scripted":
         cid = _store(app, account, conversation_id, text, ended=True)
@@ -298,6 +316,10 @@ def _turn(app, account, text, conversation_id):
             mclog.emit("server.homunculus.dropped", mclog.WARNING, failures=len(result["failures"]))
         return {"status": result["status"], "counted": False, "conversation_id": conversation_id, "draught": draught}
     cid = _store(app, account, conversation_id, text, result, row)
+    if conversation_id is None:     # his first reply of a new conversation ends the open ones, each kept as a summary
+        for r in app.db.q("SELECT id FROM conversation WHERE account_id = ? AND ended_at IS NULL AND id <> ? ORDER BY id",
+                          (account["id"], cid)):
+            _summarise(app, account, r["id"], day)
     cards = _cards(app, account, result["sources"], day, items)
     return {"status": "ok", "counted": True, "text": result["text"], "sources": [cards[i] for i in result["sources"]],
             "conversation_id": cid, "draught": _draught(app, account, date)}
@@ -341,6 +363,9 @@ def get_conversations(app, req):
     for c in talks:
         for m in c["messages"]:
             m["sources"] = [cards[i] for i in m["sources"]]
+        # only a scripted turn leaves the person's message last: its services, for the card to be shown again
+        if c["ended_at"] and c["messages"] and c["messages"][-1]["role"] == "person":
+            c["resources"] = scripted.response()["resources"]
     return 200, {"conversations": talks, "memory": items, "draught": _draught(app, account, day["date"]),
                  "name": lines._name(day) or None}
 
@@ -363,7 +388,7 @@ def _delete(app, req, table):
 
 def put_name(app, req):
     """PUT {name}: an empty name takes it back."""
-    name = " ".join(journal._clean(req.body.get("name") or "").split())[:NAME_LENGTH].strip() or None
+    name = " ".join(_string(req, "name").split())[:NAME_LENGTH].strip() or None
     app.db.x("UPDATE account SET homunculus_name = ? WHERE id = ?", (name, req.account["id"]))
     return 200, {"name": name}
 

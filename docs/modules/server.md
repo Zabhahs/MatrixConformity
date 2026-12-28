@@ -872,7 +872,7 @@ are `reminder` and `push_subscription` (migration 12).
 
 | Route | Does |
 |---|---|
-| `GET /api/me/reminder` | `{at, on, tz, vapid_public_key, subscriptions}`; counts as a visit |
+| `GET /api/me/reminder` | `{at, on, saved, tz, vapid_public_key, subscriptions}` (`saved`: a choice has been made); counts as a visit |
 | `PUT /api/me/reminder` | `{at?: "HH:MM", on?: true}`; answers as the GET does |
 | `GET /api/me/reminder.ics` | a calendar file with a daily event at that time |
 | `POST /api/me/push-subscriptions` | `{endpoint, keys: {p256dh, auth}, channel?}` (a browser's `PushSubscription.toJSON()`), or `{channel: "apns" or "fcm", endpoint}` |
@@ -884,7 +884,6 @@ and the subscriptions, without their keys, under `reminder`; both are deleted wi
 | Variable | Default | Meaning |
 |---|---|---|
 | `MC_VAPID_PUBLIC_KEY` | unset | the Web Push public key the page subscribes with; unset: the page offers the calendar file |
-| `MC_VAPID_PRIVATE_KEY`, `MC_VAPID_SUBJECT` | unset | read for the Web Push sender, which is not written yet |
 
 ## 17. The Homunculus
 
@@ -895,8 +894,8 @@ His lines and the conversation with him. How it works, and the settings: `docs/m
 | Route | Does |
 |---|---|
 | `GET /api/me/homunculus/today[?done=hand,reveal][&seconds=4.2,9,3]` | his lines for this point of the day |
-| `POST /api/me/homunculus/messages` | one turn: `{text, conversation_id?, stream?}`. Without `conversation_id` a new conversation starts. The answer is `{status, counted, text, sources, conversation_id, draught}`; `text` and `sources` only when there is a reply. 429 with `status: "out"` when the draught is out, 409 when the conversation has ended, 404 when it is not the account's |
-| `GET /api/me/homunculus/conversations` | the 50 newest conversations with their messages, the folios (`memory`), the draught `{size, left}` and his name |
+| `POST /api/me/homunculus/messages` | one turn: `{text, conversation_id?, stream?}`. Without `conversation_id` a new conversation starts. The answer is `{status, counted, text, sources, conversation_id, draught}`; `text` and `sources` only when there is a reply. 429 with `status: "out"` when the draught is out, 409 when the conversation has ended, 404 when it is not the account's. A scripted answer is `{status: "scripted", counted, resources, ended, referral_card, tokens_in, tokens_out, conversation_id, draught}`, with no `text` |
+| `GET /api/me/homunculus/conversations` | the 50 newest conversations with their messages, the folios (`memory`), the draught `{size, left}` and his name. A conversation that a scripted answer ended also has `resources` |
 | `DELETE /api/me/homunculus/conversations?id=n` | removes a conversation and what was kept from it |
 | `DELETE /api/me/homunculus/memory?id=n` | removes one folio |
 | `PUT /api/me/homunculus/name` | `{name}`, up to 40 characters; empty takes it back |
@@ -907,4 +906,5 @@ His lines and the conversation with him. How it works, and the settings: `docs/m
 returning `{"_stream": <strings>, "_type": <content type>}` as its body.
 
 **Export and deletion.** `GET /api/me/export` gives his name, every conversation and the folios under `homunculus`.
-The usage ledger is not in it. When an account row is deleted, the database deletes all of it.
+The usage ledger is not in it. An account with an empty profile gets the export too: `profile`, `profile_loose`,
+`readings`, `insights` and `writeup` are null. When an account row is deleted, the database deletes all of it.

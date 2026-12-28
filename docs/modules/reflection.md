@@ -2,24 +2,28 @@
 
 Phase 13b. Code and data are in `modules/reflection/`.
 
-**The table of who is offered what is proposed. The owner has not approved it (decision J-R1).**
-While the status in `mapping.json` says "proposed", only the table's last row chooses: the row for
-a person with no signal. Nothing is chosen from the profile, from the hand or from an open prompt.
-Every person is then offered the same exercise. When the owner approves the table, the status is
-set to "approved" and the whole table chooses. This was decided by delegation on 2026-12-27. The
-word that undoes it is "approved" in that one file.
+**Two of the 27 rows are on: row 7 and the default row 27.** The owner decided this by
+delegation (decision J-R1). Rows that rest on published evidence, and have a trigger that can be read
+today, are on. Rows that are the researcher's judgement, or need a cut-off nobody has set, stay
+proposed. A person who marked self-harm is offered what everyone is offered. The 8 empty prompts stay
+empty.
+
+Each row in `mapping.json` has its own `status`. Only a row marked "approved" chooses. To switch a row
+off, write "proposed" as its status. To switch one on, write "approved". Its `basis` says why it is on
+or off.
 
 ## What is built
 
 - `exercises.json`: the 22 exercises, copied from the research file without changes.
-- `mapping.json`: the 27 rows of the proposed table, and the entry for a conflicting-answers prompt.
+- `mapping.json`: the 27 rows of the table, each with its status, and the entry for a conflicting-answers prompt.
 - `select.py`: picks one exercise for one day. The top of the file lists what it takes and returns.
 
 The server route and the screen are outside this module (see "The route and the screen", at the end).
 
 ## How an exercise is chosen
 
-Only an exercise with wording for every prompt can be chosen. The sources are tried in this order.
+Only an exercise with wording for every prompt can be chosen, and only an approved row or entry chooses.
+The sources are tried in this order. Today only 3 and 4 can choose.
 
 1. An open conflicting-answers prompt. It offers the "before, during, after" exercise (`abc_log`).
    "What happened and what I made of it" comes first once its prompt is written.
@@ -29,45 +33,67 @@ Only an exercise with wording for every prompt can be chosen. The sources are tr
 4. The last row (row 27), when none of the above has an exercise to offer.
 
 In each row the first exercise is offered. The second is offered if the first was done yesterday.
-When several exercises qualify, the account and the date pick one. While the table is proposed, the
-same day gives the same one. Once it is approved, a changed list of insights can move the choice
-within a day.
+When several exercises qualify, the account and the date pick one.
 Yesterday's exercise is not repeated when another one qualifies.
+
+The same day gives the same exercise. The choice is made from what was known when the person's day
+began, at their midnight. A questionnaire finished today counts from tomorrow. A page of yesterday's
+that reaches the server today does not move today's choice. Four things still can: a new time zone, a
+deleted page of yesterday's exercise, a finish begun yesterday and completed today, and a change to
+the table or the rules while the day runs.
 
 The research also proposed taking the strongest insight first. That is not done. The account and the
 date choose among all the insights that have rows.
 
 The screen gets the title, the minutes, the prompts and the fields. It gets no method name and no source.
 
-## What is switched off, and why
+## Which rows are on
 
-Today only the last row is on, because the table is not approved. The server also passes no hand.
-The notes below about other rows and the hesitated card say what happens once those change.
+| Row | On when | Offered today | Evidence |
+|---|---|---|---|
+| 7 | RAADSR-TOTAL has fired | `self_monitoring_goal` (`step_checklist` has an empty prompt) | Published, close |
+| 27 | no other row that is on has an exercise to offer | `activity_plan` (`values_ratings` has an empty prompt) | The default row |
 
-### Rows waiting for the owner's cut-offs (research question 4)
+- Row 7 stands on Li and colleagues (2023), a review of 16 studies in which autistic adolescents and adults
+  recorded their own behaviour. That is what `self_monitoring_goal` asks. In the studies someone else taught
+  the method, so they do not show what it does alone. Most of the exercise's steps come from another article.
+- Row 7's cut-off is 65, the one the questionnaire's authors published.
 
-A row keyed on a profile value needs a point at which it counts. The table has none.
+## Which rows are off, and why
 
-| Row | Keyed on | Exercises |
+### Rows with published evidence that need a cut-off nobody has set
+
+| Row | Keyed on | What is missing |
 |---|---|---|
-| 2 | `borderline.states.depressive` with `borderline.states.anxiety` | `thought_record`, `problem_solving` |
-| 6 | RAADSR-TOTAL with `polar.mood` | `chain_analysis`, `check_facts` |
-| 8 | RAADSR-TOTAL with `polar.stress` | `values_ratings`, `thought_naming` |
-| 9 | `borderline.cptsd.negative_self_concept` | `qualities_record`, `values_writing` |
-| 15 | `borderline.states.anxiety`, `polar.ease` | `test_a_prediction`, `thought_record` |
-| 16 | `polar.stress` | `problem_solving`, `support_contract` |
-| 19 | `polar.focus` | `cue_plan`, `step_checklist` |
-| 20 | `polar.open` | `request_script`, `values_writing` |
-| 21 | `polar.fits` | `toward_away`, `stand_for` |
+| 1 | BL-STATE-DEPRESSIVE, `borderline.states.depressive` | The insight's cut-off, 0.5, is only proposed |
+| 2 | `borderline.states.depressive` with `borderline.states.anxiety` | The values have no cut-off |
+| 4 | BL-DSM-6-HIGH, `polar.mood` | The insight's cut-off, 0.75, is only proposed. The line has none |
+| 5 | BL-DSM-8-HIGH | The insight's cut-off, 0.75, is only proposed. Both exercises also have an empty prompt |
+| 6 | RAADSR-TOTAL with `polar.mood` | The line has no cut-off |
+| 8 | RAADSR-TOTAL with `polar.stress` | The line has no cut-off |
+| 9 | `borderline.cptsd.negative_self_concept` | The value has no cut-off |
 
-- Once approved, and with a hand, the hesitated card can reach rows 6, 8, 15, 16, 19, 20 and 21, because they are about a line.
-  Rows 6 and 8 also need their insight. Rows 15 and 19 have no wording yet.
-- Once approved, rows 1, 4, 10, 12, 13 and 17 work through their insight. Their profile value alone does nothing.
-- `qualities_record` is on row 9 only, so nobody is offered it today.
-- The app does not ask the questionnaires behind the three borderline values above. A cut-off alone
-  will not switch on rows 2 and 9. Row 1's insight rests on the same kind of value.
+- The app does not ask the questionnaires behind the values of rows 1, 2 and 9. A cut-off alone will not
+  bring those rows to life.
 - `borderline.cptsd.negative_self_concept` has a threshold inside one insight rule, together with two
   other values. The research did not count it, and neither does this module.
+- A row keyed on a profile value alone also needs a change in `select.py`, which reads no profile value.
+
+### Row 3: the exercise on offer is not the one the study tested
+
+Row 3 is keyed on BL-CORE-EMOTION. Its published study tested acting against an emotion's urge
+(`opposite_action`), whose words are not yet supplied. The row would offer `chain_analysis` instead, and
+that pairing is the researcher's judgement. So the row stays proposed.
+
+- The insight compares three groups of answers and takes the largest. It has no cut-off, so it also fires
+  for a person whose answers are all at zero.
+- One of the 12 answers in its emotion group is about hurting oneself when upset.
+
+### Rows that are the researcher's judgement
+
+Rows 10 to 26, and the entry for a conflicting-answers prompt. The research found no study for these
+pairings. Rows 15, 16, 19, 20 and 21 also have no trigger that can be read today. The same is true of the
+conflicting-answers entry, because the server passes no open prompt to the choice.
 
 ### Exercises waiting for wording
 
@@ -84,28 +110,26 @@ One prompt is empty in each.
 | `step_checklist` | 4 |
 | `values_ratings` | 3 |
 
-- Once approved, row 5 (anger) is on, but both its exercises are waiting. It falls through to the other sources.
-- Row 27 offers only `activity_plan` today. A person with nothing else gets it every day.
+- A row that is on never offers one of these. It offers its other exercise.
+- Rows 7 and 27 each have one exercise with wording, so each offers the same one every day.
 
 ### Open points for the owner
 
 - Some number scales have no range in the sources. `activity_record` and `activity_plan` have two
   each. Until a range is set, the screen draws them as plain number boxes.
-- Self-harm has no row and no special case (research question 3). The other rows still apply. So
-  `chain_analysis` can be offered to a person who marked self-harm. So can `pros_cons_urge`, once its
-  prompt is written.
+- Self-harm has no row and no special case. A person who marked it is offered what everyone is offered,
+  from the rows that are on for them. Today that is `self_monitoring_goal` or `activity_plan`.
 
 ## How to change each
 
 | To change | Edit |
 |---|---|
 | a prompt, a title, minutes, a scale's range | `modules/reflection/exercises.json` |
-| who is offered what | `modules/reflection/mapping.json` |
+| who is offered what, and whether a row is on (its `status`) | `modules/reflection/mapping.json` |
 | the order of the sources, or a cut-off | `modules/reflection/select.py` (`_tiers`, `_on`) |
 | what "hesitated" means | `modules/homunculus/lines.py` (`LINGER_RATIO`, shared with the Homunculus) |
 
 When writing an empty prompt, also set that step's and that exercise's wording status.
-On approval, set the status in `mapping.json` to "approved".
 
 Check a change from `modules/` with `python3 -m unittest discover -s reflection/tests -t .`
 
@@ -119,8 +143,9 @@ The code is `server/examrunner/reflection.py`. The screen is the Reflection part
 | `GET /api/me/reflection/today` | `{exercise, done_today}`. `exercise` is `{id, title, minutes, steps: [{prompt, fields}], reason}` or null |
 | `POST /api/me/reflection` | `{exercise_id, answers: {field name: value}, op_id, at?}`. Keeps one journal entry of kind `reflection` with the exercise id. A value is text, a number, or a list of those. The same `op_id` twice keeps one entry. 400 for an unknown exercise, one without wording for every prompt, or no answer at all |
 
-- The day is the UTC date until accounts carry a time zone.
-- The insights are the ones that fired on the profile. They are read only once the table is approved.
+- The day is the date in the account's time zone, or the UTC date when it has none.
+- The insights are the ones that had fired on the profile when the day began. They are read only while a
+  row other than the default one is approved.
 - The server passes no open prompts and no hand to the choice: it has no hands yet. The
   conflicting-answer prompts of phase 14 are drawn by `ui/prototype/js/live/reflect.js`.
 - The screen shows one step a page, with Back, Next and Keep. It shows the title and the prompts.

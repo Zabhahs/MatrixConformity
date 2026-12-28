@@ -9,7 +9,7 @@ on. Nothing here calls a model.
 | File | Role |
 |---|---|
 | `character/homunculus.md` | who he is, how he speaks, what he never does as the guide. Yours to change |
-| `lines/guide.json` | everything he says: 60 lines, as data. Yours to change |
+| `lines/guide.json` | everything he says: 61 lines, as data. Yours to change |
 | `lines/guide.schema.json` | the shape of that file, checked by the tests |
 | `modules/homunculus/lines.py` | given the day, picks what he says: `today(day)`. The day it takes is described at the top of the file |
 | `tests/test_lines.py` | the checks named below |
@@ -37,7 +37,7 @@ reaction at the end of a hand.
 | hand_reaction | once, after a hand: one card took long, all were quick, or all were even | 11 |
 | after_reveal | the soul seen: something new has come up, or nothing has | 5 |
 | idle | what he is doing: asleep, reading, pressed to the glass, turning a page, at rest | 7 |
-| invitation | at most one, after the soul is seen, with its reason | 10 |
+| invitation | at most one, after the soul is seen, with its reason | 11 |
 
 - During a hand he says nothing.
 - For the first seven days he uses the gentler lines (`"week": "first"`).
@@ -123,8 +123,8 @@ error if one goes wrong.
 
 When the trigger fires, no provider is called. The conversation ends, and the result carries the
 support services and the flag for the referral card. The services come from
-`scripted/support_services.json`: those of the person's country, or the whole list when the country is
-unknown or has none.
+`scripted/support_services.json`. The server passes no country, so it gets the whole list. The module can
+pick one country's services.
 
 Not built: the three parts in his own words (`laugh`, `spite` and the fixed sentence).
 
@@ -149,11 +149,12 @@ The code is `server/examrunner/homunculus.py`, the tables are in
 The routes are listed in `docs/modules/server.md` §17.
 
 **One turn.** The server looks up the day, the draught and what he may cite, runs the turn, and stores the
-person's message with his reply. A turn that shows no reply stores no message, and the text stays in the box.
+person's message with his reply. A refused or dropped turn stores no message, and the text stays in the box. A
+scripted turn stores the person's message.
 
-**The draught.** He has 6 replies a day. Each entry the person writes in the journal that day adds 2, and
-each extra hand adds 1 (`PER_ENTRY` and `PER_EXTRA_HAND` in `server/examrunner/homunculus.py`). The hands are
-not built yet, so they add nothing today. Only a reply that is shown uses one up. The draught is checked before
+**The draught.** He has 6 replies a day. Each entry the person writes in the journal that day adds 2
+(`PER_ENTRY` in `server/examrunner/homunculus.py`). Extra hands add nothing until the dealer exists. Only a reply
+that is shown uses one up. The draught is checked before
 the provider is called. Deleting a conversation gives nothing back. On the screen the draught is the liquid in
 his flask, without a number. When it is out, the box becomes a one-line journal box, and a line kept there tops
 it up.
@@ -162,8 +163,9 @@ it up.
 the 20 newest folios. Journal text comes in only when `MC_HOMUNCULUS_JOURNAL` is on; it is off by default. When
 it is on, up to 5 entries are found by the message's three longest words. The sky is not brought yet.
 
-**Folios.** When a new conversation starts, the one before it ends, and the provider is asked for a summary of
-it and for what the person said they would do. Both pass the same checks as a reply. The person can open and
+**Folios.** When the first reply of a new conversation is shown, the one before it ends, and the provider is asked
+for a summary of it and for what the person said they would do. So that first reply does not have the summary yet.
+A scripted answer does not end the one before it. Both pass the same checks as a reply. The person can open and
 remove each one on his shelf. Deleting a conversation removes what was kept from it.
 
 **The stream.** A reply is checked whole before any of it is sent, so the stream is of checked text: the words

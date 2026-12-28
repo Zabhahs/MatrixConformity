@@ -1,5 +1,6 @@
 """Reflection (examrunner/reflection.py): today's exercise and keeping a completed one as a journal entry.
 Run from server/: python3 -m unittest tests.test_reflection -v"""
+import datetime as dt
 import json
 import re
 import unittest
@@ -8,6 +9,7 @@ from unittest import mock
 from tests import helpers as H
 from examrunner import journal, reflection
 from examrunner.app import App
+from intake.core import iso_utc
 from reflection import select
 
 METHOD = re.compile(r"\b(?:DBT|CBT|ABA|ACT|(?i:therapy|treatment))\b")
@@ -75,16 +77,47 @@ class Reflection(unittest.TestCase):
             self.ok("POST", "/api/me/reflection", bad, expect=400)
         self.assertEqual(self.entries(), [])
 
-    def test_insights_are_read_only_once_the_table_is_approved(self):
-        fail = mock.patch.object(reflection, "_insights", side_effect=KeyError("broken"))
-        with mock.patch.dict(select.MAPPING, status="proposed"), fail as read:
-            self.assertIsNotNone(self.today()["exercise"])
+    def test_insights_are_read_only_while_a_row_but_the_default_is_approved(self):
+        off = [dict(r, status="approved" if "none_of_the_above" in r["when"] else "proposed")
+               for r in select.MAPPING["rows"]]
+        with mock.patch.dict(select.MAPPING, rows=off), \
+                mock.patch.object(reflection, "_insights", side_effect=KeyError("broken")) as read:
+            self.assertEqual(self.today()["exercise"]["reason"], "row-27")
         self.assertFalse(read.called)
-        seen = []
-        with mock.patch.dict(select.MAPPING, status="approved"), mock.patch.object(select, "today", seen.append), \
-                mock.patch.object(reflection, "_insights", return_value=["QCAE-PT-LOW"]):
-            self.today()
-        self.assertEqual(seen[0]["insights"], ["QCAE-PT-LOW"])
+        with mock.patch.object(reflection, "_insights", return_value=["RAADSR-TOTAL"]):
+            self.assertEqual(self.today()["exercise"]["reason"], "row-7")
+
+    def take(self, observed, total):
+        """A RAADS-R take in the profile, observed at that instant."""
+        uid = self.app.authenticate({"Authorization": "Bearer " + self.token})["subject_uid"]
+        with self.app.store.batch() as s:
+            s.append(uid, "raadsr", {"observation": {"observation_id": "r-%s" % total, "observed_at": iso_utc(observed),
+                                                     "source": "in_app"}, "values": {"raadsr.total": total}})
+
+    def test_the_day_is_chosen_from_what_was_known_when_it_began(self):
+        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        midnight = now.replace(hour=0, minute=0, second=0)
+        first = self.today()["exercise"]
+        self.take(midnight, 150)    # a questionnaire finished today
+        self.assertEqual(self.today()["exercise"], first)
+        self.assertEqual(first["reason"], "row-27")
+        self.take(midnight - dt.timedelta(seconds=1), 151)    # one finished yesterday
+        self.assertEqual(self.today()["exercise"]["reason"], "row-7")
+
+    def test_the_day_begins_at_the_persons_midnight(self):
+        self.assertEqual(reflection._began({"tz": "America/New_York"}, "2026-12-28"), "2026-12-28T04:59:59Z")
+        self.assertEqual(reflection._began({"tz": None}, "2026-12-28"), "2026-12-27T23:59:59Z")
+
+    def test_yesterdays_page_that_arrives_today_does_not_move_the_choice(self):
+        fired = mock.patch.object(reflection, "_insights", return_value=["RAADSR-TOTAL", "QCAE-PT-LOW"])
+        two = [dict(r, status="approved") if r["id"] == "row-23" else r for r in select.MAPPING["rows"]]
+        with fired, mock.patch.dict(select.MAPPING, rows=two):    # a second row on, so there is another to move to
+            first = self.today()["exercise"]
+            yesterday = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)
+            self.ok("POST", "/api/me/reflection", dict(self.body(first), at=iso_utc(yesterday)), expect=201)
+            self.assertEqual(self.today()["exercise"], first)
+            self.app.db.x("UPDATE journal_entry SET created_at = ?", (iso_utc(yesterday),))    # kept yesterday
+            self.assertNotEqual(self.today()["exercise"]["id"], first["id"])
 
     def test_a_value_that_is_not_text_or_a_number_names_its_field(self):
         x = self.today()["exercise"]

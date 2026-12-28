@@ -80,8 +80,13 @@ class Data(unittest.TestCase):
 
 
 class Today(unittest.TestCase):
+    def test_an_insight_without_a_title_is_only_said_to_be_new(self):
+        out = lines.today(day("after_reveal", insights=[{"id": "X"}], new_insights=["X"]))
+        self.assertEqual((out["invitation"]["id"], out["invitation"]["insight"]), ("invitation.new.plain.1", "X"))
+
     def test_every_line_has_its_turn(self):
         said = {l["id"] for d in every_day() for l in spoken(lines.today(d))}
+        said.add(lines.today(day("after_reveal", insights=[{"id": "X"}], new_insights=["X"]))["invitation"]["id"])
         self.assertEqual({l["id"] for l in lines.GUIDE["lines"]} - said, set())
 
     def test_every_slot_and_state_has_a_line_with_nothing_to_go_on(self):

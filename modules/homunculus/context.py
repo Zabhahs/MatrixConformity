@@ -39,7 +39,7 @@ def build(day, messages, *, sky=(), journal=(), memory=(), intensity=None):
     them. memory: the items to bring, as memory.py keeps them. intensity: the person's choice, or None."""
     first_week = day["days_since_first_login"] < lines.FIRST_WEEK_DAYS
     level = intensity or (STANCE["intensity"]["first_week"] if first_week else STANCE["intensity"]["default"])
-    sources = [_source("insight", i["id"], i.get("title"), _insight_text(i)) for i in day["insights"]]
+    sources = [_source("insight", i["id"], i.get("title"), _insight_text(i)) for i in day["insights"] if i.get("title")]
     sources += [_source("sky", s["id"], s.get("title"), s.get("text")) for s in sky]
     sources += [_source("word", k, None, "%s: %s" % (k.rpartition(".")[2].replace("_", " "), v))
                 for k, v in (day.get("words") or {}).items() if isinstance(v, str) and not re.search(r"\d", v)]

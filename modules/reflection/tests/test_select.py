@@ -17,6 +17,20 @@ INSIGHTS = sorted({s["insight"] for s in SIGNALS if "insight" in s})
 PROFILE = sorted({s["profile"] for s in SIGNALS if "profile" in s})
 
 
+APPROVED = [r for r in ROWS if r["status"] == "approved" and "none_of_the_above" not in r["when"]]
+SELF_HARM = {"BL-SELF-HARM-MARKED", "BL-DSM-5-HIGH"}
+
+
+def with_status(test, status, *ids):
+    """For the rest of the test, the entries named (every one when none is) have the status."""
+    def put(e):
+        return dict(e, status=status) if not ids or e["id"] in ids else e
+    patch = unittest.mock.patch.dict(select.MAPPING, rows=[put(r) for r in ROWS],
+                                     open_prompt=put(select.MAPPING["open_prompt"]))
+    patch.start()
+    test.addCleanup(patch.stop)
+
+
 def day(**over):
     d = {"account_id": "acct", "date": "2026-12-27", "insights": []}
     d.update(over)
@@ -58,6 +72,27 @@ class Data(unittest.TestCase):
     def test_the_table_is_whole(self):
         self.assertEqual([r["id"] for r in ROWS], ["row-%d" % n for n in range(1, 28)])
 
+    def test_every_entry_must_have_a_status_and_a_basis(self):
+        import jsonschema
+        with open(os.path.join(HERE, "..", "mapping.schema.json"), encoding="utf-8") as f:
+            valid = jsonschema.Draft202012Validator(json.load(f)).is_valid
+        with open(os.path.join(HERE, "..", "mapping.json"), encoding="utf-8") as f:
+            text = f.read()
+        self.assertTrue(valid(json.loads(text)))
+        for field in ("status", "basis"):
+            for change in (lambda e: e.pop(field), lambda e: e.update({field: ""})):
+                for pick in (lambda d: d["rows"][0], lambda d: d["open_prompt"]):
+                    data = json.loads(text)
+                    change(pick(data))
+                    self.assertFalse(valid(data), field)
+
+    def test_no_judgement_and_no_profile_value_is_switched_on(self):
+        for r in APPROVED:
+            self.assertTrue(r["evidence"].startswith("Published"), r["id"])
+            (_, signals), = r["when"].items()
+            self.assertTrue(all("insight" in s for s in signals), r["id"])
+            self.assertTrue(select.offerable(r["first"]) or select.offerable(r["second"]), r["id"])
+
     def test_worded_text_must_say_where_it_is_from(self):
         import jsonschema
         with open(os.path.join(HERE, "..", "exercises.schema.json"), encoding="utf-8") as f:
@@ -96,10 +131,8 @@ class Data(unittest.TestCase):
 
 
 class Today(unittest.TestCase):
-    def setUp(self):  # the table's logic is tested as it will run once the owner approves it
-        patch = unittest.mock.patch.dict(select.MAPPING, status="approved")
-        patch.start()
-        self.addCleanup(patch.stop)
+    def setUp(self):  # the logic of every row is tested, on or off in the data
+        with_status(self, "approved")
 
     def test_every_prompt_returned_has_wording(self):
         for d in every_day():
@@ -163,10 +196,8 @@ class Today(unittest.TestCase):
 
 
 class Screen(unittest.TestCase):
-    def setUp(self):  # the table's logic is tested as it will run once the owner approves it
-        patch = unittest.mock.patch.dict(select.MAPPING, status="approved")
-        patch.start()
-        self.addCleanup(patch.stop)
+    def setUp(self):  # the logic of every row is tested, on or off in the data
+        with_status(self, "approved")
 
     def test_no_method_family_or_source(self):
         for d in every_day():
@@ -188,17 +219,40 @@ class Screen(unittest.TestCase):
             self.assertNotIn(str(mark), json.dumps(clean))
 
 
+class Status(unittest.TestCase):
+    """The table as the owner decided it: a row chooses only while its own status is approved."""
 
-class Proposed(unittest.TestCase):
-    def test_while_the_table_is_proposed_only_the_default_row_chooses(self):
-        patch = unittest.mock.patch.dict(select.MAPPING, status="proposed")
-        patch.start()
-        self.addCleanup(patch.stop)
-        fired = [s["insight"] for r in ROWS for v in r["when"].values() if isinstance(v, list)
-                 for s in v if "insight" in s]
-        got = select.today(day(insights=fired, prompts=[{"id": "p", "text": "t", "input": "short_text", "explanation": None}]))
-        default = [r["id"] for r in ROWS if "none_of_the_above" in r["when"]]
-        self.assertIn(got["reason"], default)
+    def test_each_approved_row_chooses_when_its_trigger_holds(self):
+        self.assertEqual([r["id"] for r in APPROVED], ["row-7"])
+        for r in APPROVED:
+            (mode, signals), = r["when"].items()
+            for fired in ([[s["insight"]] for s in signals] if mode == "any" else [[s["insight"] for s in signals]]):
+                out = select.today(day(insights=fired))
+                self.assertEqual(out["reason"], r["id"])
+                self.assertIn(out["id"], (r["first"], r["second"]))
+                self.assertTrue(all(s["prompt"] for s in out["steps"]))
+
+    def test_a_proposed_row_never_chooses(self):
+        on = {r["id"] for r in ROWS if r["status"] == "approved"}
+        self.assertEqual({select.today(d)["reason"] for d in every_day()}, on)
+        for r in ROWS[:-1]:
+            if r["id"] not in on:    # alone, with everything it could be reached by
+                (_, signals), = r["when"].items()
+                lines = {s["profile"].split(".")[-1].upper() for s in signals if "polar." in s.get("profile", "")}
+                for h in [None] + [hand(x) for x in lines]:
+                    out = select.today(day(insights=[s["insight"] for s in signals if "insight" in s], hand=h))
+                    self.assertNotEqual(out["reason"], r["id"])
+        with_status(self, "proposed", "open_prompt", *(r["id"] for r in ROWS[:-1]))
+        self.assertEqual({select.today(d)["reason"] for d in every_day()}, {"row-27"})
+
+    def test_self_harm_is_offered_what_everyone_is_offered(self):
+        self.assertEqual(SELF_HARM - {r["id"] for r in I.rules()[0]}, set())
+        self.assertEqual(SELF_HARM & set(INSIGHTS), set())
+        self.assertFalse([k for k in PROFILE if "self_harm" in k])
+        for d in every_day():
+            marked = dict(d, insights=sorted(SELF_HARM) + d["insights"])
+            self.assertEqual(select.today(marked), select.today(d))
+
 
 if __name__ == "__main__":
     unittest.main()

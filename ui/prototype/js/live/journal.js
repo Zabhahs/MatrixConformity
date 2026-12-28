@@ -248,6 +248,7 @@
       say("[data-write-note]", "");
       keep(outbox().concat({ op_id: uuid(), text: text, title: $("#jnTitle").value.trim(), at: new Date().toISOString() }));
       $("#jnText").value = ""; $("#jnTitle").value = "";
+      $("#jnText").shared = ""; localStorage.removeItem("mc-shared-text");    // saved: the shared text is in this page
       query = ""; $("#jnFind").value = "";
       draw(); flush();
     });
@@ -295,8 +296,19 @@
   }
   function refresh() {
     if (!open()) return;
-    var shared = load("mc-shared-text"), box = $("#jnText");  // text shared into the app (sw.js, install.js)
-    if (shared && box) { box.value = box.value ? box.value + "\n" + shared : shared; localStorage.removeItem("mc-shared-text"); box.focus(); }
+    var box = $("#jnText"), s = null;    // text shared into the app (install.js): only the person's own
+    try { s = JSON.parse(load("mc-shared-text")); } catch (e) { /* not ours */ }
+    if (s && s.subject !== who()) localStorage.removeItem("mc-shared-text");
+    else if (s && box) {
+      var had = box.shared || "", add = s.text.indexOf(had) ? s.text : s.text.slice(had.length).replace(/^\n/, "");
+      if (add) { box.value = box.value ? box.value + "\n" + add : add; box.focus(); }
+      box.shared = s.text;
+      box.oninput = function () {    // kept as the person edits it; a box they empty drops it
+        if (!load("mc-shared-text")) return;
+        if (box.value) localStorage.setItem("mc-shared-text", JSON.stringify({ subject: who(), text: box.value })); else localStorage.removeItem("mc-shared-text");
+        box.shared = box.value;
+      };
+    }
     fetchList(); fetchExercise(); flush();
     if (window.MCReflect) window.MCReflect.load($("[data-prompts]"));    // on the first load reflect.js asks itself
   }

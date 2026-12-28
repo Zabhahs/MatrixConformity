@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var API = (window.MC_API_BASE || "").replace(/\/$/, "");
-  var reg = null, prompt = null, card = null, sheet = null, state = null, seen = "";
+  var reg = null, prompt = null, card = null, sheet = null, opener = null, state = null, seen = "";
 
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function token() { return load("mc-live-token"); }
@@ -22,7 +22,7 @@
     if (cls) e.className = cls;
     if (text) e.textContent = text;
     if (tag === "button") e.type = "button";
-    parent.appendChild(e);
+    if (parent) parent.appendChild(e);
     return e;
   }
   function canPush() { return !!(reg && window.PushManager && window.Notification && state && state.vapid_public_key); }
@@ -38,12 +38,14 @@
     return Promise.race([made, new Promise(function (_, fail) { setTimeout(fail, 10000); })]);
   }
 
+  // a choice is saved: others on the page hear of it
+  function saved(s) { state = s; document.dispatchEvent(new CustomEvent("mc-reminder-saved")); }
   function turnOn(at, say) {
     // the permission is asked first, while the tap still counts
     var asked = canPush() ? Promise.resolve(Notification.requestPermission()) : Promise.resolve("unsupported");
     return asked.then(function (permission) {
       return req("PUT", "/api/me/reminder", { at: at, on: true }).then(function (s) {
-        state = s;
+        saved(s);
         if (permission !== "granted") {
           say("Saved. Add the calendar file to be reminded at this time.");
           return;
@@ -52,7 +54,7 @@
           say("Notifications could not be set up here. Add the calendar file to be reminded at this time.");
         });
       });
-    }).catch(function () { say("That did not save. Try again in a moment."); });
+    }).catch(function () { say("That did not save. Try again in a moment.", true); });
   }
   function turnOff(say) {
     var gone = reg && reg.pushManager ? reg.pushManager.getSubscription().then(function (s) {
@@ -61,15 +63,15 @@
         .then(function () { return s.unsubscribe(); });
     }).catch(function () {}) : Promise.resolve();
     return gone.then(function () { return req("PUT", "/api/me/reminder", { on: false }); })
-      .then(function (s) { state = s; say("Reminder off."); }, function () { say("That did not save. Try again in a moment."); });
+      .then(function (s) { saved(s); say("Reminder off."); }, function () { say("That did not save. Try again in a moment.", true); });
   }
   function calendar(at, say) {
-    req("PUT", "/api/me/reminder", { at: at }).then(function (s) { state = s; return req("GET", "/api/me/reminder.ics"); }).then(function (blob) {
+    req("PUT", "/api/me/reminder", { at: at }).then(function (s) { saved(s); return req("GET", "/api/me/reminder.ics"); }).then(function (blob) {
       var a = make("a", "", document.body);
       a.href = URL.createObjectURL(blob); a.download = "reminder.ics"; a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
       say("Open the file to add it to your calendar.");
-    }).catch(function () { say("The file could not be made. Try again in a moment."); });
+    }).catch(function () { say("The file could not be made. Try again in a moment.", true); });
   }
 
   // the reminder's controls, drawn into the Profile screen and into the sheet
@@ -82,13 +84,25 @@
     var row = make("div", "row", box);
     var on = make("button", "btn leaf", row, state.on ? "Save" : "Remind me");
     var file = make("button", "btn pearl", row, "Calendar file");
-    var off = state.on ? make("button", "btn ghost", row, "Turn off") : null;
+    var refuse = !state.on && !state.saved && id === "rmAskAt";    // nothing chosen yet: the sheet lets the person say no
+    var off = state.on || refuse ? make("button", "btn ghost", row, refuse ? "No, thanks" : "Turn off") : null;
     var note = make("p", "small muted", box);
     note.setAttribute("role", "status");
-    function say(text) { draw(box === card.lastChild ? null : box); var n = box.querySelector("[role=status]"); if (n) n.textContent = text; }
+    // stay: a failure leaves the form as it is, with what the person chose
+    function say(text, stay) {
+      var inSheet = sheet && sheet.contains(box);
+      if (!stay) draw(box === card.lastChild ? null : box);
+      var n = box.querySelector("[role=status]");
+      if (n) n.textContent = text;
+      if (!stay && inSheet) sheet.querySelector("h2").focus({ preventScroll: true });    // the pressed button is gone
+    }
     on.addEventListener("click", function () { if (at.value) turnOn(at.value, say); });
     file.addEventListener("click", function () { if (at.value) calendar(at.value, say); });
-    if (off) off.addEventListener("click", function () { turnOff(say); });
+    if (off) off.addEventListener("click", function () {
+      if (!refuse) return turnOff(say);
+      req("PUT", "/api/me/reminder", { on: false }).then(function (s) { saved(s); draw(); shut(); },
+        function () { say("That did not save. Try again in a moment.", true); });
+    });
   }
   function draw(open) {
     if (!state || !card) return;
@@ -96,13 +110,21 @@
     form(card.lastChild, "rmAt");
     if (open) form(open, "rmAskAt");
   }
-  function shut() { if (sheet) { sheet.remove(); sheet = null; document.body.classList.remove("sheet-open"); } }
+  function shut() {
+    if (!sheet) return;
+    sheet.remove(); sheet = null; document.body.classList.remove("sheet-open");
+    // back to what opened it; when that has left the screen (the Homunculus's chip), to his figure
+    var to = opener && opener.getClientRects().length ? opener : document.querySelector(".hg-fig");
+    if (to) to.focus();
+  }
 
   function askReminder() {
     if (!token()) return Promise.resolve();
+    var from = document.activeElement;
     return req("GET", "/api/me/reminder").then(function (s) {
       state = s;
       shut();
+      opener = from;
       sheet = make("div", "sheet-wrap", document.body);
       var panel = make("div", "sheet glass", sheet);
       panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-labelledby", "h-remind");
@@ -119,6 +141,8 @@
   // on each visit (the server thins reminders from the last one), and when the sign-in changes
   function visit() {
     var now = token() + new Date().toDateString();
+    var ask = document.getElementById("mcShareAsk");
+    if (ask && token()) ask.remove();
     if (!token()) { seen = ""; state = null; shut(); if (card) card.hidden = true; return; }
     if (now === seen) return;
     seen = now;
@@ -130,13 +154,28 @@
     }).catch(function () { seen = ""; });
   }
 
-  // text shared to the app (the worker puts it in the fragment): kept for the journal, which opens
+  function askToSignIn() {
+    var box = document.getElementById("signinBox");
+    if (!box || document.getElementById("mcShareAsk")) return;
+    var line = make("p", "small", null, "You need to sign in, then share that text again.");
+    line.id = "mcShareAsk"; line.setAttribute("role", "status");
+    box.insertBefore(line, box.firstChild);
+  }
+  // text shared to the app (the worker puts it in the fragment): kept for the signed-in person's journal, which opens
   function takeShared() {
     var m = /^#share=(.*)$/.exec(location.hash);
     if (!m) return;
     var text = "";
     try { text = decodeURIComponent(m[1]); } catch (e) { /* not ours */ }
-    try { if (text) localStorage.setItem("mc-shared-text", text); } catch (e) { /* cannot be kept */ }
+    var subject = null;
+    try { subject = token() && JSON.parse(load("mc-live-me")).subject_id; } catch (e) { /* nobody is signed in */ }
+    if (text && subject) {
+      try {
+        var old = JSON.parse(load("mc-shared-text"));
+        if (old && old.subject === subject) text = old.text + "\n" + text;
+      } catch (e) { /* nothing kept yet */ }
+      try { localStorage.setItem("mc-shared-text", JSON.stringify({ subject: subject, text: text })); } catch (e) { /* cannot be kept */ }
+    } else if (text) askToSignIn();
     history.replaceState(null, "", location.pathname + location.search);
     location.hash = "#/journal";
   }
@@ -160,18 +199,10 @@
 
   window.addEventListener("hashchange", function () { takeShared(); visit(); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) visit(); });
-  // where the browser has Background Sync, the worker says when the connection is back
-  window.addEventListener("offline", function () {
-    if (reg && reg.sync) reg.sync.register("mc-outbox").catch(function () {});
-  });
   if (navigator.serviceWorker) {
-    navigator.serviceWorker.addEventListener("message", function (e) {
-      if (e.data && e.data.type === "mc-flush") window.dispatchEvent(new Event("online"));
-    });
     navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; })
       .then(function (r) { reg = r; seen = ""; visit(); })
       .catch(visit);    // no worker here: the calendar file still works
-    navigator.serviceWorker.startMessages();
   } else visit();
 
   window.MCInstall = { askReminder: askReminder };
