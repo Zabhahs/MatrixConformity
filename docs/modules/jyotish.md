@@ -84,6 +84,17 @@ It also reports **Dhaiya** (Small Panoti): Saturn in the 4th and the 8th sign fr
 - The birth sky's frame and the ecliptic latitudes (below). They feed the skybox
   (`docs/visualizer/skybox.md`) and are engine JSON keys, not profile dimensions.
 
+## The facts of one day
+
+`modules/jyotish/daily.py` gives what the daily card shows (`docs/modules/server.md` §13). Dates and
+positions only, no readings of transits.
+
+- `periods_at` in that file: the Mahadasha, Antardasha and Pratyantardasha running on a date, with their
+  dates, the days left and the next Pratyantardasha. It works from the stored period lists and needs no
+  driver. It gives nothing for a date outside the Mahadashas.
+- `grahas_at`: the nine grahas at a Julian day, with sidereal sign, nakshatra, pada and retrograde.
+- `counts_from`: each graha's sign counted from the natal Moon sign and from the lagna.
+
 ## Frame and ecliptic latitudes
 
 The driver also prints, for the birth instant, the MC (sidereal longitude), the RAMC (right

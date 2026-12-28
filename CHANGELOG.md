@@ -218,6 +218,49 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
 
 ## Not yet on main
 
+### 2026-12-27 · track 1, phase 6: the thematic groups
+
+- `modules/exams/groups.json`: 119 thematic groups over the 391 dealt cards (106 forced-choice), each
+  inside one subscale and one block, each marked sourced (64) or proposed (55). The plan's 361 cards
+  was counted before PAI-BOR (24) and AACS (6) became exams.
+- `modules/exams/groups.py`: a group's reading as a band in words. 115 groups have a reading. Four are
+  dealt without one: the two self-harm cards of the DCS (the existing rule speaks for them), and three
+  groups whose names said things the person did not say. PAI-BOR item 17 is dealt and left out of its
+  group's reading.
+- `modules/insights/rules/groups.json`: one rule per read group (305 rules in all), each proposed.
+- The registry and the profile schema take group readings as provisional keys.
+- `docs/design/thematic-groups.md`: the set as it goes to the owner, with ten open choices.
+- Checked: an independent review (structure, counts, 34 bands by hand, every group's wording); its
+  fixes applied. Not checked: the groupings against published papers; any screen.
+
+### 2026-12-27 · track 1, phases 4 and 5: Today, the daily sky, the verified birth time
+
+- Migrations `0006_daily.sql` and `0007_birth_history.sql` (SQLite and PostgreSQL).
+- `GET /api/me/today`, `PUT /api/me/settings`, `GET /api/me/sky/babylonian`, `GET /api/me/sky/jyotish`,
+  `POST /api/me/birth/time`, `GET /api/me/birth/history`; the shapes are in
+  `docs/design/daily-loop-api.md`. The account has a time zone and a local date; insights, the write-up
+  and the scene use the local date. The sign-in renews itself.
+- The two day cards are facts in words: no omens (P5), no transit meanings (P4).
+- A mahadasha's first day no longer keeps the sub-period lords of the mahadasha before
+  (`modules/jyotish/readings.py`). One recorded date moves: the Seattle chart on 2083-01-14.
+- The birth record has a version, a time source and a history; changing the time returns what changed.
+- Screens: Today (the landing), the two sky cards, the time from a record. New screens register
+  through `ui/prototype/js/live/shell.js`.
+- `tools/compare/allowed.json`: 5 new entries (159 in all): the new fields of the birth response and
+  the export, and the two values of the one date.
+- Checked: an independent review of both phases with the real ephemeris drivers and PostgreSQL; its
+  fixes applied; every suite; the comparison. Not checked: a real phone, a screen reader, more than
+  one server process.
+
+### 2026-12-27 · track 4, item 4: the runner's weak points
+`tools/run_checks.py` and `.github/workflows/ci.yml` only. No version, key, stored value or format moves.
+- Three test folders were in no suite of the runner, so its "every suite" was not every suite: `modules/symbols/tests` (20 tests), `tools/explorer/tests` (8) and the armillary sphere file `modules/visualizer/astrofait/test_sphere.py` (14). They are suites now (`symbols`, `explorer`, `sphere`).
+- A folder of test files that no suite covers now stops the run with its name (tried with a made-up folder).
+- `--pg URL` now also runs the profile store's suite on PostgreSQL (`profile-pg`). On a local PostgreSQL 16, four processors: `server-pg 256 results, 2 skipped, 0 bad`, `profile-pg 135 results, 4 skipped, 0 bad`, `Ran 412 tests in 248.8s, 4 workers, 272 units, OK` (with the structure suite).
+- GitHub's check uses both: the sphere step is inside the runner's step, and the PostgreSQL step runs `server-pg` and `profile-pg` through the runner.
+- `tools/compare/allowed.json`: the six entries for the change X31 name exact old and new values (668 places) in place of "ignore" on wildcard paths; 154 entries as before, the other 148 unchanged byte for byte. One more kind of entry, changed_each in tools/compare/jsondiff.py; tools/compare tests 14 (13 and one). Comparison: `PASS: checks 1,2,3,4,5,6, 31 tasks, 734 outputs compared, 0 with differences`. With the resolver giving 0.7 where 0.8 is right, the task `borderline_without_dcs_after_with` fails with 6 differences; under the old entries it passed.
+- Written down, not built: two runs at once on one checkout collide (the intake tests make a tmp folder inside it); tests in separate processes cannot show a fault that needs what an earlier test left behind. Both are in the runner's own text and in `docs/modules/server.md`, with the one-process command to run before a release.
+
 ### 2026-12-26 · track 4, item 1: the cache review of efficiency step 1
 Two independent sessions that did not build step 1 read every cache and memory it added, with every caller, and tried each with scripts. No cache served a stale value, another person's value or a changed object in normal use. Three faults were found and fixed, one piece of work done twice was removed, and 14 tests were added. No version, key, stored value or format moves.
 - Counts: server tests 256 (253 and `ProfileStoreFile` with two tests in `server/tests/test_storage.py`, `FrozenListShared` in `server/tests/test_exam_flow.py`); uprofile 135 (129 and six); insights 122 (120 and two); pas 55 (53 and two); descent 127 (126 and one).
@@ -235,6 +278,16 @@ GitHub's check passed for the first time since the step "Headless Astrolog" was 
 - `.github/workflows/ci.yml`: the pinned requirements (`server/requirements.txt`, `server/requirements-pg.txt`) are installed once at the start; every suite runs side by side through `tools/run_checks.py` (1,397 tests in 247.1 s on GitHub's four processors); the logging step and the server suite on PostgreSQL run through it too (1,137 tests in 234.8 s; 253 tests in 323.5 s). The command-line checks of each step are as before.
 - What the later steps turned up, running for the first time: no failure. One gap: the 5 browser tests of the server suite skip on GitHub because the playwright package is not installed there (they run on a development machine).
 - Not checked: other unbounded writes of the same kind in the Astrolog source (a very long environment variable or a binary path near 255 characters could still overflow).
+
+### 2026-12-26 · the comparison passes again: two changes from the single-source audit allowed (X31, X32)
+
+- `tools/compare/allowed.json`: 12 new entries (154 in all). The comparison with the old build had ended
+  "FAIL: 734 outputs compared, 12 with differences" since pull request #11. X31 (6 entries, decided by
+  delegation): PAI-BOR counts as Borderline's exam in Da'at's agreement (commit 04a02c9), so Borderline's
+  consistency component of clarity is 0.8 where it was 0.5 for a person with a PAI-BOR score and no
+  divergences. X32 (6 entries): a scene number at the end of a scale is written 1.0 where it was 1
+  (commit 934775c), the same number. Nothing stored changes. Recorded in `docs/OPEN-ITEMS.md` and
+  `docs/audit/owner-delegation/resolutions.json` (153 points; undo words in each).
 
 ### 2026-12-26 · the audit record, the split test runner, the PRD and the workflow chart
 
