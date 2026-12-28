@@ -62,6 +62,12 @@ class TestNoScoresShown(unittest.TestCase):
         r["threshold_disclosure"][0]["threshold"] = "raadsr_ci_cut"
         self.assertTrue(self.check(r))
 
+    def test_group_rules_show_a_band_and_no_score(self):
+        r = copy.deepcopy(self.by_id["GR-SOIR-ATTITUDE-CASUAL"])
+        self.assertEqual(self.check(r), [])
+        r["says"] += " Your score is {soir.attitude}."
+        self.assertTrue(any("shows a profile value" in p for p in self.check(r)))
+
     def test_timing_and_names_allowed(self):
         r = copy.deepcopy(self.by_id["JY-MD"])
         self.assertEqual(self.check(r), [])

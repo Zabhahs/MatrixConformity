@@ -676,6 +676,9 @@
                 "pas.regression": {"$ref": "#/$defs/unit_interval", "description": "modules/pas/signals.py; read by the Borderline coordinate and the scene."},
                 "pas.stress": {"$ref": "#/$defs/unit_interval", "description": "modules/pas/signals.py; read by the Borderline coordinate."}
               },
+              "patternProperties": {
+                "^pas\\.groups\\.[a-z0-9-]+$": {"type": "string", "description": "Thematic group reading: a band in words. Provisional only, never a take (docs/modules/exams.md, The groups)."}
+              },
               "additionalProperties": false
             },
             "key_meta": {
@@ -792,6 +795,9 @@
                 "qcae.perspective_taking_stability": {"$ref": "#/$defs/unit_interval", "description": "1 - (mean of the six keyed PT-arousal items - 1) / 3 (proposed; modules/qcae/scoring.py)."},
                 "qcae.contagion_vs_perspective": {"$ref": "#/$defs/unit_interval", "description": "modules/qcae/signals.py; read by the Borderline coordinate."}
               },
+              "patternProperties": {
+                "^qcae\\.groups\\.[a-z0-9-]+$": {"type": "string", "description": "Thematic group reading: a band in words. Provisional only, never a take (docs/modules/exams.md, The groups)."}
+              },
               "additionalProperties": false
             },
             "key_meta": {
@@ -885,6 +891,9 @@
                   "maximum": 240
                 },
                 "raadsr.autistic_overlap": {"$ref": "#/$defs/unit_interval", "description": "modules/raadsr/signals.py; read by the Borderline coordinate."}
+              },
+              "patternProperties": {
+                "^raadsr\\.groups\\.[a-z0-9-]+$": {"type": "string", "description": "Thematic group reading: a band in words. Provisional only, never a take (docs/modules/exams.md, The groups)."}
               },
               "additionalProperties": false
             },
@@ -985,6 +994,9 @@
                 "soir.norm.mean.attitude": {"type": "number"},
                 "soir.norm.mean.desire": {"type": "number"},
                 "soir.norm.mean.global": {"type": "number"}
+              },
+              "patternProperties": {
+                "^soir\\.groups\\.[a-z0-9-]+$": {"type": "string", "description": "Thematic group reading: a band in words. Provisional only, never a take (docs/modules/exams.md, The groups)."}
               },
               "additionalProperties": false
             },
@@ -1304,6 +1316,7 @@
                 "anima_animus.polarity.observer_scores": {"type": "array", "items": {"type": ["number", "null"]}, "description": "Each observer's TMF polarity, 0-1, feminine high."}
               },
               "patternProperties": {
+                "^anima_animus\\.groups\\.[a-z0-9-]+$": {"type": "string", "description": "Thematic group reading: a band in words. Provisional only, never a take (docs/modules/exams.md, The groups)."},
                 "^anima_animus\\.(anima|animus)\\.stage_mean\\.[1-4]$": {"type": "number", "minimum": 1, "maximum": 5, "description": "Raw mean of the stage's items (1-5)."},
                 "^anima_animus\\.(anima|animus)\\.face_score$": {"type": "number", "minimum": -4, "maximum": 4, "description": "Mean of the positive-face items less the negative-face items."}
               },
@@ -1380,6 +1393,9 @@
                   "maximum": 1,
                   "description": "Mean of the six 0-10 answers / 10: 0 extremely masculine, 1 extremely feminine. Computed when at least 5 of 6 are answered."
                 }
+              },
+              "patternProperties": {
+                "^aacs\\.groups\\.[a-z0-9-]+$": {"type": "string", "description": "Thematic group reading: a band in words. Provisional only, never a take (docs/modules/exams.md, The groups)."}
               },
               "additionalProperties": false
             },
@@ -1500,6 +1516,7 @@
               },
               "additionalProperties": false,
               "patternProperties": {
+                "^borderline\\.groups\\.[a-z0-9-]+$": {"type": "string", "description": "Thematic group reading: a band in words. Provisional only, never a take (docs/modules/exams.md, The groups)."},
                 "^borderline\\.pid5bf\\.(detachment|psychoticism)$": {
                   "type": "number",
                   "description": "PID-5-BF domain, observation.value_range (was extra.pid5bf_domains)."

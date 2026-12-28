@@ -1,7 +1,11 @@
 """Validates exam definitions: the JSON schema, then the cross-references the schema cannot express."""
+import os
+import re
+from collections import Counter
+
 import jsonschema
 
-from .loader import load_all, load_schema
+from .loader import HERE, cards, givens, read_groups, load_all, load_schema
 
 
 class ValidationError(Exception):
@@ -143,3 +147,46 @@ def validate_all(defs=None):
                     res[i].append(f"registry item {k[0]}.{k[1]} is also carried by {ids[k]}")
                 ids[k] = i
     return res
+
+
+def groups_problems(defs=None, groups=None):
+    """Every problem of the thematic groups (groups.json) against the definitions (empty = valid)."""
+    defs = defs or load_all()
+    groups = read_groups() if groups is None else groups
+    out = [f"givens: {e} has no block {b}" for e, b in givens() if b not in {x["id"] for x in defs[e]["blocks"]}]
+    deck = {(e, i["id"]): i for e, its in cards(defs).items() for i in its}
+    seen = Counter((g["exam"], i) for g in groups for i in g["items"])
+    out += [f"card {e}.{i} is in {seen[(e, i)]} groups, not one" for e, i in deck if seen[(e, i)] != 1]
+    out += [f"group {i} is listed twice" for i, n in Counter(g["id"] for g in groups).items() if n > 1]
+    for g in groups:
+        gid, its = g["id"], [deck.get((g["exam"], i)) for i in g["items"]]
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", gid):
+            out.append(f"group {gid}: an id is lowercase words joined by hyphens")
+        if None in its:
+            out.append(f"group {gid}: holds an item that is not a card of {g['exam']}")
+            continue
+        for i in its:
+            if (i["block"], i.get("subscale") or i.get("dimension")) != (g["block"], g["subscale"]):
+                out.append(f"group {gid}: item {i['id']} is outside {g['block']} / {g['subscale']}")
+        if any(i.get("show_if") != its[0].get("show_if") for i in its):
+            out.append(f"group {gid}: its cards are not all shown to the same person")
+        if len(its) > 7:
+            out.append(f"group {gid}: {len(its)} cards do not pack into a hand of 7")
+        unread = g.get("unread", [])
+        if not set(unread) <= set(g["items"]):
+            out.append(f"group {gid}: unread names an item that is not in the group")
+        if not 1 <= g["minimum"] <= len(its) - len(unread):
+            out.append(f"group {gid}: minimum {g['minimum']} of {len(its) - len(unread)}")
+        out += [f"group {gid}: no {k}" for k in ("module", "idea", "high", "low", "insight") if not g.get(k)]
+        if g["basis"] == "sourced":
+            path, _, heading = g.get("source", "").partition(", ")
+            path = os.path.join(HERE, "..", "..", path)
+            if not heading or not os.path.isfile(path):
+                out.append(f"group {gid}: source must name a document and its section")
+            else:
+                with open(path, encoding="utf-8") as f:
+                    if not any(ln.startswith("#") and ln.lstrip("# ").strip() == heading for ln in f):
+                        out.append(f"group {gid}: {g['source']}: no such section")
+        elif g["basis"] != "proposed" or not g.get("why"):
+            out.append(f"group {gid}: basis is sourced (with source) or proposed (with why)")
+    return out
