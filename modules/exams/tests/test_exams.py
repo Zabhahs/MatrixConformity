@@ -5,6 +5,7 @@ Run from modules/:  python -m unittest discover -s exams/tests -t . -v
 import contextlib
 import copy
 import io
+import json
 import unittest
 from collections import Counter
 
@@ -12,8 +13,9 @@ from consistency.registry import Registry
 from exams import administration, load, load_all, validate, validate_all, ValidationError
 from exams import build as build_mod
 from exams.cli import main as cli
-from exams.loader import items_in_order
-from exams.validate import problems
+from exams.groups import reading
+from exams.loader import card_counts, cards, givens, groups, items_in_order, read_groups
+from exams.validate import groups_problems, problems
 
 EXPECTED = ["aacs", "anima_animus", "borderline_pas", "paibor", "pas_wechsler", "pasq", "pasqb", "qcae", "raadsr", "soir",
             "type_modes"]
@@ -275,6 +277,126 @@ class AboutYouPointers(unittest.TestCase):
         self.assertEqual(rows[0]["points_to"]["reads"], list(readings.FACT_KEYS))
         self.assertNotIn("Tzadi", rows[0]["basis"])
         self.assertEqual(list(build_mod.about_you_modules()), ["soir"])
+
+
+class Groups(unittest.TestCase):
+    """The thematic groups (docs/modules/exams.md, The groups)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.defs = load_all()
+        cls.groups = groups()
+
+    def broken(self, mutate):
+        gs = read_groups()
+        mutate(gs)
+        return groups_problems(self.defs, gs)
+
+    def test_valid(self):
+        self.assertEqual(groups_problems(self.defs), [])
+
+    def test_card_counts_come_from_the_definitions(self):
+        """The loop council's 361 (resolution section 4) was counted before PAI-BOR (24) and the AACS (6) became
+        exams; the definitions now give 391."""
+        n = card_counts(self.defs)
+        self.assertEqual({e: c["dealt"] for e, c in n.items()},
+                         {"aacs": 6, "anima_animus": 38, "borderline_pas": 73, "paibor": 24, "pasq": 70, "pasqb": 36,
+                          "qcae": 31, "raadsr": 80, "soir": 9, "type_modes": 24})
+        self.assertEqual(sum(c["dealt"] for c in n.values()), 391)
+        self.assertEqual(sum(c["dealt"] for e, c in n.items() if e not in ("paibor", "aacs")), 361)
+        self.assertEqual(sum(c["forced_choice"] for c in n.values()), 106)
+
+    def test_givens_and_groups_cover_every_item(self):
+        given = sum(len(b["items"]) for e, d in self.defs.items() for b in d["blocks"] if (e, b["id"]) in givens())
+        self.assertEqual(given + sum(len(g["items"]) for g in self.groups.values()),
+                         sum(len(d["items"]) for d in self.defs.values()))
+
+    def test_a_group_reads_in_the_module_its_answers_are_filed_under(self):
+        with open(build_mod.ITEMS_JSON, encoding="utf-8") as f:
+            rows = {(r["exam"], r["item"]): r for r in json.load(f)["rows"] if r["kind"] == "item"}
+        for g in self.groups.values():
+            self.assertEqual({rows[(g["exam"], i)]["module"] for i in g["items"]}, {g["module"]}, g["id"])
+
+    def test_broken_groups_are_found(self):
+        def find(text, mutate):
+            p = self.broken(mutate)
+            self.assertTrue(any(text in x for x in p), p)
+        by = lambda gs, i: next(g for g in gs if g["id"] == i)
+        find("card soir.4 is in 0 groups", lambda gs: by(gs, "soir-attitude-casual")["items"].remove("4"))
+        find("card soir.4 is in 2 groups", lambda gs: by(gs, "soir-desire-fantasy")["items"].append("4"))
+        find("item 4 is outside soir / Desire", lambda gs: by(gs, "soir-desire-fantasy")["items"].append("4"))
+        find("not a card", lambda gs: by(gs, "raadsr-language")["items"].append("cover.age"))
+        find("not all shown to the same person", lambda gs: by(gs, "pasqb-e-strain")["items"].append("I1"))
+        find("joined by hyphens", lambda gs: by(gs, "dcs-mood").update(id="dcs.mood"))
+        find("listed twice", lambda gs: by(gs, "dcs-mood").update(id="dcs-anger"))
+        find("do not pack", lambda gs: by(gs, "raadsr-language")["items"].append("2"))
+        find("not in the group", lambda gs: by(gs, "paibor-reckless").update(unread=["1"]))
+        find("no such section", lambda gs: by(gs, "dcs-mood").update(source="docs/modules/qcae.md, Nowhere"))
+        find("proposed (with why)", lambda gs: by(gs, "qcae-simulation-shoes").pop("why"))
+
+    def ends(self, g):
+        """Answers at the group's high end and at its low end."""
+        items = {i["id"]: i for i in self.defs[g["exam"]]["items"]}
+        out = ({}, {})
+        for i in g["items"]:
+            f = self.defs[g["exam"]]["response_formats"][items[i]["response_format"]]
+            v = [o["value"] for o in f["options"]]
+            v = v if f["type"] in ("choice", "forced_choice") else v[::-1]
+            out[bool(items[i]["reverse_keyed"])][i], out[not items[i]["reverse_keyed"]][i] = v[0], v[-1]
+        return out
+
+    def test_every_group_reads_both_ends_in_words(self):
+        for gid, g in self.groups.items():
+            high, low = self.ends(g)
+            if g.get("reading") is False:
+                self.assertEqual((reading(gid, high), reading(gid, low)), (None, None), gid)
+                continue
+            self.assertEqual(reading(gid, high)["band"], "clearly toward " + g["high"], gid)
+            self.assertEqual(reading(gid, low)["band"], "clearly toward " + g["low"], gid)
+            for a in (high, low):
+                r = reading(gid, a)
+                self.assertNotRegex(r["band"] + r["text"] + g["idea"] + g["insight"], r"\d", gid)
+
+    def test_reading(self):
+        # item 6 is reverse-keyed: 1 is the permissive end; other items are ignored; the order is the answering order
+        r = reading("soir-attitude-casual", {"6": 3, "9": 9, "4": 7, "5": 6})
+        self.assertEqual(r, {"band": "leaning toward being open to sex without commitment",
+                             "text": "Your answers lean toward being open to sex without commitment.",
+                             "answered": 3, "of": 3, "order": ["6", "4", "5"]})
+        self.assertIsNone(reading("soir-attitude-casual", {"4": 7, "5": None}))
+        self.assertEqual(reading("soir-attitude-casual", {"4": 5, "6": 5})["band"],
+                         "between being open to sex without commitment and wanting commitment before sex")
+        with self.assertRaises(ValueError):
+            reading("soir-attitude-casual", {"4": 10, "5": 1})
+        with self.assertRaises(KeyError):
+            reading("nope", {})
+
+    def test_the_scored_direction_agrees_with_the_scorer(self):
+        """RAADS-R lists its options from the high end; its scorer gives the same direction for every item."""
+        from exams.groups import _position
+        from raadsr.key import item_score
+        d = self.defs["raadsr"]
+        for i in cards(self.defs)["raadsr"]:
+            f = d["response_formats"][i["response_format"]]
+            for o in f["options"]:
+                self.assertAlmostEqual(_position(i, f, o["value"]) * 3, item_score(i["id"], o["value"]))
+
+    def test_no_group_reading_over_self_harm(self):
+        """Self-harm is handled in the analysis only: its cards are dealt and no band averages them."""
+        self.assertEqual({i for i, g in self.groups.items() if g.get("reading") is False},
+                         {"dcs-self-harm", "pasq-ei-reliance", "pasqb-f-guard", "pasqb-r-reach"})
+        careful = {"13": 0, "21": 0, "22": 0, "23": 0, "24": 3}
+        r = reading("paibor-reckless", dict(careful, **{"17": 3}))
+        self.assertEqual(r, reading("paibor-reckless", careful))
+        self.assertEqual((r["band"], r["of"]), ("clearly toward acting with care", 5))
+
+    def test_forced_choice_reading(self):
+        r = reading("pasq-ei-sharing", {"44": "a", "17": "b", "37": "a"})
+        self.assertEqual((r["band"], r["order"]), ("leaning toward letting others see what you feel", ["44", "17", "37"]))
+        self.assertEqual(r["text"], "You chose letting others see what you feel more often than keeping what you feel "
+                                    "to yourself.")
+        self.assertEqual(reading("pasqb-e-strain", {"E14": "a", "E25": "b"})["text"],
+                         "You chose mood that swings after strain about as often as mood that does not swing after strain.")
 
 
 class Cli(unittest.TestCase):

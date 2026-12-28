@@ -120,7 +120,9 @@ Google OAuth and Sign in with Apple, both OpenID Connect (owner decision).
 - An account is keyed by `(provider, sub)` and owns one profile subject (`u-<hex>`).
 - `POST /api/auth/dev {subject}` exists only with `MC_DEV_LOGIN=1`; otherwise 404, and it is not
   listed in `/api/auth/providers`.
-- Sessions: a random bearer token, stored as its SHA-256.
+- Sessions: a random bearer token, stored as its SHA-256. A session lasts `MC_SESSION_DAYS`. When a
+  request finds less than half of that left, the server moves its end on by `MC_SESSION_DAYS`. With the
+  default 30 days this happens at most once a day. An expired session is not renewed. Clients do nothing.
 
 ### 3.1 Owner access (early testing)
 
@@ -165,7 +167,7 @@ Sign-in with no name or password, beside owner access.
 - `GET /api/geocode?q=&limit=` (default 8, at most 20) → candidates `{name, lat, lon, tz,
   geonameid, country_code, city, region, country, population, source}`; `name` is "City, Region,
   Country".
-- `PUT /api/me/birth {date, time | null, time_uncertainty_min?, place | null, tz?, fold?, utc_offset?}`.
+- `PUT /api/me/birth {date, time | null, time_uncertainty_min?, place | null, tz?, fold?, utc_offset?, time_source?}`.
   `date` is required; `time` and `place` are optional (implementation_plan.md D6). `place` is
   `{geonameid}` (a chosen candidate), `{query}` (first hit) or `{name?, lat, lon}` (entered directly
   or by map pin; zone from `MC_TIMEZONE`); absent, `null` or `{}` means the place is unknown. `tz`
@@ -180,7 +182,8 @@ Sign-in with no name or password, beside owner access.
   lacks gets a null key observation in the same transaction). When the profile store refuses it the
   route is 503 and nothing else changes: the `birth` table, the readings and every reader keep the
   earlier data. Then the `birth` table row is written as a record of the request (place fields null
-  when there is no place; it alone keeps `geocoder`, `country_code` and `updated_at`). `GET
+  when there is no place; it alone keeps `geocoder`, `country_code`, `updated_at` and the fields of
+  "How the time is known" below). `GET
   /api/me/birth`, `GET /api/me` (`birth_data`), the export's `birth` and the scene's chart sphere read
   the profile's `subject.birth.*`, as SOI-R, RAADS-R, insights and the resolver do; nothing reads the
   table's copy of a profile field. Then the readings are computed; they complement each other
@@ -219,6 +222,36 @@ Sign-in with no name or password, beside owner access.
   - `babylonian`: `computed`, `not run: <reason>` or `failed: <error>`.
 - Logged as `pipeline.birth` with `in: {time_known, place_known}` and `out: {chart, chart_level}`
   (the status word only, no error text).
+
+### How the time is known
+
+The shapes are in `docs/design/daily-loop-api.md` section 3. Code: `server/examrunner/birthrecord.py`.
+
+- `time_source` is `memory`, `family`, `birth_certificate`, `hospital_record`, `other_record` or
+  `unknown`. Left out of `PUT /api/me/birth`, it is stored as null. So sending the birth form again
+  without it clears it.
+- Every submission is a new `version`, 1 for the first. A record from before migration 0007 is
+  version 1. `PUT` and `GET /api/me/birth` also give `version`, `time_source` and `time_attested_at`.
+  `time_attested_at` is set when a time is entered with one of the three record sources.
+- `POST /api/me/birth/time {time, time_source, time_uncertainty_min?, note?, fold?}` changes the time
+  and keeps the date and the place. An offset the person gave by hand is kept. A record source with no
+  uncertainty gets 5 minutes (decision P8); the others get none. 404 without birth data, 400 for a bad
+  time or source, and the same 409 as the birth route for a repeated hour.
+- It counts the sources that agree. The count is 2 when the previous time had a different, known source
+  and the two times differ by no more than the larger uncertainty. Otherwise it is 1. It is stored as
+  `time_sources` and passed to the Jyotish take (`birth_time_sources`).
+- Its answer is `birth`, `version`, `jyotish`, `babylonian` and `changes`: what the recalculation
+  changed, in words and dates. Running periods are read for the person's local date. A module with no
+  reading before or after lists nothing. A fact only one side has shows the other as `not read`, or
+  `not selected` for an omen.
+- The Babylonian watch is not a profile value. It is kept with each version in the history. A record
+  from before that has a full reading but no kept watch, so no watch change is listed for it.
+- `GET /api/me/birth/history` lists the versions, newest first. The current one has `superseded_at`
+  null. An empty list without birth data.
+- Stored (migration 0007): `birth` gets `time_source`, `time_source_note`, `time_attested_at`,
+  `time_sources` and `version`. The `birth_history` table holds, for each account and version, the
+  record as JSON, its source, what the readings came to (`charts`), and when it was written and
+  replaced.
 
 ### Demographics (asked once)
 
@@ -502,7 +535,8 @@ Screens get words. The JSON export may carry scores (owner decision).
 | `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen. `armillary` is the subject's own chart sphere, computed from the birth record with the headless Astrolog (`modules/visualizer/astrofait/chart_sphere.py`) and cached per birth; it is null when there is no birth time, no `MC_ASTROLOG`, or the run fails (logged as `astrofait.sphere`, never a 500). `sky.observer` is the birth place `{lat, lon, tz}`, for the renderer's real Sun; `style.time_of_day` and `style.armillary` are the palettes of the hour and the landmark's look (docs/visualizer/style.md 7) |
 | `GET /healthz` | `{ok, db, profile_db}`: both stores answer; 503 when one does not. No sign-in |
 
-`?as_of=YYYY-MM-DD` reads the profile as of that date. Outputs read the profile through the Yesod
+`?as_of=YYYY-MM-DD` reads the profile as of that date. Without it, insights, the write-up and the scene
+read the profile on the account's local date (§13). Outputs read the profile through the Yesod
 gather (`descent.descend()` via `writeup.source.gather`). The gather input is the store's loose
 export, so keys the schema does not admit yet (`borderline.flags.self_harm_positive`) reach it.
 
@@ -564,6 +598,10 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   the write-up's Babylonian section after Timing); a date-only submission after a full one (a
   Babylonian take at `date`, the Jyotish chart cleared); the engine arguments; validation; the driver not
   configured; an unrecorded chart failing softly; the configuration.
+- `test_birth_time.py`: the source, version and history on the birth routes; the time route, its default
+  uncertainty, the count of agreeing sources, 404, 400 and 409; the day card made again with the new
+  version; the list of changes, on two sets of chart values because the stubs know one time for each
+  recorded birth; migration 0007 on a store that has a birth row.
 - `test_pipeline.py`: all nine exams scored into the store, ask-once, divergence follow-up and
   explanation, the self-harm items, answer checks, retakes, account isolation.
 - `test_hosting.py`: the server behind a host: the port from `PORT` (`MC_PORT` wins, 8750 by default,
@@ -582,6 +620,12 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   download, the soul (renderer and six shaders from the site's origin), the export; no score on screen,
   every `/api/` call to the site's origin; repeated on PostgreSQL with `UPROFILE_TEST_PG`; skipped without
   Node and its playwright package.
+- `test_daily.py`: the `today` payload, the time zone stored and refused, the local date behind the UTC
+  date, this evening's entries kept in the outputs, the settings and their errors, the session renewal, the
+  daily tables on a fresh store. "Now" is pinned through `clock` in `server/examrunner/app.py`.
+- `test_sky.py`: both day cards on the stub drivers' recorded day 2026-12-10: their shape, words only, no
+  omens, Babylon without a birth record, 400, 409 and 503, the card kept for the day and made again when the
+  birth record changes.
 - With `UPROFILE_TEST_PG` and `UPROFILE_TEST_PG_ALL=1`, every app the tests build keeps both stores in a
   fresh PostgreSQL database (`tests/helpers.py`), dropped when the run ends; the SQLite backup test is
   skipped there.
@@ -666,7 +710,8 @@ setting `MC_API_ORIGIN`. Page and API share one origin, so `MC_CORS_ORIGINS` sta
 relative `/api/` calls (`window.MC_API_BASE` empty) need no build step. The container runs this image
 with `MC_DB` and `MC_PROFILE_DB` on Supabase's session pooler (§12), `MC_PUBLIC_URL` set to the Vercel
 address, `MC_TRUST_PROXY=1`, and exactly one instance: the finish guard (which sessions are being
-finished) and the owner rate limit live in the process's memory. Sign-in is a bearer token in the
+finished), the owner rate limit and the birth lock live in the process's memory. The birth lock lets one
+birth change run at a time, and a sky card waits for it. Sign-in is a bearer token in the
 `Authorization` header; the server sets no cookie, so no cookie flags are involved. Every API answer, the
 sign-in callback's 303 (which carries the token) and the static 302 send `Cache-Control: no-store`, since
 Vercel may cache rewritten answers that allow it. `/healthz` answers 503 when a store does not answer.
@@ -704,7 +749,7 @@ transaction pooler (port 6543) works as well. The runner store holds one connect
 process, and so does the profile store on PostgreSQL (`pipeline.ProfileStore`, one connection for the
 process, each use ending in a rollback so no transaction stays open between requests; a use opened while
 another is open, such as a read inside a batch, gets a connection of its own; SQLite opens one per use).
-Saving birth data uses the store 3 times, finishing an exam 11, the export 4. Each use used to re-write the
+Saving birth data uses the store 4 or 5 times, changing the birth time 9 times, finishing an exam 11, the export 4. Each use used to re-write the
 key registry (418 statements); it is skipped when axes.json and the tree's ruling are unchanged (a
 hash in `store_meta`, key `registry`; the hash covers the whole of axes.json, so a change to `held` or
 `passages` also makes one more sync). On PostgreSQL the server makes that check once, when it starts, so
@@ -726,3 +771,45 @@ answers it fills, each pipeline stage's observations.
 
 The GeoNames place database is reference data: rebuilt (`geonames_import build`), not backed up
 or bundled. Its PostgreSQL form (`tsvector` with `unaccent`) is in `docs/modules/profile.md` §3.8.
+
+## 13. The day: local date, Today and the sky cards
+
+The shapes are in `docs/design/daily-loop-api.md` section 2. Code: `server/examrunner/daily.py` (date,
+settings, Today) and `server/examrunner/sky.py` (the two cards).
+
+| Route | Gives |
+|---|---|
+| `GET /api/me/today[?tz=Area/City]` | local date, zone, soul stage, one line for each sky card, at most one nudge, settings. A valid `tz` is stored; an unknown one is 400. A later phase adds its key in `today` in `daily.py` |
+| `PUT /api/me/settings` | `tz`, `home_place` (a place as the birth route takes it, or null) and `presentation` (`cards`, `list` or null). A field left out stays. 400, 422 or 502 change nothing |
+| `GET /api/me/sky/babylonian[?date=]` | the day's sky in words. No omens |
+| `GET /api/me/sky/jyotish[?date=]` | running periods, Saturn, the nine grahas at noon, signs counted from birth, and the timing insights that hold on the date. 409 `birth_time_and_place_needed` without a birth time and place |
+
+Either card is 503 `engine_unavailable` when its driver is not configured or cannot work out that sky, and
+Today then says `ready: false` with that reason. A bad `date` is 400.
+
+**The local date** is the date now in the account's zone, UTC when none is stored. Observations are stamped
+with the UTC date. When the local date is behind it, the outputs still read what was observed this evening:
+they move the observation dates back on their own copy (`snapshot_on` in `server/examrunner/daily.py`).
+The export's profile is not changed.
+
+**The soul** is Da'at's emergence stage name (`membrane` shows as "Membrane"), null with an empty profile.
+It moved since yesterday when the name differs from the one the profile gave at the instant the person's local
+yesterday began. **The nudge** is the first of these that applies: no birth data (`BIRTH-DATA`), the two
+"About you" answers missing (`ABOUT-YOU`), the highest-ranked next-step insight.
+
+**The garden.** Where `server/examrunner/garden.py` is there, Today adds its meters and maxim under `garden`,
+and it is told when an account's time zone is first set.
+
+**The export** also carries `settings`, `birth_history` (as the history route gives it) and `activity`.
+
+**The place** of a card is the home place, else the birth place, else Babylon, rounded to 0.1 degree. Times
+on a card are in the account's zone. With no place the Babylonian engine reads the date at Babylon, with no
+sunset time. The sunset's note names the place, and the account's zone when the place is in another. A date
+that no listed period covers has no timing insights.
+
+**Stored** (migration 0006): the account's `tz`, home place and `presentation`, and three tables.
+`sky_cache` holds the part everyone shares (scope, place and zone, date, version of `sky.py`'s cache).
+`daily_card` holds an account's card for a date and kind as first shown. It is made again when the birth
+record, the place or the zone changes: its `birth_version` column holds a hash of the three. The card's
+`birth_version` is the version of the birth record, or null without birth data. `activity` gets one row for each day, kind
+and card date when a card is opened.

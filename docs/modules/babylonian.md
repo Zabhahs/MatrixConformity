@@ -255,6 +255,14 @@ A later submission with less data (a date only after a full one) adds a Babyloni
 it becomes the latest Babylonian observation, the earlier ones stay as history, and the Jyotish
 reading is unchanged.
 
+## The sky of one day
+
+`sky_of_day` in `modules/babylonian/daily.py` runs the engine for a civil date, for the daily card
+(`docs/modules/server.md` §13). With a place it reads the sky one hour after local sunset. With no place it
+is the date level, computed at Babylon. The omens and everything about a birth are left out. Given the
+person's Babylonian values, it adds what recurs beside the birth: the Moon in its birth sign, planets in
+their birth signs, the birth day of the Babylonian month.
+
 ## Driver
 
 `drv_bab EPHEPATH COMMAND ARGS… [moshier]`, JSON out (`drv_bab.cpp`):
