@@ -419,6 +419,59 @@ class ProfileReadOnce(unittest.TestCase):
         self.assertEqual(calls, [1, 2, 1, 1])
 
 
+class AnswerOnce(Base):
+    """One answer works out the path once and decodes each distinct stored text once; nothing of it is kept for the next answer."""
+
+    def test_the_question_handed_on_is_the_one_a_fresh_read_gives(self):
+        sid = self.new_session(["borderline_pas"])
+        _, nxt = self.call("GET", "/api/exam-sessions/%s/next" % sid)
+        r, n = self.app.runner, 0
+        while not nxt["done"]:
+            q = nxt["question"]
+            body = {"exam": q["exam"], "item": q["item"], "answer": self.valid(q, n)}
+            if n % 7 == 3:
+                body = {"exam": q["exam"], "item": q["item"], "skip": True}
+            with mock.patch.object(r, "_path", side_effect=r._path) as path:
+                st, nxt = self.call("POST", "/api/exam-sessions/%s/answers" % sid, body)
+            self.assertEqual((st, path.call_count), (200, 1))
+            fresh = self.call("GET", "/api/exam-sessions/%s/next" % sid)[1]
+            self.assertEqual({k: v for k, v in nxt.items() if k not in ("saved", "superseded")}, fresh)
+            n += 1
+        self.assertGreater(n, 50)
+
+    def test_the_saved_time_is_the_one_stored(self):
+        sid = self.new_session(["qcae"])
+        self.app.db.x("UPDATE exam_session SET updated_at = '2000-01-01T00:00:00Z' WHERE id = ?", (sid,))
+        out = self.put(sid, "qcae", "1", {"answer": 1})
+        self.assertGreater(out["session"]["updated_at"], "2026")
+        self.assertEqual(out["session"]["updated_at"], self.row_of_session(sid)["updated_at"])
+
+    def test_a_session_closed_after_the_save_is_seen(self):
+        sid = self.new_session(["qcae"])
+        r, real = self.app.runner, self.app.runner._save_answer
+
+        def closed_meanwhile(*a):
+            out = real(*a)
+            self.app.db.x("UPDATE exam_session SET status = 'finishing' WHERE id = ?", (sid,))
+            return out
+        with mock.patch.object(r, "_save_answer", closed_meanwhile):
+            st, nxt = self.call("POST", "/api/exam-sessions/%s/answers" % sid, {"exam": "qcae", "item": "1", "answer": 1})
+        self.assertEqual((st, nxt["done"], nxt["status"]), (200, True, "finishing"))
+
+    def test_stored_texts_are_decoded_once_in_a_call_and_not_kept(self):
+        sid = self.new_session(["qcae"])
+        for i, text in enumerate(("1", '"1"', "true", "1.0", "null", "1", '"1"'), 1):
+            self.app.db.x("INSERT INTO answer(session_id, exam, item, answer, before_16, skipped, answered_at, revision) "
+                          "VALUES (?, 'qcae', ?, ?, 'null', 0, ?, 1)", (sid, str(i), text, t(i)))
+        for _ in range(2):  # the second call decodes again
+            with mock.patch("examrunner.runner.loads", side_effect=loads) as dec:
+                got = self.app.runner.answers(sid)
+            self.assertEqual(sorted(c.args[0] for c in dec.call_args_list if c.args[0] is not None),
+                             sorted(("1", '"1"', "true", "1.0", "null")))
+        self.assertEqual([repr(got[("qcae", str(i))]["answer"]) for i in range(1, 8)],
+                         ["1", "'1'", "True", "1.0", "None", "1", "'1'"])
+
+
 class FrozenListShared(Base):
     """A session's frozen question list is parsed once and shared by every session with the same text: no reader changes it."""
 

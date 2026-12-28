@@ -184,6 +184,9 @@ class OldTakes(unittest.TestCase):
         self.assertIs(passage.readings_module("journal"), intake.readings)
         self.assertIs(passage.readings_module("qcae"), qcae.readings)
         self.assertIsNone(passage.readings_module("subject"))
+        for home in {r.get("home") for r in passage.registry_passages()["passages"]}:
+            row = next(r for r in passage.registry_passages()["passages"] if r.get("home") == home and r.get("function"))
+            self.assertEqual(passage.readings_module(home).__name__, row["function"].rsplit(".", 1)[0])
 
 
 class AsOfView(unittest.TestCase):
@@ -229,6 +232,20 @@ class AsOfView(unittest.TestCase):
         for b in doc["modules"].values():
             self.assertEqual(set(b), {"observation", "values", "key_meta", "history", "extra"})
         self.assertIn("qcae.contagion_vs_perspective", doc["modules"]["qcae"]["values"])
+
+    def test_a_module_opened_alone_is_as_in_the_whole_view(self):
+        """Only the modules asked for are opened, and each still reads the others' answers (here the AACS, for MF)."""
+        made = {"as_of": "2026-12-10", "modules": {
+            "anima_animus": {"observation": {"observation_id": "aa-1", "observed_at": "2026-06-03", "readings_version": "1"},
+                             "values": {}, "answers": {"anima_animus": {"tmf_%d" % k: 1 + k for k in range(1, 7)}}},
+            "aacs": {"observation": {"observation_id": "ac-1", "observed_at": "2026-06-02", "readings_version": "1"},
+                     "values": {}, "answers": {"AACS": {str(k): 2 + k for k in range(1, 7)}}}}}
+        for snap in (made, load(os.path.join(SAMPLES, "sample_full.json"))):
+            whole = passage.open_snapshot(snap)["modules"]
+            for m in whole:
+                with mock.patch.object(passage, "open_take", side_effect=passage.open_take) as opened:
+                    self.assertEqual(passage.open_snapshot(snap, None, {m})["modules"], {m: whole[m]})
+                self.assertEqual({c.args[0] for c in opened.call_args_list}, {m})
 
 
 class OneOpening(unittest.TestCase):
