@@ -6,7 +6,7 @@ import unittest
 from unittest import mock
 
 from tests import helpers as H
-from examrunner import journal
+from examrunner import journal, reflection
 from examrunner.app import App
 from reflection import select
 
@@ -75,13 +75,39 @@ class Reflection(unittest.TestCase):
             self.ok("POST", "/api/me/reflection", bad, expect=400)
         self.assertEqual(self.entries(), [])
 
-    def test_open_prompts_are_passed_on_when_the_route_exists(self):
+    def test_insights_are_read_only_once_the_table_is_approved(self):
+        fail = mock.patch.object(reflection, "_insights", side_effect=KeyError("broken"))
+        with mock.patch.dict(select.MAPPING, status="proposed"), fail as read:
+            self.assertIsNotNone(self.today()["exercise"])
+        self.assertFalse(read.called)
         seen = []
-        prompts = [{"id": "D-1", "text": "t", "input": "short_text", "explanation": None}]
-        self.app.routes.append(("GET", r"/api/me/prompts", lambda req: (200, {"prompts": prompts}), True))
-        with mock.patch.object(select, "today", lambda day: seen.append(day)):
-            self.assertIsNone(self.today()["exercise"])
-        self.assertEqual(seen[0]["prompts"], prompts)
+        with mock.patch.dict(select.MAPPING, status="approved"), mock.patch.object(select, "today", seen.append), \
+                mock.patch.object(reflection, "_insights", return_value=["QCAE-PT-LOW"]):
+            self.today()
+        self.assertEqual(seen[0]["insights"], ["QCAE-PT-LOW"])
+
+    def test_a_value_that_is_not_text_or_a_number_names_its_field(self):
+        x = self.today()["exercise"]
+        name = x["steps"][0]["fields"][0]["name"]
+        for bad in (True, None, float("nan"), float("inf"), {"a": 1}, [True], [["a"]], [{"a": 1}], [None]):
+            out = self.ok("POST", "/api/me/reflection", dict(self.body(x), answers={name: bad}), expect=400)
+            self.assertIn(name, out["error"], bad)
+        self.assertEqual(self.entries(), [])
+        self.ok("POST", "/api/me/reflection", dict(self.body(x), answers={name: [1, 2.5, 10 ** 400]}), expect=201)
+
+    def test_nul_characters_count_as_nothing(self):
+        x = self.today()["exercise"]
+        name = x["steps"][0]["fields"][0]["name"]
+        for empty in ("\x00\x00", ["\x00", " \x00 "]):
+            self.ok("POST", "/api/me/reflection", dict(self.body(x), answers={name: empty}), expect=400)
+        a = self.ok("POST", "/api/me/reflection", self.body(x, op="\x00"), expect=201)
+        b = self.ok("POST", "/api/me/reflection", self.body(x, op="\x00\x00"), expect=201)
+        self.assertNotEqual(a["id"], b["id"])
+
+    def test_a_deeply_nested_body_is_bad_json(self):
+        st, out = self.app.dispatch("POST", "/api/me/reflection", {}, {"Authorization": "Bearer " + self.token},
+                                    b"[" * 100000, "application/json")
+        self.assertEqual((st, out), (400, {"error": "body must be JSON"}))
 
     def test_no_method_is_named(self):
         x = self.today()["exercise"]

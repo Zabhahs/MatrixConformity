@@ -55,9 +55,27 @@ class Data(unittest.TestCase):
             jsonschema.Draft202012Validator.check_schema(schema)
             jsonschema.validate(data, schema)
 
-    def test_the_table_is_proposed_and_whole(self):
-        self.assertEqual(select.MAPPING["status"], "proposed")
+    def test_the_table_is_whole(self):
         self.assertEqual([r["id"] for r in ROWS], ["row-%d" % n for n in range(1, 28)])
+
+    def test_worded_text_must_say_where_it_is_from(self):
+        import jsonschema
+        with open(os.path.join(HERE, "..", "exercises.schema.json"), encoding="utf-8") as f:
+            valid = jsonschema.Draft202012Validator(json.load(f)).is_valid
+        with open(os.path.join(HERE, "..", "exercises.json"), encoding="utf-8") as f:
+            text = f.read()
+        self.assertTrue(valid(json.loads(text)))
+        for bad in (None, "", "missing"):
+            data = json.loads(text)
+            step = data["exercises"][0]["steps"][0]
+            step["wording_from"] = bad
+            if bad == "missing":
+                del step["wording_from"]
+            self.assertFalse(valid(data), bad)
+        for bad in ({}, {"title": ""}):
+            data = json.loads(text)
+            data["exercises"][0]["source"] = bad
+            self.assertFalse(valid(data), bad)
 
     def test_every_exercise_named_exists(self):
         for entry in ROWS + [select.MAPPING["open_prompt"]]:
@@ -173,7 +191,9 @@ class Screen(unittest.TestCase):
 
 class Proposed(unittest.TestCase):
     def test_while_the_table_is_proposed_only_the_default_row_chooses(self):
-        self.assertEqual(select.MAPPING["status"], "proposed")
+        patch = unittest.mock.patch.dict(select.MAPPING, status="proposed")
+        patch.start()
+        self.addCleanup(patch.stop)
         fired = [s["insight"] for r in ROWS for v in r["when"].values() if isinstance(v, list)
                  for s in v if "insight" in s]
         got = select.today(day(insights=fired, prompts=[{"id": "p", "text": "t", "input": "short_text", "explanation": None}]))

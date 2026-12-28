@@ -162,7 +162,10 @@
     req("GET", "/api/me/reflection/today").then(function (res) {
       if (subject !== owner || !res.ok) return;    // no connection: what is on the page stays
       var next = res.data.exercise;
-      var done = !!next && (res.data.done_today || outbox().some(function (x) { return x.body && x.body.exercise_id === next.id; }));
+      var today = new Date().toISOString().slice(0, 10);    // the UTC date, as the server's
+      var done = !!next && (res.data.done_today || outbox().some(function (x) {
+        return !x.error && x.body && x.body.exercise_id === next.id && String(x.body.at).slice(0, 10) === today;
+      }));
       if (next && exercise && next.id === exercise.id && done === kept) return;    // the page being written on stays
       if (!next || !exercise || next.id !== exercise.id || kept) { step = 0; values = {}; }
       exercise = next; kept = done;
@@ -185,7 +188,11 @@
     el.classList.toggle("live-hidden", !exercise);
     if (!exercise) { el.innerHTML = ""; return; }
     var head = '<p class="caption">Reflection</p><h2>' + esc(exercise.title) + "</h2>";
-    if (kept) { el.innerHTML = head + '<p class="muted" role="status">Kept for today.</p>'; return; }
+    if (kept) {
+      el.innerHTML = head + '<p class="muted" role="status" tabindex="-1">Kept for today.</p>';
+      if (turned) el.querySelector("[role=status]").focus();
+      return;
+    }
     var s = exercise.steps[step], last = step === exercise.steps.length - 1;
     el.innerHTML = head + '<form data-steps><div class="page"><p class="caption">Page ' + (step + 1) + " of " + exercise.steps.length + "</p>" +
       '<p id="rfPrompt">' + esc(s.prompt) + "</p>" + s.fields.map(function (f) { return field(f, s.fields.length === 1); }).join("") + "</div>" +
@@ -208,7 +215,7 @@
     if (!lines.length) { say("[data-step-note]", "Nothing is written yet."); return; }
     var op = uuid(), title = exercise.title;
     var body = { exercise_id: exercise.id, answers: answers, op_id: op, at: new Date().toISOString() };
-    kept = true; values = {}; drawExercise();
+    kept = true; values = {}; drawExercise(true);
     send({ op_id: op, path: "/api/me/reflection", body: body, title: title, text: lines.join("\n\n") });
   }
 

@@ -778,7 +778,7 @@ class App:
                 else:
                     try:
                         req.body = json.loads(body_bytes.decode("utf-8"))
-                    except ValueError:
+                    except (ValueError, RecursionError):
                         raise HTTPError(400, "body must be JSON")
                     if not isinstance(req.body, dict):
                         raise HTTPError(400, "body must be a JSON object")

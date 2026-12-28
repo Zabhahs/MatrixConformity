@@ -29,7 +29,9 @@ Only an exercise with wording for every prompt can be chosen. The sources are tr
 4. The last row (row 27), when none of the above has an exercise to offer.
 
 In each row the first exercise is offered. The second is offered if the first was done yesterday.
-When several exercises qualify, the account and the date pick one. The same day gives the same one.
+When several exercises qualify, the account and the date pick one. While the table is proposed, the
+same day gives the same one. Once it is approved, a changed list of insights can move the choice
+within a day.
 Yesterday's exercise is not repeated when another one qualifies.
 
 The research also proposed taking the strongest insight first. That is not done. The account and the
@@ -38,6 +40,9 @@ date choose among all the insights that have rows.
 The screen gets the title, the minutes, the prompts and the fields. It gets no method name and no source.
 
 ## What is switched off, and why
+
+Today only the last row is on, because the table is not approved. The server also passes no hand.
+The notes below about other rows and the hesitated card say what happens once those change.
 
 ### Rows waiting for the owner's cut-offs (research question 4)
 
@@ -55,9 +60,9 @@ A row keyed on a profile value needs a point at which it counts. The table has n
 | 20 | `polar.open` | `request_script`, `values_writing` |
 | 21 | `polar.fits` | `toward_away`, `stand_for` |
 
-- The hesitated card can still reach rows 6, 8, 15, 16, 19, 20 and 21, because they are about a line.
+- Once approved, and with a hand, the hesitated card can reach rows 6, 8, 15, 16, 19, 20 and 21, because they are about a line.
   Rows 6 and 8 also need their insight. Rows 15 and 19 have no wording yet.
-- Rows 1, 4, 10, 12, 13 and 17 work through their insight. Their profile value alone does nothing.
+- Once approved, rows 1, 4, 10, 12, 13 and 17 work through their insight. Their profile value alone does nothing.
 - `qualities_record` is on row 9 only, so nobody is offered it today.
 - The app does not ask the questionnaires behind the three borderline values above. A cut-off alone
   will not switch on rows 2 and 9. Row 1's insight rests on the same kind of value.
@@ -79,7 +84,7 @@ One prompt is empty in each.
 | `step_checklist` | 4 |
 | `values_ratings` | 3 |
 
-- Row 5 (anger) is on, but both its exercises are waiting. It falls through to the other sources.
+- Once approved, row 5 (anger) is on, but both its exercises are waiting. It falls through to the other sources.
 - Row 27 offers only `activity_plan` today. A person with nothing else gets it every day.
 
 ### Open points for the owner
@@ -112,11 +117,13 @@ The code is `server/examrunner/reflection.py`. The screen is the Reflection part
 | Route | Does |
 |---|---|
 | `GET /api/me/reflection/today` | `{exercise, done_today}`. `exercise` is `{id, title, minutes, steps: [{prompt, fields}], reason}` or null |
-| `POST /api/me/reflection` | `{exercise_id, answers: {field name: value}, op_id, at?}`. Keeps one journal entry of kind `reflection` with the exercise id. A value is text, a number or a list. The same `op_id` twice keeps one entry. 400 for an unknown exercise, one without wording for every prompt, or no answer at all |
+| `POST /api/me/reflection` | `{exercise_id, answers: {field name: value}, op_id, at?}`. Keeps one journal entry of kind `reflection` with the exercise id. A value is text, a number, or a list of those. The same `op_id` twice keeps one entry. 400 for an unknown exercise, one without wording for every prompt, or no answer at all |
 
-- The day is the account's local date. The insights are the ones that fired on the profile.
-- Open prompts are read from `GET /api/me/prompts` once the server has that route. The day's hand is
-  not passed yet: the server has no hands.
+- The day is the UTC date until accounts carry a time zone.
+- The insights are the ones that fired on the profile. They are read only once the table is approved.
+- The server passes no open prompts and no hand to the choice: it has no hands yet. The
+  conflicting-answer prompts of phase 14 are drawn by `ui/prototype/js/live/reflect.js`.
 - The screen shows one step a page, with Back, Next and Keep. It shows the title and the prompts.
   What is kept without a connection is sent later. A half-filled exercise is lost if the page is reloaded.
 - Once one is kept, the screen says "Kept for today." and shows no exercise until the next day.
+  One still waiting to be sent counts only on the UTC date it was written. A refused one does not count.
