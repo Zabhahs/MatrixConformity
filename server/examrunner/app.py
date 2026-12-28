@@ -24,6 +24,7 @@ from . import birthtime
 from . import geo as geo_mod
 from . import homunculus
 from . import journal
+from . import reflection
 from . import outputs
 from . import owner
 from .config import Config
@@ -122,7 +123,7 @@ class App:
             ("GET", r"/api/me/export", self.export, True),
             ("GET", r"/api/me/scene", self.scene, True),
             ("GET", r"/api/me/homunculus/today", lambda req: (200, homunculus.guide_today(self, req)), True),
-        ] + journal.routes(self)
+        ] + journal.routes(self) + reflection.routes(self)
 
     # ---- accounts ----------------------------------------------------------------------------
     def _account_for(self, provider, sub, email=None):
