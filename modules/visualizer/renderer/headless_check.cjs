@@ -72,7 +72,7 @@ const SHOTS0 = [
   ["sample_babylonian_place", "figure", 4.5, 3],
 ];
 const GARDEN_SEED = "sample-21";
-const VIEW_SEEDS = 60;
+const VIEW_SEEDS = 3000;
 const PHONE = { width: 390, height: 844 };
 const VIEWS = [["desktop", { width: 1280, height: 900 }], ["phone", PHONE], ["phone 4:5", { width: 390, height: 707 }]];     // the last: the canvas shape of the app's Soul screen on a phone (this page's bar takes 219)
 const GARDENS0 = [                  // [label, days, page size, clock]
@@ -176,7 +176,7 @@ async function gardenShot(browser, port, [label, days, phone, clock]) {
 async function gardenView(browser, port) {
   const seeds = Array.from({ length: VIEW_SEEDS }, (_, i) => "view-" + i);
   const first = gardenFor(1, seeds).gardens, full = gardenFor(365, seeds.slice(0, 6)).gardens, bad = [];
-  for (const scene of ["sample_full", "sample_jyotish_only"]) for (const [name, size] of VIEWS) {
+  for (const scene of ["sample_full", "sample_jyotish_only", "sample_babylonian_only", "sample_babylonian_place"]) for (const [name, size] of VIEWS) {
     const page = await browser.newPage({ viewport: size, deviceScaleFactor: 1 });
     const q = new URLSearchParams({ scene, clock: NOON, t: "0", paused: "1", lat: String(SEATTLE.lat), lon: String(SEATTLE.lon) });
     if (name !== "desktop") q.set("fit", "cover");

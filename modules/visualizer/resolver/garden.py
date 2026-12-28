@@ -25,20 +25,23 @@ def _unit(*parts):
 
 
 def _spots(seed, name, data):
-    """(x, back, width of the spot) in the account's order: from the group's `first` point outward. The bed lies
-    behind the soul as the opening shot sees it, half to each side, between two sight lines from the eye."""
+    """(x, back, how far x may stray) in the account's order: from the group's `first` point outward. The bed lies
+    behind the soul as the opening shot sees it, half to each side, between two sight lines from the eye. A spot
+    strays only as far as its nearer neighbour in the row allows: two in a row stay `apart` from each other."""
     bed, first, out = data["bed"], data["bed"]["first"][name], []
     for row in data["rows"][name]:
-        n, back = row["spots"] // 2, row["back"]
-        away = bed["eye"] + back
-        step = away * (bed["outer"] - bed["inner"]) / n
-        out += [(side * away * (bed["inner"] + (bed["outer"] - bed["inner"]) * ((k + 0.5) / n) ** bed["thin"]), back, step) for side in (1, -1) for k in range(n)]
+        n, away = row["spots"] // 2, bed["eye"] + row["back"]
+        xs = [away * (bed["inner"] + (bed["outer"] - bed["inner"]) * ((k + 0.5) / n) ** bed["thin"]) for k in range(n)]
+        gaps = [b - a for a, b in zip(xs, xs[1:])]
+        for k, x in enumerate(xs):
+            stray = (min(gaps[max(0, k - 1):k + 1]) - bed["apart"]) / 2
+            out += [(side * x, row["back"], stray) for side in (1, -1)]
     return sorted(out, key=lambda s: math.dist(s[:2], first) + bed["mix"] * _unit(seed, name, s[0], s[1]))
 
 
 def _position(spot, *key):
-    x, back, step = spot
-    return [round(x + (_unit(*key, "x") - 0.5) * 0.7 * step, 3), round(-back - (_unit(*key, "z") - 0.5) * 0.4, 3)]
+    x, back, stray = spot
+    return [round(x + (_unit(*key, "x") - 0.5) * 2 * stray, 3), round(-back - (_unit(*key, "z") - 0.5) * 0.4, 3)]
 
 
 def build(garden, data=None):

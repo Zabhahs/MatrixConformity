@@ -167,7 +167,7 @@ const CREATURES = {
     },
     walk(p, t) { const a = t * 0.4, x = p[0], z = p[2]; p[0] = cos(a) * (0.9 + z) - sin(a) * x; p[2] = sin(a) * (0.9 + z) + cos(a) * x; p[1] += 1.35 + 0.12 * sin(t * 0.9); },
   },
-  // plods round a small ring under its mossy stone
+  // plods round a small ring under its mossy stone (the nearest plant's foot is 0.8 away)
   pebbleback: {
     build(m) {
       m.paint("stone", (b) => ball(b, [0, 0.27, 0], [0.4, 0.27, 0.32], 1, 0.4));
@@ -178,7 +178,7 @@ const CREATURES = {
         m.part((p, t) => turnZ(p, 0.3 * sin(t * 1.6 + i * PI), x, 0.2)).paint("hide", (b) => b.limb([x, 0.2, s * 0.24], [x, 0, s * 0.36], 0.045));
       }
     },
-    walk(p, t) { const a = t * 0.1, x = p[0], z = p[2]; p[0] = cos(a) * (0.6 + z) - sin(a) * x; p[2] = sin(a) * (0.6 + z) + cos(a) * x; },
+    walk(p, t) { const a = t * 0.1, x = p[0], z = p[2]; p[0] = cos(a) * (0.35 + z) - sin(a) * x; p[2] = sin(a) * (0.35 + z) + cos(a) * x; },
   },
   // asleep, breathing
   quillnap: {
@@ -246,6 +246,7 @@ const CREATURES = {
 const PLANT_SIZE = 0.8;                   // a bed round the soul's feet, not a hedge
 const NIGHT_LIFT = 0.3;                   // the kinds' own colours, just out of the dark
 const MARK = [1.0, 0.72, 0.28];           // the newest plant's glow and motes
+const MARK_DAY = 0.09, MARK_NIGHT = 0.07;   // each of its layers' light on the graded picture
 const MARK_MOTES = 8;
 
 export class Garden {
@@ -255,6 +256,7 @@ export class Garden {
     this.gl = gl;
     this.source = garden;
     this.az = az;
+    this.height = height;
     const turned = (o) => ({ ...o, position: [cos(az) * o.position[0] + sin(az) * o.position[1], cos(az) * o.position[1] - sin(az) * o.position[0]] });
     garden = { ...garden, plants: garden.plants.map(turned), creatures: garden.creatures.map(turned) };
     this.tex = palette(gl);
@@ -381,21 +383,23 @@ export class Garden {
     this.mesh.creatures.draw();
     W.set({ u_emissive: 0.5 + 1.6 * night });
     this.mesh.glow.draw();
-    W.set({ u_emissive: 0 });
-    if (this.newest) this._drawMark(W, night);
-    W.set({ u_snapPx: snap });
+    W.set({ u_emissive: 0, u_snapPx: snap });
   }
 
-  _drawMark(W, night) {
+  // drawn on the graded picture, against the world's depth: the grade of a low-clarity picture takes the
+  // colour out of all it is given, and the mark must stay gold. light: 1, or 0 in a blackout
+  drawMark(W, def, shadowMap, night, light) {
+    if (!this.newest) return;
     const gl = this.gl;
+    gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
     gl.depthMask(false);
-    W.set({ u_mote: 1, u_albedoTint: scale(MARK, 0.085 - 0.05 * night) });
+    W.set({ u_mote: 1, u_snapPx: 1, u_model: M4.ident(), u_albedoTint: scale(MARK, (MARK_DAY + (MARK_NIGHT - MARK_DAY) * night) * light) }).tex({ u_tex: this.tex, u_shadowMap: shadowMap }, def);
     this.mesh.mark.draw();
-    W.set({ u_mote: 0 });
     gl.depthMask(true);
     gl.disable(gl.BLEND);
+    gl.disable(gl.DEPTH_TEST);
   }
 
   dispose() {
@@ -410,10 +414,7 @@ export function gardenOf(renderer, t, eye) {
   const source = renderer.scene.garden || null;
   if (renderer.garden && (renderer.garden.source !== source || renderer.garden.az !== renderer.openAz || renderer.garden.height !== renderer.terrainH)) { renderer.garden.dispose(); renderer.garden = null; }
   if (!source) return null;
-  if (!renderer.garden) {
-    renderer.garden = new Garden(renderer.gl, source, renderer.terrainH, renderer.openAz);
-    renderer.garden.height = renderer.terrainH;
-  }
+  if (!renderer.garden) renderer.garden = new Garden(renderer.gl, source, renderer.terrainH, renderer.openAz);
   renderer.garden.update(t, eye);
   return renderer.garden;
 }

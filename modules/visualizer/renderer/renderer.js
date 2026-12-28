@@ -1274,6 +1274,9 @@ export class SoulRenderer {
       lw = Math.max(1, lw >> 1); lh = Math.max(1, lh >> 1);
     }
     T.final = new Target(gl, w, h, { colour: 1 });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, T.final.fb);     // the garden's mark is drawn on the graded picture, behind what the land hides
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, T.scene.depth, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     this.targets = T;
     this.res = key;
     this.pp = 0;
@@ -2176,6 +2179,7 @@ export class SoulRenderer {
       u_dither: P.post_dither ?? 0.8, u_blackout: blackout,
     }).tex({ u_composite: composite, u_rays: T.rays.tex[0], u_bloom: T.bloom.tex[0] }, this.def);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (garden) garden.drawMark(this.prog.world.use(), this.def, this.shadow.depth, aNight, 1 - blackout);
 
     // ---- 7. blit NEAREST, then the native-resolution sheen. Default: the largest integer scale,
     // letterboxed in the void colour. opts.fit = "cover": scaled (not to an integer) until the
