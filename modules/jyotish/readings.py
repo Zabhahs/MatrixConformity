@@ -95,6 +95,7 @@ def subperiods(lord, start, end):
         e = t + timedelta(days=total * y / 120)
         rows.append({"lord": n, "start": t.date().isoformat(), "end": e.date().isoformat()})
         t = e
+    rows[-1]["end"] = end.isoformat()  # summed fractions of a day can truncate the last end one day short
     return rows
 
 
@@ -103,7 +104,9 @@ def _true_start(row):
     engine's list starts at the birth, not at its own start)."""
     years = dict(VIMSHOTTARI).get(row.get("lord"))
     end = to_date(row.get("end"))
-    return (end - timedelta(days=round(years * YEAR_DAYS))) if years and end else to_date(row.get("start"))
+    start = to_date(row.get("start"))
+    # never after the listed start: day rounding would leave the mahadasha's first day in no sub-period
+    return min(start, end - timedelta(days=round(years * YEAR_DAYS))) if years and end else start
 
 
 def period_lists(extra, as_of, values=None, pick=None):

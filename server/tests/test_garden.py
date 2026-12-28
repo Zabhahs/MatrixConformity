@@ -120,6 +120,18 @@ class Garden(unittest.TestCase):
         self.assertEqual(out["level"]["next"]["days"], 7)
         self.assertEqual((out["garden"]["days"], len(out["garden"]["plants"])), (1, 1))
 
+    def test_today_carries_the_garden_and_tells_it_the_first_zone(self):
+        """GET /api/me/today (examrunner/daily.py) with the real garden module, not a stand-in."""
+        aid = self.account()["id"]
+        self.app.db.x("INSERT INTO login_day(account_id, day, first_at) VALUES (?,?,?)",  # dated before a zone was known
+                      (aid, "2026-03-02", "2026-03-02T03:00:00+00:00"))               # still 1 March in Los Angeles
+        st, t = self.app.dispatch("GET", "/api/me/today", {"tz": "America/Los_Angeles"}, self.auth, b"", "application/json")
+        self.assertEqual(st, 200, t)
+        self.assertEqual((self.rows()[0], len(self.rows())), ("2026-03-01", 2))  # re-dated; and today's own row
+        self.assertEqual(sorted(t["garden"]), ["level", "maxim", "meters"])
+        self.assertEqual(t["garden"]["meters"]["total"]["days"], 2)
+        self.assertEqual(t["garden"], garden.meters_and_maxim(self.app.db, self.account()))
+
     def test_no_maxim_is_made_up(self):
         empty = dict(cultivation.load_maxims(), maxims=[])
         with mock.patch.object(cultivation, "load_maxims", return_value=empty):

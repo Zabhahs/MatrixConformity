@@ -55,8 +55,10 @@ PROFILE_TABLES = (
 )
 RUNNER_TABLES = (
     ("account", ("id",)), ("identity", ("provider", "sub")), ("auth_session", ("token_hash",)),
-    ("login_state", ("state",)), ("birth", ("account_id",)), ("exam_session", ("id",)),
-    ("answer", ("session_id", "exam", "item")),
+    ("login_state", ("state",)), ("birth", ("account_id",)), ("birth_history", ("account_id", "version")),
+    ("exam_session", ("id",)),
+    ("answer", ("session_id", "exam", "item")), ("activity", ("account_id", "local_date", "kind", "ref")),
+    ("sky_cache", ("scope", "key", "local_date")), ("daily_card", ("account_id", "local_date", "kind")),
     ("login_day", ("account_id", "day")),
 )
 STORES = {

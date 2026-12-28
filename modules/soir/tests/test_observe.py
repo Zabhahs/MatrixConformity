@@ -125,7 +125,7 @@ class KeysConsumersRead(unittest.TestCase):
         for sub in ("insights/rules", "visualizer/maps"):
             for dirpath, _, files in os.walk(os.path.join(root, sub)):
                 for f in files:
-                    if f.endswith(".json"):
+                    if f.endswith(".json") and f != "groups.json":  # group readings are the course's, not the scorer's
                         with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
                             text = fh.read()
                         # soir.<name>, not a longer key such as clarity.components.soir.coverage
