@@ -204,8 +204,8 @@ class AppCase(unittest.TestCase):
                 done["pooled"] += 1
         return done
 
-    def check_battery(self, answer, skip=None, exams=ALL):
-        ex = self.run_battery(answer, exams=exams, skip=skip)
+    def check_battery(self, name, answer, skip=None, exams=ALL):
+        ex = H.once(self, name, lambda: self.run_battery(answer, exams=exams, skip=skip))
         mods = ex["profile_loose"]["modules"]
         rows, poles = self.answer_rows(ex)
         checked = []
@@ -282,7 +282,7 @@ class AppCase(unittest.TestCase):
 
 class Battery(AppCase):
     def test_every_reading_equals_the_stored_value(self):
-        checked = self.check_battery(pick)
+        checked = self.check_battery("battery", pick)
         for m in ("qcae", "raadsr", "soir", "aacs", "pas", "anima_animus", "borderline", "consistency", "jyotish",
                   "babylonian"):
             self.assertGreater(checked.get(m, 0), 0, m)
@@ -293,10 +293,12 @@ class Battery(AppCase):
         """A PASQ session, a Wechsler session, then the supplements alone (stored as an answer set and key
         observations): the replay of section 5, rule 6 gives the block the profile showed when the
         scorer's readings were stored (pas.readings.fold of the entries it made)."""
-        import time
-        for exams in (["pasq", "pasqb"], ["pas_wechsler"], ["borderline_pas"]):
-            ex = self.run_battery(pick, exams, birth=False)
-            time.sleep(1.1)  # the sessions finish in distinct seconds, as they do for a person
+        def build():
+            for exams in (["pasq", "pasqb"], ["pas_wechsler"], ["borderline_pas"]):
+                ex = self.run_battery(pick, exams, birth=False)
+                time.sleep(1.1)  # the sessions finish in distinct seconds, as they do for a person
+            return ex
+        ex = H.once(self, "pas-replayed", build)
         block = ex["profile_loose"]["modules"]["pas"]
         order = {s["session_id"]: i for i, s in enumerate(sorted(ex["exam_sessions"], key=lambda s: s["created_at"]))}
         sessions = sorted(ex["exam_sessions"], key=lambda s: order[s["session_id"]])
@@ -324,14 +326,14 @@ class Battery(AppCase):
         self.check("pas", essences[-1], self.scorer_values("pas"))
 
     def test_with_other_answers(self):
-        checked = self.check_battery(last_pick)
+        checked = self.check_battery("battery-other-answers", last_pick)
         self.assertGreater(checked.get("pas", 0), 0)
 
     def test_borderline_with_the_pai_bor(self):
         """Group 6: the PAI-BOR's 24 answers as given (the battery's exams do not ask it) give the 24 features and the
         draft's readings, equal to what the scorer made; the removed PAI-BOR keys (the total and four subscales) are
         never stored."""
-        checked = self.check_battery(pick, exams=["borderline_pas", "paibor"])
+        checked = self.check_battery("battery-paibor", pick, exams=["borderline_pas", "paibor"])
         self.assertEqual(checked["borderline"], 44)  # dsm 10, features 24, bollas 9, the self-harm flag
         values = self.scorer_docs["borderline"]
         self.assertEqual({k for k in values if k.startswith("borderline.features.")}, {"borderline.features.%d" % i for i in range(1, 25)})
@@ -343,7 +345,7 @@ class Battery(AppCase):
     def test_with_items_skipped(self):
         """Partial answers (every fifth question skipped, as the comparison's battery_partial does): a reading
         whose items are not all answered is left out by the function as by the scorer."""
-        checked = self.check_battery(pick, skip=lambda q, n: n % 5 == 2)
+        checked = self.check_battery("battery-skipped", pick, skip=lambda q, n: n % 5 == 2)
         for m in ("qcae", "raadsr", "soir", "anima_animus", "borderline"):
             self.assertIn(m, checked)
 
@@ -584,7 +586,7 @@ class EssenceIsEnough(SequenceCase):
         self.at(1)
         st, _ = self.call("PUT", "/api/me/demographics", {"sex_at_birth": "male", "gender_identity": "man"})
         self.assertEqual(st, 200)
-        ex = self.session(ALL, birth=True, day=2)
+        ex = H.once(self, "full-battery", lambda: self.session(ALL, birth=True, day=2))
         aa = ex["profile_loose"]["modules"]["anima_animus"]
         # the routing answers given once on "About you" are pointers to it, never a copy (TC3-11)
         p = aa["answers"]["anima_animus"]["gender_identity"]["pointer"]
@@ -614,9 +616,9 @@ class EssenceIsEnough(SequenceCase):
         self.assertEqual(self.stripped_by, {})
 
     def test_partial_and_other_answers(self):
-        self.session(ALL, birth=True, day=2, skip=lambda q, n: n % 5 == 2)
+        H.once(self, "partial", lambda: self.session(ALL, birth=True, day=2, skip=lambda q, n: n % 5 == 2))
         self.assert_enough()
-        self.session(ALL, answer=last_pick, day=4)
+        H.once(self, "partial-then-other-answers", lambda: self.session(ALL, answer=last_pick, day=4))
         self.assert_enough()
         self.assert_enough(as_of="2026-12-03")
 
@@ -629,14 +631,20 @@ class EssenceIsEnough(SequenceCase):
 
     def test_pas_sequences(self):
         supplements = lambda q, n: q["exam"] == "borderline_pas" and not q["item"].startswith(("pasqbs.", "pasqc."))
-        self.session(["pas_wechsler"], day=2)
-        self.session(["pasq"], day=4)
+
+        def two():
+            self.session(["pas_wechsler"], day=2)
+            self.session(["pasq"], day=4)
+        H.once(self, "pas-sequence-2", two)
         self.assert_enough()
-        self.session(["borderline_pas"], day=6, skip=lambda q, n: q["exam"] == "borderline_pas"
-                     and not q["item"].startswith("pasqc."))
+        H.once(self, "pas-sequence-3", lambda: self.session(
+            ["borderline_pas"], day=6, skip=lambda q, n: q["exam"] == "borderline_pas" and not q["item"].startswith("pasqc.")))
         self.assert_enough()
-        self.session(["pasq", "pasqb", "pas_wechsler"], day=8)
-        self.session(["borderline_pas"], day=10, skip=supplements)
+
+        def five():
+            self.session(["pasq", "pasqb", "pas_wechsler"], day=8)
+            self.session(["borderline_pas"], day=10, skip=supplements)
+        H.once(self, "pas-sequence-5", five)
         snap, subject = self.snapshot()
         sets = snap["modules"]["pas"].get("answer_sets") or []
         self.assertTrue(sets and all(s["observation"].get("session") for s in sets))  # supplements on answer sets
@@ -677,8 +685,10 @@ class EssenceIsEnough(SequenceCase):
         def spy(ans, snap, at, earlier=None):
             seen.append((copy.deepcopy(snap), at))
             return real(ans, snap, at, earlier)
-        with mock.patch.object(P, "score_borderline", spy):
-            ex = self.session(ALL + ["paibor"], birth=True, day=2)
+        def build():
+            with mock.patch.object(P, "score_borderline", spy):
+                return self.session(ALL + ["paibor"], birth=True, day=2), seen
+        ex, seen = H.once(self, "tiferet", build)
         self.assertTrue(seen)
         doc, at = seen[-1]
         reach = passage.reaching("borderline")
@@ -704,16 +714,21 @@ class EssenceIsEnough(SequenceCase):
 
     def test_borderline_carry_over_and_rescore(self):
         no_dcs = lambda q, n: q["exam"] == "borderline_pas" and q["item"].startswith("dcs.")
-        self.session(["borderline_pas", "paibor"], day=2)
-        ex = self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 1), skip=no_dcs, day=4)
+        def build():
+            self.session(["borderline_pas", "paibor"], day=2)
+            return self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 1), skip=no_dcs, day=4)
+        ex = H.once(self, "carried", build)
         b = ex["profile_loose"]["modules"]["borderline"]
         carried = b["observation"]["carried_over"]
         self.assertIn({"instrument": "borderline_pas", "items": "dcs.",
                        "from": b["history"][0]["observation"]["observation_id"]}, carried)
         self.assertFalse(any(k.startswith("dcs.") for k in b["answers"]["borderline_pas"]))  # no copy of them
         self.assert_enough()
-        self.session(ALL, birth=True, day=6)
-        self.session(["pasq"], answer=lambda q, n: pick(q, n + 1), day=8)  # a re-score after a PAS retake
+
+        def later():
+            self.session(ALL, birth=True, day=6)
+            self.session(["pasq"], answer=lambda q, n: pick(q, n + 1), day=8)  # a re-score after a PAS retake
+        H.once(self, "carried-then-all", later)
         self.assert_enough()
 
     def test_perspective_under_arousal_without_qcae(self):
@@ -733,7 +748,7 @@ class EssenceIsEnough(SequenceCase):
 
     def test_observer_rating(self):
         from anima_animus.scorer import score
-        self.session(ALL, day=2)
+        H.once(self, "observer", lambda: self.session(ALL, day=2))
         with open(os.path.join(H.REPO, "modules", "anima_animus", "tests", "fixtures", "straight_man.json")) as f:
             doc = json.load(f)
         doc["observed_at"] = "2026-12-04T10:00:00Z"
@@ -755,11 +770,14 @@ class EssenceIsEnough(SequenceCase):
         groups come back with their links, and the stripped profile still opens to what was stored."""
         from uprofile.store import Store
         no_dcs = lambda q, n: q["exam"] == "borderline_pas" and q["item"].startswith("dcs.")
-        self.at(1)
-        self.call("PUT", "/api/me/demographics", {"sex_at_birth": "female", "gender_identity": "woman"})
-        self.session(["borderline_pas"], day=2)
-        self.session(ALL, birth=True, day=4, skip=no_dcs)
-        ex = self.session(["qcae", "raadsr", "pasq", "anima_animus"], answer=last_pick, day=6)
+
+        def build():
+            self.at(1)
+            self.call("PUT", "/api/me/demographics", {"sex_at_birth": "female", "gender_identity": "woman"})
+            self.session(["borderline_pas"], day=2)
+            self.session(ALL, birth=True, day=4, skip=no_dcs)
+            return self.session(["qcae", "raadsr", "pasq", "anima_animus"], answer=last_pick, day=6)
+        ex = H.once(self, "export-read-back", build)
         snap, subject = self.snapshot()
         store = Store(os.path.join(H.tempdir(self), "readback.sqlite"))
         self.addCleanup(store.close)
@@ -787,14 +805,16 @@ class EssenceIsEnough(SequenceCase):
         profile shows it (the stored block, with the readings a new take no longer stores worked out), every key the stored
         block holds as it holds it. A replay that cannot run leaves the stored block."""
         from examrunner import pipeline as P
-        with mock.patch.object(passage, "DROP_REMOVED", frozenset(passage.DROP_REMOVED) - {"pas"}):  # a take stored with its readings
-            self.session(["pasq", "pas_wechsler"], day=2)
-        with self.app.store.open() as st:
-            for (oid,) in st.conn.execute("SELECT id FROM observation WHERE module = 'pas'").fetchall():
-                st.conn.execute("DELETE FROM response WHERE observation_id = ?", (oid,))
-                drop_readings_version(st.conn, oid)
-            st.conn.commit()
-        self.session(["pasqb"], day=4)
+        def old():
+            with mock.patch.object(passage, "DROP_REMOVED", frozenset(passage.DROP_REMOVED) - {"pas"}):  # a take stored with its readings
+                self.session(["pasq", "pas_wechsler"], day=2)
+            with self.app.store.open() as st:
+                for (oid,) in st.conn.execute("SELECT id FROM observation WHERE module = 'pas'").fetchall():
+                    st.conn.execute("DELETE FROM response WHERE observation_id = ?", (oid,))
+                    drop_readings_version(st.conn, oid)
+                st.conn.commit()
+            self.session(["pasqb"], day=4)
+        H.once(self, "stored-pas-block", old)
         snap, _ = self.snapshot()
         stored = snap["modules"]["pas"]
         priors = []
@@ -803,11 +823,15 @@ class EssenceIsEnough(SequenceCase):
         def spy(ans, filled, at, prior, seq):
             priors.append(copy.deepcopy(prior))
             return real(ans, filled, at, prior, seq)
-        with mock.patch.object(P, "score_pas", spy):
-            self.session(["borderline_pas"], day=6)
-            after, _ = self.snapshot()
-            with mock.patch.object(passage, "shown_block", side_effect=RuntimeError("definition missing")):
-                self.session(["borderline_pas"], day=8)
+
+        def supplements():
+            with mock.patch.object(P, "score_pas", spy):
+                self.session(["borderline_pas"], day=6)
+                after, _ = self.snapshot()
+                with mock.patch.object(passage, "shown_block", side_effect=RuntimeError("definition missing")):
+                    self.session(["borderline_pas"], day=8)
+            return after, priors
+        after, priors = H.once(self, "stored-pas-block-then-supplements", supplements)
         self.assertEqual(len(priors), 2)
         prior = priors[0]
         shown = {k: v for k, v in opened(snap)["pas"][-1].items() if k not in passage.polar_keys()}  # the profile as shown after the PASQB-only session (the polar shares are not PAS scoring and are not handed to the scorer, group 7)
@@ -853,31 +877,42 @@ class EssenceIsEnough(SequenceCase):
         supplements = lambda q, n: q["exam"] == "borderline_pas" and not q["item"].startswith(("pasqbs.", "pasqc."))
         with mock.patch.object(P, "score_pas", spy):
             # an old take that holds its readings and no answers (stored while PAS was not a finished group), then new sessions
-            with mock.patch.object(passage, "DROP_REMOVED", frozenset(passage.DROP_REMOVED) - {"pas"}):
-                self.session(["pasq", "pas_wechsler"], day=2)
-            with self.app.store.open() as st:
-                for (oid,) in st.conn.execute("SELECT id FROM observation WHERE module = 'pas'").fetchall():
-                    st.conn.execute("DELETE FROM response WHERE observation_id = ?", (oid,))
-                    drop_readings_version(st.conn, oid)
-                st.conn.commit()
-            self.session(["pasqb"], day=3)
-            self.session(["borderline_pas"], skip=supplements, day=4)
+            def old():
+                with mock.patch.object(passage, "DROP_REMOVED", frozenset(passage.DROP_REMOVED) - {"pas"}):
+                    self.session(["pasq", "pas_wechsler"], day=2)
+                with self.app.store.open() as st:
+                    for (oid,) in st.conn.execute("SELECT id FROM observation WHERE module = 'pas'").fetchall():
+                        st.conn.execute("DELETE FROM response WHERE observation_id = ?", (oid,))
+                        drop_readings_version(st.conn, oid)
+                    st.conn.commit()
+                self.session(["pasqb"], day=3)
+                self.session(["borderline_pas"], skip=supplements, day=4)
+                return list(priors)
+            priors[:] = H.once(self, "handed-old-takes", old)
             check("old takes")
+
             # new takes, one session after another
-            for exams, skip in ((["pasq"], None), (["pas_wechsler"], None), (["pasq", "pasqb"], None),
-                                (["borderline_pas"], supplements), (["pasq", "pasqb", "pas_wechsler"], None),
-                                (["borderline_pas"], supplements)):
-                self.session(exams, skip=skip, day=len(priors) + 5)
+            def new():
+                for exams, skip in ((["pasq"], None), (["pas_wechsler"], None), (["pasq", "pasqb"], None),
+                                    (["borderline_pas"], supplements), (["pasq", "pasqb", "pas_wechsler"], None),
+                                    (["borderline_pas"], supplements)):
+                    self.session(exams, skip=skip, day=len(priors) + 5)
+                return list(priors)
+            priors[:] = H.once(self, "handed-new-takes", new)
             check("new takes")
             # the profile holds takes stored as group 5 stored them (19 readings kept on the take, a key observation where a part
             # gave key metadata): the next session is handed the same block
             group5 = {"pas.digit_symbol", "pas.normal_level"}
-            with mock.patch.object(passage, "worked_out_key", lambda module, key: module == "pas" and key in group5):
-                self.session(["pasq", "pasqb"], day=12)
-                self.session(["pas_wechsler"], day=13)
-            del priors[:]
-            self.session(["borderline_pas"], skip=supplements, day=14)
-            self.session(["pasq"], answer=lambda q, n: pick(q, n + 1), day=15)
+
+            def after_group_5():
+                with mock.patch.object(passage, "worked_out_key", lambda module, key: module == "pas" and key in group5):
+                    self.session(["pasq", "pasqb"], day=12)
+                    self.session(["pas_wechsler"], day=13)
+                del priors[:]
+                self.session(["borderline_pas"], skip=supplements, day=14)
+                self.session(["pasq"], answer=lambda q, n: pick(q, n + 1), day=15)
+                return list(priors)
+            priors[:] = H.once(self, "handed-group-5-takes", after_group_5)
             check("takes stored as group 5 stored them")
 
     def test_consistency_explanations(self):
@@ -1095,8 +1130,11 @@ class BirthPointerAndExport(AppCase):
             st, out = self.call("POST", "/api/auth/dev", {"subject": name})
             self.assertEqual(st, 200, out)
             self.token = out["token"]
-            with mock.patch.object(passage, "DROP_REMOVED", done), mock.patch.object(P, "score_borderline", spy):
-                ex = self.run_battery(pick, exams=exams, birth=False)
+
+            def build():
+                with mock.patch.object(passage, "DROP_REMOVED", done), mock.patch.object(P, "score_borderline", spy):
+                    return self.run_battery(pick, exams=exams, birth=False), seen
+            ex, seen = H.once(self, "feeds-" + name, build)
             pas = ex["profile_loose"]["modules"]["pas"]["values"]
             self.assertEqual(bool({"pas.digit_symbol", "pas.normal_level"} & set(pas)), name == "before", name)
             resolved[name] = feeds.resolve(seen[-1], None, params)[0]

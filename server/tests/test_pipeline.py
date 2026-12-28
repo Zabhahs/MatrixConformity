@@ -46,7 +46,7 @@ class Battery(unittest.TestCase):
         return sid, seen, fin
 
     def test_all_exams_scored(self):
-        sid, seen, fin = self.run_session(ALL)
+        sid, seen, fin = H.once(self, "all-exams", lambda: self.run_session(ALL))
         self.assertEqual(fin["not_scored"], {})
         for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline", "aacs"):
             self.assertIn(m, fin["scored_modules"])

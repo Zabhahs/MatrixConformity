@@ -298,7 +298,7 @@ class PasKinds(TP.SequenceCase):
         return c
 
     def test_v_now_equals_the_opened_view_for_every_kind_of_pas_take(self):
-        self.build()
+        H.once(self, "pas-kinds", self.build)
         c = self.conn()
         from uprofile import registry as R
         held = R.held()
@@ -365,7 +365,7 @@ class PasKinds(TP.SequenceCase):
         the rows again, and v_now then equals the opened view with the removed PAS keys gone."""
         before = passage_without_pas()
         with mock.patch.object(TP.passage, "DROP_REMOVED", before):
-            self.build()
+            H.once(self, "pas-kinds-before-group-5", self.build)
             c = self.conn()
             subjects = sorted(self.people.values())
             from uprofile import registry as R
@@ -400,7 +400,7 @@ class PasKinds(TP.SequenceCase):
                 r["kept_stored"] = "a PASQ part or a supplement stores this reading as a key observation (group 5, until group 5b)"
         stores_as_group_5 = lambda module, key: module == "pas" and key in group5   # worked_out_key as it was: the other 19 stay stored
         with mock.patch.object(TP.passage, "worked_out_key", stores_as_group_5):
-            self.build()
+            H.once(self, "pas-kinds-group-5", self.build)
             c = self.conn()
             subjects = sorted(self.people.values())
             R.sync(c, data=old)                   # the registry as group 5 synced it
@@ -479,7 +479,7 @@ class BorderlineKinds(TP.SequenceCase):
         return mine("passage"), mine("removed")
 
     def test_v_now_equals_the_opened_view_for_every_kind_of_borderline_take(self):
-        self.build()
+        H.once(self, "borderline-kinds", self.build)
         c = self.conn()
         worked, removed = self.keys()
         self.assertEqual((len(worked), len(removed)), (55, 31))
@@ -533,7 +533,7 @@ class BorderlineKinds(TP.SequenceCase):
         readings built under that registry. The registry change marks every subject stale, `rebuild-readings --stale` makes the
         rows again, and v_now then equals the opened view with the removed Borderline keys gone."""
         with mock.patch.object(TP.passage, "DROP_REMOVED", without_borderline()):
-            self.build()
+            H.once(self, "borderline-kinds-before-group-6", self.build)
             c = self.conn()
             subjects = sorted(self.people.values())
             from uprofile import registry as R
@@ -608,7 +608,7 @@ class PolarKinds(TP.SequenceCase):
         return sorted(r["key"] for r in rows), rows
 
     def test_v_now_equals_the_opened_view_for_every_kind_of_person(self):
-        self.build()
+        H.once(self, "polar-kinds", self.build, shared=True)
         c = self.conn()
         keys, rows = self.polar()
         self.assertEqual((len(keys), sum(r["polar"]["as"] == "line" for r in rows), sum(r["polar"]["as"] == "share" for r in rows)),
@@ -653,7 +653,7 @@ class PolarKinds(TP.SequenceCase):
     def test_the_lines_equal_score_and_the_shares_added_give_its_position(self):
         """Each person's opened view against modules/polar score.py on the answers the home modules hold: each module's current take
         (PAS: every take and supplement set its replay reads)."""
-        self.build()
+        H.once(self, "polar-kinds", self.build, shared=True)
         checked = {"lines": 0, "pooled": 0}
         for name, subject in self.people.items():
             for k, n in self.polar_proof(subject, AS_OF).items():
@@ -665,7 +665,7 @@ class PolarKinds(TP.SequenceCase):
         """The readings table of an earlier store (built before group 7) holds no polar row. The registry change marks every subject
         stale; `rebuild-readings --stale` makes the rows again and v_now then equals the opened view."""
         from uprofile import registry as R
-        self.build()
+        H.once(self, "polar-kinds", self.build, shared=True)
         c = self.conn()
         keys, _ = self.polar()
         subjects = sorted(self.people.values())
@@ -692,7 +692,7 @@ class PolarKinds(TP.SequenceCase):
         """The readings table of an earlier store (built under the registry of group 7) has no pooled row and no w_pooled rows. The
         registry change marks every subject stale; `rebuild-readings --stale` makes the rows again and v_now equals the opened view."""
         from uprofile import registry as R
-        self.build()
+        H.once(self, "polar-kinds", self.build, shared=True)
         c = self.conn()
         subjects = sorted(self.people.values())
         old = copy.deepcopy(R.load_data())      # the registry as group 7 left it: none of the 15 pooled keys
@@ -737,10 +737,13 @@ class Population(unittest.TestCase):
         for p in patches:
             p.start()
         try:
-            cls.people = popgen.choose(synth.population(313, 786))
             cls.app = App(H.config(cls.tmp.name), http=H.FakeHTTP())
-            cls.app.quiet = True
-            cls.driver = popgen.build(cls.app, cls.people, lambda iso: clock.__setitem__(0, iso))
+
+            def build():
+                cls.people = popgen.choose(synth.population(313, 786))
+                cls.app.quiet = True
+                return popgen.build(cls.app, cls.people, lambda iso: clock.__setitem__(0, iso)).problems
+            cls.problems = H.once(cls, "population", build)
         finally:
             for p in patches:
                 p.stop()
@@ -752,7 +755,7 @@ class Population(unittest.TestCase):
     def test_the_population(self):
         self.assertGreaterEqual(len(self.people), 30)
         self.assertEqual(len(self.subjects), len(self.people))
-        self.assertEqual(self.driver.problems, [])
+        self.assertEqual(self.problems, [])
         exams = {e for p in self.people for s in p["sessions"] for e in s["exams"]}
         self.assertGreaterEqual(len(exams), 10)
         mods = {r[0] for r in self.conn.execute("SELECT DISTINCT module FROM v_now WHERE held = 'worked out'")}
