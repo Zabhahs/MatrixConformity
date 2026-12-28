@@ -76,6 +76,16 @@ class RegistryData(unittest.TestCase):
             for k in r["requires"]:
                 self.assertTrue(known(k), "rule %s requires %s, not in the registry" % (r["id"], k))
 
+    def test_every_thematic_group_reading_registered(self):
+        """`<module>.groups.<group id>`: a family per module (a band in words), and allowed by the schema."""
+        from uprofile.export import schema_allows
+        fams = {f["pattern"]: f for f in DATA["families"]}
+        for g in load(os.path.join(MODULES, "exams", "groups.json"))["groups"]:
+            key = "%s.groups.%s" % (g["module"], g["id"])
+            self.assertEqual(fams[g["module"] + ".groups.*"]["type"], "text", key)
+            self.assertTrue(schema_allows(SCHEMA, g["module"], key), key)
+            self.assertFalse(schema_allows(SCHEMA, g["module"], key + ".x"), key)
+
     def test_every_sample_key_registered(self):
         for name in ("sample_full.json", "sample_jyotish_only.json", "sample_babylonian_only.json",
                      "sample_babylonian_place.json"):
@@ -139,6 +149,52 @@ class SettingsFileRead(unittest.TestCase):
                 got = registry.load_data(p)
                 self.assertEqual(got, json.loads(text))
                 self.assertIs(registry.load_data(p), got)  # the file is not read again while it is the same
+
+    def test_every_loader_picks_up_a_rewrite_of_the_same_size(self):
+        import tempfile
+        from uprofile import export
+        with tempfile.TemporaryDirectory() as d:
+            for read in (registry.load_data, registry.load_tree, export.load_schema):
+                p = os.path.join(d, read.__name__)
+                for n in (1, 2):
+                    with open(p, "w") as f:
+                        json.dump({"n": n}, f)
+                    os.utime(p, (n, n))
+                    self.assertEqual(read(p), {"n": n}, read.__name__)
+
+
+class _Cleared(dict):
+    """A cache another thread clears between the look for a key and the read of it."""
+
+    def __contains__(self, key):
+        found = super().__contains__(key)
+        self.clear()
+        return found
+
+
+class SharedObjects(StoreCase):
+    def test_a_cache_cleared_by_another_thread_is_made_again(self):
+        from uprofile import views
+        row = self.conn.execute("SELECT * FROM axis").fetchone()
+        digest = lambda: registry._sync_digest(registry.load_data(), *registry.tree_ruling())
+        for module, name, call in ((registry, "_AXES", lambda: registry._axis_of(row).key),
+                                   (registry, "_DIGESTS", digest),
+                                   (views, "_PIVOTS", lambda: views.pivot_sql(self.conn))):
+            with mock.patch.object(module, name, _Cleared()):
+                self.assertEqual(call(), call(), name)
+
+    def test_a_sync_an_ingest_and_an_export_change_nothing_that_is_shared(self):
+        from uprofile import export
+        registry.sync(self.conn, force=True)
+        self.ingest(sample("sample_full.json"))
+        self.conn.commit()
+        export.export(self.conn, "A", "2026-12-10")
+        self.assertEqual(registry.load_data(), load(registry.AXES_JSON))
+        self.assertEqual(registry.load_tree(), load(registry.TREE_JSON))
+        self.assertEqual(export.load_schema(), SCHEMA)
+        for r in self.conn.execute("SELECT * FROM axis"):
+            shared, new = registry._axis_of(r), Axis(r)
+            self.assertEqual([getattr(shared, f) for f in Axis.__slots__], [getattr(new, f) for f in Axis.__slots__])
 
 
 class RegistryStore(StoreCase):
@@ -205,6 +261,27 @@ class RegistryStore(StoreCase):
         again = (self.conn.views() if hasattr(self.conn, "views") else
                  [r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type = 'view'")])
         self.assertIn(names[0], again)
+
+    def test_a_registry_changed_in_place_is_synced_again(self):
+        """The digest is remembered for the registry's own object only, never for one a caller made."""
+        data = json.loads(json.dumps(DATA))
+        for unit in ("first", "second"):
+            data["axes"][0]["unit"] = unit
+            registry.sync(self.conn, data)
+            self.assertEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (data["axes"][0]["key"],)).fetchone()[0], unit)
+
+    def test_a_change_of_the_groups_done_is_in_the_digest(self):
+        digest = lambda: self.conn.execute("SELECT value FROM store_meta WHERE key = 'registry'").fetchone()[0]
+        before = digest()
+        with mock.patch.object(registry, "drop_removed", return_value=["qcae"]):
+            registry.sync(self.conn)
+        self.assertNotEqual(digest(), before)
+
+    def test_a_new_axis_gets_its_pivot_column(self):
+        from uprofile import views
+        views.refresh(self.conn)
+        self.reg.get("qcae.a_new_key", 1)
+        self.assertIn('"a_new_key"', views.pivot_sql(self.conn)["pivot_qcae"])
 
     def test_a_new_sync_version_syncs_once_more(self):
         key = next(iter(self.reg.by_key))

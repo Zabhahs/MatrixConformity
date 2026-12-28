@@ -2666,5 +2666,47 @@
  "meanwhile": "",
  "status": "applied (step T7, 2026-12-26)",
  "notes": "Decided by delegation on 2026-12-26 by the orchestrator from group 8's open point (settled, not reopened). Proof on a copy of the 313-person store, every gate open: the whole pooled record equals score.py's in all 4,371 pooled lines, 0 differences (1,254 of them carry the missing-sphere mark). The w_pooled rows made before hold the old count; the stale test of rebuild-readings rests on the reading versions and the registry digest, and the code change moves neither, so the text of the 15 pooled axes (and of the 40 shares, which said nothing pools them yet) in axes.json was corrected, which moves the digest: every store is due for rebuild-readings --stale (313 of 313 on the copy; the shown counts of w_pooled then sum to 74,042 from 63,728). No migration. Undo: put the sum of the arrived shares' shown back in modules/descent/pool.py and the old text in axes.json."
+},
+{
+ "id": "X31",
+ "merged": [
+  "single-source audit (pull request #11), commit 04a02c9: PAI-BOR counts as Borderline's exam in Da'at's agreement"
+ ],
+ "area": "The tree and the data",
+ "question": "The comparison with the old build now shows 6 differences in the task borderline_without_dcs_after_with because the shared exam-to-module map names PAI-BOR as Borderline's exam. Is that kept and allowed in the comparison?",
+ "class": "B",
+ "resolution": "Kept and allowed, narrowly. PAI-BOR counts as Borderline's exam in Da'at's agreement. Six outputs of that one task are set aside (export, gather, module_fidelity, module_insights, module_scene, scene), and only the paths that follow from the one number.",
+ "reasoning": "The resolver's own exam-to-module map was written two days before the PAI-BOR exam existed and never updated, so it left PAI-BOR out; the shared one in modules/consistency/registry.py (commit 04a02c9) is right and the documents already say so (docs/visualizer/clarity-and-scene.md, docs/modules/borderline.md; the change is recorded in docs/audit/ssot-dry/review.md). The strongest case for the other course: the comparison exists to show that nothing moved, and this moves Borderline's clarity for anyone who took PAI-BOR.",
+ "basis": "Statement 28: \u201cDeduplicate - ssot remember\u201d; statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 21",
+ "to_apply": [
+  "tools/compare/allowed.json: six entries named X31, one for each of the six outputs, each naming its paths (done 2026-12-26).",
+  "docs/audit/ssot-dry/review.md, docs/OPEN-ITEMS.md, docs/audit/owner-delegation/resolutions.json and CHANGELOG.md: the point is recorded as decided (done 2026-12-26)."
+ ],
+ "undo": "Say 'leave PAI-BOR out of Borderline's agreement'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "applied (2026-12-26)",
+ "notes": "Decided by delegation on 2026-12-26 by the orchestrator. What changes: a person who took PAI-BOR with no divergences has Borderline's consistency component of clarity at 0.8 where it was 0.5; Borderline's fidelity, clarity and the scene values that follow rise; divergences that involve PAI-BOR items count against Borderline and the insight text names borderline. Nothing stored changes. Before the allowance the comparison ended 'FAIL: 734 outputs compared, 12 with differences'; 6 of the 12 are this point and 6 are X32."
+},
+{
+ "id": "X32",
+ "merged": [
+  "single-source audit (pull request #11), commit 934775c: a scene number written 1.0 where it was 1"
+ ],
+ "area": "The tree and the data",
+ "question": "The comparison with the old build shows 6 differences where a scene number at the top of a scale is written 1.0 and the old build wrote 1. Is that kept and allowed in the comparison?",
+ "class": "B",
+ "resolution": "Kept and allowed, narrowly. The six outputs (consistency_explanations: earlier_explained and latest_explained, module_scene and scene each; session_on_old_combined_consistency/end: module_scene and scene) may differ only at the repetition value, and only as 1 in the old build and 1.0 in the tree. Any other path or any other value in those outputs still fails.",
+ "reasoning": "The motion code in modules/visualizer/resolver/motion.py now reads its QCAE and RAADS-R ranges from the shared table and normalises through the shared function, which ends in max(0.0, min(1.0, n)) and returns the float 1.0 at the top of a scale where the old clamp returned the whole number 1 (commit 934775c). It is the same number and the renderer reads them alike. The strongest case for the other course: the \"byte-identical\" check of the single-source audit is then true of the four sample scenes only; writing whole numbers at the ends of a scale is a 6-line clamp in motion.py, not built.",
+ "basis": "Statement 28: \u201cDeduplicate - ssot remember\u201d; statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 21",
+ "to_apply": [
+  "tools/compare/allowed.json: six entries named X32, each of kind changed (old 1, new 1.0) at the repetition paths only (done 2026-12-26).",
+  "docs/audit/ssot-dry/review.md, docs/OPEN-ITEMS.md, docs/audit/owner-delegation/resolutions.json and CHANGELOG.md: the point is recorded as decided (done 2026-12-26)."
+ ],
+ "undo": "Say 'write whole numbers at the ends of a scale'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "applied (2026-12-26)",
+ "notes": "Decided by delegation on 2026-12-26 by the orchestrator. The differing keys are body/motion/repetition in the scene, and motion/repetition and explain/motion.repetition/value in the module scene (the input raadsr circumscribed interests is 42, the top of its scale). The same form change would appear for the other five values of that hunk (QCAE pt, ec, cog, aff and RAADS-R sm) when a score sits exactly at an end of its scale; the entries do not name them, so such a case would show as a difference until it is looked at. Nothing stored changes."
 }
 ]

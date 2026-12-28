@@ -2402,7 +2402,9 @@ void SwissEnsurePath()
       } else
         pch = szT;
       sprintf(pch, "%s", us.rgszPath[i]);
-      sprintf(szPath + CchSz(szPath), "%s%s", PATH_SEPARATOR, szT);
+      // Leave out a directory that does not fit what the Swiss Ephemeris takes.
+      if (CchSz(szPath) + CchSz(PATH_SEPARATOR) + CchSz(szT) < AS_MAXCH-13)
+        sprintf(szPath + CchSz(szPath), "%s%s", PATH_SEPARATOR, szT);
     }
   }
 #ifdef ENVIRON

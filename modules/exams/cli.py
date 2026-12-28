@@ -6,7 +6,7 @@ import sys
 from . import build as build_mod
 from .loader import items_in_order, load, load_all
 from .sequence import administration
-from .validate import validate_all
+from .validate import groups_problems, validate_all
 
 
 def main(argv=None):
@@ -14,7 +14,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="write defs/*.json from the sources")
     b.add_argument("--check", action="store_true", help="write nothing; exit 1 if defs/ differs from the sources")
-    sub.add_parser("validate", help="validate every definition (schema and cross-references)")
+    sub.add_parser("validate", help="validate every definition (schema and cross-references) and the thematic groups")
     sub.add_parser("list", help="one line per exam")
     s = sub.add_parser("show", help="an exam's items in administration order")
     s.add_argument("exam")
@@ -31,7 +31,7 @@ def main(argv=None):
         print(json.dumps({"written": stale}))
         return 0
     if a.cmd == "validate":
-        res = validate_all()
+        res = dict(validate_all(), groups=groups_problems())
         bad = {k: v for k, v in res.items() if v}
         for k in sorted(res):
             print(("FAIL " if res[k] else "ok   ") + k + "".join("\n     " + p for p in res[k]))

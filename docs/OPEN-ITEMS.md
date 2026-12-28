@@ -1,9 +1,9 @@
 # Open items: everything that waited for you
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
-There are 151 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Twenty-one of them (X10 to X30) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
+There are 153 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Twenty-three of them (X10 to X32) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
 27 points are asked below, in 23 questions (Q6 is settled by your own words, see "Already settled"; Q27 is the newest); the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
-124 are resolved: 16 settled outright by your own words, and 108 resolved in line with them.
+126 are resolved: 16 settled outright by your own words, and 110 resolved in line with them.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
@@ -533,6 +533,22 @@ Your words: "Deduplicate - ssot remember" (28); "If it is possible to reduce der
 What changes: nothing stored. One placement rule holds for real and generated people. On the copy, with every gate open, the pooled record equals `score.py`'s in all 4,371 lines. The pooled rows kept in the readings table hold the old count; the text of the 15 axes changed, so every store is due for `rebuild-readings --stale`.
 Status: applied (step T7, 2026-12-26).
 Undo: say "place on what arrived alone".
+
+**X31. Does PAI-BOR count as Borderline's exam in Da'at's agreement?**
+Decided: yes, kept, and allowed in the comparison with the old build, by your delegation on 2026-12-26.
+Why it came up: after the single-source audit (pull request #11) the comparison ended "FAIL: 734 outputs compared, 12 with differences". Six of the 12 were in one task. The resolver's own exam-to-module map was written two days before the PAI-BOR exam existed and never updated; the shared map (commit 04a02c9) names PAI-BOR as Borderline's exam.
+Your words: "Deduplicate - ssot remember" (28); "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19).
+What changes: a person who took PAI-BOR with no divergences has Borderline's consistency component of clarity at 0.8 where it was 0.5; Borderline's fidelity, clarity and the scene values that follow rise; divergences that involve PAI-BOR items count against Borderline and the insight text names borderline. Nothing stored changes. The documents already say this is right.
+Status: applied (2026-12-26). Six outputs of the task borderline_without_dcs_after_with are set aside in the comparison, only at the paths that follow.
+Undo: say "leave PAI-BOR out of Borderline's agreement".
+
+**X32. Is a scene number written 1.0 where it was 1 allowed?**
+Decided: yes, kept, and allowed in the comparison with the old build, by your delegation on 2026-12-26.
+Why it came up: the other 6 of the 12 differences. The motion code now reads its QCAE and RAADS-R ranges from the shared table (commit 934775c) and normalises through the shared function, which returns the float 1.0 at the top of a scale where the old clamp returned the whole number 1.
+Your words: "Deduplicate - ssot remember" (28); "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19).
+What changes: nothing stored. The same number; the renderer reads them alike. The "byte-identical" check held for the four sample scenes; a value at the end of a scale is now written 1.0. Six outputs are allowed to differ only at the repetition value, only as 1 against 1.0. The other five values of that code (QCAE pt, ec, cog, aff and RAADS-R sm) would show the same form change if a score sat exactly at an end of its scale.
+Status: applied (2026-12-26).
+Undo: say "write whole numbers at the ends of a scale" (a 6-line clamp in the motion code; not built).
 
 ### The polar axes and the explorer
 

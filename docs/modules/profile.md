@@ -208,7 +208,7 @@ A module's station and route are read from `modules/structure/tree.json` (`rulin
 
 **Families.** A key the registry does not list, under a known module, is registered when it is
 first stored: from its family when one matches (`borderline.states.*`, `intake.lang.*`,
-`journal.*`, `subject.*`, `clarity.*` …, status `proposed`), else with a type read from the value (status
+`journal.*`, `subject.*`, `clarity.*`, the thematic groups' readings under each module's `groups` …, status `proposed`), else with a type read from the value (status
 `unregistered`). Ingest prints a warning for each. A namespace that is not a module is refused.
 
 **Aliases.** Old names map to the registry's key on ingest. The decisions council's
@@ -1096,15 +1096,15 @@ long, and what makes each one refresh (2026-12-26, `CHANGELOG.md`). Nothing is k
 | The pivot-view SQL (`views.pivot_sql`) | the process | the store's modules or axes differ: it is asked of every store each time and kept for the same rows |
 | The Axis objects of a store (`registry._axis_of`), one for each stored `axis` row | the process | the row's values differ (a row read from the store each open; nothing writes an attribute of an Axis) |
 | The exam runner's profile values (`Runner._profile_once`) | one call that writes answers only (an answer, the export's loop), one thread, one account | the end of that call |
-| A session's frozen question list, parsed (`Runner._seq`) | the process, up to 16 sessions | the session's stored text differs |
+| A session's frozen question list, parsed (`_sequence` in `server/examrunner/runner.py`) | the process, up to 64 texts | the session's stored text differs |
 
 A caller must not change what these give: the files and the SQL are shared. A test that wants a changed registry copies it first
 (`copy.deepcopy(registry.load_data())`). A file rewritten with the same size inside the file system's clock tick (a few
 milliseconds) is not seen as changed.
 
 The rest is done once instead of more than once: an answer reads the stored answers once (`Runner.answer` hands them from the
-save to the next question); `App._exam_profile_values` takes one snapshot; `ProfileStore.snapshot` asks a SQLite file whether
-the person is there before it opens the store (no migrations, sync or views to find nothing; PostgreSQL always opens); the polar
+save to the next question); `App._exam_profile_values` takes one snapshot; the exam server migrates, syncs and checks the views of a store file once per process
+(`ProfileStore` in `server/examrunner/pipeline.py`, pull request #11; a deleted or replaced file is set up again); the polar
 table reads everyone's `subject.*` keys in one query (`v_current` ranks the whole store, so a query for each person read it all
 again each time); `descent/passage.py` copies an opened view with a small copy of dicts, lists and plain values (anything else
 by `copy.deepcopy`); `polar/score.py` makes each view line's items and pulls once. A SQLite store is still opened for each use:

@@ -1,0 +1,2417 @@
+[
+ {
+  "id": "GR-QCAE-PERSPECTIVE-FEELINGS",
+  "title": "Sensing what people feel",
+  "group": "pattern",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.groups.qcae-perspective-feelings"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {qcae.groups.qcae-perspective-feelings}. These cards show how easily you notice what goes on inside other people.",
+  "do": [
+   "Next time you sense a feeling in someone, ask them about it and see how close you were."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json qcae-perspective-feelings; grouping proposed: the five items are about reading and predicting feelings and actions; bands and wording proposed"
+ },
+ {
+  "id": "GR-QCAE-PERSPECTIVE-CONVERSATION",
+  "title": "Reading a conversation",
+  "group": "pattern",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.groups.qcae-perspective-conversation"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {qcae.groups.qcae-perspective-conversation}. These cards show how well you follow what is not said when people talk.",
+  "do": [
+   "After your next talk with someone, write down one thing they showed but did not say."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json qcae-perspective-conversation; grouping proposed: the five items are about cues inside a conversation: topics, intruding, boredom, joining in, double meanings; bands and wording proposed"
+ },
+ {
+  "id": "GR-QCAE-SIMULATION-BEFORE",
+  "title": "Thinking of others before you act",
+  "group": "pattern",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.groups.qcae-simulation-before"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {qcae.groups.qcae-simulation-before}. These cards show whether other people's feelings come to mind before you decide.",
+  "do": [
+   "Before your next decision that touches someone else, name how it may land with them."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json qcae-simulation-before; grouping proposed: each item puts the other person before a decision, a criticism or an act; bands and wording proposed"
+ },
+ {
+  "id": "GR-QCAE-SIMULATION-SHOES",
+  "title": "Standing in someone's shoes",
+  "group": "pattern",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.groups.qcae-simulation-shoes"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {qcae.groups.qcae-simulation-shoes}. These cards show how readily you can see things from where someone else stands.",
+  "do": [
+   "Take one recent disagreement and tell it from the other person's side in three sentences."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json qcae-simulation-shoes; grouping proposed: the five items are about taking up another person's view, in anger, friendship or disagreement; bands and wording proposed"
+ },
+ {
+  "id": "GR-QCAE-CONTAGION",
+  "title": "Catching other people's moods",
+  "group": "pattern",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.groups.qcae-contagion"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {qcae.groups.qcae-contagion}. These cards show how much the mood of a room becomes your own.",
+  "do": [
+   "When your mood shifts in company, ask whether it was yours before you came in."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json qcae-contagion; grouping sourced: docs/modules/qcae.md, Scoring; bands and wording proposed"
+ },
+ {
+  "id": "GR-QCAE-PERIPHERAL",
+  "title": "Being moved from a distance",
+  "group": "pattern",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.groups.qcae-peripheral"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {qcae.groups.qcae-peripheral}. These cards show how far feelings reach you when the people are not close to you, or not real.",
+  "do": [
+   "Think of the last film or book that moved you and name what in it reached you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json qcae-peripheral; grouping sourced: docs/modules/qcae.md, Scoring; bands and wording proposed"
+ },
+ {
+  "id": "GR-QCAE-PROXIMAL",
+  "title": "Feeling with your friends",
+  "group": "pattern",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.groups.qcae-proximal"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {qcae.groups.qcae-proximal}. These cards show how much the troubles of people near you stir you.",
+  "do": [
+   "After a friend tells you about a problem, note what you feel for them and what you feel yourself."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json qcae-proximal; grouping sourced: docs/modules/qcae.md, Scoring; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SOCIAL-WARMTH",
+  "title": "Sympathy and help",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-social-warmth"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-social-warmth}. These cards show how you see your own part when someone needs comfort.",
+  "do": [
+   "Ask someone who knows you how they notice that you care."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-social-warmth; grouping proposed: all five items describe being sympathetic, understanding or helpful; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SOCIAL-CLOSENESS",
+  "title": "Wanting people close",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-social-closeness"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-social-closeness}. These cards show how much close company matters to you.",
+  "do": [
+   "Name the people you would miss, and what you would miss about each."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-social-closeness; grouping proposed: the five items are about wanting, missing or enjoying close people; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SOCIAL-ALONE",
+  "title": "Time on your own",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-social-alone"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-social-alone}. These cards show how much of your time you like to spend alone, or only with people who share your interests.",
+  "do": [
+   "Look back at the past week and mark the hours alone that did you good."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-social-alone; grouping proposed: the four items are about choosing to be alone or choosing company narrowly; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SOCIAL-FEELINGS",
+  "title": "Making out feelings",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-social-feelings"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-social-feelings}. These cards show how clear other people's feelings are to you, in life and on screen.",
+  "do": [
+   "Watch a scene with the sound off and say what each person feels, then check."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-social-feelings; grouping proposed: the four items are about understanding or sharing what another person feels; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SOCIAL-SIGNALS",
+  "title": "Faces, hints and double meanings",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-social-signals"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-social-signals}. These cards show how much you get from faces, gestures and hints.",
+  "do": [
+   "When a hint is unclear, ask in plain words what the person means and see what changes."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-social-signals; grouping proposed: the four items are about signals: flirting, boredom, faces, saying one thing and meaning another; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SOCIAL-COMPANY",
+  "title": "Groups and new people",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-social-company"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-social-company}. These cards show what being with several people, or with strangers, asks of you.",
+  "do": [
+   "Compare your last group meeting with your last talk with one person: which left you with more energy?"
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-social-company; grouping proposed: the five items are about groups, new people and social occasions; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SOCIAL-RULES",
+  "title": "Knowing what to do with people",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-social-rules"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-social-rules}. These cards show how clear it is to you what a social situation expects.",
+  "do": [
+   "Pick one situation that puzzles you and ask someone you trust how they read it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-social-rules; grouping proposed: the four items are about not knowing how to act, take turns, make friends or meet expectations; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SOCIAL-MASKING",
+  "title": "Fitting in on purpose",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-social-masking"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-social-masking}. These cards show how much effort you put into seeming like everyone else.",
+  "do": [
+   "Notice one moment this week when you act a part, and one when you do not."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-social-masking; grouping proposed: the three items are about copying, acting or following rules to fit in; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SOCIAL-OFFENCE",
+  "title": "How others see you",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-social-offence"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-social-offence}. These cards show how other people take you, as far as you know.",
+  "do": [
+   "Next time someone seems put out with you, ask what they saw."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-social-offence; grouping proposed: the five items are about being seen as rude, offensive, embarrassing, critical or different; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-INTERESTS-OWN",
+  "title": "Your own interests",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-interests-own"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-interests-own}. These cards show how far your interests differ from those around you.",
+  "do": [
+   "Show one of your interests to someone who does not share it and see what they ask."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-interests-own; grouping proposed: both items are about keeping to interests of your own; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-INTERESTS-DETAIL",
+  "title": "Detail and memory",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-interests-detail"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-interests-detail}. These cards show how much detail your mind takes in and keeps.",
+  "do": [
+   "Describe a place you know and see how much detail you gave."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-interests-detail; grouping proposed: the five items are about detail: noticing it, picturing it, listing it, filing it, telling it; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-INTERESTS-SAMENESS",
+  "title": "Keeping things the same",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-interests-sameness"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-interests-sameness}. These cards show how much a sudden change unsettles you.",
+  "do": [
+   "Name the one routine you would least like to lose, and what it gives you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-interests-sameness; grouping proposed: the three items are about upset at changes in habits, days and routes; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-INTERESTS-TALK",
+  "title": "Holding on to a subject",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-interests-talk"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-interests-talk}. These cards show what happens in you when a subject is cut short or changed.",
+  "do": [
+   "When someone changes the subject, notice what you still wanted to say."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-interests-talk; grouping proposed: the four items are about interruptions, stopping, stuck thoughts and changes of subject in talk; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-LANGUAGE",
+  "title": "Words, talk and sayings",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-language"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-language}. These cards show how you handle sayings, small talk and another person's place.",
+  "do": [
+   "Collect the sayings that make no sense to you and ask someone what they hear in them."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-language; grouping sourced: docs/modules/raads-r.md, Subscales (per DSM-IV-TR criteria); bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SENSES-TOUCH",
+  "title": "Touch and texture",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-senses-touch"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-senses-touch}. These cards show how much the feel of food, clothes and hugs matters to you.",
+  "do": [
+   "List the textures you like and the ones you avoid."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-senses-touch; grouping proposed: the four items are about how food, clothes, surfaces and hugs feel; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SENSES-OVERLOAD",
+  "title": "When it is too much",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-senses-overload"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-senses-overload}. These cards show how soon noise, light and smells become too much.",
+  "do": [
+   "Note the next place that is too much, and which sense minded it first."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-senses-overload; grouping proposed: the five items are about noise and senses that hurt, frighten or send you away; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SENSES-SHIFTING",
+  "title": "Senses that change or go quiet",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-senses-shifting"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-senses-shifting}. These cards show how steady your senses are from one time to the next.",
+  "do": [
+   "When a sound or a cloth feels different from yesterday, note the hour and how rested you are."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-senses-shifting; grouping proposed: the four items are about the same thing seeming strong, weak or absent; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SENSES-VOICE",
+  "title": "Your voice",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-senses-voice"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-senses-voice}. These cards show how your voice comes across, as far as you know.",
+  "do": [
+   "Record yourself talking for a minute and listen once."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-senses-voice; grouping proposed: the four items are about loudness, rhythm and tone of speech; bands and wording proposed"
+ },
+ {
+  "id": "GR-RAADSR-SENSES-MOVEMENT",
+  "title": "How your body moves",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.groups.raadsr-senses-movement"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {raadsr.groups.raadsr-senses-movement}. These cards show what your body does when it is busy, tense or calming itself.",
+  "do": [
+   "Notice which movement calms you, and when you reach for it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json raadsr-senses-movement; grouping proposed: the three items are about coordination, hand movements and rocking or spinning; bands and wording proposed"
+ },
+ {
+  "id": "GR-SOIR-BEHAVIOR-PARTNERS",
+  "title": "Sexual partners",
+  "group": "pattern",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.groups.soir-behavior-partners"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {soir.groups.soir-behavior-partners}. These cards show how many partners you have had, in and out of commitment.",
+  "do": [
+   "Think of one of these experiences, or of having had none, and name what you wanted from it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json soir-behavior-partners; grouping sourced: docs/modules/soi-r.md, Scoring (from the Short Manual); bands and wording proposed"
+ },
+ {
+  "id": "GR-SOIR-ATTITUDE-CASUAL",
+  "title": "Sex and commitment",
+  "group": "pattern",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.groups.soir-attitude-casual"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {soir.groups.soir-attitude-casual}. These cards show how far sex and commitment go together for you.",
+  "do": [
+   "Write your view in your own words and say where it comes from."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json soir-attitude-casual; grouping sourced: docs/modules/soi-r.md, Scoring (from the Short Manual); bands and wording proposed"
+ },
+ {
+  "id": "GR-SOIR-DESIRE-FANTASY",
+  "title": "Desire outside commitment",
+  "group": "pattern",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.groups.soir-desire-fantasy"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {soir.groups.soir-desire-fantasy}. These cards show how often desire turns to people you have no commitment with.",
+  "do": [
+   "Notice what sets such a desire off: a person, a mood or a place."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json soir-desire-fantasy; grouping sourced: docs/modules/soi-r.md, Scoring (from the Short Manual); bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-ABILITY-SELF",
+  "title": "How able you feel",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-ability-self"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-ability-self}. These cards show where you place your own ability among other people's.",
+  "do": [
+   "Name one thing you do well that no school subject measured."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-ability-self; grouping proposed: the six items ask for a rating of your own ability, then and now; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-ABILITY-SCHOOL",
+  "title": "How school went",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-ability-school"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-ability-school}. These cards show what school taught you to expect of yourself.",
+  "do": [
+   "Think of one mark or remark that stayed with you and whether you still believe it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-ability-school; grouping proposed: the four items are about marks and tests at school; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-EI-COMPANY",
+  "title": "Company or solitude",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-ei-company"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-ei-company}. These cards show whether people or solitude give you your energy back.",
+  "do": [
+   "After your next full day, notice whether you reach for someone or for quiet."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-ei-company; grouping proposed: the five items set company against time alone or relying on yourself; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-EI-ATTENTION",
+  "title": "Outside world or inner world",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-ei-attention"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-ei-attention}. These cards show where your attention goes when nothing pulls it.",
+  "do": [
+   "Stop at a random moment and note whether your mind was outside or inside."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-ei-attention; grouping proposed: the four items set attention to others against one's own thoughts; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-EI-SHARING",
+  "title": "Showing what you feel",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-ei-sharing"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-ei-sharing}. These cards show how much of your inner life others get to see.",
+  "do": [
+   "Think of one feeling you kept to yourself this week and who could have known it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-ei-sharing; grouping proposed: the three items are about showing and sharing feelings; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-EI-DOING",
+  "title": "Doing or planning",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-ei-doing"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-ei-doing}. These cards show whether you meet a task with your hands or with a plan.",
+  "do": [
+   "Take a small task and do it the other way round from your habit."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-ei-doing; grouping proposed: the five items set practice and action against ideas and plans; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-RF-GUIDE",
+  "title": "Rules or feelings",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-rf-guide"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-rf-guide}. These cards show what you trust when you must decide.",
+  "do": [
+   "Recall your last hard choice and what settled it: a rule or a feeling."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-rf-guide; grouping proposed: the six items set rules and fixed judgments against feeling and circumstance; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-RF-ORDER",
+  "title": "Set plans or your own way",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-rf-order"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-rf-order}. These cards show how much order you like around what you do.",
+  "do": [
+   "Spend one free hour without a plan, or with one, whichever is less like you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-rf-order; grouping proposed: the six items set schedules, outlines, care and habit against your own time, understanding first, impulse, flexibility and spontaneity; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-RF-TASTE",
+  "title": "Facts or art",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-rf-taste"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-rf-taste}. These cards show which kind of thing speaks to you first.",
+  "do": [
+   "Name something you loved as a child on each side: a fact and a work of art."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-rf-taste; grouping proposed: the four items set the technical against the artistic; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-RF-STEADY",
+  "title": "Steady or easily stirred",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-rf-steady"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-rf-steady}. These cards show how easily feelings and surroundings pull you off course.",
+  "do": [
+   "Note what pulled you away from your last task: a sound, a person or a feeling."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-rf-steady; grouping proposed: the four items are about calm, anger and distraction; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-AU-MEETING",
+  "title": "Meeting new people",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-au-meeting"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-au-meeting}. These cards show how you enter a room of people you do not know.",
+  "do": [
+   "At your next gathering, notice who speaks first: you or the other person."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-au-meeting; grouping proposed: the five items are about first contact with strangers, groups or an audience; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-AU-IMPRESSION",
+  "title": "The impression you make",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-au-impression"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-au-impression}. These cards show how you come across at first, and how you feel about it.",
+  "do": [
+   "Ask a friend what they thought of you when you first met."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-au-impression; grouping proposed: the five items are about first impressions and being liked; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-AU-ADAPTING",
+  "title": "Adapting or staying the same",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-au-adapting"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-au-adapting}. These cards show how much you change from one group to another.",
+  "do": [
+   "Compare how you speak in two different groups you belong to."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-au-adapting; grouping proposed: the five items set fitting in against staying as you are; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQ-AU-HANDLING",
+  "title": "Your place among people",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasq-au-handling"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasq-au-handling}. These cards show how well you could make your way among others, then and now.",
+  "do": [
+   "Recall one group where you had a place, and what gave it to you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasq-au-handling; grouping proposed: the five items are about handling social situations, being included and getting one's way; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-E-PEOPLE",
+  "title": "How close you let people",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-e-people"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-e-people}. These cards show how you hold closeness once you have grown used to people.",
+  "do": [
+   "Think of the last person who wanted to be close quickly, and what you did."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-e-people; grouping proposed: the five items are about needing people, welcoming them or keeping a distance; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-E-STUDY",
+  "title": "Staying with mental work",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-e-study"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-e-study}. These cards show how long your mind stays with something demanding.",
+  "do": [
+   "Time how long you stay with one demanding thing before you want to change."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-e-study; grouping proposed: the five items are about attention, study and strong interests; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-E-STRAIN",
+  "title": "After strain",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-e-strain"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-e-strain}. These cards show what strain leaves behind in you.",
+  "do": [
+   "After your next busy stretch with people, write down your mood the day after."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-e-strain; grouping proposed: both items are about mood after stress or company; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-I-GROUP",
+  "title": "Apart or in a group",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-i-group"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-i-group}. These cards show how far you look to a group or past it.",
+  "do": [
+   "Name one group you belong to and what you give it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-i-group; grouping proposed: the five items set independence, systems and abstract interests against groups and social usefulness; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-I-ACTIVE",
+  "title": "Quiet or active",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-i-active"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-i-active}. These cards show how much of you others see in action.",
+  "do": [
+   "Ask someone who knows you whether they would call you quiet or active."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-i-active; grouping proposed: the four items set passive, detached or indifferent against active and involved; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-I-STUDY",
+  "title": "Working under your own power",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-i-study"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-i-study}. These cards show what you need in order to do what you are able to do.",
+  "do": [
+   "Look at your last good piece of work: who set the pace?"
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-i-study; grouping proposed: the three items are about direction, attention and performance; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-R-HURT",
+  "title": "When others are hurt",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-r-hurt"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-r-hurt}. These cards show how long someone else's pain stays with you.",
+  "do": [
+   "Think of the last injustice you heard about and how long it stayed on your mind."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-r-hurt; grouping proposed: the five items are about insults, injustice, tragedy and other people's feelings; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-R-LEARNING",
+  "title": "Learning by fact or by likeness",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-r-learning"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-r-learning}. These cards show how new things become clear to you.",
+  "do": [
+   "Explain something you know once as plain fact and once with a comparison."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-r-learning; grouping proposed: the four items set rote and plain fact against analogy and likeness; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-F-SHOWING",
+  "title": "Letting feelings out",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-f-showing"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-f-showing}. These cards show what you do with a strong feeling when it comes.",
+  "do": [
+   "Recall the last strong feeling you had in company and what you did with it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-f-showing; grouping proposed: the four items set open emotion against control; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-F-TENDER",
+  "title": "Tender or guarded",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-f-tender"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-f-tender}. These cards show how you answer when someone else shows feeling.",
+  "do": [
+   "Notice your first response the next time someone near you is upset."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-f-tender; grouping proposed: the four items are about sensitivity to others against hardness; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-A-SOCIAL",
+  "title": "How central company is",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-a-social"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-a-social}. These cards show how much of your life turns around being with people.",
+  "do": [
+   "Look at your free hours last week and mark which ones were for people."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-a-social; grouping proposed: the four items set social life and charm against interests and achievement; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-A-TRUST",
+  "title": "Easy or hard on people",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-a-trust"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-a-trust}. These cards show how you treat people and what you expect of them.",
+  "do": [
+   "Recall one time you were hard on someone, or easy on them, and what you expected of them."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-a-trust; grouping proposed: the five items set friendliness and ready trust against suspicion, hostility and treating others badly; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-A-FLOW",
+  "title": "Going along with the setting",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-a-flow"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-a-flow}. These cards show how much a setting decides how you behave.",
+  "do": [
+   "Notice at your next formal occasion what you change to suit it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-a-flow; grouping proposed: the three items are about following the setting and what it expects; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-U-EASE",
+  "title": "Social ease",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-u-ease"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-u-ease}. These cards show how you rate your own touch with people.",
+  "do": [
+   "Ask someone who has seen you in company how they would describe you there."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-u-ease; grouping proposed: the six items are about social slips, charm, ease with groups and knowing when to be wary; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-U-PRESSURE",
+  "title": "When you do not fit in",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-u-pressure"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-u-pressure}. These cards show what you do when a group asks you to be different.",
+  "do": [
+   "Think of a place you left because you did not fit, or one where you stayed."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-u-pressure; grouping proposed: the four items are about social stress, rejection and pressure to conform; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQB-U-OTHERS",
+  "title": "Other people's slips",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqb-u-others"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqb-u-others}. These cards show what you feel when someone else gets it wrong in company.",
+  "do": [
+   "Next time someone says the wrong thing, notice your first feeling."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqb-u-others; grouping proposed: both items are about what you feel when someone is socially awkward; bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-POLARITY-SELF",
+  "title": "Masculine and feminine",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-polarity-self"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-polarity-self}. These cards show where you place yourself between masculine and feminine.",
+  "do": [
+   "Pick the card that surprised you most and ask yourself who taught you that measure."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-polarity-self; grouping sourced: docs/instruments/jungian.md, 1.3 Adopted items (TMF, self form); bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMA-BODY",
+  "title": "Her body and warmth",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-anima-body"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-anima-body}. These cards show how much the feminine first reaches you through the body.",
+  "do": [
+   "Recall a feminine figure from a dream or a story and what drew you to her."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-anima-body; grouping sourced: docs/instruments/jungian.md, 2.3 Drafted items: anima block (16 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMA-ROMANCE",
+  "title": "Her beauty and romance",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-anima-romance"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-anima-romance}. These cards show how much the feminine reaches you through beauty and romance.",
+  "do": [
+   "Name a song, picture or story whose heroine stayed with you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-anima-romance; grouping sourced: docs/instruments/jungian.md, 2.3 Drafted items: anima block (16 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMA-DEVOTION",
+  "title": "Devotion",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-anima-devotion"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-anima-devotion}. These cards show how much the feminine is something you look up to and serve.",
+  "do": [
+   "Name a feminine figure you revere and what she stands for."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-anima-devotion; grouping sourced: docs/instruments/jungian.md, 2.3 Drafted items: anima block (16 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMA-WISDOM",
+  "title": "Her wisdom",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-anima-wisdom"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-anima-wisdom}. These cards show how much the feminine is a source of insight for you.",
+  "do": [
+   "Put a question you are carrying to the wisest woman you know, or can imagine."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-anima-wisdom; grouping sourced: docs/instruments/jungian.md, 2.3 Drafted items: anima block (16 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMA-GIFT",
+  "title": "What the feminine gives you",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-anima-gift"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-anima-gift}. These cards show what meeting the feminine does for you at its best.",
+  "do": [
+   "Recall one moment when a softer side of you came forward and what it opened."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-anima-gift; grouping sourced: docs/instruments/jungian.md, 2.5 Scoring; bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMA-SHADOW",
+  "title": "When the feminine turns",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-anima-shadow"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-anima-shadow}. These cards show what meeting the feminine does to you at its worst.",
+  "do": [
+   "Recall one mood that took you over and what had come just before it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-anima-shadow; grouping sourced: docs/instruments/jungian.md, 2.5 Scoring; bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMUS-STRENGTH",
+  "title": "His strength",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-animus-strength"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-animus-strength}. These cards show how much the masculine first reaches you as sheer strength.",
+  "do": [
+   "Recall a strong figure from a dream or a story and what you felt near him."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-animus-strength; grouping sourced: docs/instruments/jungian.md, 2.4 Drafted items: animus block (16 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMUS-ACTION",
+  "title": "His daring",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-animus-action"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-animus-action}. These cards show how much the masculine reaches you as someone who acts.",
+  "do": [
+   "Name a man of action, real or invented, and the deed that caught you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-animus-action; grouping sourced: docs/instruments/jungian.md, 2.4 Drafted items: animus block (16 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMUS-WORD",
+  "title": "His words",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-animus-word"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-animus-word}. These cards show how much the masculine reaches you as thought and speech.",
+  "do": [
+   "Name a teacher or writer whose words changed your mind, and the words."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-animus-word; grouping sourced: docs/instruments/jungian.md, 2.4 Drafted items: animus block (16 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMUS-MEANING",
+  "title": "His sense of meaning",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-animus-meaning"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-animus-meaning}. These cards show how much the masculine is a guide to meaning for you.",
+  "do": [
+   "Think of a time someone, outside or within you, pointed you to what mattered."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-animus-meaning; grouping sourced: docs/instruments/jungian.md, 2.4 Drafted items: animus block (16 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMUS-GIFT",
+  "title": "What the masculine gives you",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-animus-gift"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-animus-gift}. These cards show what meeting the masculine does for you at its best.",
+  "do": [
+   "Recall one moment when you stood by your own judgement and what helped you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-animus-gift; grouping sourced: docs/instruments/jungian.md, 2.5 Scoring; bands and wording proposed"
+ },
+ {
+  "id": "GR-AA-ANIMUS-SHADOW",
+  "title": "When the masculine turns",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.aa-animus-shadow"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.aa-animus-shadow}. These cards show what meeting the masculine does to you at its worst.",
+  "do": [
+   "Recall an opinion you held on to past its use, and what it guarded."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aa-animus-shadow; grouping sourced: docs/instruments/jungian.md, 2.5 Scoring; bands and wording proposed"
+ },
+ {
+  "id": "GR-TYPE-SENSING-OUTWARD",
+  "title": "The world of the senses",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.type-sensing-outward"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.type-sensing-outward}. These cards show how much of your attention goes to the physical world as it is.",
+  "do": [
+   "Sit somewhere for five breaths and name what you see, hear and smell."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json type-sensing-outward; grouping sourced: docs/instruments/jungian.md, 3.3 Drafted items (24 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-TYPE-SENSING-INWARD",
+  "title": "Impressions that stay",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.type-sensing-inward"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.type-sensing-inward}. These cards show how strongly past impressions live on in you.",
+  "do": [
+   "Follow one smell or sound back to the memory it holds."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json type-sensing-inward; grouping sourced: docs/instruments/jungian.md, 3.3 Drafted items (24 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-TYPE-INTUITION-OUTWARD",
+  "title": "What could be",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.type-intuition-outward"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.type-intuition-outward}. These cards show how quickly you see what something could turn into.",
+  "do": [
+   "Write down three things your present situation could turn into."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json type-intuition-outward; grouping sourced: docs/instruments/jungian.md, 3.3 Drafted items (24 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-TYPE-INTUITION-INWARD",
+  "title": "Images and hunches",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.type-intuition-inward"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.type-intuition-inward}. These cards show how much guidance comes to you as images and hunches.",
+  "do": [
+   "Write down your next strong hunch and look at it again in a month."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json type-intuition-inward; grouping sourced: docs/instruments/jungian.md, 3.3 Drafted items (24 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-TYPE-THINKING-OUTWARD",
+  "title": "Getting it done",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.type-thinking-outward"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.type-thinking-outward}. These cards show how readily you organise the world around you.",
+  "do": [
+   "Take one messy matter and set out the facts, the goal and the first step."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json type-thinking-outward; grouping sourced: docs/instruments/jungian.md, 3.3 Drafted items (24 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-TYPE-THINKING-INWARD",
+  "title": "Working out an idea",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.type-thinking-inward"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.type-thinking-inward}. These cards show how far you follow an idea for its own sake.",
+  "do": [
+   "Take something everyone accepts and ask what it assumes."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json type-thinking-inward; grouping sourced: docs/instruments/jungian.md, 3.3 Drafted items (24 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-TYPE-FEELING-OUTWARD",
+  "title": "Keeping the warmth",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.type-feeling-outward"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.type-feeling-outward}. These cards show how much you look after the feeling in a group.",
+  "do": [
+   "Tell one person openly what you value in them."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json type-feeling-outward; grouping sourced: docs/instruments/jungian.md, 3.3 Drafted items (24 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-TYPE-FEELING-INWARD",
+  "title": "Values held within",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.groups.type-feeling-inward"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {anima_animus.groups.type-feeling-inward}. These cards show how much a quiet inner sense of right decides for you.",
+  "do": [
+   "Name one value you hold and rarely speak about."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json type-feeling-inward; grouping sourced: docs/instruments/jungian.md, 3.3 Drafted items (24 items); bands and wording proposed"
+ },
+ {
+  "id": "GR-DCS-ABANDONMENT",
+  "title": "Fear of being left",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.dcs-abandonment"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.dcs-abandonment}. These cards show how strongly the thought of being left has moved you in the past two years.",
+  "do": [
+   "Recall one such moment and what you did in the first hour."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json dcs-abandonment; grouping sourced: docs/modules/borderline.md, 2. DSM-5-TR criteria; bands and wording proposed"
+ },
+ {
+  "id": "GR-DCS-CLOSENESS",
+  "title": "Highs and lows with people",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.dcs-closeness"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.dcs-closeness}. These cards show how far your view of the people close to you has swung in the past two years.",
+  "do": [
+   "Take one person close to you and write a good thing and a hard thing, both true today."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json dcs-closeness; grouping sourced: docs/modules/borderline.md, 2. DSM-5-TR criteria; bands and wording proposed"
+ },
+ {
+  "id": "GR-DCS-SELF-IMAGE",
+  "title": "Who you are",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.dcs-self-image"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.dcs-self-image}. These cards show how steady your sense of yourself has been in the past two years.",
+  "do": [
+   "Name something about you that was true two years ago and is true now."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json dcs-self-image; grouping sourced: docs/modules/borderline.md, 2. DSM-5-TR criteria; bands and wording proposed"
+ },
+ {
+  "id": "GR-DCS-IMPULSE",
+  "title": "Acting on impulse",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.dcs-impulse"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.dcs-impulse}. These cards show how often sudden acts have cost you something in the past two years.",
+  "do": [
+   "Take one act you regretted and find the feeling that came right before it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json dcs-impulse; grouping sourced: docs/modules/borderline.md, 2. DSM-5-TR criteria; bands and wording proposed"
+ },
+ {
+  "id": "GR-DCS-MOOD",
+  "title": "Moods that turn",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.dcs-mood"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.dcs-mood}. These cards show how fast your mood has answered to events in the past two years.",
+  "do": [
+   "For three days, note each turn of mood and what came just before."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json dcs-mood; grouping sourced: docs/modules/borderline.md, 2. DSM-5-TR criteria; bands and wording proposed"
+ },
+ {
+  "id": "GR-DCS-EMPTINESS",
+  "title": "Feeling empty",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.dcs-emptiness"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.dcs-emptiness}. These cards show how much emptiness has been with you in the past two years.",
+  "do": [
+   "When the empty feeling comes, note the hour and what had just ended."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json dcs-emptiness; grouping sourced: docs/modules/borderline.md, 2. DSM-5-TR criteria; bands and wording proposed"
+ },
+ {
+  "id": "GR-DCS-ANGER",
+  "title": "Anger",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.dcs-anger"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.dcs-anger}. These cards show how anger has behaved in you in the past two years.",
+  "do": [
+   "Recall the last time you were angry and what lay under it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json dcs-anger; grouping sourced: docs/modules/borderline.md, 2. DSM-5-TR criteria; bands and wording proposed"
+ },
+ {
+  "id": "GR-DCS-STRESS",
+  "title": "What stress does to you",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.dcs-stress"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.dcs-stress}. These cards show what happened to your sense of people and of things under stress in the past two years.",
+  "do": [
+   "Think of your last hard week and what seemed different about people or things."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json dcs-stress; grouping sourced: docs/modules/borderline.md, 2. DSM-5-TR criteria; bands and wording proposed"
+ },
+ {
+  "id": "GR-ICD-RASH",
+  "title": "Acting while upset",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.icd-rash"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.icd-rash}. These cards show what being very upset does to your actions.",
+  "do": [
+   "Recall one act from an upset moment and what you wanted it to do."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json icd-rash; grouping sourced: docs/modules/borderline.md, 4. ICD-11; bands and wording proposed"
+ },
+ {
+  "id": "GR-ICD-HEIGHTENED",
+  "title": "When feelings run very high",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.icd-heightened"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.icd-heightened}. These cards show what very strong feeling does to what you sense and believe.",
+  "do": [
+   "Recall one belief from such a moment and how it looked the next day."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json icd-heightened; grouping sourced: docs/modules/borderline.md, 4. ICD-11; bands and wording proposed"
+ },
+ {
+  "id": "GR-BOLLAS-TURBULENCE",
+  "title": "Calm or storm between people",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.bollas-turbulence"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.bollas-turbulence}. These cards show what quiet between you and others is like for you.",
+  "do": [
+   "In the next quiet spell with someone close, notice what you feel like doing."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json bollas-turbulence; grouping sourced: docs/modules/borderline.md, 1. Bollas: borderline desire; bands and wording proposed"
+ },
+ {
+  "id": "GR-BOLLAS-TRIGGERS",
+  "title": "What you can always return to",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.bollas-triggers"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.bollas-triggers}. These cards show whether there is something you go back to in order to feel strongly.",
+  "do": [
+   "If a name or a cause came to mind, write down what it gives you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json bollas-triggers; grouping sourced: docs/modules/borderline.md, 1. Bollas: borderline desire; bands and wording proposed"
+ },
+ {
+  "id": "GR-BOLLAS-RUMINATION",
+  "title": "Going over it again",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.bollas-rumination"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.bollas-rumination}. These cards show what your mind and your talk do with an upset.",
+  "do": [
+   "Next time you go over something, note what is new in the latest round."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json bollas-rumination; grouping sourced: docs/modules/borderline.md, 1. Bollas: borderline desire; bands and wording proposed"
+ },
+ {
+  "id": "GR-BOLLAS-SHARED-UPSET",
+  "title": "Close through upset",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.bollas-shared-upset"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.bollas-shared-upset}. These cards show whether upset spreads to those near you and draws you close.",
+  "do": [
+   "Recall one moment of closeness that had no trouble in it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json bollas-shared-upset; grouping sourced: docs/modules/borderline.md, 1. Bollas: borderline desire; bands and wording proposed"
+ },
+ {
+  "id": "GR-BOLLAS-FULL-EMPTY",
+  "title": "Full, then empty",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.bollas-full-empty"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.bollas-full-empty}. These cards show what follows a strong feeling in you.",
+  "do": [
+   "After your next strong feeling, write one line an hour later."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json bollas-full-empty; grouping sourced: docs/modules/borderline.md, 1. Bollas: borderline desire; bands and wording proposed"
+ },
+ {
+  "id": "GR-BOLLAS-AGREEMENTS",
+  "title": "Agreements instead of feelings",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.bollas-agreements"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.bollas-agreements}. These cards show how much you keep feeling out of your dealings with people.",
+  "do": [
+   "Think of one relationship where you say the right thing, and what you leave out."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json bollas-agreements; grouping sourced: docs/modules/borderline.md, 1. Bollas: borderline desire; bands and wording proposed"
+ },
+ {
+  "id": "GR-BOLLAS-EDGE",
+  "title": "Life on the edge",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.bollas-edge"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.bollas-edge}. These cards show whether danger or calm makes you feel alive.",
+  "do": [
+   "Name the last time you felt fully alive and what was at stake."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json bollas-edge; grouping sourced: docs/modules/borderline.md, 1. Bollas: borderline desire; bands and wording proposed"
+ },
+ {
+  "id": "GR-BOLLAS-CRISIS",
+  "title": "Drawn to crisis",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.bollas-crisis"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.bollas-crisis}. These cards show what part crisis plays in the people and places you choose.",
+  "do": [
+   "Look at the last crisis you were part of and how you came into it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json bollas-crisis; grouping sourced: docs/modules/borderline.md, 1. Bollas: borderline desire; bands and wording proposed"
+ },
+ {
+  "id": "GR-BOLLAS-RETREAT",
+  "title": "Pulling away and coming back",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.bollas-retreat"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.bollas-retreat}. These cards show what you do after an emotional storm.",
+  "do": [
+   "After your next retreat, name what you are going back for before you go."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json bollas-retreat; grouping sourced: docs/modules/borderline.md, 1. Bollas: borderline desire; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQBS-EI-AWARE",
+  "title": "Outward or inward: what you learned",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqbs-ei-aware"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqbs-ei-aware}. These cards show whether you still notice the outward or inward way you began with.",
+  "do": [
+   "Recall who first wanted you to be more outgoing, or quieter."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqbs-ei-aware; grouping sourced: docs/instruments/borderline-and-pas.md, 3.4 Compensation-state supplement (`pasqbs`); bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQBS-EI-STRAIN",
+  "title": "Outward or inward: the strain",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqbs-ei-strain"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqbs-ei-strain}. These cards show what it costs you to be outgoing or quiet against your first nature.",
+  "do": [
+   "Notice who irritates you by being just what you learned not to be."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqbs-ei-strain; grouping sourced: docs/instruments/borderline-and-pas.md, 3.4 Compensation-state supplement (`pasqbs`); bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQBS-RF-AWARE",
+  "title": "Steady or sensitive: what you learned",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqbs-rf-aware"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqbs-rf-aware}. These cards show whether you still notice the steady or sensitive way you began with.",
+  "do": [
+   "Recall who first wanted you to be steadier, or more feeling."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqbs-rf-aware; grouping sourced: docs/instruments/borderline-and-pas.md, 3.4 Compensation-state supplement (`pasqbs`); bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQBS-RF-STRAIN",
+  "title": "Steady or sensitive: the strain",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqbs-rf-strain"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqbs-rf-strain}. These cards show what it costs you to be steady or sensitive against your first nature.",
+  "do": [
+   "Notice after which kind of day you are tired without knowing why."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqbs-rf-strain; grouping sourced: docs/instruments/borderline-and-pas.md, 3.4 Compensation-state supplement (`pasqbs`); bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQBS-AU-AWARE",
+  "title": "One self or many roles: what you learned",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqbs-au-aware"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqbs-au-aware}. These cards show whether you still notice how you were with people at first.",
+  "do": [
+   "Recall how you were with people before anyone corrected you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqbs-au-aware; grouping sourced: docs/instruments/borderline-and-pas.md, 3.4 Compensation-state supplement (`pasqbs`); bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQBS-AU-STRAIN",
+  "title": "One self or many roles: the strain",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqbs-au-strain"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqbs-au-strain}. These cards show what it costs you to play a role, or to refuse one.",
+  "do": [
+   "Notice which company leaves you tired without a reason."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqbs-au-strain; grouping sourced: docs/instruments/borderline-and-pas.md, 3.4 Compensation-state supplement (`pasqbs`); bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQC-EI",
+  "title": "Keeping up with the world",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqc-ei"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqc-ei}. These cards show how much you have added to your knowledge by your own effort.",
+  "do": [
+   "Name something you learned as an adult that nobody asked you to learn."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqc-ei; grouping sourced: docs/instruments/borderline-and-pas.md, 4.2 Verdict; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQC-RF",
+  "title": "Practical good sense",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqc-rf"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqc-rf}. These cards show how surely you handle everyday practical matters.",
+  "do": [
+   "Recall one custom you came to understand only as an adult."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqc-rf; grouping sourced: docs/instruments/borderline-and-pas.md, 4.2 Verdict; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQC-AU",
+  "title": "Changing how you come across",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqc-au"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqc-au}. These cards show whether you have set out to be different with people.",
+  "do": [
+   "Name one thing you changed in how you deal with people, and why."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqc-au; grouping sourced: docs/instruments/borderline-and-pas.md, 4.2 Verdict; bands and wording proposed"
+ },
+ {
+  "id": "GR-PASQC-STABILITY",
+  "title": "Your manner under pressure",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.groups.pasqc-stability"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {pas.groups.pasqc-stability}. These cards show whether people meet the same person when you are under pressure.",
+  "do": [
+   "Ask someone close how they can tell that you are under pressure."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json pasqc-stability; grouping sourced: docs/instruments/borderline-and-pas.md, 4.2 Verdict; bands and wording proposed"
+ },
+ {
+  "id": "GR-PTAROUSAL-UPSET",
+  "title": "Seeing their side while upset",
+  "group": "pattern",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.groups.ptarousal-upset"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {qcae.groups.ptarousal-upset}. These cards show what strong feeling does to your understanding of others.",
+  "do": [
+   "After your next argument, write the other person's side once at once and once a day later."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json ptarousal-upset; grouping sourced: docs/instruments/borderline-and-pas.md, 5.1 Perspective Taking Under Arousal (`ptarousal`); bands and wording proposed"
+ },
+ {
+  "id": "GR-PAIBOR-MOOD",
+  "title": "How your moods move",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.paibor-mood"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.paibor-mood}. These cards show how strongly and how fast your feelings move.",
+  "do": [
+   "For one week, note one word for your mood each morning and evening."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json paibor-mood; grouping sourced: docs/research/pai-bor/source.md, 5. The items; bands and wording proposed"
+ },
+ {
+  "id": "GR-PAIBOR-IDENTITY",
+  "title": "Your sense of yourself",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.paibor-identity"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.paibor-identity}. These cards show how settled you are in yourself and in being apart from others.",
+  "do": [
+   "Write three sentences that begin with your name and are true every day."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json paibor-identity; grouping sourced: docs/research/pai-bor/source.md, 5. The items; bands and wording proposed"
+ },
+ {
+  "id": "GR-PAIBOR-RELATIONSHIPS",
+  "title": "Your history with people",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.paibor-relationships"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.paibor-relationships}. These cards show what your history with people has been like.",
+  "do": [
+   "Name one tie that lasted and what made it last."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json paibor-relationships; grouping sourced: docs/research/pai-bor/source.md, 5. The items; bands and wording proposed"
+ },
+ {
+  "id": "GR-PAIBOR-RECKLESS",
+  "title": "Recklessness",
+  "group": "pattern",
+  "modules": [
+   "borderline"
+  ],
+  "requires": [
+   "borderline.groups.paibor-reckless"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {borderline.groups.paibor-reckless}. These cards show how much you act and spend in the heat of the moment.",
+  "do": [
+   "Take the last thing you did too fast and name what you wanted right then."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json paibor-reckless; grouping sourced: docs/research/pai-bor/source.md, 5. The items; bands and wording proposed"
+ },
+ {
+  "id": "GR-AACS-CONTINUUM",
+  "title": "From masculine to feminine",
+  "group": "pattern",
+  "modules": [
+   "aacs"
+  ],
+  "requires": [
+   "aacs.groups.aacs-continuum"
+  ],
+  "when": "true",
+  "when_text": "whenever the group has a reading: enough of its cards are answered",
+  "strength": "0.3",
+  "says": "Your answers here are {aacs.groups.aacs-continuum}. These cards show where you stand between masculine and feminine in how you look, feel and live.",
+  "do": [
+   "Compare where you think you should be with where you placed yourself."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "modules/exams/groups.json aacs-continuum; grouping sourced: docs/modules/aacs.md, Construct; bands and wording proposed"
+ }
+]

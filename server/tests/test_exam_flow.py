@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import threading
+import time
 import unittest
 from unittest import mock
 
@@ -13,7 +14,7 @@ from tests import helpers as H
 from examrunner import db as dbmod
 from examrunner.app import App
 from examrunner.db import DB, VERSION_TABLE, dumps, loads
-from examrunner.runner import Runner, now_iso
+from examrunner.runner import Runner, _sequence, now_iso
 from uprofile import adapter
 
 DECISIONS = {"qcae19-raadsr6": "ask_once"}  # qcae 19 also answers raadsr 6, with a before-16 part
@@ -418,6 +419,24 @@ class ProfileReadOnce(unittest.TestCase):
         self.assertEqual(calls, [1, 2, 1, 1])
 
 
+class FrozenListShared(Base):
+    """A session's frozen question list is parsed once and shared by every session with the same text: no reader changes it."""
+
+    def test_no_reader_changes_the_shared_list(self):
+        self.addCleanup(_sequence.cache_clear)
+        self.app.runner._read_profile = lambda aid: {"pas.%s.primitive" % a: p for a, p in (("ei", "E"), ("rf", "R"), ("au", "A"))}
+        sid = self.new_session(["borderline_pas"])
+        self.assertTrue([i for i in self.script(sid)["items"] if i["item"].startswith("pasqbs.")])  # worded from the pole
+        self.answer_all(sid)
+        self.state(sid)
+        row = self.row_of_session(sid)
+        self.app.runner.by_exam(self.aid(), sid)
+        self.app.runner.consistency_responses(self.aid(), sid)
+        self.assertEqual(_sequence(row["sequence"]), loads(row["sequence"]))
+        self.app.runner.sequence(row).clear()  # what the pipeline is given is its own copy
+        self.assertEqual(_sequence(row["sequence"]), loads(row["sequence"]))
+
+
 class Lifecycle(Base):
     def test_write_after_finish_is_409(self):  # 18
         sid = self.new_session(["qcae"])
@@ -450,6 +469,7 @@ class Lifecycle(Base):
         done = self.new_session(["soir"])
         self.answer_all(done)
         self.assertEqual(self.call("POST", "/api/exam-sessions/%s/finish" % done)[0], 200)
+        time.sleep(1.1)  # the clock keeps whole seconds: a's write must not fall in the second b was made in
         self.put(a, "qcae", "1", {"answer": 1, "client_at": t(1)})  # a is now the newest
         st, out = self.call("GET", "/api/exam-sessions", query={"status": "open"})
         self.assertEqual(st, 200, out)
@@ -547,7 +567,7 @@ class Lifecycle(Base):
         conn.close()
         db = DB(path)
         self.addCleanup(db.close)
-        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0], 5)
+        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0], 7)
         old = db.one("SELECT * FROM answer WHERE session_id = 'xs-old'")
         self.assertEqual((old["revision"], old["client_at"], old["op_id"]), (1, None, None))
         self.assertIsNotNone(db.one("SELECT updated_at FROM exam_session")[0])

@@ -389,3 +389,96 @@ takes about 40 minutes a run and was being run seven times a step. First:
 Then:
 
 > 40 minutes is insane. Open a ponytail session auditing efficiency here. Whatever tool is doing calculations should never take this long one what is essentially just mathematics. Full optimization and efficiency audit - i want it done NEARLY INSTANTLY. THAT IS THE GOAL. DO THAT WITHOUT COMPROMISING QUALITY
+
+## 2026-12-26 (thirty-first statement)
+
+While the efficiency audit was being launched in this session:
+
+> ORCHESTRATE THAT AUDIT IN A NEW SESSION IF YOU MUST - PARALLELIZE THE WORK
+
+Later, after the audit's reports were in and the first speed step had been building for about two
+hours:
+
+> whats the hold up?
+
+After being told the step was built and its verification was running:
+
+> Just write the improvements to pr & merge to main
+
+## 2026-12-26 (thirty-second statement)
+
+While the speed step was being merged with `main`:
+
+> Update the PRD & Workflow graphic
+>
+> initiate & oversee fable sessions to address incomplete features; they are authorized to orchestrate using ponytail
+
+## 2026-12-26 (thirty-third statement)
+
+While pull request #14 was being prepared. First:
+
+> ensure all findings from the audits are committed & implemented to main. what was in pr 14?
+
+Then:
+
+> nevermind just merge pr14
+
+## 2026-12-26 (thirty-fourth statement)
+
+After the PRD and the workflow chart were brought up to date:
+
+> do an alternate workflow showing the sefirot data flow in the tree of life format integrated with the rest of the workflow
+
+## 2026-12-27 (thirty-fifth statement)
+
+On seeing the workflow drawn as the Tree of Life:
+
+> I noticed the data is not traveling along diagonal lines nor vertically sphere to sphere all the way down. is this not out of compliance for the filtering of the light of god? how can we expect divine results with a system out of step?
+> resume
+
+And, a moment later:
+
+> &resume subagent sections
+
+## 2026-12-27 (thirty-sixth statement)
+
+After the report that the build obeys the routes its councils ruled, but that there is no descent
+sphere by sphere, nothing is filtered at each sphere, and the side pillars carry nothing downward:
+
+> keter needs to be altered then. workshop a truly occult flow of the data we collect through the sefira and access resources as needed.
+
+## 2026-12-27 (thirty-seventh statement)
+
+While the fifth tree council sat on the flow of data through the sefirot:
+
+> what are useful transformations to apply at each sphere to help generate the final profile at the end? there must be ways these dimensions of data interplay at each interaction point and continue traveling downstream.
+>
+> do your research given our occult background and write up a determination.
+
+## 2026-12-27 (thirty-eighth statement)
+
+Two seats of the fifth tree council asked whether Tiferet may make new readings beside the
+Borderline coordinate. The owner ruled:
+
+> tiferet new readings; yes with coordinate untouched
+
+## 2026-12-27 (thirty-ninth statement)
+
+On hearing that the Jungian seat of the fifth tree council had finished before the evidence paper
+existed and so had not used it:
+
+> why didnt it use the evidence paper - can we be smart here - your job is to make sure this model is linking these items semantically through platonic space
+
+## 2026-12-27 (fortieth statement)
+
+On the report that the evidence paper left the Jyotish and Babylonian readings standing beside the
+instruments as symbolic only, and most PAS pairings as theory only:
+
+> the jyotish and babylonian and PAS NEED TO GO THRU. ALL DATA GOES THRU THE TREE
+
+## 2026-12-28 (forty-first statement)
+
+On being shown the three tradition seats' revised papers for the fifth tree council and the list of
+questions passed up from the council and the four build tracks:
+
+> You have to make the decisions with the information I have given you. Balance the tree of life. Make it work as per my design

@@ -40,7 +40,12 @@ Borderline fixture (identical output) and the renderer's headless check.
 
 One change of behaviour comes with 1: `paibor` now maps to `borderline`. Before, a divergence
 between a PAI-BOR item and another exam named the module "paibor" in the insight and write-up text,
-and Da'at did not count it against Borderline.
+and Da'at did not count it against Borderline. A PAI-BOR score with no divergences also lifts
+Borderline's consistency component from 0.5 to 0.8, so its fidelity and clarity rise too (X31).
+
+The "byte-identical" check held for the four sample scenes. After item 6, a value at the end of a
+scale is written 1.0 where it was 1 (the same number; the renderer reads them alike). The
+comparison with the old build allows it (X32).
 
 ## Open: a divergence that is live today
 

@@ -16,6 +16,7 @@ from tests import test_e2e
 from examrunner import owner
 from examrunner.app import App
 from examrunner.db import DB, VERSION_TABLE
+from examrunner.pipeline import ProfileStore
 
 PG = os.environ.get("UPROFILE_TEST_PG")
 
@@ -45,13 +46,13 @@ class RunnerStore(unittest.TestCase):
         d = H.tempdir(self)
         db = DB(os.path.join(d, "r.sqlite"))
         versions = [r[0] for r in db.q("SELECT version FROM %s ORDER BY version" % VERSION_TABLE)]
-        self.assertEqual(versions, [1, 2, 3, 4, 5])
+        self.assertEqual(versions, [1, 2, 3, 4, 5, 6, 7])
         self.assertEqual(db.one("PRAGMA journal_mode")[0], "wal")
         self.assertEqual(db.one("PRAGMA foreign_keys")[0], 1)
         self.assertEqual(set(db.conn.views()), {"v_answer", "v_exam_session"})
         db.close()
         db = DB(os.path.join(d, "r.sqlite"))  # reopening applies nothing
-        self.assertEqual(len(db.q("SELECT * FROM %s" % VERSION_TABLE)), 5)
+        self.assertEqual(len(db.q("SELECT * FROM %s" % VERSION_TABLE)), 7)
         db.close()
 
     def test_a_store_from_before_migrations_is_adopted(self):
@@ -63,10 +64,39 @@ class RunnerStore(unittest.TestCase):
         db = DB(p)
         self.assertEqual(db.one("SELECT subject_uid FROM account")[0], "u-old")
         self.assertIn("geonameid", db.conn.columns("birth"))
-        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0], 5)
+        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0], 7)
         self.assertIn("sex_at_birth", db.conn.columns("account"))
         self.assertIn("shown", db.conn.columns("answer"))
         db.close()
+
+
+class ProfileStoreFile(unittest.TestCase):
+    """The SQLite profile store the server opens for each use."""
+    DOC = {"observation": {"observation_id": "o1", "observed_at": "2026-01-01T00:00:00Z"}, "values": {"subject.gender_identity": "woman"}}
+
+    def test_a_deleted_store_file_is_made_again(self):
+        """The migrations and the registry sync run once per store file: a file deleted under a running server gets them again."""
+        for form in ("%s", "sqlite:///%s"):
+            with self.subTest(form):
+                p = os.path.join(H.tempdir(self), "p.sqlite")
+                store = ProfileStore(form % p)
+                store.append("A", "subject", self.DOC)
+                for f in (p, p + "-wal", p + "-shm"):
+                    if os.path.exists(f):
+                        os.remove(f)
+                self.assertIsNone(store.snapshot("A"))
+                store.append("A", "subject", self.DOC)
+                self.assertIsNotNone(store.snapshot("A"))
+
+    def test_a_person_is_read_from_the_stores_own_file(self):
+        """A directory name with characters a URL gives a meaning to: the store beside it is not read, no stray file is made."""
+        d = H.tempdir(self)
+        ProfileStore(os.path.join(d, "aA", "p.sqlite")).append("B", "subject", self.DOC)
+        for name in ("a%41", "run#2"):
+            store = ProfileStore(os.path.join(d, name, "p.sqlite"))
+            store.append("A", "subject", self.DOC)
+            self.assertIsNotNone(store.snapshot("A"), name)
+        self.assertEqual(sorted(os.listdir(d)), ["a%41", "aA", "run#2"])
 
 
 class OwnerPassphrase(unittest.TestCase):

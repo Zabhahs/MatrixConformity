@@ -28,6 +28,9 @@ OPEN_KEYS = {
     "intake.span_days": "docs/audit/architecture-council/resolution.md 5.4",
     "intake.first_day": "docs/audit/architecture-council/resolution.md 5.4",
     "intake.last_day": "docs/audit/architecture-council/resolution.md 5.4",
+    # the thematic groups' readings: one document for every module that has them
+    **{m + ".groups.*": "docs/modules/exams.md, The groups"
+       for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "aacs", "borderline")},
 }
 # Inputs named here that no module produces yet; only blocked rules may require them. They move to
 # OPEN_KEYS when the Hod analyser writes them (resolution.md 3.2).
@@ -279,7 +282,7 @@ def disclosure_problems(rules, tables, thresholds):
                     used |= expr.thresholds_in(node) & disclosed
                     if not _out_ok(node, disclosed):
                         problems.append("%s: %s slot {%s} can show a score" % (rid, field, slot))
-                elif slot not in CATEGORICAL_KEYS:
+                elif slot not in CATEGORICAL_KEYS and ".groups." not in slot:  # a group reading is a band in words
                     problems.append("%s: %s slot {%s} shows a profile value" % (rid, field, slot))
         for t in disclosed - used:
             problems.append("%s: threshold_disclosure names %s but no user text shows it" % (rid, t))
