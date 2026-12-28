@@ -13,6 +13,12 @@
 // The dome shots show the Eye-moon at its default anchor ("fixed"): hung low in the sky behind the
 // soul, off to one side, its foot in the haze and the cloud bank; a powder-blue veil by day, a pale
 // peach one at the golden hour, a faint silver-blue presence at night.
+// The tree-* shots show the soul's rise (tree.js) on every sample scene, at local noon unless named:
+//   tree-raised   part-way: lifted, the arms going out, the circle lighting
+//   tree-open     risen: the circle and the spheres
+//   tree-open-night, tree-open-phone (a 360 x 450 canvas, filled)
+// They check the state, that every sphere and a path are found by regionAt() at their own places, and
+// print the time one frame takes at rest and in the pose shown (rendered and read back, the median of 7).
 // They check the controller's timeOfDay() against the expected hour, view(), skyBodies(), the dome's
 // triangle budget, and regionAt() at a few points (the soul, the ground, a sign glyph, the Moon, the
 // Eye-moon, the far sky corner).
@@ -70,6 +76,12 @@ const SHOTS0 = [
   ["sample_babylonian_only", "figure", 4.5, 3],
   ["sample_babylonian_place", "own", null, 3],
   ["sample_babylonian_place", "figure", 4.5, 3],
+  ...["sample_full", "sample_jyotish_only", "sample_babylonian_only", "sample_babylonian_place"].flatMap((s) => [
+    [s, "tree-raised", null, 1, { clock: NOON, ...SEATTLE, tree: 0.55 }],
+    [s, "tree-open", null, 1, { clock: NOON, ...SEATTLE, tree: 1 }],
+  ]),
+  ["sample_full", "tree-open-night", null, 1, { clock: MIDNIGHT_MOON, ...SEATTLE, tree: 1 }],
+  ["sample_full", "tree-open-phone", null, 1, { clock: NOON, ...SEATTLE, tree: 1, fit: "cover", size: [360, 450] }],
 ];
 const GARDEN_SEED = "sample-21";
 const VIEW_SEEDS = 3000;
@@ -260,6 +272,47 @@ async function gardenView(browser, port) {
         await page.waitForTimeout(secsView * 1000 + 500);
       }
       await page.waitForTimeout(secs * 1000);
+      let rise = null;
+      if (hour && hour.tree) {
+        if (hour.size) {
+          await page.setViewportSize({ width: hour.size[0], height: hour.size[1] });
+          await page.addStyleTag({ content: "#soul { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; z-index: 9; }" });
+          await page.waitForTimeout(500);
+        }
+        rise = await page.evaluate(async (p) => {
+          const s = window.__soul, r = s.renderer, gl = r.gl, px = new Uint8Array(4);
+          const cost = () => {
+            const ms = [];
+            for (let i = 0; i < 8; i++) { const t0 = performance.now(); r.render(s.time, 1 / 30); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); ms.push(performance.now() - t0); }
+            return Math.round(ms.slice(1).sort((a, b) => a - b)[3]);
+          };
+          const wait = async (ok) => { for (let i = 0; i < 600 && !ok(); i++) await new Promise((f) => setTimeout(f, 50)); };
+          const rest = cost();
+          s.setMode("tree");
+          const states = [s.treeState()];
+          if (p < 1) r.tree.anim = { from: p, to: 1, start: performance.now(), dur: 1e9 };     // held part-way
+          else await wait(() => s.treeState() === "open");
+          const n = r.frameNo;
+          await wait(() => r.frameNo > n + 12);
+          states.push(s.treeState());
+          const here = cost(), out = { states, rest, here, missed: [] };
+          if (p < 1) return out;
+          const v = r.frame, T = r.tree, c = r.canvas.getBoundingClientRect();
+          const x = (m, q) => [0, 1, 2, 3].map((i) => m[i] * q[0] + m[4 + i] * q[1] + m[8 + i] * q[2] + m[12 + i]);
+          const at = (q) => {
+            const k = x(v.vp, x(T.model, q)), [dx, dy, dw, dh] = v.box;
+            const cx = dx + (k[0] / k[3] * 0.5 + 0.5) * dw, cy = dy + (k[1] / k[3] * 0.5 + 0.5) * dh;
+            return [c.left + cx * c.width / r.canvas.width, c.top + (r.canvas.height - cy) * c.height / r.canvas.height];
+          };
+          for (const m of T.nodes) { const g = s.regionAt(...at(m.at)); if (g !== "sefirah:" + m.id) out.missed.push([m.id, g]); }
+          const l = T.links.find((k) => k.id === "keter-chokhmah"), g = s.regionAt(...at(l.a.at.map((a, i) => (a + l.b.at[i]) / 2)));
+          if (g !== "path:" + l.id) out.missed.push([l.id, g]);
+          return out;
+        }, hour.tree);
+        const want = hour.tree < 1 ? "rising,rising" : "rising,open";
+        if (rise.states.join() !== want) mine.push(`the rise went ${rise.states.join()}, expected ${want}`);
+        if (rise.missed.length) mine.push("regionAt missed " + JSON.stringify(rise.missed));
+      }
       // a software GL renders a frame in a second or so: give the slower shots time for a few
       await page.waitForFunction(() => window.__soul && window.__soul.renderer.frameNo >= 3, null, { timeout: 20000 }).catch(() => {});
       const info = await page.evaluate(() => ({
@@ -379,7 +432,7 @@ async function gardenView(browser, port) {
       await page.screenshot({ path: file });
       shots++;
       const mo = info.bodies && info.bodies.moon;
-      const extra = hour ? `, sun ${info.tod.sunAltitude.toFixed(1)} deg (day ${info.tod.day.toFixed(2)}, golden ${info.tod.golden.toFixed(2)}, night ${info.tod.night.toFixed(2)}), view ${info.view}, dome ${info.armTris} tris`
+      const extra = rise ? `, a frame ${rise.rest} ms at rest, ${rise.here} ms ${hour.tree < 1 ? "raised" : "open"}` : hour ? `, sun ${info.tod.sunAltitude.toFixed(1)} deg (day ${info.tod.day.toFixed(2)}, golden ${info.tod.golden.toFixed(2)}, night ${info.tod.night.toFixed(2)}), view ${info.view}, dome ${info.armTris} tris`
         + (mo ? `, moon alt ${mo.altitude.toFixed(1)} az ${mo.azimuth.toFixed(1)} lit ${(mo.illumination * 100).toFixed(0)}% ${mo.waxing ? "waxing" : "waning"}` : "")
         + `, regions ${JSON.stringify(info.regions)}` : "";
       console.log(`${scene} ${label}: stage ${info.stage}, ${info.frames} frames, hdr ${info.hdr}${extra}${mine.length ? "\n  " + mine.join("\n  ") : ", no console errors"}`);

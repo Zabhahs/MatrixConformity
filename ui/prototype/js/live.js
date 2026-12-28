@@ -1051,15 +1051,21 @@
     var fam = sc.familiar || {};
     $("#hudFamiliar").textContent = fam.species && fam.present !== false ? "Familiar: " + words(fam.species) : ""; $("#hudFamiliar").hidden = !(fam.species && fam.present !== false);
   }
+  // the Tree of Life: the soul's rise, its spheres and their sheet (js/live/tree-sheet.js)
+  var tree = window.TreeSheet.create({ api: api, esc: esc, soul: function () { return soulCtl; } });
+  function onTree(s) {
+    if (s === "rising" || s === "open") { closeExplainSheet(); if (armView === "full") { armView = "dome"; if (soulCtl) soulCtl.setView(armView); showArmView(); } }
+    tree.state(s);
+  }
   function showScene(sc) {
-    soulScene = sc; showHud(sc); showStage(); showSky();
+    soulScene = sc; tree.scene(sc); showHud(sc); showStage(); showSky();
     $("#emergence").classList.remove("live-hidden"); $("#explain").classList.remove("live-hidden");
     $("#channelList").innerHTML = CHANNELS.map(function (c) { return '<button type="button" data-ch="' + c[0] + '" aria-pressed="false">' + c[1] + "</button>"; }).join("");
     $$("#channelList button").forEach(function (b) { b.addEventListener("click", function () { explain(b.getAttribute("data-ch")); }); });
     explain(channel);
   }
   function disposeSoul() {
-    closeExplainSheet();
+    closeExplainSheet(); tree.close(); tree.state("idle");
     soulTok++; clearInterval(soulSkyTimer);
     if (soulCtl) { soulCtl.dispose(); soulCtl = null; }
     showArmView();
@@ -1087,7 +1093,7 @@
       // a device place that arrives quickly is used from the first frame; a later one is applied when it comes
       within(obsP, 1500).then(function (obs) {
         if (tok !== soulTok) return;
-        var opts = { reduced: reducedMotion(), paused: soulPaused, view: armView };
+        var opts = { reduced: reducedMotion(), paused: soulPaused, view: armView, onTree: onTree };
         if (obs) { opts.observer = obs; observerSource = "device"; }
         return window.Soul.mount($("#liveSoul"), r.data, opts).then(function (ctl) {
           if (tok !== soulTok) { ctl.dispose(); return; }
@@ -1104,9 +1110,10 @@
   // tap to explain: listened on the tank, so it holds if the 2D view replaces the canvas
   $("#tank").addEventListener("click", function (e) {
     if (!soulCtl || !soulScene || e.target.closest("button")) return;
-    var reg = soulCtl.regionAt(e.clientX, e.clientY), r = $("#tank").getBoundingClientRect(), pr = $("#probe");
+    var tap = soulCtl.tap(e.clientX, e.clientY), reg = tap.region, r = $("#tank").getBoundingClientRect(), pr = $("#probe");
     pr.style.left = (e.clientX - r.left) + "px"; pr.style.top = (e.clientY - r.top) + "px"; pr.style.display = "block";
     setTimeout(function () { pr.style.display = "none"; }, 1200);
+    if (tree.tapped(reg) || tap.state !== "idle") return;   // it opened a reading, or the soul rose or returned
     if (reg === "moon" || reg === "eye_moon") reg = "sky";
     if (!CHANNELS.some(function (c) { return c[0] === reg; })) return;
     explain(reg);

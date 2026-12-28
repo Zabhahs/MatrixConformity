@@ -804,7 +804,30 @@ definition. Per event (0.5-6 s): departures, transits, splits, snap-backs, colla
 lunges, lurches, breakthroughs. Per 10-20 s: retreats, fill cycles. Snapshot drivers, affect weights
 and demeanour weights reach new values with time constant 2 s.
 
-### 11.2 Along the timeline scrubber
+### 11.2 The soul's rise
+
+Tap the soul and it rises. Tap beside it and it goes back. The code is
+`modules/visualizer/renderer/tree.js`. The look is in `style.md` 8a and 8b.
+
+| State | What happens |
+|---|---|
+| idle | The soul as it always is. |
+| rising, 2.6 s | It lifts off the plinth and turns to face you. Its arms go out. The circle lights round its feet. The spheres come forward last. The camera draws back to hold it all. |
+| open | It stays up, breathing. The spheres, the paths and the figures can be tapped. |
+| returning, 1.5 s | The same movement backwards. |
+
+- A tap during the rise turns it round from where it is. It never jumps.
+- The parts overlap: the lift ends at about half way, the arms at two thirds, the circle and the
+  spheres at the end. All the spheres light together.
+- The arms swing from where they hang to just above the shoulders. Sleeves fall open from the
+  wrists.
+- A soul that is still a blob or a solid has no arms of its own. It draws in a little and puts out
+  two arms of light.
+- A melting soul gathers itself as it rises.
+- With reduced motion nothing moves. The old picture fades into the new one in 0.6 s.
+- It works while the soul is paused.
+
+### 11.3 Along the timeline scrubber
 
 Profile values at date `t` are interpolated linearly between observations; categoricals switch at
 the midpoint with a forced transition and a fresh `materialise` from definition 0.6·def_cap.
