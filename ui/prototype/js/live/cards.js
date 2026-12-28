@@ -9,7 +9,7 @@
      ms: time on the card. changes: how many times the person turned round before letting go.
      opt.seed: the session id, which with the item fixes the sides of a two-halved card.
      opt.current: {answer, before_16}, the stored answer, shown lit.
-   Each returns {focus()}. The container is the caller's to clear. */
+   Each returns {focus()}; mountPlain also pickKey(key), the digit keys of the plain list. The container is the caller's to clear. */
 window.Cards = (function () {
   "use strict";
 
@@ -230,7 +230,7 @@ window.Cards = (function () {
       o = o.concat(window.Controls.unknownOption(q.response) || []);
       return { face: "ladder", choices: o, cur: indexOfValue(o, k.current.answer), choose: function (i) { return k.answer(o[i].value); },
         html: function () {
-          return '<div class="tc-ladder" role="radiogroup">' + o.map(function (x, i) {
+          return '<div class="tc-ladder' + (o.length > 6 ? " many" : "") + '" role="radiogroup">' + o.map(function (x, i) {
             return radio("rung", i, (bare && x.value !== "unknown" ? "<b>" + esc(x.value) + "</b>" : "") + "<span>" + esc(x.label) + "</span>", bare && x.value !== "unknown" ? pointName(x, q.response.options) : null);
           }).join("") + "</div>";
         } };
@@ -435,7 +435,7 @@ window.Cards = (function () {
       enter: keep
     }, { ids: { q: id, cap: id + "c", err: id + "e" } });
     container.querySelector(".tp-keep").addEventListener("click", keep);
-    return { focus: function () { container.querySelector(".stem").focus({ preventScroll: true }); } };
+    return { focus: function () { container.querySelector(".stem").focus({ preventScroll: true }); }, pickKey: ctl.pickKey };
   }
 
   // ==== the card that opens a block: its emblem, its instructions, its time frame ====

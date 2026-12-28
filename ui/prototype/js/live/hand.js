@@ -6,11 +6,13 @@
    Hand.open()          go to today's hand from any screen
    Hand.loopEnd(hand)   called once when a hand has closed and its spread is drawn; the journal moment and the
                         Homunculus attach here. hand: the finish route's response.
-   live.js calls the rest: init, leave, focus, settings, and synced / drained / refused from the outbox. */
+   live.js calls the rest: init, leave, focus, say, settings, and synced / drained / refused / stopped from the outbox. */
 window.Hand = (function () {
   "use strict";
   var FLY = 320;  // ms a released card takes to leave
   var A, H = null, step = 0, ctl = null, timer = 0, asked = 0, shownAt = 0, sync = "saved", closing = false;
+  var leaving = false;  // a card is on its way out, or Back is on its way: the table takes nothing until the next card shows
+  var sent = [], sentTo = null, chosen = 0;  // the answers unsent when the hand was asked for, and their session; how often the setting was changed
   // H: {subject, hand, aside: {key: 1}}
 
   function $(s) { return document.querySelector(s); }
@@ -25,19 +27,29 @@ window.Hand = (function () {
 
   // ---- the settings, kept on this device and sent to the account where the server takes them ----
   function showKey() { return "mc-hand-show:" + A.subject(); }
+  function owedKey() { return "mc-hand-show-unsent:" + A.subject(); }
   function plain() { return (A.loadJSON(showKey(), null) || H.hand.presentation) === "list"; }
   function keysOn() { return A.loadJSON("mc-hand-keys", true); }
+  // the choice goes to the account; until the account has it, it is sent again on the next visit
+  function sendShow(said) {
+    var v = A.loadJSON(showKey(), ""), key = showKey(), owed = owedKey();
+    A.api("PUT", "/api/me/settings", { presentation: v || null }).then(function (r) {
+      if (r.ok && A.loadJSON(key, "") === v) A.store(owed, null);
+      if (said) said.textContent = r.ok ? "Saved." : "Saved on this device.";
+    });
+  }
   function settings() {
     var sel = $("#handShow"), said = $("#handSet");
     sel.value = A.loadJSON(showKey(), ""); $("#handKeys").checked = keysOn(); said.textContent = "";
     // shortcut: a choice made on another device is read here only, read it with the hand if people change devices often
-    if (A.loadJSON(cacheKey(), null)) A.api("GET", "/api/me/today").then(function (r) {  // only where a hand has come from the server
-      if (!r.ok || !r.data.settings || !("presentation" in r.data.settings)) return;
+    var n = ++chosen;
+    if (A.loadJSON(owedKey(), null)) sendShow(said);
+    else if (A.loadJSON(cacheKey(), null)) A.api("GET", "/api/me/today").then(function (r) {  // only where a hand has come from the server
+      if (n !== chosen || !r.ok || !r.data.settings || !("presentation" in r.data.settings)) return;
       sel.value = r.data.settings.presentation || ""; A.store(showKey(), JSON.stringify(sel.value));
     });
     sel.onchange = function () {
-      A.store(showKey(), JSON.stringify(sel.value));
-      A.api("PUT", "/api/me/settings", { presentation: sel.value || null }).then(function (r) { said.textContent = r.ok ? "Saved." : "Saved on this device."; });
+      chosen++; A.store(showKey(), JSON.stringify(sel.value)); A.store(owedKey(), "1"); sendShow(said);
     };
     $("#handKeys").onchange = function () { A.store("mc-hand-keys", JSON.stringify(this.checked)); said.textContent = "Saved on this device."; };
   }
@@ -49,7 +61,7 @@ window.Hand = (function () {
   function use(hand) {
     var was = A.loadJSON(cacheKey(), null), same = was && ["session_id", "local_date", "number"].every(function (k) { return was.hand[k] === hand[k]; });
     H = { subject: A.subject(), hand: hand, aside: same ? was.aside : {} };
-    var unsent = A.unsent(hand.session_id);
+    var unsent = (same ? sent : []).concat(A.unsent(hand.session_id));
     hand.cards.filter(isQuestion).forEach(function (c) {
       unsent.forEach(function (o) { if (key(o) === key(c)) c.saved = { answer: o.skip ? null : o.answer, before_16: o.before_16, skipped: !!o.skip }; });
       if (c.saved) delete H.aside[key(c)];
@@ -57,13 +69,16 @@ window.Hand = (function () {
     step = 0; keep(); A.flush(hand.session_id);
   }
   function render(parts) {
-    var here = parts[0] === "hand", n = here && +parts[1] || null, at = here && history.state && history.state.hand ? parts[2] : null;
-    if (H && at && H.hand.number === n && H.subject === A.subject()) return show(at === "end" ? end() : at - 1);
+    var here = parts[0] === "hand", n = here && +parts[1] || null, at = here && /^(end|[1-9]\d*)$/.test(parts[2]) ? parts[2] : null;
+    if (H && at && inHistory() && H.hand.number === n && H.subject === A.subject()) return show(at === "end" ? end() : at - 1);
     fetchHand(n, at);
   }
   function fetchHand(n, at, started) {
-    var tok = ++asked;
-    H = null; ctl = null; setPlay(false); A.busy($("#hand"), 5);
+    var tok = ++asked, was = A.loadJSON(cacheKey(), null);
+    // the server may answer before an answer on its way reaches it: what is unsent now is laid over its reply
+    sentTo = was && was.hand.session_id; sent = was ? A.unsent(sentTo) : [];
+    if (A.loadJSON(owedKey(), null)) sendShow();
+    H = null; ctl = null; leaving = false; setPlay(false); heading("Today's cards", false); A.busy($("#hand"), 5);
     A.api("GET", "/api/me/hand" + (n ? "?number=" + n : "")).then(function (r) {
       if (tok !== asked) return;
       A.idle($("#hand"));
@@ -72,24 +87,25 @@ window.Hand = (function () {
         return A.api("POST", "/api/me/course", {}).then(function (c) { if (tok === asked) { if (c.ok) fetchHand(n, at, true); else trouble(c); } });
       }
       if (r.status === 404 && n) return fetchHand(null, null, started);
-      var was = r.network && A.loadJSON(cacheKey(), null);
-      if (was && (!n || was.hand.number === n)) { use(was.hand); return enter(at); }
+      if (r.network && was && (!n || was.hand.number === n)) { use(was.hand); return enter(at); }
       trouble(r);
     });
   }
-  // into the hand: at the card the address names, or at the first card still open, with every card before it
-  // already in the history
+  function inHistory() { return !!(history.state && history.state.hand); }  // the address is one this hand put there
+  // into the hand: at the card the address names, or at the first card still open when the address names none or
+  // one past it, with every card before it already in the history
   function enter(at) {
-    if (at) return show(at === "end" ? end() : at - 1);
-    var k = H.hand.status === "done" ? end() : frontier(), i = k === end() ? k : 0;
-    if (k && k < end() && !isQuestion(H.hand.cards[k - 1])) k--;
+    var want = at === "end" ? end() : at - 1, k = frontier();
+    if (at && inHistory()) return show(want);
+    if (at) k = Math.min(want, k);
+    else if (k && k < end() && !isQuestion(H.hand.cards[k - 1])) k--;
+    var i = k === end() ? k : 0;
     history.replaceState({ hand: 1 }, "", url(i));
     while (i < k) history.pushState({ hand: 1 }, "", url(++i));
     show(k);
   }
   var WORDS = {
     cap: "You have drawn every hand of today. The deck opens again tomorrow.",
-    hand_open: "This hand is still open. Finish it, then draw another.",
     nothing_to_deal: "There are no cards left to draw.",
     no_course: "Your course has not begun yet. Open the deck to begin it."
   };
@@ -139,7 +155,7 @@ window.Hand = (function () {
     $("#handOn").disabled = !handled(cards[step]);
   }
   function show(k) {
-    clearTimeout(timer);
+    clearTimeout(timer); leaving = false;
     var f = frontier();
     k = Math.max(0, k || 0);
     if (k > f) { k = f; history.replaceState({ hand: 1 }, "", url(k)); }  // never past a card still open
@@ -162,8 +178,10 @@ window.Hand = (function () {
     window.scrollTo(0, 0); ctl.focus();
   }
   function go(k) { history.pushState({ hand: 1 }, "", url(k)); show(k); }
-  function back() { if (step) { clearTimeout(timer); history.back(); } }
-  function forward() { if (H && step < end() && handled(H.hand.cards[step])) go(step + 1); }
+  function leave(then, ms) { leaving = true; timer = setTimeout(function () { leaving = false; then(); }, ms); }
+  // one step back for one tap: the next tap counts once the card before has shown (or did not come)
+  function back() { if (step && !leaving) { leave(function () {}, FLY); history.back(); } }
+  function forward() { if (!leaving && H && step < end() && handled(H.hand.cards[step])) go(step + 1); }
   function send(c, op, meta) {
     op.exam = c.exam; op.item = c.item;
     op.meta = Object.assign({ hand: H.hand.number, presentation: plain() ? "list" : "cards" }, meta);
@@ -173,23 +191,24 @@ window.Hand = (function () {
   }
   function same(s, v) { return s && !s.skipped && s.answer === v.answer && (s.before_16 == null ? null : s.before_16) === (v.before_16 == null ? null : v.before_16); }
   function answered(v) {
+    if (leaving) return;
     var c = H.hand.cards[step], again = !!c.saved;
     if (!same(c.saved, v)) {
       var op = { answer: v.answer }; if (v.before_16 != null) op.before_16 = v.before_16;
       send(c, op, { ms_on_card: v.ms, changes: v.changes });
     }
     // a card reopened stays on the table with its new answer; a fresh one makes way for the next, unless its answer was refused meanwhile
-    timer = setTimeout(function () { if (!again && handled(c)) return forward(); show(step); $("#handLive").textContent = c.saved ? "Answer kept." : ""; }, A.reducedMotion() ? 60 : FLY);
+    leave(function () { if (!again && handled(c)) return forward(); show(step); $("#handLive").textContent = c.saved ? "Answer kept." : ""; }, A.reducedMotion() ? 60 : FLY);
   }
-  function layDown() { $("#handCard").firstChild.className = "laid"; timer = setTimeout(forward, A.reducedMotion() ? 0 : 200); }
+  function layDown() { $("#handCard").firstChild.className = "laid"; leave(forward, A.reducedMotion() ? 0 : 200); }
   function setAside() {
     var c = H.hand.cards[step];
-    if (!isQuestion(c) || c.saved || $("#handCard .laid")) return;
+    if (!isQuestion(c) || c.saved || leaving) return;
     H.aside[key(c)] = 1; keep(); layDown();
   }
   function skip() {
     var c = H.hand.cards[step];
-    if (!isQuestion(c) || $("#handCard .laid")) return;
+    if (!isQuestion(c) || leaving) return;
     if (!(c.saved && c.saved.skipped)) send(c, { skip: true }, { ms_on_card: Date.now() - shownAt });
     layDown();
   }
@@ -219,7 +238,8 @@ window.Hand = (function () {
   }
   // the hand closes once every answer has reached the server; until then it waits here, and the answers are safe
   function finish() {
-    if (closing || !H || step !== end() || H.hand.status === "done" || !$("#handResult")) return;
+    if (!H || step !== end() || H.hand.status === "done" || !$("#handResult")) return;
+    if (closing) return waiting("Closing the hand…");
     if (A.unsent(H.hand.session_id).length) {
       return waiting(sync === "auth" ? "Your answers are kept on this device. Sign in again to close the hand." :
         sync === "offline" ? "You are offline. Your answers are kept on this device, and the hand closes when you are back." : "Saving your answers…", sync === "saving" || sync === "saved" ? "" : "Try again", function () { A.flush(H.hand.session_id); });
@@ -227,7 +247,7 @@ window.Hand = (function () {
     var h = H; closing = true; waiting("Closing the hand…");
     A.api("POST", "/api/me/hand/" + h.hand.number + "/finish", {}).then(function (r) {
       closing = false;
-      if (H !== h) return;
+      if (H !== h) return finish();  // the hand was left and opened again meanwhile: its end is still waiting
       if (r.ok) {
         h.hand = Object.assign({}, r.data, { status: "done", cards: h.hand.cards }); keep();
         if (step === end()) result();
@@ -239,17 +259,21 @@ window.Hand = (function () {
     });
   }
   function names(list) { return list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1]; }
+  // a reading is words: a value of any other kind, or one with a figure in it, is not printed
+  function inWords(v) { return typeof v === "string" && !/\d/.test(v) ? v : ""; }
   function result() {
     var r = H.hand.result || {}, e = A.esc, html = "", st = r.stage, fed = r.stations_fed || [], full = r.instruments_completed || [];
     if (st && st.after) html += '<p class="hand-stage">' + (st.changed && st.before ? "Your soul has moved from <b>" + e(st.before) + "</b> to <b>" + e(st.after) + "</b>." : "Your soul: <b>" + e(st.after) + "</b>.") + "</p>";
     if (fed.length) html += "<p>These cards fed " + e(names(fed.map(function (s) { return s.name; }))) + ".</p>";
-    (r.groups_closed || []).forEach(function (g) {
-      html += '<section class="hand-read"><h2>' + e(g.idea) + "</h2>" + (g.reading ? (g.reading.band ? '<p class="hand-band">' + e(g.reading.band) + "</p>" : "") + "<p>" + e(g.reading.text) + "</p>" : "<p>Too few of these cards were answered to read them together.</p>") + "</section>";
-    });
-    if (full.length) html += "<p>You have now answered all of " + e(names(full.map(function (x) { return x.title; }))) + ".</p>";
     html += '<div class="row hand-after"><button type="button" class="btn leaf" id="handSoul">See the soul</button>' +
       (H.hand.can_deal_next ? '<button type="button" class="btn aqua" id="handMore">Another hand</button>' : "") + "</div>" +
       '<p id="handMsg" role="status">' + (!H.hand.can_deal_next && H.hand.number >= H.hand.cap ? WORDS.cap : "") + "</p>";
+    (r.groups_closed || []).forEach(function (g) {
+      var band = g.reading && inWords(g.reading.band), text = g.reading && inWords(g.reading.text);
+      if (g.reading && !band && !text) return;
+      html += '<section class="hand-read"><h2>' + e(g.idea) + "</h2>" + (g.reading ? (band ? '<p class="hand-band">' + e(band) + "</p>" : "") + (text ? "<p>" + e(text) + "</p>" : "") : "<p>Too few of these cards were answered to read them together.</p>") + "</section>";
+    });
+    if (full.length) html += "<p>You have now answered all of " + e(names(full.map(function (x) { return x.title; }))) + ".</p>";
     $("#handResult").innerHTML = html;
     $("#handSoul").addEventListener("click", function () { A.soul(r.previous); });
     if ($("#handMore")) $("#handMore").addEventListener("click", another);
@@ -259,6 +283,7 @@ window.Hand = (function () {
     A.api("POST", "/api/me/hand", {}).then(function (r) {
       if (H !== h || step !== end()) return;
       if (r.ok) { use(r.data); return go(0); }
+      if (r.data && r.data.reason === "hand_open") return fetchHand();  // dealt already, on another device or by a lost reply: that hand
       b.disabled = !!(r.data && r.data.reason);
       $("#handMsg").textContent = words(r);
     });
@@ -271,7 +296,14 @@ window.Hand = (function () {
     if (H && step === end() && s !== "saving") finish();
   }
   function drained(sid) { if (H && H.hand.session_id === sid) finish(); }
+  function stopped(sid, text) {  // the session takes no more answers
+    if (sid === sentTo) sent = [];
+    if (!H || H.hand.session_id !== sid) return;
+    clearTimeout(timer); H = null; ctl = null;
+    say("This hand has stopped", text, "Try again", function () { fetchHand(); });
+  }
   function refused(sid, op, msg) {  // the server did not take this answer: the card is open again
+    if (sid === sentTo) sent = sent.filter(function (o) { return key(o) !== key(op); });
     if (!H || H.hand.session_id !== sid) return;
     H.hand.cards.forEach(function (c) { if (isQuestion(c) && key(c) === key(op)) c.saved = null; });
     keep(); A.toast("An answer was not saved: " + (msg || "the server did not take it"));
@@ -282,22 +314,37 @@ window.Hand = (function () {
     if (!H || !$("#handCard") || !keysOn() || e.ctrlKey || e.metaKey || e.altKey || e.repeat || !$("#authSheet").hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     var act = { b: back, f: forward, s: setAside }[e.key.toLowerCase()];
     if (act) { e.preventDefault(); return act(); }
-    var nth = /^[1-9]$/.test(e.key) && A.finePointer() && document.querySelectorAll('#handCard .tp [data-group="main"] [role="radio"]')[e.key - 1];
-    if (nth) { e.preventDefault(); nth.click(); }
+    if (/^[0-9]$/.test(e.key) && !leaving && A.finePointer() && ctl && ctl.pickKey && ctl.pickKey(e.key)) e.preventDefault();
+  }
+
+  // ---- the hands' place on Today (js/live/today.js): where the person is, and the way there ----
+  function today(el) {
+    if (!A.has()) return;
+    el.innerHTML = '<div class="glass pad today-card"><h2>Your cards</h2><p></p><a class="btn leaf" href="#/hand">Go to your cards</a></div>';
+    function tell(text) { el.querySelector("p").textContent = text; }
+    // hand 1 is asked for by its number, which deals nothing; with that one done, the current hand is there to be read
+    A.api("GET", "/api/me/hand?number=1").then(function (r) { return r.ok && r.data.status === "done" ? A.api("GET", "/api/me/hand") : r; }).then(function (r) {
+      var h = r.data;
+      if (r.status === 404) return tell("You have not drawn a hand today.");
+      if (!r.ok) return tell(h.reason === "no_course" ? "Your course has not begun yet." : "");
+      if (h.status === "done") return tell("You have finished " + plural(h.number, "hand", "hands") + " today." + (h.can_deal_next ? " Another can be drawn." : ""));
+      var qs = h.cards.filter(isQuestion), unsent = A.unsent(h.session_id);
+      tell("Hand " + h.number + " is open: " + qs.filter(function (c) { return c.saved || unsent.some(function (o) { return key(o) === key(c); }); }).length + " of " + qs.length + " cards done.");
+    });
   }
 
   var api = {
     init: function (app) {
-      A = app;
+      A = app; window.MC.todayHands = today;
       document.addEventListener("keydown", keydown);
       window.addEventListener("online", finish);
       return render;
     },
     open: function () { location.hash = "#/hand"; },
     loopEnd: function () {},
-    leave: function () { clearTimeout(timer); asked++; H = null; ctl = null; setPlay(false); $("#hand").innerHTML = ""; },
+    leave: function () { clearTimeout(timer); asked++; H = null; ctl = null; leaving = false; setPlay(false); A.idle($("#hand")); $("#hand").innerHTML = ""; },
     focus: function () { if (ctl) ctl.focus(); },
-    settings: settings, synced: synced, drained: drained, refused: refused
+    say: say, settings: settings, synced: synced, drained: drained, refused: refused, stopped: stopped
   };
   return api;
 })();

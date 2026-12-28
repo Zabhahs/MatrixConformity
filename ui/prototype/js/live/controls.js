@@ -20,18 +20,18 @@ window.Controls = (function () {
   }
   function same(a, b) { return a != null && b != null && String(a) === String(b); }
   function val(v) { return esc(JSON.stringify(v)); }
-  function radio(cls, v, checked, inner, label) {
-    return '<button class="' + cls + '" type="button" role="radio" tabindex="-1" aria-checked="' + !!checked + '" data-v="' + val(v) + '"' +
+  function radio(cls, v, checked, inner, label, key) {  // key: the number shown on the option, which is also its digit key
+    return '<button class="' + cls + '" type="button" role="radio" tabindex="-1" aria-checked="' + !!checked + '" data-v="' + val(v) + '"' + (key != null ? ' data-k="' + esc(key) + '"' : "") +
       (label ? ' aria-label="' + esc(label) + '"' : "") + ">" + inner + "</button>";
   }
   var CHECK = '<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function listHtml(it, cur, ids) {
-    var o = it.response.options;
-    return '<div class="options opt-list" role="radiogroup" aria-labelledby="' + ids.q + '" aria-describedby="' + ids.cap + '" data-group="main">' +
+    var o = it.response.options, own = o.some(function (x) { return /^\d$/.test(x.label); });  // the labels are numbers themselves (SOI-R: 0, 1, 2, …): no second number beside them
+    return '<div class="options opt-list' + (o.length > 6 ? " many" : "") + '" role="radiogroup" aria-labelledby="' + ids.q + '" aria-describedby="' + ids.cap + '" data-group="main">' +
       o.map(function (x, i) {
         var lab = x.label != null && x.label !== "" ? x.label : String(x.value);
-        return radio("opt", x.value, same(cur, x.value), (o.length <= 9 ? '<span class="key" aria-hidden="true">' + (i + 1) + "</span>" : "") +
-          "<span>" + esc(lab) + "</span>" + CHECK);
+        return radio("opt", x.value, same(cur, x.value), (o.length <= 9 && !own ? '<span class="key" aria-hidden="true">' + (i + 1) + "</span>" : "") +
+          "<span>" + esc(lab) + "</span>" + CHECK, null, own ? lab : o.length <= 9 ? i + 1 : null);
       }).join("") + unknownHtml(it, cur) + "</div>";
   }
   function scaleHtml(it, cur, ids) {
@@ -41,7 +41,7 @@ window.Controls = (function () {
       o.map(function (x) {
         var lab = x.label != null && x.label !== "" ? x.label : "";
         return radio("opt pt", x.value, same(cur, x.value), '<span class="pt-n" aria-hidden="true">' + esc(x.value) + "</span>" +
-          (lab ? '<span class="pt-l" aria-hidden="true">' + esc(lab) + "</span>" : ""), pointName(x, o));
+          (lab ? '<span class="pt-l" aria-hidden="true">' + esc(lab) + "</span>" : ""), pointName(x, o), x.value);
       }).join("") + "</div>" +
       '<div class="scale-ends" aria-hidden="true"><span>' + esc(first || "") + "</span><span>" + esc(last || "") + "</span></div>" +
       (it.response.allow_unknown ? '<div class="options opt-list" role="radiogroup" aria-label="Or" data-group="main">' + unknownHtml(it, cur) + "</div>" : "") + "</div>";
@@ -153,9 +153,9 @@ window.Controls = (function () {
         if (it.part_b && b16 != null) out.before_16 = b16;
         return out;
       },
-      // a digit key: on a numbered scale the point that shows that number, on a list the option with that key hint
+      // a digit key: the option that shows that number
       pickKey: function (key) {
-        var b = $$('[data-group="main"] [role="radio"]', root).filter(function (x, i) { return kind === "scale" ? x.getAttribute("data-v") === key : String(i + 1) === key; })[0];
+        var b = $$('[data-group="main"] [role="radio"]', root).filter(function (x) { return x.getAttribute("data-k") === key; })[0];
         if (b) { b.focus({ preventScroll: true }); choose(b, "key"); }
         return !!b;
       }
