@@ -18,13 +18,14 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode or full */ } }
-  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var mem = {};  // what the device would not store (private mode, or full): kept while the page is open, so answers are still sent
+  function store(k, v) { delete mem[k]; try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { if (v != null) mem[k] = v; } }
+  function load(k) { if (k in mem) return mem[k]; try { return localStorage.getItem(k); } catch (e) { return null; } }
   function loadJSON(k, dflt) { try { var v = JSON.parse(load(k)); return v == null ? dflt : v; } catch (e) { return dflt; } }
   function keysWith(prefix) {
-    var out = [];
-    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k); } } catch (e) { /* none */ }
-    return out;
+    var out = Object.keys(mem);
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (!(k in mem)) out.push(k); } } catch (e) { /* none */ }
+    return out.filter(function (k) { return k && k.indexOf(prefix) === 0; });
   }
   function mq(q) { return !!(window.matchMedia && window.matchMedia(q).matches); }
   function uuid() {
@@ -77,11 +78,11 @@
   var renders = window.MC.screens, lastRoute = null;  // js/live/ screens are already in it (shell.js)
   function routeParts() { return location.hash.replace(/^#\/?/, "").split("/"); }
   function route() {
-    if (token && hands == null) { handsAsk.then(route); return; }  // which screens there are is known before one is drawn
     var parts = routeParts(), name = parts[0] || (token ? "home" : "signin");
     if (name === "home") name = "today";
     if (name === "birth" && parts[1] === "verified") name = "birth-verified";  // its own screen (js/live/birth.js)
     if (!token && name !== "signin") { if (name !== "signin" && location.hash.length > 2) store(RETURN_KEY, location.hash); name = "signin"; }
+    if (token && hands == null && (handsAsk || /^(exams|run|hand)$/.test(name))) return undecided();  // which screens there are is known before one is drawn
     if (!runnerOpen() && (name === "exams" || name === "run")) name = "hand";
     if (name === "hand" && !hands) name = "exams";
     var changed = name !== lastRoute; lastRoute = name;
@@ -101,6 +102,17 @@
       if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); document.title = h.textContent + " · MatrixConformity"; }
     }
     if (renders[name]) renders[name](parts);
+  }
+  function skeleton() {  // the hand's screen, empty but for the loading state, while it is not known what to draw
+    $$(".screen").forEach(function (s) { s.classList.toggle("active", s.getAttribute("data-route") === "hand"); });
+    busy($("#hand"), 5);
+  }
+  function undecided() {
+    disposeSoul(); window.dispatchEvent(new CustomEvent("mc:route", { detail: "hand" }));
+    skeleton();
+    if (handsAsk) { handsAsk.then(route); return; }
+    idle($("#hand"));
+    window.Hand.say("Could not reach the server", "Check your connection, then try again.", "Try again", function () { askHands(); route(); });
   }
   window.addEventListener("hashchange", route);
   function go(name) { if (location.hash === "#/" + name) route(); else location.hash = "#/" + name; }
@@ -358,10 +370,10 @@
     });
     function after() { sync.attempt = 0; clearTimeout(sync.timer); syncState(); if (obLoad(subj, sid).length) flushOne(subj, sid); else onDrained(sid); }
   }
-  function gone(subj, sid) { sync.stopped[sid] = "gone"; syncState(); if (R && R.sid === sid) showGone(); }
+  function gone(subj, sid) { sync.stopped[sid] = "gone"; syncState(); window.Hand.stopped(sid, "The server cannot find these cards. Answers it has not taken yet are kept on this device."); if (R && R.sid === sid) showGone(); }
   function closed(subj, sid) {  // 409: the session is not open any more; its queue can never be sent
     obSave(subj, sid, []); sync.stopped[sid] = "closed"; syncState();
-    window.Hand.drained(sid);
+    window.Hand.stopped(sid, "The server takes no more answers for these cards. Answers it had not taken yet were not saved.");
     if (R && R.sid === sid) api("GET", sessPath(sid)).then(function (r) { if (r.ok) showFollowUps(r.data); });
   }
   // the outbox flushed with keepalive as the page goes away (sendBeacon cannot carry the Authorization header);
@@ -1145,7 +1157,7 @@
   var soulPrevious = null;
   function runnerOpen() {
     var open = !hands || /[?&]runner=1(&|$)/.test(location.search) || ((me && me.providers) || []).some(function (p) { return p === "owner" || p === "dev"; });
-    showNav(hands, open);
+    if (hands != null) showNav(hands, open);
     return open;
   }
   function showNav(has, open) {
@@ -1153,20 +1165,27 @@
       $$(x[0]).forEach(function (e) { e.classList.toggle("live-hidden", !x[1]); });
     });
   }
-  // Does this server have the hand's routes? Asked once for each page load, without the sign-in: a missing route answers
-  // 404 and a present one 401, and asking deals no hand. With no answer, what this device last learned holds.
-  var hands = null, handsWere = load(HANDS_KEY);
-  if (handsWere) showNav(handsWere === "yes", false);
-  var handsAsk = req("GET", "/api/me/hand", null, { anon: true, timeout: 5000 }).then(function (r) {
-    hands = r.network ? handsWere === "yes" : r.status !== 404;
-    if (!r.network) store(HANDS_KEY, hands ? "yes" : "no");
-    runnerOpen();
-  });
+  // Does this server have the hand's routes? Asked for each page load, without the sign-in: a missing route answers 404
+  // and a present one 401, and asking deals no hand. Any other reply decides nothing: then a "yes" this device once
+  // learned holds, and without one `hands` stays null until the server has been asked again.
+  var hands = null, handsAsk = null;
+  if (load(HANDS_KEY) === "yes") showNav(true, false);
+  function askHands() {
+    handsAsk = req("GET", "/api/me/hand", null, { anon: true, timeout: 5000 }).then(function (r) {
+      handsAsk = null;
+      if (r.ok || r.status === 401 || r.status === 404) { hands = r.status !== 404; store(HANDS_KEY, hands ? "yes" : "no"); }
+      else if (load(HANDS_KEY) === "yes") hands = true;
+      runnerOpen();
+    });
+  }
+  askHands();
+  window.addEventListener("online", function () { if (hands == null && !handsAsk) { askHands(); if (/^(exams|run|hand)/.test(routeParts()[0])) route(); } });
   renders.hand = window.Hand.init({
     api: api, errText: errText, esc: esc, busy: busy, idle: idle, store: store, loadJSON: loadJSON, subject: subject, toast: toast, finePointer: finePointer, reducedMotion: reducedMotion,
     send: function (sid, op) { enqueue(subject(), sid, op); },
     unsent: function (sid) { return obLoad(subject(), sid); },
     flush: function (sid) { delete sync.stopped[sid]; flushAll(); },
+    has: function () { return hands; },
     soul: function (previous) { soulPrevious = previous || null; go("soul"); }
   });
   // what the js/live/ screens reach (shell.js)
@@ -1185,6 +1204,7 @@
   } else token = load(TOKEN_KEY);
   showWho();
   if (token) {
+    skeleton();
     req("GET", "/api/me", null, { timeout: 10000 }).then(function (r) {
       if (r.ok) setMe(r.data);
       else if (r.status === 401) { token = null; store(TOKEN_KEY, null); showWho(); if (location.hash.length > 2) store(RETURN_KEY, location.hash); }

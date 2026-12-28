@@ -949,7 +949,7 @@ body.sheet-open { overflow: hidden; }
 .tc.lit .needle { opacity: 1; }
 .tc button.pip { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; display: grid; place-items: center; }
 .tc button.pip span { display: grid; place-items: center; width: 36px; height: 36px; background: var(--tc-pip); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); box-shadow: inset 0 0 0 2px var(--tc-mark); font-weight: 700; }
-.tc-arc.many button.pip { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.tc-arc.many button.pip { width: 44px; height: 44px; margin: -22px 0 0 -22px; }  /* they overlap a little: a finger gets the nearest point (pipAt in cards.js) */
 .tc-arc.many button.pip span { width: 28px; height: 28px; font-size: .875rem; }
 .tc button.tc-opt.pip[aria-checked="true"] { background: none; }
 .tc button.pip[aria-checked="true"] span { background: #086c6a; box-shadow: none; transform: scale(1.2); }
@@ -959,7 +959,7 @@ body.sheet-open { overflow: hidden; }
 /* the ladder: rungs between two posts */
 .tc[data-face="ladder"] .tc-art { flex-basis: 54px; }
 .tc-ladder { display: grid; gap: 4px; padding: 6px 12px; background: linear-gradient(90deg, var(--tc-line) 5px, transparent 0 calc(100% - 5px), var(--tc-line) 0); }
-.tc button.rung { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; margin: 0 -9px; padding: 5px 14px; text-align: center;
+.tc button.rung { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--tap); margin: 0 -9px; padding: 5px 14px; text-align: center;
   background: var(--tc-rung); clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%); }
 .tc button.rung:focus-visible { outline-offset: -4px; }
 /* the seal */
@@ -978,6 +978,23 @@ body.sheet-open { overflow: hidden; }
 @media (max-height: 700px) { .tc.has-crown .tc-art { display: none; } .tc.has-crown .tc-page { gap: 7px; } .tc-art { flex-basis: 54px; } }
 @media (max-height: 600px) { .tc-stage { padding-top: 46px; } .tc.has-crown .tc-text { font-size: 1.0625rem; line-height: 1.25; } .tc.has-crown button.stone { min-height: 48px; gap: 3px; padding-top: 4px; padding-bottom: 4px; } .tc.has-crown button.crown svg { display: none; } .tc.has-crown button.crown { min-height: 44px; align-content: center; } }
 .tp-ctl { margin-bottom: 14px; }
+/* a scale of 7 points or more on a short screen: two columns read downwards, or numbers in rows, so that Back and Forward stay in view */
+@media (max-height: 840px) {
+  .tc[data-face="ladder"] .tc-art { display: none; }
+  .tc-ladder.many { grid-template-rows: repeat(5, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 22px; }
+  .tc-ladder.many button.rung { padding: 4px 8px; line-height: 1.15; }
+  .tp .opt-list.many { grid-template-rows: repeat(5, auto); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .tp .opt-list.many .opt { min-height: var(--tap); padding: 4px 12px; border-radius: var(--r-md); font-size: .95rem; line-height: 1.15; }
+  .tp .opt-list.many .tick { display: none; }
+  .tp .scale:is(.n-m, .n-l) { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 6px; }
+  .tp .scale:is(.n-m, .n-l) .pt { justify-content: center; padding: 4px; min-height: var(--tap); border-radius: var(--r-md); }
+  .tp .scale:is(.n-m, .n-l) .pt-l { display: none; }
+  .tp .scale:is(.n-m, .n-l) + .scale-ends { display: flex; }
+}
+@media (max-height: 700px) {
+  .tp .run-instr { margin-top: 0; } .tp .stem { margin: 6px 0 10px; font-size: 1.125rem; line-height: 1.25; } .tp .part-b { margin-top: 8px; } .tp-ctl { margin-bottom: 8px; }
+  .tp .options { gap: 6px; } .tp .opt { min-height: var(--tap); padding-top: 4px; padding-bottom: 4px; }
+}
 @media (prefers-reduced-motion: reduce) { .tc { --spin: 0; } .tc.gone.gone { transform: none; } .tc[data-turned] { animation-name: tc-fade; animation-duration: 200ms !important; } }
 :root[data-motion="reduced"] .tc { --spin: 0; } :root[data-motion="reduced"] .tc.gone.gone { transform: none; } :root[data-motion="reduced"] .tc[data-turned] { animation-name: tc-fade; animation-duration: 200ms !important; }
 @keyframes tc-fade { from { opacity: 0; } }
@@ -1032,7 +1049,7 @@ body.hand-play .main { overflow-x: clip; }
 .hand-tally { font: 600 1rem/1.4 var(--font); }
 .hand-stage { font-size: 1.125rem; } .hand-read { margin: 16px 0; padding-top: 14px; border-top: 1px solid var(--line); } .hand-read h2 { margin-bottom: 4px; } .hand-read p { margin: 0 0 4px; }
 .hand-band { font: 600 1rem/1.4 var(--font); color: var(--accent-strong); }
-.hand-after { margin-top: 18px; } #handMsg { margin: 12px 0 0; } #handMsg:empty { display: none; }
+.hand-after { margin-top: 12px; } #handMsg { margin: 12px 0 0; } #handMsg:empty { display: none; }
 .hand-settings { margin-top: 16px; }
 /* a phone while a hand is played: the bars give their room to the table */
 @media (max-width: 699px), (max-height: 500px) {
@@ -1058,6 +1075,8 @@ body.hand-play .main { overflow-x: clip; }
 .today-card { display: block; min-height: var(--tap); color: var(--ink); text-decoration: none; }
 .today-card h2 { font: var(--t-h3); }
 .today-card p { margin: 0; }
+.today-card p + .btn { margin-top: var(--s-3); }
+.today-card .today-maxim { margin-top: var(--s-3); font-style: italic; }
 .today-nudge { font-weight: 600; color: var(--accent); }
 .sky-facts { margin: 0; }
 .sky-facts dt { font: var(--t-small); color: var(--ink-3); }
