@@ -4,13 +4,13 @@
  "frame": "Positions are [x, z] on the ground, in world units, with the plinth (radius 1.6) at [0, 0], as the camera's opening shot sees it: +x to its right, -z away from it, beyond the soul. The renderer turns the whole garden to where that shot stands.",
  "bed": {
   "what": "Two halves, right and left of the soul, between the sight lines `inner` and `outer` (x over distance) of an eye `eye` in front of the soul: past the soul's sides, inside a phone's frame. Plants stand thinner toward the outside (`thin` above 1). Each group fills from its `first` point [x, back] outward; `mix` is how far the order may stray for an account.",
-  "eye": 4.0, "inner": 0.13, "outer": 0.49, "thin": 1.35, "mix": 1.2,
-  "first": {"daily": [4.0, 8.7], "specialty": [-4.0, 8.7], "creature": [4.0, 7.9]}
+  "eye": 4.0, "inner": 0.15, "outer": 0.49, "thin": 1.1, "mix": 1.2, "apart": 0.5,
+  "first": {"daily": [4.0, 9.1], "specialty": [-4.0, 9.1], "creature": [4.0, 7.9]}
  },
  "rows": {
   "creature": [{"back": 7.9, "spots": 6}],
-  "daily": [{"back": 8.7, "spots": 8}, {"back": 9.7, "spots": 10}, {"back": 11.7, "spots": 14}, {"back": 12.9, "spots": 14}, {"back": 15.4, "spots": 18}, {"back": 17.8, "spots": 20}],
-  "specialty": [{"back": 10.7, "spots": 8}, {"back": 14.1, "spots": 12}, {"back": 16.6, "spots": 16}]
+  "daily": [{"back": 9.1, "spots": 8}, {"back": 10.0, "spots": 10}, {"back": 11.8, "spots": 14}, {"back": 12.9, "spots": 14}, {"back": 15.4, "spots": 18}, {"back": 17.8, "spots": 20}],
+  "specialty": [{"back": 10.9, "spots": 8}, {"back": 14.1, "spots": 12}, {"back": 16.6, "spots": 16}]
  },
  "density": {"daily": 84, "each_specialty": 12, "grow_step": 0.08, "size_max": 1.24},
  "plants": [
