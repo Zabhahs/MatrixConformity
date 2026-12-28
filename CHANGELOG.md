@@ -326,6 +326,13 @@ Third plan, phase 12. Decisions G1 to G3 taken by delegation (docs/tracks/track-
 - `ui/prototype/js/live.js`: a numbered scale's labels, screen-reader names and digit keys use each option's value. Before, tapping "5" on the AACS stored 4. Introduced by f5665c1 on 2026-12-12. Only the AACS was shifted. Stored answers are not rewritten.
 - New: `server/tests/browser/scale_values.js`, `server/tests/test_scale_values_browser.py`.
 
+### 2026-12-27 · track 2, phase 8: the card hand (client)
+Third plan, phase 8. Decisions L2, L3, L9 and L11 taken by delegation (docs/tracks/track-2.md).
+- New: `ui/prototype/js/live/controls.js` (the item controls, moved out of `live.js`), `cards.js` (the card faces), `hand.js` (the hand of seven against the routes of docs/design/daily-loop-api.md).
+- `ui/prototype/js/live.js`: one call for each page load asks whether the server has hands. Without them the exams stay for everyone and nothing about cards shows.
+- New tests: `server/tests/test_cards_browser.py`, `test_hand_browser.py` and their scripts under `server/tests/browser/`.
+- Docs: `docs/ui/frutiger-aero.md` 4.5.1 and 4.5.2, `docs/LIVE.md`.
+
 ### 2026-12-26 · efficiency, step 1: one profile read for each answer, settings files read once, one query for the polar table
 Statement 30 (docs/VISION.md): "40 minutes is insane ... i want it done NEARLY INSTANTLY ... WITHOUT COMPROMISING QUALITY". The audit found that the time is not the mathematics: it is the same work done again. No take stores anything different, no registry key, stored value, format version or migration moves, and `allowed.json` is unchanged (142 entries).
 - Counts: server tests 253 (252 and `test_exam_flow.ProfileReadOnce`); uprofile tests 129 (128 and `test_registry.SettingsFileRead`); descent 126, polar 98, structure 21, tools/compare tests 13, explorer 8 are as before.

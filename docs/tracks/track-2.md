@@ -121,17 +121,23 @@ Built by a Sonnet builder; verified by a fresh Opus agent, whose four findings w
   garden module.
 - Not checked: a real phone or graphics card; birth places near the poles.
 
-## Phase 8: the card hand — built and verified on its own line of work; not in this pull request
+## Phase 8: the card hand — built and verified; the verifier's findings being fixed
 
-The card faces and the hand are built and each was verified by a fresh agent. The hand's verifier
-found four faults that must be fixed before a server with hand routes goes live; a fixer is on them.
-Phase 8 goes to the integration branch as its own pull request once those are fixed, its test is
-steady under load, and the hand has been run against track 1's real routes. The decisions L2, L3,
-L9 and L11 above belong to it.
-
-A fault found on the way, older than this track: the 0 to 10 scale of the AACS showed 1 to 11 and
-stored one less than the number tapped. Fixed in commit 381d9dd, with a browser test. Stored answers
-were not rewritten.
+- The item controls moved to `ui/prototype/js/live/controls.js`, shared by the runner and the cards.
+- The card faces: `ui/prototype/js/live/cards.js`. Verified by a fresh Opus agent: 2,518 saved
+  values over every question, none wrong. Its findings were fixed.
+- The hand: `ui/prototype/js/live/hand.js`, against the routes in `docs/design/daily-loop-api.md`.
+  A hand of seven, one card at a time, a discard pile, the spread at the end.
+- A fault found on the way, older than this track: the 0 to 10 scale of the AACS showed 1 to 11 and
+  stored one less than the number tapped. Fixed in commit 381d9dd, with a browser test. Stored
+  answers were not rewritten.
+- The hand's verification (a fresh Opus agent with its own strict stand-in for the server): the
+  normal path is sound. Four faults must be fixed before a server with hand routes goes live: a
+  digit key saved the wrong number in the plain list; one failed call showed the whole exam list;
+  a quick Skip erased an answer; an answered card was asked again after reopening. A fixer is on
+  all of its findings.
+- Not checked: the hand against track 1's real routes; a real phone; Safari or Firefox; a spoken
+  screen reader.
 
 ## Phase 11b: the soul's rise, the circle, the spheres — built, not yet merged; verification under way
 

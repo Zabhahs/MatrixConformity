@@ -24,7 +24,8 @@ function out(check, ok, detail) { console.log(JSON.stringify({ check, ok: !!ok, 
   const page = await ctx.newPage();
   const errs = [], requests = [], responses = [], screens = {};
   page.on("pageerror", (e) => errs.push("pageerror: " + e.message));
-  page.on("console", (m) => { if (m.type() === "error") errs.push("console: " + m.text()); });
+  // the browser logs every refused request; the page asks once whether the server has hands of cards, and 401 or 404 is the answer
+  page.on("console", (m) => { if (m.type() === "error" && !m.location().url.endsWith("/api/me/hand")) errs.push("console: " + m.text() + " " + m.location().url); });
   page.on("request", (r) => requests.push(r.url()));
   page.on("response", (r) => responses.push({ url: r.url(), status: r.status() }));
   const text = () => page.evaluate(() => document.querySelector("main").innerText);

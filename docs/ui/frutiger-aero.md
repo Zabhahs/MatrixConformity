@@ -20,6 +20,8 @@ subject's own scene. Screenshots at 1440 × 900 and 390 × 844 are in
 | `ui/prototype/js/app.js` | Routing, exam runner, timeline scrubber, explain view, write-up, profile |
 | `ui/prototype/js/soul.js` | The soul viewport: `Soul.mount` runs the WebGL soul renderer (`modules/visualizer/renderer`) and, where WebGL2 is missing, its Canvas 2D view, behind one controller |
 | `ui/prototype/live.html`, `js/live.js` | The interface on the server API (sign-in, birth data, exams, insights, write-up, soul, profile) |
+| `ui/prototype/js/live/controls.js` | The item controls of the live edition: lists, scales and fields, one per response format |
+| `ui/prototype/js/live/cards.js` | The card faces of the live edition, the swipe, and the table of which face each format shows (section 4.5.1) |
 | `ui/prototype/js/data.js` | Content generated from the repository by `ui/prototype/build_data.py` |
 | `ui/prototype/fonts/` | Mukta (Ek Type), latin subset, four weights |
 
@@ -306,8 +308,8 @@ otherwise, never a pictogram borrowed from an operating system.
 
 Exactly one navigation is visible at any width. Both the static prototype and the live app use
 the same markup: the rail (`.rail`) and a tab bar (`.tabbar`, five `.tab` links with an icon and a
-label: Begin, Exams, Soul, Insights, Profile in the prototype; Birth, Exams, Insights, Soul,
-Profile in the live app).
+label: Begin, Exams, Soul, Insights, Profile in the prototype; Birth, Cards, Insights, Soul,
+Profile in the live app, with Exams in place of Cards on a server without hands of cards).
 
 | Width | Navigation | Layout |
 |---|---|---|
@@ -492,6 +494,136 @@ Both answers stay as given. The runner does not auto-advance while the panel is 
 **States.** Not started (first item), in progress (resume at the next unanswered item), answered
 items preselected on a retake, answer later (skipped items listed at the end), complete (a large
 leaf orb with a reflection, "saved as a new observation", links to the soul and back).
+
+#### 4.5.1 The cards
+
+A question can be shown as a tarot card or as a plain list. Both save the same value for the same
+answer. A person meets the cards in the hand (4.5.2), on a server that has hands of cards.
+
+**The look.** A tall card with cut corners and a gold hairline inside, close to the shape of a tarot
+card. In the light theme it is pearl with dark words. In the dark theme it is deep blue with light
+words, and the picture is dimmed. On the top edge is a gold plaque with a roman numeral, I to VII:
+the card's place in the hand. A card outside a hand has no numeral. On the bottom edge is a small
+eight-sided emblem.
+
+**The suits.** Each block of questions is a suit. It has its own colours and its own figure: a shell,
+a leaf, a moth, a beetle, a bell, a drop, a lantern, a key, a bridge, a boat, a kite, a crystal, an
+acorn, a tree, a fish, a feather, a tulip or a mushroom. The figures were drawn for this project from
+flat facets in large pixels. The figure stands in front of the light in the picture at the top, and
+again in the emblem. The card's edge takes the suit's colours. The shape of the land belongs to the
+question. The picture says nothing about the answer.
+
+The 18 blocks shown as cards have 18 suits, and a test checks that no two are alike. The suits
+are the table "SUITS in ui/prototype/js/live/cards.js", one row for each block. A new block borrows a
+suit until it gets its own row.
+
+Where a card is short of room, the picture shrinks to a strip without the figure. This happens on the
+ladder and on short phones. A card with a crown drops the picture on a short phone. The emblem always
+stays.
+
+**The faces.**
+
+| Face | What it looks like | How it is answered |
+|---|---|---|
+| Two halves | The statement, and below it two torn halves, one option on each | Swipe toward a half. The sides are mixed by session and question, and stay the same for that question |
+| Pole | A line with two marks each way, and the four labels under it, weaker and stronger on each side | Swipe left for less or disagree, right for more or agree. Drag further for the stronger label |
+| Pole with a crown | The same, with the midpoint's label in a crown at the top | The same, and swipe up for the midpoint |
+| Turning | The statement and "Is this true of you now?" The card turns over: the picture is now at dawn, and "And when you were younger than 16?" | Two swipes. Together they give one of the four RAADS-R answers. "Turn back" returns to the first side |
+| Dial | An arc of numbered points with a needle and the end labels. The middle point's label stands above the arc | Tap a point, or slide along the arc |
+| Ladder | One rung for each option between two posts | Tap a rung |
+| Seal | A wax seal with the letter already held | Swipe right to keep it, left to choose again |
+| Instruction | The block's figure in a large cut star, its title, instructions and time frame | Tap "Begin" |
+
+A question with a second part ("Was this true of you before you were 16?") turns over and asks it on
+the back.
+
+**The swipe.** A gold label at the top of the screen names the answer the card is at. The label shown
+when the finger lifts is the answer saved. Speed does not count. If the finger lifts before the first
+mark, the card springs back and nothing is saved. A swipe that starts within 24 px of a screen edge
+is left to the phone. The swipe is always an answer and never moves between questions.
+
+**A card taller than the screen.** This happens on a phone held sideways, or with very large text. A
+finger moving up or down then scrolls the page and saves nothing. The crown is tapped. Swiping up for
+the midpoint works only while every choice on the card is in view. The dial is the exception: a finger
+on its arc always moves the needle, so the page is scrolled from another part of the card.
+
+**Without a swipe.** Every label on a card can be tapped. On a keyboard the arrow keys choose and
+Enter saves. A screen reader meets the question first and then the choices. With reduced motion the cards do not spin or fly away.
+
+**The face table.** `FACES` at the top of `ui/prototype/js/live/cards.js` has one row for each response
+format. To change what a format shows, change the word after `face` in its row. The words are `halves`,
+`pole`, `turning`, `dial`, `ladder`, `seal` and `plain`. `ladder` works for any scale with options,
+and `plain` works for everything.
+
+| Response format | Where it is used | Face |
+|---|---|---|
+| `pasq_ab` | PASQ, PASQ Basic | two halves |
+| `qcae4`, `paibor4` | QCAE, perspective taking under arousal, PAI-BOR | pole |
+| `agree5`, `freq5`, `freq5_2y`, `stage5` | borderline and PAS blocks, type modes, anima and animus stages | pole with a crown |
+| `raadsr4` | RAADS-R | turning |
+| `polarity7`, `aacs11` | TMF, AACS | dial |
+| `agree9`, `freq9`, `soir_count9`, `soir_count5` | SOI-R | ladder |
+| the primitive letters, when PASQ has already given them | PASQ Basic | seal |
+| everything typed, and the "About you" choices | cover pages, Wechsler scores, routing | plain |
+
+**The number keys in the live runner.** On a numbered scale a digit key picks the point that shows that
+number, 0 included. There is no single key for 10: use the arrow keys or a click. On a list of words
+the key is the small number beside the option.
+
+**What is recorded.** With each answer the card reports the time spent on it and how many times the
+person turned round before letting go. The hand sends both with the answer.
+
+#### 4.5.2 The hand (`#/hand`)
+
+A hand is seven questions, one at a time, on a round glass table. "Cards" in the navigation opens it.
+The first visit begins the course. The server deals the hand and decides which cards are in it.
+
+**On the table.**
+
+| Thing | Where | What it does |
+|---|---|---|
+| The card | in the middle | Its swipe or tap is the answer. The next card is dealt when it has gone |
+| The discard pile, "Back" | on the left | Opens the card before, with its answer lit |
+| The deck, "Forward" | on the right | Goes on to the next card. It glows when it can be used. It never passes a card that is still open |
+| "Set aside" | under the card | Nothing is sent. The card comes back in a later hand |
+| "Skip" | under the card | The question is left without an answer |
+| The cross | top right | Leaves the table. The hand waits where it was |
+
+The table says "Card 3 of 7", the pile grows and the deck shrinks. On a phone the top bar and the tab
+bar are hidden while a hand is played, so the card has the room.
+
+**Back on the phone.** The phone's own back gesture goes one card back, as the pile does. This also
+holds when a hand is opened again in the middle.
+
+**Changing an answer.** A card reopened from the pile can be answered again. The new answer is sent,
+and the card stays until "Forward" is tapped.
+
+**Without a connection.** Every answer is kept on the device first and sent when it can be. The hand
+goes on without waiting. The hand closes once all its answers have reached the server.
+
+**The end of a hand.** The seven cards are laid in an arc. A card that was set aside or skipped lies
+face down. Under them, in words: how many cards were answered, the soul's stage before and after,
+the stations the cards fed, each group that closed with its reading, and any instrument now complete.
+Only what the server sends is drawn. "See the soul" opens the soul with what changed. "Another hand"
+is there while the day has one left. No score is shown.
+
+**Settings**, on the Profile screen under "Your cards". Questions can be shown as they are dealt, as
+cards, or as a plain list of answers. The keyboard shortcuts can be turned off: B back, F forward,
+S set aside, and 1 to 9 in a plain list.
+
+**A server without hands.** The page asks the server once, as it loads, whether it has hands of cards:
+`handsAsk` in `ui/prototype/js/live.js`. When `GET /api/me/hand` answers 404 there are none. Then
+everyone reaches the exams and the runner, "Exams" is in the navigation, and the hand is not shown.
+Without a connection, the last answer this device had holds.
+
+**The whole-instrument runner** is not on a person's path where there are hands. `#/exams` and `#/run`
+then lead to the hand. The runner stays for testing: with owner access or the development login, "Exams (testing)" is
+in the side navigation and on the Profile screen. With any other sign-in, add `?runner=1` to the
+address, as in `live.html?runner=1#/exams`.
+
+**Where it attaches.** `Hand.open` in `ui/prototype/js/live/hand.js` goes to today's hand from any
+screen. `Hand.loopEnd` in the same file is called once when a hand has closed. The journal moment and
+the Homunculus will start there.
 
 ### 4.6 Soul (`#/soul`)
 
