@@ -129,7 +129,37 @@ seconds.
 
 ## Item 3: speed step 2
 
-State: started. The shared test people for the two slowest test files are being built.
+State on 2026-12-28: STOPPED on the overseer's word (the owner is checking what uses the
+allowance). Everything below is on the branch so that nothing lives only in the build machine.
+NONE of it is accepted. The merged tree has not been run: no suite, no comparison.
+
+- The shared test people (commits e1dba35 and b18f222): built, NOT ACCEPTED. The builder measured
+  the server suite at 57.7 s on four processors once the people exist, about 110 s on a first run
+  (119.9 s before). An independent reviewer reproduced three faults: a person built by old code
+  could be kept under new code's key; the execute bit of a file, the `python3` on the path and
+  the time-zone data were not in the key; the two-hour clean-up could crash tests that start
+  together. The builder's fix (b18f222) was committed, and the builder was stopped while
+  repeating the proofs. The fix has NOT been reviewed and its checks were not finished.
+- What one answer costs (four commits, 80286d4 to b627354): built, NOT REVIEWED. The builder
+  measured one battery's answers at 5.66 s, then 3.16 s, under the profiler; exports and stores
+  byte-equal; the comparison passing. Its reviewer was stopped part way and gave no verdict. One
+  edge the builder named: a malformed take in a sphere that was not asked for no longer makes a
+  filtered opening fail.
+- The browser checks side by side and playwright on GitHub: UNFINISHED. The builder was stopped
+  while making one check steady: "landscape" failed once when the whole suite ran beside it.
+  P6b (the renderer check's fixed waits) was not done.
+- Not started: the same-second tie (decided above), the polar table in several processes, the
+  batch route reading the profile once, the record's measured figure for the whole check.
+- Measured, by a Sonnet session, on the integration head fba09d3, four processors, a loaded
+  machine, real engines: one whole profile, finish plus the five result reads, about 0.71 s of
+  processor time (finish alone about 0.32 s; 46 store opens are about 44% of it). Entering birth
+  data: about 0.65 s more. One answer on the page's route: about 7.3 ms. Nobody has checked these
+  figures a second time. The scripts were in the build machine's scratch folder, not in the
+  repository.
+
+To go on: review b18f222 and the four per-answer commits with a fresh reviewer each, finish the
+browser checks, then run every suite, the one-process server suite and the comparison on the
+merged tree before any pull request.
 
 ## Item 4: the runner's weak points
 
