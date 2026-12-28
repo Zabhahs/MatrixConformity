@@ -608,7 +608,7 @@ class PolarKinds(TP.SequenceCase):
         return sorted(r["key"] for r in rows), rows
 
     def test_v_now_equals_the_opened_view_for_every_kind_of_person(self):
-        H.once(self, "polar-kinds", self.build)
+        H.once(self, "polar-kinds", self.build, shared=True)
         c = self.conn()
         keys, rows = self.polar()
         self.assertEqual((len(keys), sum(r["polar"]["as"] == "line" for r in rows), sum(r["polar"]["as"] == "share" for r in rows)),
@@ -653,7 +653,7 @@ class PolarKinds(TP.SequenceCase):
     def test_the_lines_equal_score_and_the_shares_added_give_its_position(self):
         """Each person's opened view against modules/polar score.py on the answers the home modules hold: each module's current take
         (PAS: every take and supplement set its replay reads)."""
-        H.once(self, "polar-kinds", self.build)
+        H.once(self, "polar-kinds", self.build, shared=True)
         checked = {"lines": 0, "pooled": 0}
         for name, subject in self.people.items():
             for k, n in self.polar_proof(subject, AS_OF).items():
@@ -665,7 +665,7 @@ class PolarKinds(TP.SequenceCase):
         """The readings table of an earlier store (built before group 7) holds no polar row. The registry change marks every subject
         stale; `rebuild-readings --stale` makes the rows again and v_now then equals the opened view."""
         from uprofile import registry as R
-        H.once(self, "polar-kinds", self.build)
+        H.once(self, "polar-kinds", self.build, shared=True)
         c = self.conn()
         keys, _ = self.polar()
         subjects = sorted(self.people.values())
@@ -692,7 +692,7 @@ class PolarKinds(TP.SequenceCase):
         """The readings table of an earlier store (built under the registry of group 7) has no pooled row and no w_pooled rows. The
         registry change marks every subject stale; `rebuild-readings --stale` makes the rows again and v_now equals the opened view."""
         from uprofile import registry as R
-        H.once(self, "polar-kinds", self.build)
+        H.once(self, "polar-kinds", self.build, shared=True)
         c = self.conn()
         subjects = sorted(self.people.values())
         old = copy.deepcopy(R.load_data())      # the registry as group 7 left it: none of the 15 pooled keys

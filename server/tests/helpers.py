@@ -165,11 +165,12 @@ def tempdir(test):
 KEPT_ATTRS = ("token", "people", "clock", "combined_docs", "engine_values", "scorer_docs", "pas_entries")
 
 
-def once(test, name, build):
+def once(test, name, build, shared=False):
     """build() answers through test.app (test: a case, or a class in its setUpClass). The first test process that asks for
     `name` runs it; every caller, that one too, then goes on with its own copy of the stores it left, a new App on them,
-    what the test remembered (KEPT_ATTRS) and what build returned. `name` says one build in one state: a build under
-    another patch needs another name. What build changes elsewhere (a list of the test's own) is not kept: return it.
+    what the test remembered (KEPT_ATTRS) and what build returned. `name` is the test's own, unless `shared`: then
+    every test that gives it must build the same, under the same patches. What build changes elsewhere (a list of the
+    test's own) is not kept: return it.
     On PostgreSQL there is no file to copy: build() runs each time."""
     if PG_ALL:
         return build()
@@ -182,7 +183,8 @@ def once(test, name, build):
         shutil.copytree(tmp, os.path.join(folder, "app"))
         with open(os.path.join(folder, "state"), "wb") as f:
             pickle.dump(({a: getattr(test, a) for a in KEPT_ATTRS if hasattr(test, a)}, made), f)
-    at = kept.folder(name, make)
+    who = test.__qualname__ if isinstance(test, type) else test.id()
+    at = kept.folder(name if shared else "%s-%s" % (who, name), make)
     test.app.db.close()
     shutil.rmtree(tmp)
     shutil.copytree(os.path.join(at, "app"), tmp)
